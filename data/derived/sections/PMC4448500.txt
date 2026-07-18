@@ -1,0 +1,9 @@
+# PMC4448500  doi:10.1038/srep10451  2015
+# entries: 4X3B
+# section: Methods   [methods_filtered]
+
+Hen egg white lysozyme microcrystals were grown by batch crystallization from a 50 mg/ml lysozyme solution in 0.1 M NaAc buffer (pH 4.0) and 8% NaCl as precipitant. The microcrystal suspension was diluted before application to the chip. No cryoprotectants were added before flash-cooling.
+
+After removal of the mother liquor the chip with the crystals is immediately flash-frozen by plunging it into liquid nitrogen. The chip can be then protected with a vial for further handling and transportation.
+
+Diffraction data sets from both lysozyme and polyhedrin crystals were taken at the microfocus beamline I24 at Diamond Light Source. The diffraction images were obtained with a beamsize of 7 × 7 μm2 (h x v) at a photon energy of 12.8 keV. Measurements were performed at 100 K using an open flow cryostat. The silicon chip carrying the crystals was mounted whilst maintaining cryogenic temperatures. Alignment of the chip in the X-ray beam was performed using the on-axis light microscope available at beamline I24.

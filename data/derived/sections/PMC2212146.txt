@@ -1,0 +1,5 @@
+# PMC2212146  doi:10.1084/jem.187.4.479  1998
+# entries: 1BVK
+# section: Crystallization.   [cryst_sec]
+
+The purified Fv was complexed with lysozyme and crystallized from phosphate buffer. Lysozyme (three times crystallized) was purchased from Sigma Chemical Co. (St. Louis, MO) and dissolved in PBS. HuLys–lysozyme complex was prepared by mixing the two in equimolar proportions, letting the solution sit for 30 min, and diluting to 10 μg/ml with PBS. There was immediate slight cloudiness upon mixing; the solution was spun in a bench-top centrifuge before setting up crystallizations. Crystallization was by vapor diffusion; both hanging drops and sitting drops in microbridges were used. Protein concentration was 7 or 10 mg/ml. The reservoir was 1.6 or 1.7 M phosphate (made by mixing equal volumes of K2HPO4 and NaH2PO4), and 0.1 M Hepes, pH 6.5. Equal volumes of protein and reservoir solutions were mixed to make the drop.

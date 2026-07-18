@@ -1,0 +1,5 @@
+# PMC11696833  doi:10.1021/acs.analchem.4c03484  2024
+# entries: 9FA5
+# section: Protein Crystallization   [cryst_sec]
+
+Lysozyme crystals were prepared in two size ranges. A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared. Small cuboid crystals (∼15 μm × 10 μm × 10 μm) were grown overnight at room temperature using the batch method, by mixing 1 mL of the precipitant with 175 μL of the protein solution (Figure S1). For larger crystals, both solutions were diluted by half, producing needle-like crystals (∼60 μm × 6 μm × 6 μm). Only the cuboid microcrystals were used in the serial diffraction experiments.

@@ -1,0 +1,17 @@
+# PMC12333348  doi:10.1021/jacs.5c08121  2025
+# entries: 9HRU
+# section: Protein–pctx Cocrystallization and Space Groups   [cryst_sec]
+
+A sparse matrix cocrystallization screen of RSL and up to 50 mM pctx yielded crystals in six out of 96 conditions (, a–c, and SI Methods). Using these crystals and diffraction data collected at the PROXIMA-2A beamline of SOLEIL synchrotron, we solved three RSL–pctx cocrystal structures in space groups H3, P63, and H32 (, , and S1). All three structures involve the same cluster arrangement of pctx (vide infra). The P63 and H32 structures contain similar RSL–pctx assemblies but the latter structure also includes zinc ions. Apparently, the macrocycle cluster is compatible with different types of precipitant (high salt or PEG), a relatively broad pH range, and high concentrations of metal ions such as Li+ or Zn2+ (). We obtained two additional crystal forms with variants of RSL. The arginine-enriched RSL-R6, with all lysine residues replaced by arginine (Lys25Arg, Lys34Arg, and Lys83Arg), cocrystallized with pctx in space group H3 (d). The variant MK-RSL, with the macrocycle-binding N-terminal Met-Lys tag, , cocrystallized with zinc and a different type of pctx cluster in space group P41212 (e).
+
+Alphanumeric code indicates the condition from JCSG HTS++ (Jena Biosciences).
+
+RSL-R6–pctx cocrystals (space group H3) grew in similar conditions.
+
+MK-RSL–pctx cocrystals (space group P41212) grew in this condition only.
+
+pctx cocrystals with (a–c) RSL, in space groups H3, P63, and H32, respectively, (d) RSL-R6 in space group H3, (e) MK-RSL in P41212 and (f) lysozyme in P3121. Two cocrystals (c, e) also contain zinc. Refer to for crystallization conditions. Scale bar = 200 μm.
+
+% solvent content from Matthew’s calculation, accounting for protein and macrocycle masses.
+
+While neutral RSL (isoelectric point pI ∼ 6.5) remains soluble in the presence of up to 50 mM pctx, the cationic, arginine-rich lysozyme (pI ∼ 10) is soluble only up to 5 mM of the anionic macrocycle. Heavy precipitates form at pctx concentrations above 5 mM. Sparse matrix crystal screening of pctx and lysozyme gave one hit. These unusual ellipsoid crystals, obtained in 1.6 M MgSO4, 0.1 M HEPES pH 6.5 (f), proved to be a lysozyme–pctx complex in space group P3121 (Table S2).

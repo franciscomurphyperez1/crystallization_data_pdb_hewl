@@ -1,0 +1,5 @@
+# PMC7247560  doi:10.3390/ijms21093332  2020
+# entries: 7BVM 7BVO
+# section: 4.1. Protein Crystal Preparation   [cryst_sec]
+
+GI from Streptomyces rubiginosus was purchased from Hampton Research (HR7-098, Aliso Viejo, CA, USA), and was supplied in crystalline form and directly used for the SX experiment without post-crystallization, as previously reported []. The size and density of GI were < 60 × 60 × 40 μm3 and 3 × 107 crystals/mL, respectively. Lysozyme from chicken egg white was purchased from Sigma-Aldrich (L6876, St. Louis, MO, USA) and crystallized as previously reported []. The size and density of lysozyme were < 60 × 60 × 40 μm3 and 3 × 107 crystals/mL, respectively.

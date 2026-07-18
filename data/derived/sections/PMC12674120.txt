@@ -1,0 +1,5 @@
+# PMC12674120  doi:10.1126/sciadv.adj2921  2025
+# entries: 9B7C
+# section: MATERIALS AND METHODS   [methods_filtered]
+
+NaI-soaked lysozyme crystals were prepared as described previously (). Monochromatic data were collected on the Northeastern Collaborative Access Team (NE-CAT) beamline 24-ID-C (Advanced Photon Source, Argonne National Laboratory) on 12 August 2020. Diffraction data were collected at ambient temperature (about 295 K). Three 1440-image passes (720°) were collected from a single crystal of lysozyme with an exposure time of 0.1 s and an oscillation angle of 0.5°. The incident x-ray intensity, at an energy of 11.95 keV, was attenuated to 0.5% transmission, which corresponds to an estimated flux of 2.4 × 1010 photons s−1. Data were collected using helical acquisition, so that dose was evenly distributed along the crystal. The PILATUS 6M-F detector (Dectris) was positioned at the minimal distance of 150 mm.

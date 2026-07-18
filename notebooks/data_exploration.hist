@@ -1,0 +1,381 @@
+murphy@legion:~/doc$ mkdir data_extraction_project
+murphy@legion:~/doc$ cd data_extraction_project/
+murphy@legion:~/doc/data_extraction_project$ uv --version
+uv 0.11.23 (x86_64-unknown-linux-gnu)
+murphy@legion:~/doc/data_extraction_project$ uv init .
+Initialized project `data-extraction-project` at `/home/murphy/doc/data_extraction_project`
+murphy@legion:~/doc/data_extraction_project$ ls -a
+.  ..  .git  .gitignore  main.py  pyproject.toml  .python-version  README.md
+murphy@legion:~/doc/data_extraction_project$ uv add requests
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Resolved 6 packages in 689ms
+Prepared 3 packages in 327ms
+Installed 5 packages in 14ms
+ + certifi==2026.6.17
+ + charset-normalizer==3.4.9
+ + idna==3.18
+ + requests==2.34.2
+ + urllib3==2.7.0
+murphy@legion:~/doc/data_extraction_project$ mkdir -p src data
+murphy@legion:~/doc/data_extraction_project$ ls
+data  main.py  pyproject.toml  README.md  recon_availability.py  src  uv.lock
+murphy@legion:~/doc/data_extraction_project$ head -n 30 recon_availability.py 
+#!/usr/bin/env python3
+"""
+recon_availability.py -- stage 0 of the HEWL crystallization-conditions project.
+
+Answers one question before any extractor gets written:
+    for how many HEWL entries can we actually get the paper's full text?
+
+Reads the existing hewl_report.json (produced by rmsd.qmd), and for every entry
+with a primary-citation DOI, asks:
+    1. Europe PMC  -- is it indexed, is it open access, is full-text XML available?
+    2. Unpaywall   -- if not in EPMC, is there an OA copy anywhere (PDF)?
+
+Writes recon_availability.csv (one row per entry) and prints a summary.
+All network responses are cached in .cache_recon/ so re-runs cost nothing.
+
+Usage:
+    python recon_availability.py --report hewl_report.json --email you@example.org
+
+Requires: requests
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass, asdict, fields
+murphy@legion:~/doc/data_extraction_project$ mv recon_availability.py  src/
+murphy@legion:~/doc/data_extraction_project$ uv add rcsb-api
+Resolved 18 packages in 641ms
+Prepared 1 package in 356ms
+Installed 11 packages in 45ms
+ + anyio==4.14.2
+ + graphql-core==3.2.11
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + nest-asyncio==1.6.0
+ + numpy==2.5.1
+ + rcsb-api==1.7.3
+ + rustworkx==0.18.0
+ + tqdm==4.69.0
+ + typing-extensions==4.16.0
+murphy@legion:~/doc/data_extraction_project$ uv add ipykernel
+Resolved 50 packages in 977ms
+Prepared 29 packages in 1.23s
+Installed 29 packages in 200ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.21
+ + decorator==5.3.1
+ + executing==2.2.1
+ + ipykernel==7.3.0
+ + ipython==9.15.0
+ + ipython-pygments-lexers==1.1.1
+ + jedi==0.20.0
+ + jupyter-client==8.9.1
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.2
+ + packaging==26.2
+ + parso==0.8.7
+ + pexpect==4.9.0
+ + platformdirs==4.10.1
+ + prompt-toolkit==3.0.52
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + pygments==2.20.0
+ + python-dateutil==2.9.0.post0
+ + pyzmq==27.1.0
+ + six==1.17.0
+ + stack-data==0.6.3
+ + tornado==6.5.7
+ + traitlets==5.15.1
+ + wcwidth==0.8.2
+murphy@legion:~/doc/data_extraction_project$ uv run src/fetch_entries.py --limit 25
+searching for X-ray entries with UniProt P00698 ...
+  1320 entries found
+  limited to 25
+  fetching 1-25 of 25...
+
+wrote data/raw/hewl_entries.json  (0.2 MB)
+
+======================================================
+fetched 25 entries
+------------------------------------------------------
+  crystallization details       24  ( 96.0%)
+  crystallization pH            23  ( 92.0%)
+  growth temperature            10  ( 40.0%)
+  collection temperature        22  ( 88.0%)
+  space group                   25  (100.0%)
+  unit cell a                   25  (100.0%)
+  DOI                           24  ( 96.0%)
+  PubMed ID                     25  (100.0%)
+  R-free                        22  ( 88.0%)
+  has >=1 ligand                12  ( 48.0%)
+======================================================
+murphy@legion:~/doc/data_extraction_project$ vim src/fetch_entries.py 
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs[:3]:
+    d = r['data']
+    c, x = d.get('cell') or {}, (d.get('exptl_crystal') or [{}])[0]
+    print(r['identifier'], d['symmetry']['space_group_name_H_M'],
+          [c.get(k) for k in ('length_a','length_b','length_c','angle_beta')],
+          'Vm=', x.get('density_Matthews'), 'solv=', x.get('density_percent_sol'))
+"
+132L P 21 21 21 [30.6, 56.3, 73.2, 90.0] Vm= 2.2 solv= 44.08
+193L P 43 21 2 [78.54, 78.54, 37.77, 90.0] Vm= 2.03 solv= 39.46
+194L P 43 21 2 [78.65, 78.65, 37.76, 90.0] Vm= 2.04 solv= 39.62
+murphy@legion:~/doc/data_extraction_project$ vim src/fetch_entries.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/fetch_entries.py
+searching for X-ray entries with UniProt P00698 ...
+  1320 entries found
+  fetching 1-200 of 1320...
+  fetching 201-400 of 1320...
+  fetching 401-600 of 1320...
+  fetching 601-800 of 1320...
+  fetching 801-1000 of 1320...
+  fetching 1001-1200 of 1320...
+  fetching 1201-1320 of 1320...
+
+wrote data/raw/hewl_entries.json  (8.9 MB)
+
+======================================================
+fetched 1320 entries
+------------------------------------------------------
+  crystallization details     1235  ( 93.6%)
+  crystallization pH           998  ( 75.6%)
+  growth temperature          1140  ( 86.4%)
+  collection temperature      1242  ( 94.1%)
+  space group                 1320  (100.0%)
+  unit cell a                 1320  (100.0%)
+  unit cell angles            1320  (100.0%)
+  Z (mols/cell)               1320  (100.0%)
+  Matthews coeff              1319  ( 99.9%)
+  solvent content             1318  ( 99.8%)
+  DOI                         1085  ( 82.2%)
+  PubMed ID                   1046  ( 79.2%)
+  R-free                      1236  ( 93.6%)
+  has >=1 ligand              1074  ( 81.4%)
+======================================================
+murphy@legion:~/doc/data_extraction_project$ 
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json, collections
+recs = json.load(open('data/raw/hewl_entries.json'))
+n = len(recs)
+
+# 1. can we reach a paper at all?
+doi = pmid = both = neither = 0
+for r in recs:
+    c = r['data'].get('rcsb_primary_citation') or {}
+    d, p = bool(c.get('pdbx_database_id_DOI')), bool(c.get('pdbx_database_id_PubMed'))
+    doi += d; pmid += p; both += (d and p); neither += not (d or p)
+print(f'DOI {doi}  PMID {pmid}  both {both}  EITHER {doi+pmid-both} ({100*(doi+pmid-both)/n:.1f}%)  neither {neither}')
+
+# 2. crystal forms
+sg = collections.Counter(r['data']['symmetry']['space_group_name_H_M'] for r in recs)
+print()
+for k, v in sg.most_common(10): print(f'  {k:<14} {v:5d}')
+
+# 3. what is modelled in the drop
+lig = collections.Counter()
+for r in recs:
+    for e in (r['data'].get('nonpolymer_entities') or []):
+        lig[e['nonpolymer_comp']['chem_comp']['id']] += 1
+print()
+for k, v in lig.most_common(20): print(f'  {k:<6} {v:5d}')
+"
+DOI 1085  PMID 1046  both 1011  EITHER 1120 (84.8%)  neither 200
+
+  P 43 21 2       1084
+  P 21 21 21        65
+  P 1 21 1          64
+  P 1               34
+  P 41 21 2         25
+  C 1 2 1           19
+  P 42 21 2          9
+  P 21 21 2          6
+  P 61               3
+  P 43               2
+
+  CL       725
+  NA       710
+  EDO      144
+  ACT      139
+  GOL      101
+  NO3       95
+  DMS       64
+  PT        37
+  NDG       28
+  RU        26
+  EPE       20
+  BR        18
+  CPT       18
+  DO3       16
+  GD        16
+  IOD       15
+  SO4       15
+  AU        15
+  QPT       15
+  ACY       11
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs:
+    d = r['data']
+    if d['symmetry']['space_group_name_H_M'] == 'P 41 21 2':
+        c = d['cell']
+        print(r['identifier'], round(c['length_a'],1), round(c['length_c'],1),
+              (d.get('rcsb_primary_citation') or {}).get('year'))
+"
+1BVK 97.7 174.9 1998
+1C08 57.2 236.1 1999
+1F3J 109.5 176.4 2000
+1IC4 57.2 237.2 2001
+1IC5 57.0 238.1 2001
+1IC7 57.2 237.9 2001
+1J1O 56.2 234.5 2003
+1J1X 56.6 234.6 2003
+1UA6 56.6 236.6 2003
+1J1P 56.6 234.8 2003
+2DQC 56.5 235.0 2007
+2DQD 56.2 232.7 2007
+2DQG 56.5 234.3 2007
+2DQI 56.4 236.6 2007
+2DQJ 56.4 234.5 2007
+2EIZ 97.1 76.8 2008
+2EKS 97.0 77.2 2008
+2ZNW 149.2 80.9 2012
+3A67 56.6 234.4 2010
+3A6C 56.6 233.7 2010
+3A6B 56.6 233.5 2010
+2ZNX 149.2 81.1 2012
+2DQH 56.4 234.1 2007
+2DQE 56.3 234.2 2007
+4GLA 76.8 166.3 2014
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs:
+    d = r['data']
+    if d['symmetry']['space_group_name_H_M'] == 'P 41 21 2':
+        pe = d.get('polymer_entities') or []
+        names = [ (e.get('rcsb_polymer_entity') or {}).get('pdbx_description','?')[:38] for e in pe ]
+        print(r['identifier'], len(pe), '|', ' / '.join(names))
+" | head -25
+1BVK 3 | LYSOZYME / HULYS11 / HULYS11
+1C08 3 | LYSOZYME / ANTI-HEN EGG WHITE LYSOZYME ANTIBODY ( / ANTI-HEN EGG WHITE LYSOZYME ANTIBODY (
+1F3J 3 | LYSOZYME C / MHC CLASS II NOD / H-2 CLASS II HISTOCOMPATIBILITY ANTIGE
+1IC4 3 | LYSOZYME C / IGG1 FAB CHAIN H / LYSOZYME BINDING IG KAPPA CHAIN
+1IC5 3 | LYSOZYME BINDING IG KAPPA CHAIN / IGG1 FAB CHAIN H / LYSOZYME C
+1IC7 3 | LYSOZYME BINDING IG KAPPA CHAIN / IGG1 FAB CHAIN H / LYSOZYME C
+1J1O 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1J1X 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1UA6 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1J1P 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQC 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQD 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQG 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQI 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQJ 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2EIZ 3 | ANTI-LYSOZYME ANTIBODY FV REGION / Lysozyme C / ANTI-LYSOZYME ANTIBODY FV REGION
+2EKS 3 | ANTI-LYSOZYME ANTIBODY FV REGION / Lysozyme C / ANTI-LYSOZYME ANTIBODY FV REGION
+2ZNW 2 | Lysozyme C / ScFv10
+3A67 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+3A6C 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+3A6B 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+2ZNX 2 | Lysozyme C / ScFv
+2DQH 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQE 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+4GLA 2 | OBody NL8 / Lysozyme C
+murphy@legion:~/doc/data_extraction_project$ mkdir -p notebooks && mv ~/Downloads/data_exploration.qmd notebooks/
+uv run quarto render notebooks/data_exploration.qmd
+mv: cannot stat '/home/murphy/Downloads/data_exploration.qmd': No such file or directory
+ERROR: No valid input files passed to render
+
+Stack trace:
+    at _Command.actionHandler (file:///usr/libexec/quarto/bin/quarto.js:142500:11)
+    at eventLoopTick (ext:core/01_core.js:179:7)
+    at async _Command.execute (file:///usr/libexec/quarto/bin/quarto.js:102091:7)
+    at async _Command.parseCommand (file:///usr/libexec/quarto/bin/quarto.js:101968:14)
+    at async quarto4 (file:///usr/libexec/quarto/bin/quarto.js:187649:5)
+    at async file:///usr/libexec/quarto/bin/quarto.js:187677:5
+    at async file:///usr/libexec/quarto/bin/quarto.js:187532:14
+    at async mainRunner (file:///usr/libexec/quarto/bin/quarto.js:187534:5)
+    at async file:///usr/libexec/quarto/bin/quarto.js:187670:3
+murphy@legion:~/doc/data_extraction_project$ mv data_exploration.qmd notebooks/
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Traceback (most recent call last):
+  File "/usr/libexec/quarto/share/jupyter/jupyter.py", line 20, in <module>
+    from notebook import notebook_execute, RestartKernel
+  File "/usr/libexec/quarto/share/jupyter/notebook.py", line 15, in <module>
+    from yaml import safe_load as parse_string
+ModuleNotFoundError: No module named 'yaml'
+WARN: Error encountered when rendering files
+murphy@legion:~/doc/data_extraction_project$ uv add pyyaml nbformat nbclient
+Resolved 59 packages in 910ms
+Prepared 9 packages in 410ms
+Installed 9 packages in 11ms
+ + attrs==26.1.0
+ + fastjsonschema==2.21.2
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + nbclient==0.11.0
+ + nbformat==5.10.4
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.6.3
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Done
+
+Executing 'data_exploration.quarto_ipynb'
+  Cell 1/7: 'load'.................Done
+  Cell 2/7: 'helpers'..............Done
+  Cell 3/7: 'paper-reachability'...Done
+  Cell 4/7: 'space-groups'.........Done
+  Cell 5/7: 'p41-cells'............Done
+  Cell 6/7: 'p41-contents'.........Done
+  Cell 7/7: 'ligands'..............Done
+
+pandoc 
+  to: html
+  output-file: data_exploration.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /usr/libexec/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: HEWL crystallization conditions — data exploration
+  subtitle: 'Stage 0: what the PDB gives us before we touch any papers'
+  jupyter: python3
+  
+Output created: data_exploration.html
+
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration.html 
+[Parent 32483, IPC I/O Parent] WARNING: process 32614 exited on signal 9: file /builddir/build/BUILD/firefox-150.0-build/firefox-150.0/ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+

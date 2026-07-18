@@ -1,0 +1,5 @@
+# PMC4019568  doi:10.1371/JOURNAL.PONE.0097438  2014
+# entries: 4CJ2
+# section: Crystallization of Complexes   [cryst_sec]
+
+Anti-CelD Affitins and CelD were mixed in a 2∶1 molar ratio to obtain a final concentration of 20 mg/ml for CelD in 25 mM Tris-HCl pH 8.0 and 100 mM NaCl. Affitin H4 and HEWL were mixed in a 1∶1 molar ratio and the complex was purified by gel filtration chromatography with a Superdex75 16/60 column, equilibrated with the same buffer. The purified complex was concentrated to 80 mg/ml before setup crystallization trials. A crystallization screening was performed by mixing the complex with 480 different buffers (1∶1) at 19°C using the hanging-drop vapor-diffusion method. The crystallization buffer for the HEWL-H4 complex was 20% PEG 8000 (w/v), 100 mM CAPS pH 10.5 and 200 mM NaCl. For anti-CelD Affitins, it was 100 mM HEPES pH 7.5, 10.4% PEG 8000 (w/v), and 500 mM calcium acetate. Crystals were frozen in 20% glycerol diluted with the crystallization buffer.

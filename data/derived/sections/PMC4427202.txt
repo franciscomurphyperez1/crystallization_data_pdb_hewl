@@ -1,0 +1,5 @@
+# PMC4427202  doi:10.1107/S1399004715004514  2015
+# entries: 4WG1 4WG7 4WL6 4WL7
+# section: Materials and methods   [methods_filtered]
+
+Tetragonal (P43212) micro-crystals (20 × 20 × 20 µm) of hen egg-white lysozyme (HEWL) were grown using the vapour-diffusion method (Lomb et al., 2011) and directly pipetted from their drops into an Eppendorf tube. Gentle centrifugation for 300 s (6000 rev min−1) settled the crystals at the bottom of the tube.

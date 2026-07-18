@@ -1,0 +1,7 @@
+# PMC6385504  doi:10.1038/s41598-019-39020-9  2019
+# entries: 6IG6
+# section: Crystallisation   [cryst_sec]
+
+The lysozyme from chicken egg white was purchased from Hampton Research (Cat No. HR7–110). The protein powder was dissolved into a buffer containing 10 mM Tris-HCl, pH 8.0 and 200 mM NaCl. The lysozyme solution (200 μl; 50 mg/ml) was mixed with the crystallisation solution (200 μl) containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 10% (w/v) mM NaCl in 1.5 ml microcentrifuge tube, and subsequently mixed using a vortex machine at 3,000 rpm for 10 s. After incubation at 20 °C for 4 h, the supernatant of the mixture solution was removed to avoid the growing of the crystal size. Further, the crystal samples were stored in a solution containing 0.1 M sodium acetate, pH 4.0 and 0.2 M NaCl.
+
+The thermolysin from Bacillus thermoproteolyticus was purchased from Hampton Research (Cat No. HR7-098). The protein powder was stored in deionised water for 20 minutes. NaOH (0.1 M) was added and the final thermolysin (25 mg/ml) solution was made into 50 mM NaOH. The protein solution was exchanged with a solution containing 10 mM Tris-HCl, pH 8.0 and 200 mM NaCl using a Centricon-30 YM filter (Millipore). The protein solution (100 mg/ml) was incubated at 4 °C, and microcrystals appeared after two months.

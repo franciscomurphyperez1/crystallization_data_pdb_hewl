@@ -1,0 +1,5 @@
+# PMC3547227  doi:10.1107/S0021889812044172  2013
+# entries: 3TXB 3TXD 3TXE 3TXF 3TXG 3TXH 3TXI 3TXJ 3TXK
+# section: Materials and methods   [methods_filtered]
+
+The 11 lysozyme crystals (hen egg white lysozyme, HEWL) co-crystallized with cisplatin or carboplatin, with dimethyl sulfoxide or under aqueous conditions including N-acetyl­glucos­amine, along with different cryosolvents, were prepared as described in the previous paper (Tanley et al., 2012). Out of the 11 crystals studied, six (labelled 1–4, 10 and 11) were collected on a Rigaku R-Axis IV image plate and the remaining five (5–9) were collected on a Bruker PLATINUM 135 CCD detector, both using an X-ray wavelength of 1.5418 Å and at a temperature at the crystal sample set to 100 K. The data collection strategies (Table 1) were automatically chosen by the integrated strategy software PROTEUM2 on the Bruker equipment, and data were collected simply by a 360° ϕ scan on the R-AXIS, while requiring a redundancy of at least 8.0.

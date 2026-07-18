@@ -1,0 +1,5 @@
+# PMC7062842  doi:10.1038/s41467-020-14933-6  2020
+# entries: 6O2H
+# section: Crystallization   [cryst_sec]
+
+Triclinic crystals of lysozyme were obtained by the micro-batch method with temperature-cycling to select this crystal form based on its phase diagram. Lyophilized hen egg white lysozyme (Hampton Research) was dissolved in 20 mM sodium acetate (NaOAc) pH 4.6 at a stock concentration of 100 mg per mL, passed through a 0.2 μm filter, and used without further purification. All other reagents were purchased from Sigma, unless noted. Triclinic crystals were grown using a microbatch-under-oil technique with 8 μL drops containing 5–15 mg per mL protein, 224–300 mM NaNO3, and 50 mM NaOAc pH 4.5 that were covered with 20 μL paraffin oil (Hampton Research). Crystallization trays were set up at room temperature, moved to 4 ∘C for 8–12 h, and then returned to room temperature. Both triclinic and monoclinic crystals nucleate during the 4 ∘C incubation, however, after returning to room temperature the triclinic crystals grow at the expense of the monoclinic form.

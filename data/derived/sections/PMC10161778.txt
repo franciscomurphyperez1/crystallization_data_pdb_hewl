@@ -1,0 +1,5 @@
+# PMC10161778  doi:10.1107/S2052252523001653  2023
+# entries: 8B3L 8B3T 8B3U 8B3V
+# section: Protein sample and crystallizing solution   [cryst_sec]
+
+Hen egg-white lysozyme (Sigma–Aldrich) was prepared to a concentration of 126 mg ml−1 in 50 mM acetate buffer pH 3.5. The crystallizing agent contained 0.1 M sodium acetate, pH 4.6, 2.7 M NaCl, 15%(w/v) PEG4000, 6%(v/v) ethyl­ene glycol.

@@ -1,0 +1,11 @@
+# PMC5182021  doi:10.1107/S1600577516017343  2017
+# entries: 5KXK 5KXL 5KXM 5KXN 5KXO 5KXP 5KXR 5KXS 5KXT 5KXW 5KXX 5KXY 5KXZ 5KY1
+# section: Crystal preparation   [cryst_sec]
+
+HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5). The crystals used for data collection at 100 K were cryo-cooled in liquid nitro­gen after dipping them in mother liquor containing 25–30% ethyl­ene glycol.
+
+T. daniellii thaumatin crystals belonging to space group P41212 were grown by vapour diffusion, as described by Nanao et al. (2005), in 0.9 M Na/K tartrate, 100 mM HEPES pH = 7.4 and 15% glycerol, and cryo-protected for data collection at 100 K in mother liquor containing 30% glycerol.
+
+Wild-type CypA was produced and crystallized in the space group P212121 as reported by Fraser et al. (2009). For data collection at 100 K, the crystals were cryo-protected in paratone oil.
+
+All the crystals used for data collection at 278 K were mounted in cryo-mounts covered with low background MicroRT capillaries from MiTeGen containing well solution in the tip.

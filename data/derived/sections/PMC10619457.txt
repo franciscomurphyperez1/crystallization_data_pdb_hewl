@@ -1,0 +1,7 @@
+# PMC10619457  doi:10.1107/S2052252523007595  2023
+# entries: 9RV6 9RVI 9RVO
+# section: Methods   [methods_filtered]
+
+Hen egg-white lysozyme (HEWL) (Sigma–Aldrich) was dissolved to a final concentration of 50 mg ml−1 in 0.1 M sodium acetate, pH 3.0. The protein concentration was measured using a NanoDrop One UV–Vis spectrophotometer (Thermo Scientific) at 280 nm using an extinction coefficient of 37470 M −1 cm−1. Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1). The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000. To make the micro-crystal slurry, 500 µl of protein and crystallization buffer was mixed in a 1.5 ml centrifuge tube, and immediately vortexed for 10 s. The centrifuge tube was then left stationary overnight (∼16 h) at 20°C. The number of crystals and their sizes were then estimated using a hemocytometer (Hausser Scientific) and a HIROX RH-2000 digital microscope with a MXB-5000REZ zoom lens.
+
+All values are given as final concentrations after 1:1 mixing of protein and crystallization-buffer solutions.

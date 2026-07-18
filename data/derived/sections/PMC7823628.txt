@@ -1,0 +1,15 @@
+# PMC7823628  doi:10.3390/biom11010043  2020
+# entries: 7A70
+# section: 2.1. Crystallization, Data Collection, and Structure Solution   [cryst_sec]
+
+Hen-Egg White Lysozyme (HEWL) has been purchased from Sigma-Aldrich (Milan, Italy) and used without any further purification.
+
+Crystals of HEWL were obtained in hanging drop by adding an aliquot of 2 µL of protein solution (0.5 mol/dm3 Tris-HCl, 8 mg/mL HEWL, pH 8.5) to 2 µL of reservoir buffer (0.5 mol/dm3 Tris-HCl, 0.7 mol/dm3 NaCl, pH 8.5) and stored at 4 °C. The protein concentration in the sample was 8 mg/mL.
+
+The crystals were afterwards soaked in tetraoxosilicic(IV) acid and titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH) solution, in different concentrations (20–100 mmol/dm3 in buffer at pH 8.5 for both precursors and 1.7 mol/dm3 for TiBALDH only) for 5 days. The dataset was collected in-house, using a BRUKER (Milan, Italy) D8 Venture diffractometer equipped with a PHOTON II detector, at 100 K; the crystal used for data collection were cryo-cooled using 25% ethylene glycol in the mother liquor. The crystal is diffracted up to 1.8 Å resolution; it belongs to space group P43212 with one molecule in the asymmetric unit, a solvent content of about 50%, and a mosaicity of 0.3°. The data were processed keeping Friedel mates separate using the program XDS [], reduced and scaled using XSCALE [], and amplitudes were calculated using XDSCONV []. The structure was solved using the molecular replacement technique and showed the presence of one molecule in the asymmetric unit; the successful model used was 2W1X. The successful orientation and translation of the molecule within the crystallographic unit cell was determined with MOLREP []. The refinement was carried out using PHENIX [], applying TLS restraints and using anisotropic B-factors for Na, Cl, and Ti only. In between the refinement cycles, the model was subjected to manual rebuilding using COOT []. Water molecules have been added using the standard procedures within the ARP/WARP [] suite. The quality of the refined structure was assessed using the program MOLPROBITY []. Data processing and refinement statistics are shown in . Coordinates and structure factors have been deposited at the PDB under the accession code 7A70.
+
+where Ii(hkl) is the mean intensity of the i-th observation of symmetry-related reflections hkl.
+
+where Fcalc is the calculated protein structure factor from the atomic model (Rfree was calculated with a randomly selected 5% of the reflections).
+
+Data collection and refinement statistics.

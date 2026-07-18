@@ -1,0 +1,5 @@
+# PMC4157406  doi:10.1107/S2053230X14013995  2014
+# entries: 4OWA 4OWB
+# section: Crystallization conditions ┬а   [cryst_sec]
+
+Co-crystallization of HEWL with cisplatin in NaI solution was carried out under similar conditions as published in Alderton & Fevold (1946) and Steinrauf (1959, 1998) but with 20тАЕmg HEWL co-crystallized with 1.2тАЕmg cisplatin in 75тАЕ┬╡l DMSO, 462.5тАЕ┬╡l 0.1тАЕM sodium acetate, 462.5тАЕ┬╡l 1тАЕM NaI solution. The conditions were identical for carboplatin but used 1.4тАЕmg carboplatin.

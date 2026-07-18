@@ -1,0 +1,5 @@
+# PMC9579999  doi:10.1021/acs.inorgchem.2c02690  2022
+# entries: 8AJ3 8AJ4 8AJ5
+# section: Crystallization   [cryst_sec]
+
+HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: (i) 2.0 M sodium formate and 0.1 M Hepes at pH 7.5 (structures A and A′) and (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B′). These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days.

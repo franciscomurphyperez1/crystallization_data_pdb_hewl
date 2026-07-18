@@ -1,0 +1,11 @@
+# PMC9916762  doi:10.3390/ijms24032369  2023
+# entries: 8BOV 8BOY
+# section: 3.8. Crystallization of the Adducts Formed by the Reaction of 1-Me,Me with HEWL   [cryst_sec]
+
+HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs:
+
+20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate
+
+2.0 M sodium formate and 0.1 M HEPES at pH 7.5.
+
+The crystals of the protein adduct with 1-Me,Me were obtained by the soaking procedure. The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me.

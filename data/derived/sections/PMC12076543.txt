@@ -1,0 +1,5 @@
+# PMC12076543  doi:10.1021/acs.inorgchem.4c05424  2025
+# entries: 9HLK 9HMK 9HMQ
+# section: Crystallization of the Adducts Formed by I-Picoplatin with HEWL and RNase A   [cryst_sec]
+
+HEWL and RNase A (XIIA) from Sigma-Aldrich were used without further purification. I-picoplatin has been synthesized according to the procedure previously described. Crystals of the adduct of the metal complex with the two proteins have been obtained by a soaking procedure, by treating crystals of the two proteins with a saturated solution of the Pt-compound. Crystals of metal-free proteins were grown using hanging drop vapor diffusion. One μL of protein and 1 μL of the reservoir were mixed in the drop. HEWL crystals were grown using a protein concentration of 15 mg mL–1 and 1.1 M NaCl and 0.1 M sodium acetate at pH 4.5 for structure A, 0.8 M succinic acid at pH 7.0 for structure B, 2.0 M sodium formate, and 0.1 Hepes buffer pH 7.5 for structure C. RNase A crystals were grown using a protein concentration of 22 mg mL–1 and 20% PEG4000, 0.1 M sodium citrate pH 5.1. Crystals were exposed to I-picoplatin solution for 3 and 7 days in the case of HEWL and RNase A, respectively.
