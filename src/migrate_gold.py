@@ -51,15 +51,56 @@ ROLE_COLUMNS = [
     ("scavenger",        "scavenger",            "scavenger_conc_mM"),
 ]
 
-# default solution per role, used when the note says nothing
-DEFAULT_SOLUTION = {
-    "buffer": "reservoir",
-    "precipitant": "reservoir",
-    "ligand": "reservoir",
-    "additive": "reservoir",
-    "cryoprotectant": "cryo",
-    "scavenger": "reservoir",
+# What the PAPER said the solution was. Not an interpretation of where the
+# molecule ended up -- papers report reservoir, drop, mother liquor or protein
+# stock interchangeably, and those are different numbers. Default is
+# "unspecified": most papers genuinely do not say, and guessing "reservoir"
+# would be an assumption stored as if it were data.
+REPORTED_AS = ["reservoir", "drop", "mother_liquor", "protein_stock",
+               "cryo_soak", "ligand_soak", "unspecified"]
+
+DEFAULT_REPORTED_AS = {
+    "buffer": "unspecified",
+    "precipitant": "unspecified",
+    "ligand": "unspecified",
+    "additive": "unspecified",
+    "cryoprotectant": "cryo_soak",     # the role itself implies this one
+    "scavenger": "unspecified",
 }
+
+# Authors write names, curators write formulae. Search for both.
+SYNONYMS = {
+    "nacl":       ["sodium chloride", "NaCl"],
+    "nabr":       ["sodium bromide", "NaBr"],
+    "nano3":      ["sodium nitrate", "NaNO3"],
+    "nai":        ["sodium iodide", "NaI"],
+    "nach3coo":   ["sodium acetate", "acetate", "NaOAc", "CH3COONa"],
+    "mpd":        ["MPD", "2-methyl-2,4-pentanediol", "methylpentanediol"],
+    "peg":        ["PEG", "polyethylene glycol"],
+    "urea":       ["urea"],
+    "glycerol":   ["glycerol"],
+    "ethylene glycol": ["ethylene glycol", "EDO"],
+}
+
+# Anything grouped by buffer system can be searched by the system name too.
+SYSTEM_SYNONYMS = {
+    "acetate":  ["sodium acetate", "acetate", "acetic acid"],
+    "citrate":  ["sodium citrate", "citrate", "citric acid"],
+    "phosphate": ["phosphate"],
+    "formate":  ["formate", "formic acid"],
+}
+
+
+def search_terms(name: str, system: str) -> list[str]:
+    """Every string worth looking for when hunting the verbatim value."""
+    terms = [name]
+    terms += SYNONYMS.get(name.lower().strip(), [])
+    terms += SYSTEM_SYNONYMS.get(system, [])
+    m = POLYMER.search(name)
+    if m:
+        terms += ["PEG", "polyethylene glycol"]
+    # longest first: "sodium acetate" should win over "acetate"
+    return sorted({t for t in terms if t and len(t) > 1}, key=len, reverse=True)
 
 # --------------------------------------------------------------------------
 # buffer systems
@@ -172,11 +213,13 @@ class Paper:
     n_entries: int = 0
     entry_ids: str = ""
     evidence: str = ""
+    evidence_source: str = ""    # xml_section | hand_pasted | none
 
 
 @dataclass
 class Component:
     entry_id: str = ""
+    title: str = ""
     doi: str = ""
     role: str = ""               # buffer | precipitant | ligand | additive |
                                  # cryoprotectant | scavenger
@@ -188,7 +231,7 @@ class Component:
     conc_high: str = ""
     conc_unit: str = "mM"
     conc_text: str = ""          # verbatim, when recoverable
-    solution: str = ""           # reservoir | drop | protein | cryo | soak
+    reported_as: str = ""        # what the PAPER called the solution
     ph: str = ""
     source: str = "paper"        # this whole table is hand-read from papers
     evidence_ref: str = ""       # doi -- full span lives in gold_papers.csv
@@ -211,27 +254,33 @@ def norm_doi(s: str) -> str:
     return s
 
 
-def solution_for(role: str, note: str) -> tuple[str, str]:
-    """Return (solution, review_reason)."""
-    for pattern, solution, reason in NOTE_RULES:
+def reported_as_for(role: str, note: str) -> tuple[str, str]:
+    """Return (reported_as, review_reason)."""
+    for pattern, value, reason in NOTE_RULES:
         if pattern.search(note):
-            # a soak/cryo note usually refers to the ligand or cryoprotectant,
-            # not the buffer -- so only override roles that could plausibly move
             if role in ("ligand", "additive", "cryoprotectant", "scavenger"):
-                return (solution or DEFAULT_SOLUTION[role], reason)
-            return (DEFAULT_SOLUTION[role], f"note on this entry: {reason}")
-    return (DEFAULT_SOLUTION[role], "")
+                mapped = {"soak": "ligand_soak", "cryo": "cryo_soak"}.get(value, "")
+                return (mapped or DEFAULT_REPORTED_AS[role], reason)
+            return (DEFAULT_REPORTED_AS[role], f"note on this entry: {reason}")
+    return (DEFAULT_REPORTED_AS[role], "")
 
 
-def find_range(name: str, evidence: str) -> str:
+def find_range(terms: list[str], evidence: str) -> str:
     """
-    Look for a verbatim concentration next to `name` in the evidence span.
-    Deliberately conservative: returns '' unless it finds something clean.
+    Look for a verbatim concentration next to any of `terms` in the span.
+    Conservative: returns '' unless it finds something clean.
     """
+    for term in terms:
+        hit = _find_one(term, evidence)
+        if hit:
+            return hit
+    return ""
+
+
+def _find_one(name: str, evidence: str) -> str:
     if not name or not evidence:
         return ""
-    # strip formula-ish characters that will not appear in prose
-    stem = re.escape(name.split()[0])
+    stem = re.escape(name)
     pat = re.compile(
         r"([\d.]+\s*(?:[-\u2013\u2212]\s*[\d.]+)?\s*"
         r"(?:%\s*\([wv]/[wv]\)|%|mM|M|mg\s*ml)[^,.;)]{0,12}?)\s*" + stem,
@@ -299,10 +348,39 @@ def resolve_inchikey(name: str, cache: dict, email: str) -> str:
 
 
 # --------------------------------------------------------------------------
+# evidence from the fetched sections
+#
+# Any gold DOI that the XML pipeline already reached has clean, tagged text on
+# disk. That beats copy-paste from a PDF: no OCR damage, and it is the SAME
+# text the automatic extractor will see, which is what makes the comparison
+# fair. Only DOIs the pipeline missed need a hand-pasted span.
+# --------------------------------------------------------------------------
+
+def load_section_text(manifest: Path, sections: Path) -> dict[str, str]:
+    if not manifest.exists():
+        return {}
+    out = {}
+    for m in csv.DictReader(manifest.open()):
+        doi = norm_doi(m.get("doi", ""))
+        txt = sections / f"{m.get('pmcid', '')}.txt"
+        if doi and txt.exists():
+            body = txt.read_text()
+            # drop the "# ..." header lines written by extract_sections.py
+            body = "\n".join(l for l in body.splitlines()
+                              if not l.startswith("#")).strip()
+            if body:
+                out[doi] = body
+    return out
+
+
+# --------------------------------------------------------------------------
 # migrate
 # --------------------------------------------------------------------------
 
-def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]]:
+def migrate(rows: list[dict],
+            section_text: dict[str, str] | None = None,
+            ) -> tuple[list[Entry], list[Paper], list[Component]]:
+    section_text = section_text or {}
     entries: list[Entry] = []
     components: list[Component] = []
     papers: dict[str, Paper] = {}
@@ -336,7 +414,11 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
 
         # ---- paper-level evidence, deduplicated --------------------------
         spans = [clean(row.get("Paragraph1")), clean(row.get("Paragraph2"))]
-        evidence = "\n\n".join(s for s in spans if s)
+        pasted = "\n\n".join(s for s in spans if s)
+        fetched = section_text.get(doi, "")
+        evidence = fetched or pasted
+        source = "xml_section" if fetched else ("hand_pasted" if pasted else "none")
+
         if doi:
             p = papers.setdefault(doi, Paper(
                 doi=doi, author_year=clean(row.get("AuthorYear"))))
@@ -344,6 +426,7 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
             p.entry_ids = " ".join(sorted(set(p.entry_ids.split()) | {entry_id}))
             if evidence and len(evidence) > len(p.evidence):
                 p.evidence = evidence
+                p.evidence_source = source
 
         # ---- components ---------------------------------------------------
         for role, name_col, conc_col in ROLE_COLUMNS:
@@ -352,7 +435,8 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
                 continue
 
             conc = clean(row.get(conc_col))
-            solution, review = solution_for(role, note)
+            system, polymer_mw = classify(name)
+            reported_as, review = reported_as_for(role, note)
 
             reasons = [review] if review else []
             conc_low = conc_high = conc
@@ -361,7 +445,7 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
                 reasons.append("stored value was a midpoint, recover the range")
                 conc_low = conc_high = ""
 
-            verbatim = find_range(name, evidence)
+            verbatim = find_range(search_terms(name, system), evidence)
             if verbatim:
                 # a verbatim hit containing a dash is a range the midpoint hid
                 if re.search(r"[-\u2013\u2212]", verbatim):
@@ -373,10 +457,9 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
             if role == "buffer" and NOT_STATED.search(note):
                 reasons.append("pH not stated in the paper")
 
-            system, polymer_mw = classify(name)
-
             components.append(Component(
                 entry_id=entry_id,
+                title=clean(row.get("title")),
                 doi=doi,
                 role=role,
                 name_raw=name,
@@ -385,7 +468,7 @@ def migrate(rows: list[dict]) -> tuple[list[Entry], list[Paper], list[Component]
                 conc_low=conc_low,
                 conc_high=conc_high,
                 conc_text=verbatim,
-                solution=solution,
+                reported_as=reported_as,
                 ph=paper_ph if role == "buffer" else "",
                 evidence_ref=doi,
                 needs_review="; ".join(r for r in reasons if r),
@@ -416,12 +499,23 @@ def main() -> None:
                     help="look up InChIKeys via PubChem")
     ap.add_argument("--email", default="anonymous@example.org")
     ap.add_argument("--cache", type=Path, default=Path(".cache_inchikey.json"))
+    ap.add_argument("--manifest", type=Path,
+                    default=Path("data/derived/sections_manifest.csv"),
+                    help="use fetched XML sections as evidence where available")
+    ap.add_argument("--sections", type=Path,
+                    default=Path("data/derived/sections"))
+    ap.add_argument("--no-sections", action="store_true")
     args = ap.parse_args()
 
     rows = list(csv.DictReader(args.infile.open()))
     print(f"read {len(rows)} rows from {args.infile}")
 
-    entries, papers, components = migrate(rows)
+    section_text = ({} if args.no_sections
+                    else load_section_text(args.manifest, args.sections))
+    if section_text:
+        print(f"{len(section_text)} papers with fetched XML text available")
+
+    entries, papers, components = migrate(rows, section_text)
 
     if args.resolve:
         cache = json.loads(args.cache.read_text()) if args.cache.exists() else {}
@@ -449,8 +543,8 @@ def main() -> None:
         print(f"  {role:<16} {k:4d}")
 
     print("-" * 56)
-    for sol, k in Counter(c.solution for c in components).most_common():
-        print(f"  solution={sol or '(unset)':<12} {k:4d}")
+    for sol, k in Counter(c.reported_as for c in components).most_common():
+        print(f"  reported_as={sol or '(unset)':<16} {k:4d}")
 
     print("-" * 56)
     for sysname, k in Counter(c.system for c in components if c.system).most_common():
@@ -464,6 +558,10 @@ def main() -> None:
     if unclassified:
         print(f"  UNCLASSIFIED           {len(unclassified):4d}  "
               f"{sorted({c.name_raw for c in unclassified})}")
+
+    print("-" * 56)
+    for src, k in Counter(p.evidence_source for p in papers).most_common():
+        print(f"  evidence={src or '(none)':<14} {k:4d} papers")
 
     print("-" * 56)
     ph = Counter(e.ph_agrees for e in entries)
