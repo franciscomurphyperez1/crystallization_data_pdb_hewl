@@ -1,0 +1,2744 @@
+murphy@legion:~/doc$ mkdir data_extraction_project
+murphy@legion:~/doc$ cd data_extraction_project/
+murphy@legion:~/doc/data_extraction_project$ uv --version
+uv 0.11.23 (x86_64-unknown-linux-gnu)
+murphy@legion:~/doc/data_extraction_project$ uv init .
+Initialized project `data-extraction-project` at `/home/murphy/doc/data_extraction_project`
+murphy@legion:~/doc/data_extraction_project$ ls -a
+.  ..  .git  .gitignore  main.py  pyproject.toml  .python-version  README.md
+murphy@legion:~/doc/data_extraction_project$ uv add requests
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Resolved 6 packages in 689ms
+Prepared 3 packages in 327ms
+Installed 5 packages in 14ms
+ + certifi==2026.6.17
+ + charset-normalizer==3.4.9
+ + idna==3.18
+ + requests==2.34.2
+ + urllib3==2.7.0
+murphy@legion:~/doc/data_extraction_project$ mkdir -p src data
+murphy@legion:~/doc/data_extraction_project$ ls
+data  main.py  pyproject.toml  README.md  recon_availability.py  src  uv.lock
+murphy@legion:~/doc/data_extraction_project$ head -n 30 recon_availability.py 
+#!/usr/bin/env python3
+"""
+recon_availability.py -- stage 0 of the HEWL crystallization-conditions project.
+
+Answers one question before any extractor gets written:
+    for how many HEWL entries can we actually get the paper's full text?
+
+Reads the existing hewl_report.json (produced by rmsd.qmd), and for every entry
+with a primary-citation DOI, asks:
+    1. Europe PMC  -- is it indexed, is it open access, is full-text XML available?
+    2. Unpaywall   -- if not in EPMC, is there an OA copy anywhere (PDF)?
+
+Writes recon_availability.csv (one row per entry) and prints a summary.
+All network responses are cached in .cache_recon/ so re-runs cost nothing.
+
+Usage:
+    python recon_availability.py --report hewl_report.json --email you@example.org
+
+Requires: requests
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass, asdict, fields
+murphy@legion:~/doc/data_extraction_project$ mv recon_availability.py  src/
+murphy@legion:~/doc/data_extraction_project$ uv add rcsb-api
+Resolved 18 packages in 641ms
+Prepared 1 package in 356ms
+Installed 11 packages in 45ms
+ + anyio==4.14.2
+ + graphql-core==3.2.11
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + nest-asyncio==1.6.0
+ + numpy==2.5.1
+ + rcsb-api==1.7.3
+ + rustworkx==0.18.0
+ + tqdm==4.69.0
+ + typing-extensions==4.16.0
+murphy@legion:~/doc/data_extraction_project$ uv add ipykernel
+Resolved 50 packages in 977ms
+Prepared 29 packages in 1.23s
+Installed 29 packages in 200ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.21
+ + decorator==5.3.1
+ + executing==2.2.1
+ + ipykernel==7.3.0
+ + ipython==9.15.0
+ + ipython-pygments-lexers==1.1.1
+ + jedi==0.20.0
+ + jupyter-client==8.9.1
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.2
+ + packaging==26.2
+ + parso==0.8.7
+ + pexpect==4.9.0
+ + platformdirs==4.10.1
+ + prompt-toolkit==3.0.52
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + pygments==2.20.0
+ + python-dateutil==2.9.0.post0
+ + pyzmq==27.1.0
+ + six==1.17.0
+ + stack-data==0.6.3
+ + tornado==6.5.7
+ + traitlets==5.15.1
+ + wcwidth==0.8.2
+murphy@legion:~/doc/data_extraction_project$ uv run src/fetch_entries.py --limit 25
+searching for X-ray entries with UniProt P00698 ...
+  1320 entries found
+  limited to 25
+  fetching 1-25 of 25...
+
+wrote data/raw/hewl_entries.json  (0.2 MB)
+
+======================================================
+fetched 25 entries
+------------------------------------------------------
+  crystallization details       24  ( 96.0%)
+  crystallization pH            23  ( 92.0%)
+  growth temperature            10  ( 40.0%)
+  collection temperature        22  ( 88.0%)
+  space group                   25  (100.0%)
+  unit cell a                   25  (100.0%)
+  DOI                           24  ( 96.0%)
+  PubMed ID                     25  (100.0%)
+  R-free                        22  ( 88.0%)
+  has >=1 ligand                12  ( 48.0%)
+======================================================
+murphy@legion:~/doc/data_extraction_project$ vim src/fetch_entries.py 
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs[:3]:
+    d = r['data']
+    c, x = d.get('cell') or {}, (d.get('exptl_crystal') or [{}])[0]
+    print(r['identifier'], d['symmetry']['space_group_name_H_M'],
+          [c.get(k) for k in ('length_a','length_b','length_c','angle_beta')],
+          'Vm=', x.get('density_Matthews'), 'solv=', x.get('density_percent_sol'))
+"
+132L P 21 21 21 [30.6, 56.3, 73.2, 90.0] Vm= 2.2 solv= 44.08
+193L P 43 21 2 [78.54, 78.54, 37.77, 90.0] Vm= 2.03 solv= 39.46
+194L P 43 21 2 [78.65, 78.65, 37.76, 90.0] Vm= 2.04 solv= 39.62
+murphy@legion:~/doc/data_extraction_project$ vim src/fetch_entries.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/fetch_entries.py
+searching for X-ray entries with UniProt P00698 ...
+  1320 entries found
+  fetching 1-200 of 1320...
+  fetching 201-400 of 1320...
+  fetching 401-600 of 1320...
+  fetching 601-800 of 1320...
+  fetching 801-1000 of 1320...
+  fetching 1001-1200 of 1320...
+  fetching 1201-1320 of 1320...
+
+wrote data/raw/hewl_entries.json  (8.9 MB)
+
+======================================================
+fetched 1320 entries
+------------------------------------------------------
+  crystallization details     1235  ( 93.6%)
+  crystallization pH           998  ( 75.6%)
+  growth temperature          1140  ( 86.4%)
+  collection temperature      1242  ( 94.1%)
+  space group                 1320  (100.0%)
+  unit cell a                 1320  (100.0%)
+  unit cell angles            1320  (100.0%)
+  Z (mols/cell)               1320  (100.0%)
+  Matthews coeff              1319  ( 99.9%)
+  solvent content             1318  ( 99.8%)
+  DOI                         1085  ( 82.2%)
+  PubMed ID                   1046  ( 79.2%)
+  R-free                      1236  ( 93.6%)
+  has >=1 ligand              1074  ( 81.4%)
+======================================================
+murphy@legion:~/doc/data_extraction_project$ 
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json, collections
+recs = json.load(open('data/raw/hewl_entries.json'))
+n = len(recs)
+
+# 1. can we reach a paper at all?
+doi = pmid = both = neither = 0
+for r in recs:
+    c = r['data'].get('rcsb_primary_citation') or {}
+    d, p = bool(c.get('pdbx_database_id_DOI')), bool(c.get('pdbx_database_id_PubMed'))
+    doi += d; pmid += p; both += (d and p); neither += not (d or p)
+print(f'DOI {doi}  PMID {pmid}  both {both}  EITHER {doi+pmid-both} ({100*(doi+pmid-both)/n:.1f}%)  neither {neither}')
+
+# 2. crystal forms
+sg = collections.Counter(r['data']['symmetry']['space_group_name_H_M'] for r in recs)
+print()
+for k, v in sg.most_common(10): print(f'  {k:<14} {v:5d}')
+
+# 3. what is modelled in the drop
+lig = collections.Counter()
+for r in recs:
+    for e in (r['data'].get('nonpolymer_entities') or []):
+        lig[e['nonpolymer_comp']['chem_comp']['id']] += 1
+print()
+for k, v in lig.most_common(20): print(f'  {k:<6} {v:5d}')
+"
+DOI 1085  PMID 1046  both 1011  EITHER 1120 (84.8%)  neither 200
+
+  P 43 21 2       1084
+  P 21 21 21        65
+  P 1 21 1          64
+  P 1               34
+  P 41 21 2         25
+  C 1 2 1           19
+  P 42 21 2          9
+  P 21 21 2          6
+  P 61               3
+  P 43               2
+
+  CL       725
+  NA       710
+  EDO      144
+  ACT      139
+  GOL      101
+  NO3       95
+  DMS       64
+  PT        37
+  NDG       28
+  RU        26
+  EPE       20
+  BR        18
+  CPT       18
+  DO3       16
+  GD        16
+  IOD       15
+  SO4       15
+  AU        15
+  QPT       15
+  ACY       11
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs:
+    d = r['data']
+    if d['symmetry']['space_group_name_H_M'] == 'P 41 21 2':
+        c = d['cell']
+        print(r['identifier'], round(c['length_a'],1), round(c['length_c'],1),
+              (d.get('rcsb_primary_citation') or {}).get('year'))
+"
+1BVK 97.7 174.9 1998
+1C08 57.2 236.1 1999
+1F3J 109.5 176.4 2000
+1IC4 57.2 237.2 2001
+1IC5 57.0 238.1 2001
+1IC7 57.2 237.9 2001
+1J1O 56.2 234.5 2003
+1J1X 56.6 234.6 2003
+1UA6 56.6 236.6 2003
+1J1P 56.6 234.8 2003
+2DQC 56.5 235.0 2007
+2DQD 56.2 232.7 2007
+2DQG 56.5 234.3 2007
+2DQI 56.4 236.6 2007
+2DQJ 56.4 234.5 2007
+2EIZ 97.1 76.8 2008
+2EKS 97.0 77.2 2008
+2ZNW 149.2 80.9 2012
+3A67 56.6 234.4 2010
+3A6C 56.6 233.7 2010
+3A6B 56.6 233.5 2010
+2ZNX 149.2 81.1 2012
+2DQH 56.4 234.1 2007
+2DQE 56.3 234.2 2007
+4GLA 76.8 166.3 2014
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import json
+recs = json.load(open('data/raw/hewl_entries.json'))
+for r in recs:
+    d = r['data']
+    if d['symmetry']['space_group_name_H_M'] == 'P 41 21 2':
+        pe = d.get('polymer_entities') or []
+        names = [ (e.get('rcsb_polymer_entity') or {}).get('pdbx_description','?')[:38] for e in pe ]
+        print(r['identifier'], len(pe), '|', ' / '.join(names))
+" | head -25
+1BVK 3 | LYSOZYME / HULYS11 / HULYS11
+1C08 3 | LYSOZYME / ANTI-HEN EGG WHITE LYSOZYME ANTIBODY ( / ANTI-HEN EGG WHITE LYSOZYME ANTIBODY (
+1F3J 3 | LYSOZYME C / MHC CLASS II NOD / H-2 CLASS II HISTOCOMPATIBILITY ANTIGE
+1IC4 3 | LYSOZYME C / IGG1 FAB CHAIN H / LYSOZYME BINDING IG KAPPA CHAIN
+1IC5 3 | LYSOZYME BINDING IG KAPPA CHAIN / IGG1 FAB CHAIN H / LYSOZYME C
+1IC7 3 | LYSOZYME BINDING IG KAPPA CHAIN / IGG1 FAB CHAIN H / LYSOZYME C
+1J1O 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1J1X 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1UA6 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+1J1P 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQC 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQD 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQG 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQI 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQJ 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2EIZ 3 | ANTI-LYSOZYME ANTIBODY FV REGION / Lysozyme C / ANTI-LYSOZYME ANTIBODY FV REGION
+2EKS 3 | ANTI-LYSOZYME ANTIBODY FV REGION / Lysozyme C / ANTI-LYSOZYME ANTIBODY FV REGION
+2ZNW 2 | Lysozyme C / ScFv10
+3A67 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+3A6C 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+3A6B 3 | Lysozyme C / IG VH, anti-lysozyme / Lysozyme binding ig kappa chain V23-J2
+2ZNX 2 | Lysozyme C / ScFv
+2DQH 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+2DQE 3 | Lysozyme C / Ig VH,anti-lysozyme / lysozyme binding Ig kappa chain V23-J2
+4GLA 2 | OBody NL8 / Lysozyme C
+murphy@legion:~/doc/data_extraction_project$ mkdir -p notebooks && mv ~/Downloads/data_exploration.qmd notebooks/
+uv run quarto render notebooks/data_exploration.qmd
+mv: cannot stat '/home/murphy/Downloads/data_exploration.qmd': No such file or directory
+ERROR: No valid input files passed to render
+
+Stack trace:
+    at _Command.actionHandler (file:///usr/libexec/quarto/bin/quarto.js:142500:11)
+    at eventLoopTick (ext:core/01_core.js:179:7)
+    at async _Command.execute (file:///usr/libexec/quarto/bin/quarto.js:102091:7)
+    at async _Command.parseCommand (file:///usr/libexec/quarto/bin/quarto.js:101968:14)
+    at async quarto4 (file:///usr/libexec/quarto/bin/quarto.js:187649:5)
+    at async file:///usr/libexec/quarto/bin/quarto.js:187677:5
+    at async file:///usr/libexec/quarto/bin/quarto.js:187532:14
+    at async mainRunner (file:///usr/libexec/quarto/bin/quarto.js:187534:5)
+    at async file:///usr/libexec/quarto/bin/quarto.js:187670:3
+murphy@legion:~/doc/data_extraction_project$ mv data_exploration.qmd notebooks/
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Traceback (most recent call last):
+  File "/usr/libexec/quarto/share/jupyter/jupyter.py", line 20, in <module>
+    from notebook import notebook_execute, RestartKernel
+  File "/usr/libexec/quarto/share/jupyter/notebook.py", line 15, in <module>
+    from yaml import safe_load as parse_string
+ModuleNotFoundError: No module named 'yaml'
+WARN: Error encountered when rendering files
+murphy@legion:~/doc/data_extraction_project$ uv add pyyaml nbformat nbclient
+Resolved 59 packages in 910ms
+Prepared 9 packages in 410ms
+Installed 9 packages in 11ms
+ + attrs==26.1.0
+ + fastjsonschema==2.21.2
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + nbclient==0.11.0
+ + nbformat==5.10.4
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.6.3
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Done
+
+Executing 'data_exploration.quarto_ipynb'
+  Cell 1/7: 'load'.................Done
+  Cell 2/7: 'helpers'..............Done
+  Cell 3/7: 'paper-reachability'...Done
+  Cell 4/7: 'space-groups'.........Done
+  Cell 5/7: 'p41-cells'............Done
+  Cell 6/7: 'p41-contents'.........Done
+  Cell 7/7: 'ligands'..............Done
+
+pandoc 
+  to: html
+  output-file: data_exploration.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /usr/libexec/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: HEWL crystallization conditions — data exploration
+  subtitle: 'Stage 0: what the PDB gives us before we touch any papers'
+  jupyter: python3
+  
+Output created: data_exploration.html
+
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration.html 
+[Parent 32483, IPC I/O Parent] WARNING: process 32614 exited on signal 9: file /builddir/build/BUILD/firefox-150.0-build/firefox-150.0/ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration.html 
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Done
+
+Executing 'data_exploration.quarto_ipynb'
+  Cell 1/6: 'load'.................Done
+  Cell 2/6: 'paper-reachability'...Done
+  Cell 3/6: 'space-groups'.........Done
+  Cell 4/6: 'p41-cells'............Done
+  Cell 5/6: 'p41-contents'.........Done
+  Cell 6/6: 'ligands'..............Done
+
+pandoc 
+  to: html
+  output-file: data_exploration.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /usr/libexec/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: HEWL crystallization conditions — data exploration
+  subtitle: 'Stage 0: what the PDB gives us before we touch any papers'
+  jupyter: python3
+  
+Output created: data_exploration.html
+
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration.html 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+murphy@legion:~/doc/data_extraction_project$ vim notebooks/data_exploration.hist
+murphy@legion:~/doc/data_extraction_project$ ####################### next step
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx --limit 30 --skip-unpaywall
+loaded 30 entries
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                                 30
+----------------------------------------------------------
+  PDB crystallization details           28  ( 93.3%)
+  no PMID and no DOI                     0  (  0.0%)
+  Europe PMC full-text XML               1  (  3.3%)
+  OA PDF via Unpaywall only              0  (  0.0%)
+  no full text by either route          29  ( 96.7%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                    1  (  3.3%)
+==========================================================
+
+EPMC record found via:  doi=27
+
+Multi-structure papers: 5 papers cover 15 entries (50.0%)
+    5  10.1093/protein/13.10.691  e.g. 1FLQ, 1FLU, 1FLW, 1FLY
+    4  10.1107/s0907444998016047  e.g. 1BVX, 1BWH, 1BWI, 1BWJ
+    2  10.1107/s0907444901004504  e.g. 1B0D, 1B2K
+    2  10.1107/s0907444900008866  e.g. 1F0W, 1F10
+    2  10.1021/bi000704l  e.g. 1G7H, 1G7I
+
+Publication decade:
+  1980s     1
+  1990s    15
+  2000s    14
+murphy@legion:~/doc/data_extraction_project$ ls .cache_recon/epmc | head -1
+cat .cache_recon/epmc/$(ls .cache_recon/epmc | head -1) | python -m json.tool | head -60
+006cb4eb27a0313704dac85c.json
+{
+    "version": "6.9",
+    "hitCount": 0,
+    "request": {
+        "queryString": "EXT_ID:\"10828942\" AND SRC:MED",
+        "internalQuery": "EXT_ID:\"10828942\" AND SRC:MED",
+        "resultType": "CORE",
+        "cursorMark": "*",
+        "pageSize": 1,
+        "sort": "",
+        "synonym": false
+    },
+    "resultList": {
+        "result": []
+    }
+}
+murphy@legion:~/doc/data_extraction_project$ curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10828942%20AND%20SRC:MED&format=json' | head -c 300
+echo
+curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:%2210828942%22%20AND%20SRC:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":1,"request":{"queryString":"EXT_ID:10828942 AND SRC:MED","internalQuery":"EXT_ID:10828942 AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[{"id":"10828942","source":"MED","pmid":"10828942","doi":"10.1021/bi
+{"version":"6.9","hitCount":0,"request":{"queryString":"EXT_ID:\"10828942\" AND SRC:MED","internalQuery":"EXT_ID:\"10828942\" AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[]}}murphy@legioncurl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10828942%20AND%20SRC:MED&format=json' | head -c 300C:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":1,"request":{"queryString":"EXT_ID:10828942 AND SRC:MED","internalQuery":"EXT_ID:10828942 AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[{"id":"10828942","source":"MED","pmid":"10828942","doi":"10.1021/bimurphy@legion:~/doc/data_extraction_project$ echo
+
+murphy@legion:~/doc/data_extraction_project$ curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:%2210828942%22%20AND%20SRC:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":0,"request":{"queryString":"EXT_ID:\"10828942\" AND SRC:MED","internalQuery":"EXT_ID:\"10828942\" AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[]}}murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+  ...750/1320
+  ...800/1320
+  ...850/1320
+  ...900/1320
+  ...950/1320
+  ...1000/1320
+  ...1050/1320
+  ...1100/1320
+  ...1150/1320
+  ...1300/1320
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                               1320
+----------------------------------------------------------
+  PDB crystallization details         1235  ( 93.6%)
+  no PMID and no DOI                   200  ( 15.2%)
+  Europe PMC full-text XML             503  ( 38.1%)
+  OA PDF via Unpaywall only            210  ( 15.9%)
+  no full text by either route         407  ( 30.8%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                  713  ( 54.0%)
+==========================================================
+
+EPMC record found via:  doi=17  pmid=1035
+
+OA licences (what is safe to commit):
+  cc-by                          63
+  other-oa                       36
+  cc-by-nc                       12
+  cc-by-nc-nd                    11
+  cc-by-nc-sa                     6
+
+Multi-structure papers: 232 papers cover 911 entries (69.0%)
+   30  10.1016/j.bpc.2023.107027  e.g. 8D5S, 8D5U, 8D5Z, 8D60
+   20  10.1016/j.ab.2022.114594  e.g. 7S27, 7S28, 7S29, 7S2A
+   17  10.1038/s41557-023-01329-4  e.g. 8CVU, 8CVV, 8CW0, 8CW1
+   15  10.1107/s0907444913022117  e.g. 4H8X, 4H8Y, 4H8Z, 4H90
+   14  10.1107/s1600577516017343  e.g. 5KXK, 5KXM, 5KXN, 5KXO
+
+Publication decade:
+  1970s     8
+  1980s     7
+  1990s    88
+  2000s   161
+  2010s   455
+  2020s   403
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import csv, collections
+rows = list(csv.DictReader(open('data/derived/recon_availability.csv')))
+ok = [r for r in rows if r['route'] in ('epmc_xml','unpaywall_pdf')]
+key = lambda r: r['doi'].lower() or 'pmid:'+r['pmid']
+print('reachable entries:', len(ok))
+print('unique papers    :', len(set(map(key, ok))))
+xml = [r for r in ok if r['route']=='epmc_xml']
+print('unique papers (XML route only):', len(set(map(key, xml))))
+"
+reachable entries: 713
+unique papers    : 280
+unique papers (XML route only): 195
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --limit 20 --email maricela.carrera@ibt.unam.mx
+20 unique papers on the XML route
+
+wrote data/derived/sections_manifest.csv
+wrote 17 section files to data/derived/sections
+
+==========================================================
+papers                                20
+----------------------------------------------------------
+  named crystallization section        9  ( 45.0%)
+  methods section only                 8  ( 40.0%)
+  no usable sections                   1  (  5.0%)
+  fetch or parse failed                2  ( 10.0%)
+----------------------------------------------------------
+of the 17 with text:
+  contains a concentration            15  ( 88.2%)
+  defers to an earlier paper           3  ( 17.6%)
+  usable (conc, no deferral)          12  ( 70.6%)
+
+  crystallization section length (chars):
+    median 1359   min 237   max 5652
+----------------------------------------------------------
+PDB entries covered by usable text    26
+==========================================================
+
+most common section headings matched:
+    2  Methods
+    2  Crystallization
+    2  Materials and methods
+    1  Protein sample and crystallizing solution
+    1  Protein sample preparation and crystallization
+    1  The crystallization laboratory within the Research C
+    1  2.1. Protein sample preparation and crystallization
+    1  Crystallization and X‐ray crystallography data colle
+    1  Validation in experimental practice
+    1  Experimental Design, Materials and Methods
+    1  Protein expression, purification and crystallization
+    1  Serial data sets using crystals from a microcrystall
+murphy@legion:~/doc/data_extraction_project$ cat data/derived/sections/$(ls data/derived/sections | head -1)
+# PMC10140267  doi:10.1038/s41598-023-33926-1  2023
+# entries: 7YRK
+# section: Methods
+
+Chemical reagents were purchased from Sigma-Aldrich (St. Louis, MO, USA), FUJIFILM Wako Pure Chemical Corporation (Osaka, Japan), Tokyo Chemical Industry Co. Ltd. (Tokyo, Japan), and Kanto Chemical Co. Inc. (Tokyo, Japan). All reagents were of the highest commercial grade and were used without further purification.
+
+Elemental analyses (C, H, and N) were performed using a Perkin-Elmer 2400 II CHNS/O analyzer at the Tokyo University of Science. IR spectra were recorded on a JASCO FT-IR 4200 spectrophotometer (JASCO, Tokyo, Japan) in the range of 4000–400 cm−1 at 298 K. UV–vis spectra were measured using a JASCO V-570 spectrophotometer in the range of 800 − 250 nm at room temperature. The solution concentrations ranged from 0.1 to 1.0 mM, and quartz cells (path length:1.0 cm) were used to contain the samples. The CD spectra were measured using a JASCO J-725 instrument. The solution concentrations were 0.1 mM (CuST) and 0.09 mM (lysozyme), respectively. Quartz cells (path length: 1.0 cm) were used for the measurements. SAXS measurements were carried out at the BL-10C beamline of the 12 keV synchrotron radiation source at the Photon Factory of the High Energy Accelerator Research Organization (KEK, Tsukuba, Japan). The concentrations of lysozyme and CuST were 0.25–1.0 mM and 1.0 mM, respectively. EPR spectra of the complexes were recorded on a Bruker EMX-nano EPR spectrometer (X-band) at 77 K, where 1 mM solutions of CuST-Imi and CuST@lysozyme were measured as samples in quartz tubes. The electrochemical properties of the synthesized complexes were measured using cyclic voltammetry (ALS/DY2323 BI-POTENTIOSTAT) in a 0.1 M phosphate buffer solution (pH 7.0). Glassy carbon, Pt wire, and Ag/AgCl electrodes were used as the working, counter, and reference electrodes, respectively. The CV curves of CuST-Imi (1.0 mM), CuST@lysozyme (CuST 1.0 mM), and lysozyme (2.0 mM) were measured over three cycles under a nitrogen atmosphere at room temperature with a potential sweep rate of 5–200 mVs−1.
+
+The Cu(II) complex CuST was synthesized using a published method34.
+
+L-threonine (0.119 g, 1 mmol), salicylaldehyde (0.122 g, 1 mmol), and KOH (0.056 g, 1 mmol) were dissolved in 15 mL of methanol and stirred for 1 h at room temperature. A methanol solution (15 mL) of copper (II) acetate monohydrate (0.182 g, 1 mmol) was then added to this solution. After stirring for 15 min, a methanol solution (5 mL) of imidazole (0.068 g, 1 mmol) was added. The reaction mixture was maintained at room temperature for 3–4 days, yielding green, needle-like single crystals suitable for X-ray crystallographic measurements.
+
+Yield: 0.275 g (77.8%). Elemental analysis. Calculated for C14H15N3O4Cu, C: 47.66%, H: 4.29%, N: 11.91%, Found: C: 47.64%, H: 3.94%, N: 11.79%.
+
+First, a single crystal of hen egg-white lysozyme (HEWL) was prepared using the hanging-drop vapor-diffusion method. 0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution. Five microliters of lysozyme solution (50 mg/mL) were added to the crystallization solution (5 µL) to form single crystals of lysozyme. The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C. The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface. The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen.
+
+The X-ray intensity data of the CuST-soaked crystals were collected at 100 K using an Eiger X16M (Dectris) detector on BL-17A at the Photon Factory of the High Energy Accelerator Research Organization (KEK, Tsukuba, Japan). The wavelength of synchrotron radiation, the sample-to-detector distance, oscillation range, and exposure time were 0.98 Å, 95 mm, 0.5° (total 180°), and 0.2 s, respectively. The highest resolution was 0.92 Å, processed using XDS48. The crystals belonged to the tetragonal space group (P43212), and the structure was solved by molecular replacement with MOLREP49 from the CCP4 program package50 using a native HEWL model belonging to the same space group (PDB code: 5LYT)51 as the search model. Model building and refinement were performed using COOT52 and PHENIX53 software, respectively. The data collection and refinement statistics are summarized in Table S2. The atomic coordinates and structure factors were deposited in the PDB under accession code 7YRK. Images of the crystal structures were prepared using PyMOL54.
+
+A single crystal of CuST-Imi was glued on top of the glass fiber and coated with a thin layer of epoxy resin to measure the diffraction data. The intensity data were collected using a Bruker APEX2 CCD diffractometer with graphite-monochromated Mo-Kα radiation (λ = 0.71073 Å). Data analysis was performed using the SAINT software package. The structures were solved by direct methods using SHELXS-97, expanded by Fourier techniques, and refined using full-matrix least-squares methods based on F2 (SHELXL-97)55. An empirical absorption correction was applied using the SADABS program. All non-hydrogen atoms were readily located and refined using anisotropic thermal parameters. All hydrogen atoms were located at geometrically calculated positions and refined using riding models.
+
+The SOD activities of the Cu(II) complexes CuST-Imi and CuST@lysozyme were evaluated using the SOD assay kit-WST (Dojindo, Kumamoto, Japan), which is based on the xanthine–xanthine oxidase method, according to the manufacturer’s instructions. The absorbance was measured at 450 nm in a 96-well plate using an iMark Microplate Reader (Bio-Rad Laboratories, Hercules, CA, USA).
+
+All DFT calculations were performed using the Gaussian 09 program56. Full geometric optimization, starting from the available crystallographic structures, was performed for each compound presented in this work. The geometries were optimized using B3LYP57 functionals with a split-valence (6-311G(d,p)) basis set58,59. All stationary points (SP) were identified as minima (no normal vibrations with imaginary frequencies were detected), and transition states were identified as the first excited states (one imaginary frequency). All open-shell systems were treated with an unrestricted formalism, without symmetry restrictions. To assess the occurrence of spin contamination in the U-DFT calculations, the value obtained for < S2 > was compared to the expected S(S + 1) for the spin state (doublet state). In all the calculations performed, the spin contamination was found to be less than 3% and therefore negligible. The structures of the complexes were visualized using ChemCraft software Ver. 1.660. To model the optical properties, the 120 lowest excitation states were chosen. An increasing number of excitations resulted in bands in the deep-ultraviolet region of the spectrum, which was not the target region of this research. Calculations were performed for the isolated molecules and molecules in the solvent medium (water). A polarizable continuum model was adopted for the latter61. The molar absorptivity, ε (L mol−1 cm−1), was calculated using the GaussSum 3.0 program package62. The g-tensor and hyperfine coupling constants (A-tensor) were calculated using the ORCA 5 program package63. A hybrid Becke three-parameter functional (B3LYP) was used in combination with the Pople basis set (6-311G(d,p)). The A-tensor was obtained as the sum of three contributions: the isotropic Fermi contact (AFC), anisotropic dipolar (\documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs} \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$${\mathrm{A}}_{x, y, z}^{D}$$\end{document}Ax,y,zD), and spin–orbit coupling term \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs} \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$${(\mathrm{A}}_{x,y,z}^{SO})$$\end{document}(Ax,y,zSO). This approximation reproduces the target parameters64,65.
+murphy@legion:~/doc/data_extraction_project$ ls -lrt
+total 172
+-rw-r--r--. 1 murphy murphy    101 Jul 18 13:41 main.py
+-rw-r--r--. 1 murphy murphy      0 Jul 18 13:41 README.md
+-rw-r--r--. 1 murphy murphy    310 Jul 18 14:37 pyproject.toml
+-rw-r--r--. 1 murphy murphy 165566 Jul 18 14:37 uv.lock
+drwxr-xr-x. 1 murphy murphy    168 Jul 18 15:11 notebooks
+drwxr-xr-x. 1 murphy murphy     20 Jul 18 15:13 data
+drwxr-xr-x. 1 murphy murphy    112 Jul 18 15:45 src
+murphy@legion:~/doc/data_extraction_project$ vim src/extract_sections.py
+murphy@legion:~/doc/data_extraction_project$ rm -rf data/derived/sections
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --limit 20 --email maricela.carrera@ibt.unam.mx
+20 unique papers on the XML route
+
+wrote data/derived/sections_manifest.csv
+wrote 16 section files to data/derived/sections
+
+==========================================================
+papers                                20
+----------------------------------------------------------
+  named crystallization section        9  ( 45.0%)
+  methods, paragraph-filtered          7  ( 35.0%)
+  no usable sections                   2  ( 10.0%)
+  fetch or parse failed                2  ( 10.0%)
+----------------------------------------------------------
+of the 16 with text:
+  contains a concentration            15  ( 93.8%)
+  defers to an earlier paper           2  ( 12.5%)
+  usable (conc, no deferral)          13  ( 81.2%)
+
+  cryst_sec: median 1336 chars, median 1 paragraphs (range 237-5638)
+
+  methods_filtered: median 3644 chars, median 2 paragraphs (range 835-5719)
+----------------------------------------------------------
+PDB entries covered by usable text    27
+==========================================================
+
+most common section headings matched:
+    3  Methods
+    2  Crystallization
+    2  Materials and methods
+    1  Protein sample and crystallizing solution
+    1  Protein sample preparation and crystallization
+    1  The crystallization laboratory within the Research C
+    1  2.1. Protein sample preparation and crystallization
+    1  Crystallization and X‐ray crystallography data colle
+    1  Protein expression, purification and crystallization
+    1  Serial data sets using crystals from a microcrystall
+    1  2 Materials and methods
+    1  METHODS
+murphy@legion:~/doc/data_extraction_project$ cat data/derived/sections/PMC10140267.txt
+# PMC10140267  doi:10.1038/s41598-023-33926-1  2023
+# entries: 7YRK
+# section: Methods   [methods_filtered]
+
+First, a single crystal of hen egg-white lysozyme (HEWL) was prepared using the hanging-drop vapor-diffusion method. 0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution. Five microliters of lysozyme solution (50 mg/mL) were added to the crystallization solution (5 µL) to form single crystals of lysozyme. The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C. The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface. The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen.
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+195 unique papers on the XML route
+  ...25/195
+  ...50/195
+  ...75/195
+  ...100/195
+  ...125/195
+  ...175/195
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               195
+----------------------------------------------------------
+  named crystallization section       89  ( 45.6%)
+  methods, paragraph-filtered         36  ( 18.5%)
+  no usable sections                  19  (  9.7%)
+  fetch or parse failed               51  ( 26.2%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+195 unique papers on the XML route
+  ...25/195
+  ...50/195
+  ...75/195
+  ...100/195
+  ...125/195
+  ...175/195
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               195
+----------------------------------------------------------
+  named crystallization section       89  ( 45.6%)
+  methods, paragraph-filtered         36  ( 18.5%)
+  no usable sections                  19  (  9.7%)
+  fetch or parse failed               51  ( 26.2%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import csv
+rows=[r for r in csv.DictReader(open('data/derived/sections_manifest.csv')) if r['status']=='fetch_failed']
+print(len(rows), 'failed')
+for r in rows[:5]: print(r['pmcid'], r['year'], r['doi'])
+" | tee /tmp/failed.txt
+
+for id in $(uv run python -c "
+import csv
+rows=[r for r in csv.DictReader(open('data/derived/sections_manifest.csv')) if r['status']=='fetch_failed']
+print(' '.join(r['pmcid'] for r in rows[:5]))
+"); do
+  printf '%s -> ' $id
+  curl -s -o /dev/null -w '%{http_code}\n' https://www.ebi.ac.uk/europepmc/webservices/rest/$id/fullTextXML
+done
+51 failed
+PMC10543669 2023 10.1107/S1600576723006805
+PMC10624634 2023 10.1038/s41557-023-01329-4
+PMC1450215 2006 10.1073/pnas.0505379103
+PMC15380 2000 10.1073/pnas.97.2.623
+PMC1847508 2007 10.1073/PNAS.0611019104
+PMC10543669 -> 404
+PMC10624634 -> 404
+PMC1450215 -> 404
+PMC15380 -> 404
+PMC1847508 -> 404
+murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+^CTraceback (most recent call last):
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 338, in <module>
+    main()
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 316, in main
+    apply_unpaywall(row, query_unpaywall(row.doi, args.email,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 194, in query_unpaywall
+    time.sleep(SLEEP)
+KeyboardInterrupt
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mxSafe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+^C
+murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ cat src/recon_availability.py 
+#!/usr/bin/env python3
+"""
+recon_availability.py -- stage 0b: can we actually get the papers?
+
+Reads data/raw/hewl_entries.json (from fetch_entries.py) and for every entry
+with a PubMed ID or DOI asks:
+    1. Europe PMC -- indexed? open access? full-text XML available?
+       PMID is tried first (direct lookup), DOI second (search query).
+    2. Unpaywall  -- if EPMC has no full text, is there an OA PDF anywhere?
+
+Writes data/derived/recon_availability.csv and prints a summary.
+Responses are cached in .cache_recon/ so re-runs are free.
+
+Usage:
+    uv run src/recon_availability.py --email you@example.org
+    uv run src/recon_availability.py --email you@example.org --limit 50 --skip-unpaywall
+
+Requires: requests
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass, asdict, fields
+from pathlib import Path
+
+import requests
+
+EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+UNPAYWALL = "https://api.unpaywall.org/v2/{doi}"
+USER_AGENT = "hewl-crystallization-recon/0.2 (mailto:{email})"
+
+SLEEP = 0.34   # EPMC asks for <=3 req/s
+
+
+# --------------------------------------------------------------------------
+# cache
+# --------------------------------------------------------------------------
+
+class Cache:
+    def __init__(self, root: Path):
+        self.root = root
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def _path(self, namespace: str, key: str) -> Path:
+        d = self.root / namespace
+        d.mkdir(exist_ok=True)
+        return d / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.json"
+
+    def get(self, namespace: str, key: str):
+        p = self._path(namespace, key)
+        if p.exists():
+            try:
+                return json.loads(p.read_text())
+            except json.JSONDecodeError:
+                return None
+        return None
+
+    def put(self, namespace: str, key: str, value) -> None:
+        self._path(namespace, key).write_text(json.dumps(value))
+
+
+# --------------------------------------------------------------------------
+# record
+# --------------------------------------------------------------------------
+
+@dataclass
+class Row:
+    entry_id: str
+    pmid: str = ""
+    doi: str = ""
+    year: str = ""
+    has_details: bool = False
+    details_len: int = 0
+    # Europe PMC
+    epmc_lookup: str = ""          # which id found it: pmid | doi | ""
+    pmcid: str = ""
+    epmc_is_oa: bool = False
+    epmc_has_xml: bool = False
+    # Unpaywall
+    unpaywall_is_oa: bool = False
+    unpaywall_pdf: str = ""
+    unpaywall_license: str = ""
+    # verdict
+    route: str = "none"            # epmc_xml | unpaywall_pdf | none | no_id
+
+
+# --------------------------------------------------------------------------
+# local report
+# --------------------------------------------------------------------------
+
+def load_entries(path: Path) -> list[Row]:
+    rows: list[Row] = []
+    for e in json.loads(path.read_text()):
+        data = e.get("data", {}) or {}
+        c = data.get("rcsb_primary_citation") or {}
+
+        details = ""
+        for g in (data.get("exptl_crystal_grow") or []):
+            if g and g.get("pdbx_details"):
+                details = g["pdbx_details"]
+                break
+
+        rows.append(Row(
+            entry_id=e.get("identifier", ""),
+            pmid=str(c.get("pdbx_database_id_PubMed") or "").strip(),
+            doi=(c.get("pdbx_database_id_DOI") or "").strip(),
+            year=str(c.get("year") or ""),
+            has_details=bool(details),
+            details_len=len(details),
+        ))
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Europe PMC
+# --------------------------------------------------------------------------
+
+def epmc_query(query: str, session: requests.Session, cache: Cache) -> dict:
+    cached = cache.get("epmc", query)
+    if cached is not None:
+        return cached
+
+    try:
+        r = session.get(
+            EPMC_SEARCH,
+            params={"query": query, "format": "json",
+                    "resultType": "core", "pageSize": 1},
+            timeout=30,
+        )
+        r.raise_for_status()
+        payload = r.json()
+    except Exception as exc:
+        print(f"  ! EPMC failed for {query}: {exc}", file=sys.stderr)
+        payload = {}
+    time.sleep(SLEEP)
+
+    cache.put("epmc", query, payload)
+    return payload
+
+
+def apply_epmc(row: Row, payload: dict) -> bool:
+    """Fill EPMC fields. Returns True if a record was found."""
+    results = (payload.get("resultList") or {}).get("result") or []
+    if not results:
+        return False
+    res = results[0]
+
+    row.pmcid = str(res.get("pmcid") or "")
+    row.epmc_is_oa = str(res.get("isOpenAccess") or "N").upper() == "Y"
+
+    in_epmc = str(res.get("inEPMC") or "N").upper() == "Y"
+    has_ft = bool((res.get("fullTextIdList") or {}).get("fullTextId"))
+    row.epmc_has_xml = bool(row.pmcid) and row.epmc_is_oa
+    return True
+
+def resolve_epmc(row: Row, session: requests.Session, cache: Cache) -> None:
+    """PMID first (direct lookup), DOI second (search)."""
+    if row.pmid:
+        if apply_epmc(row, epmc_query(f'EXT_ID:{row.pmid} AND SRC:MED',
+                                      session, cache)):
+            row.epmc_lookup = "pmid"
+            if row.epmc_has_xml:
+                return
+    if row.doi and not row.epmc_has_xml:
+        if apply_epmc(row, epmc_query(f'DOI:"{row.doi}"', session, cache)):
+            row.epmc_lookup = row.epmc_lookup or "doi"
+
+
+# --------------------------------------------------------------------------
+# Unpaywall
+# --------------------------------------------------------------------------
+
+def query_unpaywall(doi: str, email: str, session: requests.Session,
+                    cache: Cache) -> dict:
+    cached = cache.get("unpaywall", doi)
+    if cached is not None:
+        return cached
+
+    payload = {}
+    try:
+        r = session.get(UNPAYWALL.format(doi=doi),
+                        params={"email": email}, timeout=30)
+        if r.status_code != 404:
+            r.raise_for_status()
+            payload = r.json()
+    except Exception as exc:
+        print(f"  ! Unpaywall failed for {doi}: {exc}", file=sys.stderr)
+    time.sleep(SLEEP)
+
+    cache.put("unpaywall", doi, payload)
+    return payload
+
+
+def apply_unpaywall(row: Row, payload: dict) -> None:
+    if not payload:
+        return
+    row.unpaywall_is_oa = bool(payload.get("is_oa"))
+    best = payload.get("best_oa_location") or {}
+    row.unpaywall_pdf = best.get("url_for_pdf") or best.get("url") or ""
+    row.unpaywall_license = best.get("license") or ""
+
+
+# --------------------------------------------------------------------------
+# summary
+# --------------------------------------------------------------------------
+
+def summarise(rows: list[Row]) -> None:
+    n = len(rows)
+    if not n:
+        print("no entries")
+        return
+
+    def pct(k):
+        return f"{k:5d}  ({100 * k / n:5.1f}%)"
+
+    epmc_xml = [r for r in rows if r.epmc_has_xml]
+    uw_only = [r for r in rows if not r.epmc_has_xml and r.unpaywall_pdf]
+    nothing = [r for r in rows if r.route == "none"]
+    no_id = [r for r in rows if r.route == "no_id"]
+
+    print(f"\n{'=' * 58}")
+    print(f"entries                              {n:5d}")
+    print("-" * 58)
+    print(f"  PDB crystallization details        {pct(sum(r.has_details for r in rows))}")
+    print(f"  no PMID and no DOI                 {pct(len(no_id))}")
+    print(f"  Europe PMC full-text XML           {pct(len(epmc_xml))}")
+    print(f"  OA PDF via Unpaywall only          {pct(len(uw_only))}")
+    print(f"  no full text by either route       {pct(len(nothing))}")
+    print("-" * 58)
+    print(f"  REACHABLE FULL TEXT                {pct(len(epmc_xml) + len(uw_only))}")
+    print("=" * 58)
+
+    by: dict[str, int] = {}
+    for r in rows:
+        if r.epmc_lookup:
+            by[r.epmc_lookup] = by.get(r.epmc_lookup, 0) + 1
+    if by:
+        print("\nEPMC record found via:  " +
+              "  ".join(f"{k}={v}" for k, v in sorted(by.items())))
+
+    lic: dict[str, int] = {}
+    for r in rows:
+        if r.unpaywall_license:
+            lic[r.unpaywall_license] = lic.get(r.unpaywall_license, 0) + 1
+    if lic:
+        print("\nOA licences (what is safe to commit):")
+        for k, v in sorted(lic.items(), key=lambda kv: -kv[1]):
+            print(f"  {k:<28} {v:4d}")
+
+    # multi-structure papers: one crystallization paragraph, many entries
+    seen: dict[str, list[str]] = {}
+    for r in rows:
+        key = r.doi.lower() or (f"pmid:{r.pmid}" if r.pmid else "")
+        if key:
+            seen.setdefault(key, []).append(r.entry_id)
+    shared = {k: v for k, v in seen.items() if len(v) > 1}
+    if shared:
+        multi = sum(len(v) for v in shared.values())
+        print(f"\nMulti-structure papers: {len(shared)} papers cover "
+              f"{multi} entries ({100 * multi / n:.1f}%)")
+        for k, v in sorted(shared.items(), key=lambda kv: -len(kv[1]))[:5]:
+            print(f"  {len(v):3d}  {k}  e.g. {', '.join(v[:4])}")
+
+    decades: dict[str, int] = {}
+    for r in rows:
+        if r.year[:3].isdigit():
+            decades[f"{r.year[:3]}0s"] = decades.get(f"{r.year[:3]}0s", 0) + 1
+    if decades:
+        print("\nPublication decade:")
+        for k in sorted(decades):
+            print(f"  {k}  {decades[k]:4d}")
+
+
+# --------------------------------------------------------------------------
+# main
+# --------------------------------------------------------------------------
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", type=Path,
+                    default=Path("data/raw/hewl_entries.json"))
+    ap.add_argument("--email", required=True, help="required by Unpaywall")
+    ap.add_argument("--out", type=Path,
+                    default=Path("data/derived/recon_availability.csv"))
+    ap.add_argument("--cache", type=Path, default=Path(".cache_recon"))
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--skip-unpaywall", action="store_true")
+    args = ap.parse_args()
+
+    if not args.report.exists():
+        sys.exit(f"not found: {args.report}  (run fetch_entries.py first)")
+
+    rows = load_entries(args.report)
+    if args.limit:
+        rows = rows[: args.limit]
+    print(f"loaded {len(rows)} entries")
+
+    cache = Cache(args.cache)
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT.format(email=args.email)
+
+    for i, row in enumerate(rows, 1):
+        if not row.pmid and not row.doi:
+            row.route = "no_id"
+            continue
+
+        resolve_epmc(row, session, cache)
+
+        if not row.epmc_has_xml and row.doi and not args.skip_unpaywall:
+            apply_unpaywall(row, query_unpaywall(row.doi, args.email,
+                                                 session, cache))
+
+        row.route = ("epmc_xml" if row.epmc_has_xml
+                     else "unpaywall_pdf" if row.unpaywall_pdf
+                     else "none")
+
+        if i % 50 == 0:
+            print(f"  ...{i}/{len(rows)}")
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=[f.name for f in fields(Row)])
+        w.writeheader()
+        for row in rows:
+            w.writerow(asdict(row))
+    print(f"\nwrote {args.out}")
+
+    summarise(rows)
+
+
+if __name__ == "__main__":
+    main()
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+  ...750/1320
+  ...800/1320
+  ...850/1320
+  ...900/1320
+  ...950/1320
+  ...1000/1320
+  ...1050/1320
+  ...1100/1320
+  ...1150/1320
+  ...1300/1320
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                               1320
+----------------------------------------------------------
+  PDB crystallization details         1235  ( 93.6%)
+  no PMID and no DOI                   200  ( 15.2%)
+  Europe PMC full-text XML             390  ( 29.5%)
+  OA PDF via Unpaywall only            315  ( 23.9%)
+  no full text by either route         415  ( 31.4%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                  705  ( 53.4%)
+==========================================================
+
+EPMC record found via:  doi=17  pmid=1035
+
+OA licences (what is safe to commit):
+  cc-by                          87
+  other-oa                       45
+  cc-by-nc                       12
+  cc-by-nc-nd                    11
+  cc-by-nc-sa                     6
+
+Multi-structure papers: 232 papers cover 911 entries (69.0%)
+   30  10.1016/j.bpc.2023.107027  e.g. 8D5S, 8D5U, 8D5Z, 8D60
+   20  10.1016/j.ab.2022.114594  e.g. 7S27, 7S28, 7S29, 7S2A
+   17  10.1038/s41557-023-01329-4  e.g. 8CVU, 8CVV, 8CW0, 8CW1
+   15  10.1107/s0907444913022117  e.g. 4H8X, 4H8Y, 4H8Z, 4H90
+   14  10.1107/s1600577516017343  e.g. 5KXK, 5KXM, 5KXN, 5KXO
+
+Publication decade:
+  1970s     8
+  1980s     7
+  1990s    88
+  2000s   161
+  2010s   455
+  2020s   403
+murphy@legion:~/doc/data_extraction_project$ rm -rf data/derived/sections
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+144 unique papers on the XML route
+  ...25/144
+  ...50/144
+  ...75/144
+  ...100/144
+  ...125/144
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               144
+----------------------------------------------------------
+  named crystallization section       89  ( 61.8%)
+  methods, paragraph-filtered         36  ( 25.0%)
+  no usable sections                  19  ( 13.2%)
+  fetch or parse failed                0  (  0.0%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ cat >> .gitignore <<'EOF'
+.venv/
+.cache_recon/
+.cache_fulltext/
+data/raw/
+EOF
+git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'murphy@legion.(none)')
+murphy@legion:~/doc/data_extraction_project$ (asas)
+
+murphy@legion:~/doc/data_extraction_project$ git config --global user.name "Francisco Murphy Pérez"
+murphy@legion:~/doc/data_extraction_project$ git config --global user.email "franciscomurphyperez1@gmail.com"
+murphy@legion:~/doc/data_extraction_project$ git config --global --list
+user.name=Francisco Murphy Pérez
+user.email=franciscomurphyperez1@gmail.com
+murphy@legion:~/doc/data_extraction_project$ cat >> .gitignore <<'EOF'
+.venv/
+.cache_recon/
+.cache_fulltext/
+data/raw/
+EOF
+git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+[master (root-commit) 550939a] stage 0-2: PDB fetch, paper recon, section extraction
+ 151 files changed, 9398 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 .python-version
+ create mode 100644 README.md
+ create mode 100644 data/derived/recon_availability.csv
+ create mode 100644 data/derived/sections/PMC10140267.txt
+ create mode 100644 data/derived/sections/PMC10161778.txt
+ create mode 100644 data/derived/sections/PMC10198979.txt
+ create mode 100644 data/derived/sections/PMC10230503.txt
+ create mode 100644 data/derived/sections/PMC10308327.txt
+ create mode 100644 data/derived/sections/PMC10324489.txt
+ create mode 100644 data/derived/sections/PMC10387866.txt
+ create mode 100644 data/derived/sections/PMC10461459.txt
+ create mode 100644 data/derived/sections/PMC10565732.txt
+ create mode 100644 data/derived/sections/PMC10619449.txt
+ create mode 100644 data/derived/sections/PMC10619457.txt
+ create mode 100644 data/derived/sections/PMC10693631.txt
+ create mode 100644 data/derived/sections/PMC10916287.txt
+ create mode 100644 data/derived/sections/PMC10994175.txt
+ create mode 100644 data/derived/sections/PMC11024358.txt
+ create mode 100644 data/derived/sections/PMC11026113.txt
+ create mode 100644 data/derived/sections/PMC11067751.txt
+ create mode 100644 data/derived/sections/PMC11217357.txt
+ create mode 100644 data/derived/sections/PMC11448921.txt
+ create mode 100644 data/derived/sections/PMC11696833.txt
+ create mode 100644 data/derived/sections/PMC11707155.txt
+ create mode 100644 data/derived/sections/PMC11783178.txt
+ create mode 100644 data/derived/sections/PMC11961392.txt
+ create mode 100644 data/derived/sections/PMC12076543.txt
+ create mode 100644 data/derived/sections/PMC12167385.txt
+ create mode 100644 data/derived/sections/PMC12262623.txt
+ create mode 100644 data/derived/sections/PMC12294737.txt
+ create mode 100644 data/derived/sections/PMC12308817.txt
+ create mode 100644 data/derived/sections/PMC12333348.txt
+ create mode 100644 data/derived/sections/PMC12337315.txt
+ create mode 100644 data/derived/sections/PMC12576687.txt
+ create mode 100644 data/derived/sections/PMC12594810.txt
+ create mode 100644 data/derived/sections/PMC12674120.txt
+ create mode 100644 data/derived/sections/PMC13060402.txt
+ create mode 100644 data/derived/sections/PMC2212146.txt
+ create mode 100644 data/derived/sections/PMC2429906.txt
+ create mode 100644 data/derived/sections/PMC2722044.txt
+ create mode 100644 data/derived/sections/PMC3489106.txt
+ create mode 100644 data/derived/sections/PMC3547227.txt
+ create mode 100644 data/derived/sections/PMC3852651.txt
+ create mode 100644 data/derived/sections/PMC3896448.txt
+ create mode 100644 data/derived/sections/PMC4014116.txt
+ create mode 100644 data/derived/sections/PMC4019568.txt
+ create mode 100644 data/derived/sections/PMC4107920.txt
+ create mode 100644 data/derived/sections/PMC4157406.txt
+ create mode 100644 data/derived/sections/PMC4157407.txt
+ create mode 100644 data/derived/sections/PMC4157408.txt
+ create mode 100644 data/derived/sections/PMC4266562.txt
+ create mode 100644 data/derived/sections/PMC4304690.txt
+ create mode 100644 data/derived/sections/PMC4356360.txt
+ create mode 100644 data/derived/sections/PMC4388261.txt
+ create mode 100644 data/derived/sections/PMC4388268.txt
+ create mode 100644 data/derived/sections/PMC4427202.txt
+ create mode 100644 data/derived/sections/PMC4448500.txt
+ create mode 100644 data/derived/sections/PMC4461204.txt
+ create mode 100644 data/derived/sections/PMC4498469.txt
+ create mode 100644 data/derived/sections/PMC4547822.txt
+ create mode 100644 data/derived/sections/PMC4601365.txt
+ create mode 100644 data/derived/sections/PMC4631482.txt
+ create mode 100644 data/derived/sections/PMC4711649.txt
+ create mode 100644 data/derived/sections/PMC4756617.txt
+ create mode 100644 data/derived/sections/PMC4772699.txt
+ create mode 100644 data/derived/sections/PMC4822559.txt
+ create mode 100644 data/derived/sections/PMC4858681.txt
+ create mode 100644 data/derived/sections/PMC5004150.txt
+ create mode 100644 data/derived/sections/PMC5013597.txt
+ create mode 100644 data/derived/sections/PMC5081044.txt
+ create mode 100644 data/derived/sections/PMC5107899.txt
+ create mode 100644 data/derived/sections/PMC5182021.txt
+ create mode 100644 data/derived/sections/PMC5375977.txt
+ create mode 100644 data/derived/sections/PMC5414402.txt
+ create mode 100644 data/derived/sections/PMC5429652.txt
+ create mode 100644 data/derived/sections/PMC5505155.txt
+ create mode 100644 data/derived/sections/PMC5571807.txt
+ create mode 100644 data/derived/sections/PMC5599499.txt
+ create mode 100644 data/derived/sections/PMC5660077.txt
+ create mode 100644 data/derived/sections/PMC5668862.txt
+ create mode 100644 data/derived/sections/PMC6113309.txt
+ create mode 100644 data/derived/sections/PMC6116161.txt
+ create mode 100644 data/derived/sections/PMC6130464.txt
+ create mode 100644 data/derived/sections/PMC6168542.txt
+ create mode 100644 data/derived/sections/PMC6385504.txt
+ create mode 100644 data/derived/sections/PMC6387405.txt
+ create mode 100644 data/derived/sections/PMC6400179.txt
+ create mode 100644 data/derived/sections/PMC6400191.txt
+ create mode 100644 data/derived/sections/PMC6502819.txt
+ create mode 100644 data/derived/sections/PMC6608631.txt
+ create mode 100644 data/derived/sections/PMC6608634.txt
+ create mode 100644 data/derived/sections/PMC6712007.txt
+ create mode 100644 data/derived/sections/PMC6820745.txt
+ create mode 100644 data/derived/sections/PMC6833979.txt
+ create mode 100644 data/derived/sections/PMC6878880.txt
+ create mode 100644 data/derived/sections/PMC6901479.txt
+ create mode 100644 data/derived/sections/PMC6952439.txt
+ create mode 100644 data/derived/sections/PMC7049125.txt
+ create mode 100644 data/derived/sections/PMC7055382.txt
+ create mode 100644 data/derived/sections/PMC7062842.txt
+ create mode 100644 data/derived/sections/PMC7156470.txt
+ create mode 100644 data/derived/sections/PMC7181844.txt
+ create mode 100644 data/derived/sections/PMC7236982.txt
+ create mode 100644 data/derived/sections/PMC7247560.txt
+ create mode 100644 data/derived/sections/PMC7336357.txt
+ create mode 100644 data/derived/sections/PMC7486785.txt
+ create mode 100644 data/derived/sections/PMC7504126.txt
+ create mode 100644 data/derived/sections/PMC7642777.txt
+ create mode 100644 data/derived/sections/PMC7823628.txt
+ create mode 100644 data/derived/sections/PMC7867343.txt
+ create mode 100644 data/derived/sections/PMC7919404.txt
+ create mode 100644 data/derived/sections/PMC7919407.txt
+ create mode 100644 data/derived/sections/PMC8086161.txt
+ create mode 100644 data/derived/sections/PMC8171066.txt
+ create mode 100644 data/derived/sections/PMC8298390.txt
+ create mode 100644 data/derived/sections/PMC8382735.txt
+ create mode 100644 data/derived/sections/PMC8411977.txt
+ create mode 100644 data/derived/sections/PMC8508948.txt
+ create mode 100644 data/derived/sections/PMC8647175.txt
+ create mode 100644 data/derived/sections/PMC9060491.txt
+ create mode 100644 data/derived/sections/PMC9070724.txt
+ create mode 100644 data/derived/sections/PMC9372077.txt
+ create mode 100644 data/derived/sections/PMC9416059.txt
+ create mode 100644 data/derived/sections/PMC9499402.txt
+ create mode 100644 data/derived/sections/PMC9579999.txt
+ create mode 100644 data/derived/sections/PMC9853864.txt
+ create mode 100644 data/derived/sections/PMC9916762.txt
+ create mode 100644 data/derived/sections/PMC9984388.txt
+ create mode 100644 data/derived/sections_manifest.csv
+ create mode 100644 main.py
+ create mode 100644 notebooks/data_exploration.hist
+ create mode 100644 notebooks/data_exploration.html
+ create mode 100644 notebooks/data_exploration.qmd
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-icons.css
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-icons.woff
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/clipboard/clipboard.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/anchor.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/popper.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/quarto.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tabsets/tabsets.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tippy.css
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tippy.umd.min.js
+ create mode 100644 pyproject.toml
+ create mode 100644 src/extract_sections.py
+ create mode 100644 src/fetch_entries.py
+ create mode 100644 src/recon_availability.py
+ create mode 100644 uv.lock
+murphy@legion:~/doc/data_extraction_project$ git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+On branch master
+nothing to commit, working tree clean
+murphy@legion:~/doc/data_extraction_project$ git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+On branch master
+nothing to commit, working tree clean
+murphy@legion:~/doc/data_extraction_project$ git remote add origin https://github.com/franciscomurphyperez1/crystallization_data_pdb_hewl.git
+murphy@legion:~/doc/data_extraction_project$ git branch -M main
+murphy@legion:~/doc/data_extraction_project$ git push -u origin main
+Username for 'https://github.com': franciscomurphyperez1
+Password for 'https://franciscomurphyperez1@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/franciscomurphyperez1/crystallization_data_pdb_hewl.git/'
+murphy@legion:~/doc/data_extraction_project$ git log --oneline
+git status --short
+550939a (HEAD -> main) stage 0-2: PDB fetch, paper recon, section extraction
+murphy@legion:~/doc/data_extraction_project$ git status --short
+murphy@legion:~/doc/data_extraction_project$ ssh-keygen -t ed25519 -C "franciscomurphyperez1@gmail.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/murphy/.ssh/id_ed25519): 
+Enter passphrase for "/home/murphy/.ssh/id_ed25519" (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/murphy/.ssh/id_ed25519
+Your public key has been saved in /home/murphy/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:c0dLS3NwzcrLR+sgiYfzywa1xDOYij3wAlBc+g5KY/g franciscomurphyperez1@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|  o...      . .o |
+| . ..        o  o|
+|  ..      + =... |
+|.  ...   o X =o .|
+|.+ ...= S * O. o.|
+|o.o oo = B * .o..|
+| .E  .. . = . o. |
+|          .o   . |
+|          .o.    |
++----[SHA256]-----+
+murphy@legion:~/doc/data_extraction_project$ eval "$(ssh-agent -s)"
+Agent pid 40582
+murphy@legion:~/doc/data_extraction_project$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICKI77spJAwVEyl4FvEYwcVVSIrtrCxEj3T6Z8MalIwx franciscomurphyperez1@gmail.com
+murphy@legion:~/doc/data_extraction_project$ git remote set-url origin git@github.com:franciscomurphyperez1/crystallization_data_pdb_hewl.git
+murphy@legion:~/doc/data_extraction_project$ ssh -T git@github.com
+The authenticity of host 'github.com (140.82.114.4)' can't be established.
+ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? y
+Please type 'yes', 'no' or the fingerprint: yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi franciscomurphyperez1! You've successfully authenticated, but GitHub does not provide shell access.
+murphy@legion:~/doc/data_extraction_project$ git push -u origin main
+Enumerating objects: 164, done.
+Counting objects: 100% (164/164), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (158/158), done.
+Writing objects: 100% (164/164), 552.13 KiB | 4.93 MiB/s, done.
+Total 164 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To github.com:franciscomurphyperez1/crystallization_data_pdb_hewl.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+murphy@legion:~/doc/data_extraction_project$ (as)
+
+murphy@legion:~/doc/data_extraction_project$ urphy@legion:~/doc/data_extraction_project$ ####################### next step
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx --limit 30 --skip-unpaywall
+loaded 30 entries
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                                 30
+----------------------------------------------------------
+  PDB crystallization details           28  ( 93.3%)
+  no PMID and no DOI                     0  (  0.0%)
+  Europe PMC full-text XML               1  (  3.3%)
+  OA PDF via Unpaywall only              0  (  0.0%)
+  no full text by either route          29  ( 96.7%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                    1  (  3.3%)
+==========================================================
+
+EPMC record found via:  doi=27
+
+Multi-structure papers: 5 papers cover 15 entries (50.0%)
+    5  10.1093/protein/13.10.691  e.g. 1FLQ, 1FLU, 1FLW, 1FLY
+    4  10.1107/s0907444998016047  e.g. 1BVX, 1BWH, 1BWI, 1BWJ
+    2  10.1107/s0907444901004504  e.g. 1B0D, 1B2K
+    2  10.1107/s0907444900008866  e.g. 1F0W, 1F10
+    2  10.1021/bi000704l  e.g. 1G7H, 1G7I
+
+Publication decade:
+  1980s     1
+  1990s    15
+  2000s    14
+murphy@legion:~/doc/data_extraction_project$ ls .cache_recon/epmc | head -1
+cat .cache_recon/epmc/$(ls .cache_recon/epmc | head -1) | python -m json.tool | head -60
+006cb4eb27a0313704dac85c.json
+{
+    "version": "6.9",
+    "hitCount": 0,
+    "request": {
+        "queryString": "EXT_ID:\"10828942\" AND SRC:MED",
+        "internalQuery": "EXT_ID:\"10828942\" AND SRC:MED",
+        "resultType": "CORE",
+        "cursorMark": "*",
+        "pageSize": 1,
+        "sort": "",
+        "synonym": false
+    },
+    "resultList": {
+        "result": []
+    }
+}
+murphy@legion:~/doc/data_extraction_project$ curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10828942%20AND%20SRC:MED&format=json' | head -c 300
+echo
+curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:%2210828942%22%20AND%20SRC:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":1,"request":{"queryString":"EXT_ID:10828942 AND SRC:MED","internalQuery":"EXT_ID:10828942 AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[{"id":"10828942","source":"MED","pmid":"10828942","doi":"10.1021/bi
+{"version":"6.9","hitCount":0,"request":{"queryString":"EXT_ID:\"10828942\" AND SRC:MED","internalQuery":"EXT_ID:\"10828942\" AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[]}}murphy@legioncurl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10828942%20AND%20SRC:MED&format=json' | head -c 300C:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":1,"request":{"queryString":"EXT_ID:10828942 AND SRC:MED","internalQuery":"EXT_ID:10828942 AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[{"id":"10828942","source":"MED","pmid":"10828942","doi":"10.1021/bimurphy@legion:~/doc/data_extraction_project$ echo
+
+murphy@legion:~/doc/data_extraction_project$ curl -s 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:%2210828942%22%20AND%20SRC:MED&format=json' | head -c 300
+{"version":"6.9","hitCount":0,"request":{"queryString":"EXT_ID:\"10828942\" AND SRC:MED","internalQuery":"EXT_ID:\"10828942\" AND SRC:MED","resultType":"LITE","cursorMark":"*","pageSize":25,"sort":"","synonym":false},"resultList":{"result":[]}}murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+  ...750/1320
+  ...800/1320
+  ...850/1320
+  ...900/1320
+  ...950/1320
+  ...1000/1320
+  ...1050/1320
+  ...1100/1320
+  ...1150/1320
+  ...1300/1320
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                               1320
+----------------------------------------------------------
+  PDB crystallization details         1235  ( 93.6%)
+  no PMID and no DOI                   200  ( 15.2%)
+  Europe PMC full-text XML             503  ( 38.1%)
+  OA PDF via Unpaywall only            210  ( 15.9%)
+  no full text by either route         407  ( 30.8%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                  713  ( 54.0%)
+==========================================================
+
+EPMC record found via:  doi=17  pmid=1035
+
+OA licences (what is safe to commit):
+  cc-by                          63
+  other-oa                       36
+  cc-by-nc                       12
+  cc-by-nc-nd                    11
+  cc-by-nc-sa                     6
+
+Multi-structure papers: 232 papers cover 911 entries (69.0%)
+   30  10.1016/j.bpc.2023.107027  e.g. 8D5S, 8D5U, 8D5Z, 8D60
+   20  10.1016/j.ab.2022.114594  e.g. 7S27, 7S28, 7S29, 7S2A
+   17  10.1038/s41557-023-01329-4  e.g. 8CVU, 8CVV, 8CW0, 8CW1
+   15  10.1107/s0907444913022117  e.g. 4H8X, 4H8Y, 4H8Z, 4H90
+   14  10.1107/s1600577516017343  e.g. 5KXK, 5KXM, 5KXN, 5KXO
+
+Publication decade:
+  1970s     8
+  1980s     7
+  1990s    88
+  2000s   161
+  2010s   455
+  2020s   403
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import csv, collections
+rows = list(csv.DictReader(open('data/derived/recon_availability.csv')))
+ok = [r for r in rows if r['route'] in ('epmc_xml','unpaywall_pdf')]
+key = lambda r: r['doi'].lower() or 'pmid:'+r['pmid']
+print('reachable entries:', len(ok))
+print('unique papers    :', len(set(map(key, ok))))
+xml = [r for r in ok if r['route']=='epmc_xml']
+print('unique papers (XML route only):', len(set(map(key, xml))))
+"
+reachable entries: 713
+unique papers    : 280
+unique papers (XML route only): 195
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --limit 20 --email maricela.carrera@ibt.unam.mx
+20 unique papers on the XML route
+
+wrote data/derived/sections_manifest.csv
+wrote 17 section files to data/derived/sections
+
+==========================================================
+papers                                20
+----------------------------------------------------------
+  named crystallization section        9  ( 45.0%)
+  methods section only                 8  ( 40.0%)
+  no usable sections                   1  (  5.0%)
+  fetch or parse failed                2  ( 10.0%)
+----------------------------------------------------------
+of the 17 with text:
+  contains a concentration            15  ( 88.2%)
+  defers to an earlier paper           3  ( 17.6%)
+  usable (conc, no deferral)          12  ( 70.6%)
+
+  crystallization section length (chars):
+    median 1359   min 237   max 5652
+----------------------------------------------------------
+PDB entries covered by usable text    26
+==========================================================
+
+most common section headings matched:
+    2  Methods
+    2  Crystallization
+    2  Materials and methods
+    1  Protein sample and crystallizing solution
+    1  Protein sample preparation and crystallization
+    1  The crystallization laboratory within the Research C
+    1  2.1. Protein sample preparation and crystallization
+    1  Crystallization and X‐ray crystallography data colle
+    1  Validation in experimental practice
+    1  Experimental Design, Materials and Methods
+    1  Protein expression, purification and crystallization
+    1  Serial data sets using crystals from a microcrystall
+murphy@legion:~/doc/data_extraction_project$ cat data/derived/sections/$(ls data/derived/sections | head -1)
+# PMC10140267  doi:10.1038/s41598-023-33926-1  2023
+# entries: 7YRK
+# section: Methods
+
+Chemical reagents were purchased from Sigma-Aldrich (St. Louis, MO, USA), FUJIFILM Wako Pure Chemical Corporation (Osaka, Japan), Tokyo Chemical Industry Co. Ltd. (Tokyo, Japan), and Kanto Chemical Co. Inc. (Tokyo, Japan). All reagents were of the highest commercial grade and were used without further purification.
+
+Elemental analyses (C, H, and N) were performed using a Perkin-Elmer 2400 II CHNS/O analyzer at the Tokyo University of Science. IR spectra were recorded on a JASCO FT-IR 4200 spectrophotometer (JASCO, Tokyo, Japan) in the range of 4000–400 cm−1 at 298 K. UV–vis spectra were measured using a JASCO V-570 spectrophotometer in the range of 800 − 250 nm at room temperature. The solution concentrations ranged from 0.1 to 1.0 mM, and quartz cells (path length:1.0 cm) were used to contain the samples. The CD spectra were measured using a JASCO J-725 instrument. The solution concentrations were 0.1 mM (CuST) and 0.09 mM (lysozyme), respectively. Quartz cells (path length: 1.0 cm) were used for the measurements. SAXS measurements were carried out at the BL-10C beamline of the 12 keV synchrotron radiation source at the Photon Factory of the High Energy Accelerator Research Organization (KEK, Tsukuba, Japan). The concentrations of lysozyme and CuST were 0.25–1.0 mM and 1.0 mM, respectively. EPR spectra of the complexes were recorded on a Bruker EMX-nano EPR spectrometer (X-band) at 77 K, where 1 mM solutions of CuST-Imi and CuST@lysozyme were measured as samples in quartz tubes. The electrochemical properties of the synthesized complexes were measured using cyclic voltammetry (ALS/DY2323 BI-POTENTIOSTAT) in a 0.1 M phosphate buffer solution (pH 7.0). Glassy carbon, Pt wire, and Ag/AgCl electrodes were used as the working, counter, and reference electrodes, respectively. The CV curves of CuST-Imi (1.0 mM), CuST@lysozyme (CuST 1.0 mM), and lysozyme (2.0 mM) were measured over three cycles under a nitrogen atmosphere at room temperature with a potential sweep rate of 5–200 mVs−1.
+
+The Cu(II) complex CuST was synthesized using a published method34.
+
+L-threonine (0.119 g, 1 mmol), salicylaldehyde (0.122 g, 1 mmol), and KOH (0.056 g, 1 mmol) were dissolved in 15 mL of methanol and stirred for 1 h at room temperature. A methanol solution (15 mL) of copper (II) acetate monohydrate (0.182 g, 1 mmol) was then added to this solution. After stirring for 15 min, a methanol solution (5 mL) of imidazole (0.068 g, 1 mmol) was added. The reaction mixture was maintained at room temperature for 3–4 days, yielding green, needle-like single crystals suitable for X-ray crystallographic measurements.
+
+Yield: 0.275 g (77.8%). Elemental analysis. Calculated for C14H15N3O4Cu, C: 47.66%, H: 4.29%, N: 11.91%, Found: C: 47.64%, H: 3.94%, N: 11.79%.
+
+First, a single crystal of hen egg-white lysozyme (HEWL) was prepared using the hanging-drop vapor-diffusion method. 0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution. Five microliters of lysozyme solution (50 mg/mL) were added to the crystallization solution (5 µL) to form single crystals of lysozyme. The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C. The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface. The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen.
+
+The X-ray intensity data of the CuST-soaked crystals were collected at 100 K using an Eiger X16M (Dectris) detector on BL-17A at the Photon Factory of the High Energy Accelerator Research Organization (KEK, Tsukuba, Japan). The wavelength of synchrotron radiation, the sample-to-detector distance, oscillation range, and exposure time were 0.98 Å, 95 mm, 0.5° (total 180°), and 0.2 s, respectively. The highest resolution was 0.92 Å, processed using XDS48. The crystals belonged to the tetragonal space group (P43212), and the structure was solved by molecular replacement with MOLREP49 from the CCP4 program package50 using a native HEWL model belonging to the same space group (PDB code: 5LYT)51 as the search model. Model building and refinement were performed using COOT52 and PHENIX53 software, respectively. The data collection and refinement statistics are summarized in Table S2. The atomic coordinates and structure factors were deposited in the PDB under accession code 7YRK. Images of the crystal structures were prepared using PyMOL54.
+
+A single crystal of CuST-Imi was glued on top of the glass fiber and coated with a thin layer of epoxy resin to measure the diffraction data. The intensity data were collected using a Bruker APEX2 CCD diffractometer with graphite-monochromated Mo-Kα radiation (λ = 0.71073 Å). Data analysis was performed using the SAINT software package. The structures were solved by direct methods using SHELXS-97, expanded by Fourier techniques, and refined using full-matrix least-squares methods based on F2 (SHELXL-97)55. An empirical absorption correction was applied using the SADABS program. All non-hydrogen atoms were readily located and refined using anisotropic thermal parameters. All hydrogen atoms were located at geometrically calculated positions and refined using riding models.
+
+The SOD activities of the Cu(II) complexes CuST-Imi and CuST@lysozyme were evaluated using the SOD assay kit-WST (Dojindo, Kumamoto, Japan), which is based on the xanthine–xanthine oxidase method, according to the manufacturer’s instructions. The absorbance was measured at 450 nm in a 96-well plate using an iMark Microplate Reader (Bio-Rad Laboratories, Hercules, CA, USA).
+
+All DFT calculations were performed using the Gaussian 09 program56. Full geometric optimization, starting from the available crystallographic structures, was performed for each compound presented in this work. The geometries were optimized using B3LYP57 functionals with a split-valence (6-311G(d,p)) basis set58,59. All stationary points (SP) were identified as minima (no normal vibrations with imaginary frequencies were detected), and transition states were identified as the first excited states (one imaginary frequency). All open-shell systems were treated with an unrestricted formalism, without symmetry restrictions. To assess the occurrence of spin contamination in the U-DFT calculations, the value obtained for < S2 > was compared to the expected S(S + 1) for the spin state (doublet state). In all the calculations performed, the spin contamination was found to be less than 3% and therefore negligible. The structures of the complexes were visualized using ChemCraft software Ver. 1.660. To model the optical properties, the 120 lowest excitation states were chosen. An increasing number of excitations resulted in bands in the deep-ultraviolet region of the spectrum, which was not the target region of this research. Calculations were performed for the isolated molecules and molecules in the solvent medium (water). A polarizable continuum model was adopted for the latter61. The molar absorptivity, ε (L mol−1 cm−1), was calculated using the GaussSum 3.0 program package62. The g-tensor and hyperfine coupling constants (A-tensor) were calculated using the ORCA 5 program package63. A hybrid Becke three-parameter functional (B3LYP) was used in combination with the Pople basis set (6-311G(d,p)). The A-tensor was obtained as the sum of three contributions: the isotropic Fermi contact (AFC), anisotropic dipolar (\documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs} \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$${\mathrm{A}}_{x, y, z}^{D}$$\end{document}Ax,y,zD), and spin–orbit coupling term \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs} \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$${(\mathrm{A}}_{x,y,z}^{SO})$$\end{document}(Ax,y,zSO). This approximation reproduces the target parameters64,65.
+murphy@legion:~/doc/data_extraction_project$ ls -lrt
+total 172
+-rw-r--r--. 1 murphy murphy    101 Jul 18 13:41 main.py
+-rw-r--r--. 1 murphy murphy      0 Jul 18 13:41 README.md
+-rw-r--r--. 1 murphy murphy    310 Jul 18 14:37 pyproject.toml
+-rw-r--r--. 1 murphy murphy 165566 Jul 18 14:37 uv.lock
+drwxr-xr-x. 1 murphy murphy    168 Jul 18 15:11 notebooks
+drwxr-xr-x. 1 murphy murphy     20 Jul 18 15:13 data
+drwxr-xr-x. 1 murphy murphy    112 Jul 18 15:45 src
+murphy@legion:~/doc/data_extraction_project$ vim src/extract_sections.py
+murphy@legion:~/doc/data_extraction_project$ rm -rf data/derived/sections
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --limit 20 --email maricela.carrera@ibt.unam.mx
+20 unique papers on the XML route
+
+wrote data/derived/sections_manifest.csv
+wrote 16 section files to data/derived/sections
+
+==========================================================
+papers                                20
+----------------------------------------------------------
+  named crystallization section        9  ( 45.0%)
+  methods, paragraph-filtered          7  ( 35.0%)
+  no usable sections                   2  ( 10.0%)
+  fetch or parse failed                2  ( 10.0%)
+----------------------------------------------------------
+of the 16 with text:
+  contains a concentration            15  ( 93.8%)
+  defers to an earlier paper           2  ( 12.5%)
+  usable (conc, no deferral)          13  ( 81.2%)
+
+  cryst_sec: median 1336 chars, median 1 paragraphs (range 237-5638)
+
+  methods_filtered: median 3644 chars, median 2 paragraphs (range 835-5719)
+----------------------------------------------------------
+PDB entries covered by usable text    27
+==========================================================
+
+most common section headings matched:
+    3  Methods
+    2  Crystallization
+    2  Materials and methods
+    1  Protein sample and crystallizing solution
+    1  Protein sample preparation and crystallization
+    1  The crystallization laboratory within the Research C
+    1  2.1. Protein sample preparation and crystallization
+    1  Crystallization and X‐ray crystallography data colle
+    1  Protein expression, purification and crystallization
+    1  Serial data sets using crystals from a microcrystall
+    1  2 Materials and methods
+    1  METHODS
+murphy@legion:~/doc/data_extraction_project$ cat data/derived/sections/PMC10140267.txt
+# PMC10140267  doi:10.1038/s41598-023-33926-1  2023
+# entries: 7YRK
+# section: Methods   [methods_filtered]
+
+First, a single crystal of hen egg-white lysozyme (HEWL) was prepared using the hanging-drop vapor-diffusion method. 0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution. Five microliters of lysozyme solution (50 mg/mL) were added to the crystallization solution (5 µL) to form single crystals of lysozyme. The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C. The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface. The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen.
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+195 unique papers on the XML route
+  ...25/195
+  ...50/195
+  ...75/195
+  ...100/195
+  ...125/195
+  ...175/195
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               195
+----------------------------------------------------------
+  named crystallization section       89  ( 45.6%)
+  methods, paragraph-filtered         36  ( 18.5%)
+  no usable sections                  19  (  9.7%)
+  fetch or parse failed               51  ( 26.2%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+195 unique papers on the XML route
+  ...25/195
+  ...50/195
+  ...75/195
+  ...100/195
+  ...125/195
+  ...175/195
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               195
+----------------------------------------------------------
+  named crystallization section       89  ( 45.6%)
+  methods, paragraph-filtered         36  ( 18.5%)
+  no usable sections                  19  (  9.7%)
+  fetch or parse failed               51  ( 26.2%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ uv run python -c "
+import csv
+rows=[r for r in csv.DictReader(open('data/derived/sections_manifest.csv')) if r['status']=='fetch_failed']
+print(len(rows), 'failed')
+for r in rows[:5]: print(r['pmcid'], r['year'], r['doi'])
+" | tee /tmp/failed.txt
+
+for id in $(uv run python -c "
+import csv
+rows=[r for r in csv.DictReader(open('data/derived/sections_manifest.csv')) if r['status']=='fetch_failed']
+print(' '.join(r['pmcid'] for r in rows[:5]))
+"); do
+  printf '%s -> ' $id
+  curl -s -o /dev/null -w '%{http_code}\n' https://www.ebi.ac.uk/europepmc/webservices/rest/$id/fullTextXML
+done
+51 failed
+PMC10543669 2023 10.1107/S1600576723006805
+PMC10624634 2023 10.1038/s41557-023-01329-4
+PMC1450215 2006 10.1073/pnas.0505379103
+PMC15380 2000 10.1073/pnas.97.2.623
+PMC1847508 2007 10.1073/PNAS.0611019104
+PMC10543669 -> 404
+PMC10624634 -> 404
+PMC1450215 -> 404
+PMC15380 -> 404
+PMC1847508 -> 404
+murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+^CTraceback (most recent call last):
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 338, in <module>
+    main()
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 316, in main
+    apply_unpaywall(row, query_unpaywall(row.doi, args.email,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/murphy/doc/data_extraction_project/src/recon_availability.py", line 194, in query_unpaywall
+    time.sleep(SLEEP)
+KeyboardInterrupt
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mxSafe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+^C
+murphy@legion:~/doc/data_extraction_project$ vim src/recon_availability.py 
+murphy@legion:~/doc/data_extraction_project$ cat src/recon_availability.py 
+#!/usr/bin/env python3
+"""
+recon_availability.py -- stage 0b: can we actually get the papers?
+
+Reads data/raw/hewl_entries.json (from fetch_entries.py) and for every entry
+with a PubMed ID or DOI asks:
+    1. Europe PMC -- indexed? open access? full-text XML available?
+       PMID is tried first (direct lookup), DOI second (search query).
+    2. Unpaywall  -- if EPMC has no full text, is there an OA PDF anywhere?
+
+Writes data/derived/recon_availability.csv and prints a summary.
+Responses are cached in .cache_recon/ so re-runs are free.
+
+Usage:
+    uv run src/recon_availability.py --email you@example.org
+    uv run src/recon_availability.py --email you@example.org --limit 50 --skip-unpaywall
+
+Requires: requests
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass, asdict, fields
+from pathlib import Path
+
+import requests
+
+EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+UNPAYWALL = "https://api.unpaywall.org/v2/{doi}"
+USER_AGENT = "hewl-crystallization-recon/0.2 (mailto:{email})"
+
+SLEEP = 0.34   # EPMC asks for <=3 req/s
+
+
+# --------------------------------------------------------------------------
+# cache
+# --------------------------------------------------------------------------
+
+class Cache:
+    def __init__(self, root: Path):
+        self.root = root
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def _path(self, namespace: str, key: str) -> Path:
+        d = self.root / namespace
+        d.mkdir(exist_ok=True)
+        return d / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.json"
+
+    def get(self, namespace: str, key: str):
+        p = self._path(namespace, key)
+        if p.exists():
+            try:
+                return json.loads(p.read_text())
+            except json.JSONDecodeError:
+                return None
+        return None
+
+    def put(self, namespace: str, key: str, value) -> None:
+        self._path(namespace, key).write_text(json.dumps(value))
+
+
+# --------------------------------------------------------------------------
+# record
+# --------------------------------------------------------------------------
+
+@dataclass
+class Row:
+    entry_id: str
+    pmid: str = ""
+    doi: str = ""
+    year: str = ""
+    has_details: bool = False
+    details_len: int = 0
+    # Europe PMC
+    epmc_lookup: str = ""          # which id found it: pmid | doi | ""
+    pmcid: str = ""
+    epmc_is_oa: bool = False
+    epmc_has_xml: bool = False
+    # Unpaywall
+    unpaywall_is_oa: bool = False
+    unpaywall_pdf: str = ""
+    unpaywall_license: str = ""
+    # verdict
+    route: str = "none"            # epmc_xml | unpaywall_pdf | none | no_id
+
+
+# --------------------------------------------------------------------------
+# local report
+# --------------------------------------------------------------------------
+
+def load_entries(path: Path) -> list[Row]:
+    rows: list[Row] = []
+    for e in json.loads(path.read_text()):
+        data = e.get("data", {}) or {}
+        c = data.get("rcsb_primary_citation") or {}
+
+        details = ""
+        for g in (data.get("exptl_crystal_grow") or []):
+            if g and g.get("pdbx_details"):
+                details = g["pdbx_details"]
+                break
+
+        rows.append(Row(
+            entry_id=e.get("identifier", ""),
+            pmid=str(c.get("pdbx_database_id_PubMed") or "").strip(),
+            doi=(c.get("pdbx_database_id_DOI") or "").strip(),
+            year=str(c.get("year") or ""),
+            has_details=bool(details),
+            details_len=len(details),
+        ))
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Europe PMC
+# --------------------------------------------------------------------------
+
+def epmc_query(query: str, session: requests.Session, cache: Cache) -> dict:
+    cached = cache.get("epmc", query)
+    if cached is not None:
+        return cached
+
+    try:
+        r = session.get(
+            EPMC_SEARCH,
+            params={"query": query, "format": "json",
+                    "resultType": "core", "pageSize": 1},
+            timeout=30,
+        )
+        r.raise_for_status()
+        payload = r.json()
+    except Exception as exc:
+        print(f"  ! EPMC failed for {query}: {exc}", file=sys.stderr)
+        payload = {}
+    time.sleep(SLEEP)
+
+    cache.put("epmc", query, payload)
+    return payload
+
+
+def apply_epmc(row: Row, payload: dict) -> bool:
+    """Fill EPMC fields. Returns True if a record was found."""
+    results = (payload.get("resultList") or {}).get("result") or []
+    if not results:
+        return False
+    res = results[0]
+
+    row.pmcid = str(res.get("pmcid") or "")
+    row.epmc_is_oa = str(res.get("isOpenAccess") or "N").upper() == "Y"
+
+    in_epmc = str(res.get("inEPMC") or "N").upper() == "Y"
+    has_ft = bool((res.get("fullTextIdList") or {}).get("fullTextId"))
+    row.epmc_has_xml = bool(row.pmcid) and row.epmc_is_oa
+    return True
+
+def resolve_epmc(row: Row, session: requests.Session, cache: Cache) -> None:
+    """PMID first (direct lookup), DOI second (search)."""
+    if row.pmid:
+        if apply_epmc(row, epmc_query(f'EXT_ID:{row.pmid} AND SRC:MED',
+                                      session, cache)):
+            row.epmc_lookup = "pmid"
+            if row.epmc_has_xml:
+                return
+    if row.doi and not row.epmc_has_xml:
+        if apply_epmc(row, epmc_query(f'DOI:"{row.doi}"', session, cache)):
+            row.epmc_lookup = row.epmc_lookup or "doi"
+
+
+# --------------------------------------------------------------------------
+# Unpaywall
+# --------------------------------------------------------------------------
+
+def query_unpaywall(doi: str, email: str, session: requests.Session,
+                    cache: Cache) -> dict:
+    cached = cache.get("unpaywall", doi)
+    if cached is not None:
+        return cached
+
+    payload = {}
+    try:
+        r = session.get(UNPAYWALL.format(doi=doi),
+                        params={"email": email}, timeout=30)
+        if r.status_code != 404:
+            r.raise_for_status()
+            payload = r.json()
+    except Exception as exc:
+        print(f"  ! Unpaywall failed for {doi}: {exc}", file=sys.stderr)
+    time.sleep(SLEEP)
+
+    cache.put("unpaywall", doi, payload)
+    return payload
+
+
+def apply_unpaywall(row: Row, payload: dict) -> None:
+    if not payload:
+        return
+    row.unpaywall_is_oa = bool(payload.get("is_oa"))
+    best = payload.get("best_oa_location") or {}
+    row.unpaywall_pdf = best.get("url_for_pdf") or best.get("url") or ""
+    row.unpaywall_license = best.get("license") or ""
+
+
+# --------------------------------------------------------------------------
+# summary
+# --------------------------------------------------------------------------
+
+def summarise(rows: list[Row]) -> None:
+    n = len(rows)
+    if not n:
+        print("no entries")
+        return
+
+    def pct(k):
+        return f"{k:5d}  ({100 * k / n:5.1f}%)"
+
+    epmc_xml = [r for r in rows if r.epmc_has_xml]
+    uw_only = [r for r in rows if not r.epmc_has_xml and r.unpaywall_pdf]
+    nothing = [r for r in rows if r.route == "none"]
+    no_id = [r for r in rows if r.route == "no_id"]
+
+    print(f"\n{'=' * 58}")
+    print(f"entries                              {n:5d}")
+    print("-" * 58)
+    print(f"  PDB crystallization details        {pct(sum(r.has_details for r in rows))}")
+    print(f"  no PMID and no DOI                 {pct(len(no_id))}")
+    print(f"  Europe PMC full-text XML           {pct(len(epmc_xml))}")
+    print(f"  OA PDF via Unpaywall only          {pct(len(uw_only))}")
+    print(f"  no full text by either route       {pct(len(nothing))}")
+    print("-" * 58)
+    print(f"  REACHABLE FULL TEXT                {pct(len(epmc_xml) + len(uw_only))}")
+    print("=" * 58)
+
+    by: dict[str, int] = {}
+    for r in rows:
+        if r.epmc_lookup:
+            by[r.epmc_lookup] = by.get(r.epmc_lookup, 0) + 1
+    if by:
+        print("\nEPMC record found via:  " +
+              "  ".join(f"{k}={v}" for k, v in sorted(by.items())))
+
+    lic: dict[str, int] = {}
+    for r in rows:
+        if r.unpaywall_license:
+            lic[r.unpaywall_license] = lic.get(r.unpaywall_license, 0) + 1
+    if lic:
+        print("\nOA licences (what is safe to commit):")
+        for k, v in sorted(lic.items(), key=lambda kv: -kv[1]):
+            print(f"  {k:<28} {v:4d}")
+
+    # multi-structure papers: one crystallization paragraph, many entries
+    seen: dict[str, list[str]] = {}
+    for r in rows:
+        key = r.doi.lower() or (f"pmid:{r.pmid}" if r.pmid else "")
+        if key:
+            seen.setdefault(key, []).append(r.entry_id)
+    shared = {k: v for k, v in seen.items() if len(v) > 1}
+    if shared:
+        multi = sum(len(v) for v in shared.values())
+        print(f"\nMulti-structure papers: {len(shared)} papers cover "
+              f"{multi} entries ({100 * multi / n:.1f}%)")
+        for k, v in sorted(shared.items(), key=lambda kv: -len(kv[1]))[:5]:
+            print(f"  {len(v):3d}  {k}  e.g. {', '.join(v[:4])}")
+
+    decades: dict[str, int] = {}
+    for r in rows:
+        if r.year[:3].isdigit():
+            decades[f"{r.year[:3]}0s"] = decades.get(f"{r.year[:3]}0s", 0) + 1
+    if decades:
+        print("\nPublication decade:")
+        for k in sorted(decades):
+            print(f"  {k}  {decades[k]:4d}")
+
+
+# --------------------------------------------------------------------------
+# main
+# --------------------------------------------------------------------------
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", type=Path,
+                    default=Path("data/raw/hewl_entries.json"))
+    ap.add_argument("--email", required=True, help="required by Unpaywall")
+    ap.add_argument("--out", type=Path,
+                    default=Path("data/derived/recon_availability.csv"))
+    ap.add_argument("--cache", type=Path, default=Path(".cache_recon"))
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--skip-unpaywall", action="store_true")
+    args = ap.parse_args()
+
+    if not args.report.exists():
+        sys.exit(f"not found: {args.report}  (run fetch_entries.py first)")
+
+    rows = load_entries(args.report)
+    if args.limit:
+        rows = rows[: args.limit]
+    print(f"loaded {len(rows)} entries")
+
+    cache = Cache(args.cache)
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT.format(email=args.email)
+
+    for i, row in enumerate(rows, 1):
+        if not row.pmid and not row.doi:
+            row.route = "no_id"
+            continue
+
+        resolve_epmc(row, session, cache)
+
+        if not row.epmc_has_xml and row.doi and not args.skip_unpaywall:
+            apply_unpaywall(row, query_unpaywall(row.doi, args.email,
+                                                 session, cache))
+
+        row.route = ("epmc_xml" if row.epmc_has_xml
+                     else "unpaywall_pdf" if row.unpaywall_pdf
+                     else "none")
+
+        if i % 50 == 0:
+            print(f"  ...{i}/{len(rows)}")
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=[f.name for f in fields(Row)])
+        w.writeheader()
+        for row in rows:
+            w.writerow(asdict(row))
+    print(f"\nwrote {args.out}")
+
+    summarise(rows)
+
+
+if __name__ == "__main__":
+    main()
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx
+loaded 1320 entries
+  ...50/1320
+  ...100/1320
+  ...150/1320
+  ...200/1320
+  ...300/1320
+  ...350/1320
+  ...400/1320
+  ...450/1320
+  ...500/1320
+  ...550/1320
+  ...600/1320
+  ...650/1320
+  ...700/1320
+  ...750/1320
+  ...800/1320
+  ...850/1320
+  ...900/1320
+  ...950/1320
+  ...1000/1320
+  ...1050/1320
+  ...1100/1320
+  ...1150/1320
+  ...1300/1320
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                               1320
+----------------------------------------------------------
+  PDB crystallization details         1235  ( 93.6%)
+  no PMID and no DOI                   200  ( 15.2%)
+  Europe PMC full-text XML             390  ( 29.5%)
+  OA PDF via Unpaywall only            315  ( 23.9%)
+  no full text by either route         415  ( 31.4%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                  705  ( 53.4%)
+==========================================================
+
+EPMC record found via:  doi=17  pmid=1035
+
+OA licences (what is safe to commit):
+  cc-by                          87
+  other-oa                       45
+  cc-by-nc                       12
+  cc-by-nc-nd                    11
+  cc-by-nc-sa                     6
+
+Multi-structure papers: 232 papers cover 911 entries (69.0%)
+   30  10.1016/j.bpc.2023.107027  e.g. 8D5S, 8D5U, 8D5Z, 8D60
+   20  10.1016/j.ab.2022.114594  e.g. 7S27, 7S28, 7S29, 7S2A
+   17  10.1038/s41557-023-01329-4  e.g. 8CVU, 8CVV, 8CW0, 8CW1
+   15  10.1107/s0907444913022117  e.g. 4H8X, 4H8Y, 4H8Z, 4H90
+   14  10.1107/s1600577516017343  e.g. 5KXK, 5KXM, 5KXN, 5KXO
+
+Publication decade:
+  1970s     8
+  1980s     7
+  1990s    88
+  2000s   161
+  2010s   455
+  2020s   403
+murphy@legion:~/doc/data_extraction_project$ rm -rf data/derived/sections
+murphy@legion:~/doc/data_extraction_project$ uv run src/extract_sections.py --email maricela.carrera@ibt.unam.mx
+144 unique papers on the XML route
+  ...25/144
+  ...50/144
+  ...75/144
+  ...100/144
+  ...125/144
+
+wrote data/derived/sections_manifest.csv
+wrote 125 section files to data/derived/sections
+
+==========================================================
+papers                               144
+----------------------------------------------------------
+  named crystallization section       89  ( 61.8%)
+  methods, paragraph-filtered         36  ( 25.0%)
+  no usable sections                  19  ( 13.2%)
+  fetch or parse failed                0  (  0.0%)
+----------------------------------------------------------
+of the 125 with text:
+  contains a concentration           117  ( 93.6%)
+  defers to an earlier paper          38  ( 30.4%)
+  usable (conc, no deferral)          82  ( 65.6%)
+
+  cryst_sec: median 1635 chars, median 2 paragraphs (range 237-7043)
+
+  methods_filtered: median 2979 chars, median 2 paragraphs (range 310-7853)
+----------------------------------------------------------
+PDB entries covered by usable text   215
+==========================================================
+
+most common section headings matched:
+   15  Methods
+   13  Crystallization
+   11  Materials and methods
+    7  Protein crystallization
+    5  Materials and Methods
+    4  Crystal preparation
+    3  Crystallization conditions
+    3  Crystallisation
+    2  Crystallization and data collection
+    2  Protein preparation and crystallization
+    2  Protein-laden mesophase, manual and robot-based crys
+    2  Protein production and crystallization
+murphy@legion:~/doc/data_extraction_project$ cat >> .gitignore <<'EOF'
+.venv/
+.cache_recon/
+.cache_fulltext/
+data/raw/
+EOF
+git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'murphy@legion.(none)')
+murphy@legion:~/doc/data_extraction_project$ (asas)
+
+murphy@legion:~/doc/data_extraction_project$ git config --global user.name "Francisco Murphy Pérez"
+murphy@legion:~/doc/data_extraction_project$ git config --global user.email "franciscomurphyperez1@gmail.com"
+murphy@legion:~/doc/data_extraction_project$ git config --global --list
+user.name=Francisco Murphy Pérez
+user.email=franciscomurphyperez1@gmail.com
+murphy@legion:~/doc/data_extraction_project$ cat >> .gitignore <<'EOF'
+.venv/
+.cache_recon/
+.cache_fulltext/
+data/raw/
+EOF
+git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+[master (root-commit) 550939a] stage 0-2: PDB fetch, paper recon, section extraction
+ 151 files changed, 9398 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 .python-version
+ create mode 100644 README.md
+ create mode 100644 data/derived/recon_availability.csv
+ create mode 100644 data/derived/sections/PMC10140267.txt
+ create mode 100644 data/derived/sections/PMC10161778.txt
+ create mode 100644 data/derived/sections/PMC10198979.txt
+ create mode 100644 data/derived/sections/PMC10230503.txt
+ create mode 100644 data/derived/sections/PMC10308327.txt
+ create mode 100644 data/derived/sections/PMC10324489.txt
+ create mode 100644 data/derived/sections/PMC10387866.txt
+ create mode 100644 data/derived/sections/PMC10461459.txt
+ create mode 100644 data/derived/sections/PMC10565732.txt
+ create mode 100644 data/derived/sections/PMC10619449.txt
+ create mode 100644 data/derived/sections/PMC10619457.txt
+ create mode 100644 data/derived/sections/PMC10693631.txt
+ create mode 100644 data/derived/sections/PMC10916287.txt
+ create mode 100644 data/derived/sections/PMC10994175.txt
+ create mode 100644 data/derived/sections/PMC11024358.txt
+ create mode 100644 data/derived/sections/PMC11026113.txt
+ create mode 100644 data/derived/sections/PMC11067751.txt
+ create mode 100644 data/derived/sections/PMC11217357.txt
+ create mode 100644 data/derived/sections/PMC11448921.txt
+ create mode 100644 data/derived/sections/PMC11696833.txt
+ create mode 100644 data/derived/sections/PMC11707155.txt
+ create mode 100644 data/derived/sections/PMC11783178.txt
+ create mode 100644 data/derived/sections/PMC11961392.txt
+ create mode 100644 data/derived/sections/PMC12076543.txt
+ create mode 100644 data/derived/sections/PMC12167385.txt
+ create mode 100644 data/derived/sections/PMC12262623.txt
+ create mode 100644 data/derived/sections/PMC12294737.txt
+ create mode 100644 data/derived/sections/PMC12308817.txt
+ create mode 100644 data/derived/sections/PMC12333348.txt
+ create mode 100644 data/derived/sections/PMC12337315.txt
+ create mode 100644 data/derived/sections/PMC12576687.txt
+ create mode 100644 data/derived/sections/PMC12594810.txt
+ create mode 100644 data/derived/sections/PMC12674120.txt
+ create mode 100644 data/derived/sections/PMC13060402.txt
+ create mode 100644 data/derived/sections/PMC2212146.txt
+ create mode 100644 data/derived/sections/PMC2429906.txt
+ create mode 100644 data/derived/sections/PMC2722044.txt
+ create mode 100644 data/derived/sections/PMC3489106.txt
+ create mode 100644 data/derived/sections/PMC3547227.txt
+ create mode 100644 data/derived/sections/PMC3852651.txt
+ create mode 100644 data/derived/sections/PMC3896448.txt
+ create mode 100644 data/derived/sections/PMC4014116.txt
+ create mode 100644 data/derived/sections/PMC4019568.txt
+ create mode 100644 data/derived/sections/PMC4107920.txt
+ create mode 100644 data/derived/sections/PMC4157406.txt
+ create mode 100644 data/derived/sections/PMC4157407.txt
+ create mode 100644 data/derived/sections/PMC4157408.txt
+ create mode 100644 data/derived/sections/PMC4266562.txt
+ create mode 100644 data/derived/sections/PMC4304690.txt
+ create mode 100644 data/derived/sections/PMC4356360.txt
+ create mode 100644 data/derived/sections/PMC4388261.txt
+ create mode 100644 data/derived/sections/PMC4388268.txt
+ create mode 100644 data/derived/sections/PMC4427202.txt
+ create mode 100644 data/derived/sections/PMC4448500.txt
+ create mode 100644 data/derived/sections/PMC4461204.txt
+ create mode 100644 data/derived/sections/PMC4498469.txt
+ create mode 100644 data/derived/sections/PMC4547822.txt
+ create mode 100644 data/derived/sections/PMC4601365.txt
+ create mode 100644 data/derived/sections/PMC4631482.txt
+ create mode 100644 data/derived/sections/PMC4711649.txt
+ create mode 100644 data/derived/sections/PMC4756617.txt
+ create mode 100644 data/derived/sections/PMC4772699.txt
+ create mode 100644 data/derived/sections/PMC4822559.txt
+ create mode 100644 data/derived/sections/PMC4858681.txt
+ create mode 100644 data/derived/sections/PMC5004150.txt
+ create mode 100644 data/derived/sections/PMC5013597.txt
+ create mode 100644 data/derived/sections/PMC5081044.txt
+ create mode 100644 data/derived/sections/PMC5107899.txt
+ create mode 100644 data/derived/sections/PMC5182021.txt
+ create mode 100644 data/derived/sections/PMC5375977.txt
+ create mode 100644 data/derived/sections/PMC5414402.txt
+ create mode 100644 data/derived/sections/PMC5429652.txt
+ create mode 100644 data/derived/sections/PMC5505155.txt
+ create mode 100644 data/derived/sections/PMC5571807.txt
+ create mode 100644 data/derived/sections/PMC5599499.txt
+ create mode 100644 data/derived/sections/PMC5660077.txt
+ create mode 100644 data/derived/sections/PMC5668862.txt
+ create mode 100644 data/derived/sections/PMC6113309.txt
+ create mode 100644 data/derived/sections/PMC6116161.txt
+ create mode 100644 data/derived/sections/PMC6130464.txt
+ create mode 100644 data/derived/sections/PMC6168542.txt
+ create mode 100644 data/derived/sections/PMC6385504.txt
+ create mode 100644 data/derived/sections/PMC6387405.txt
+ create mode 100644 data/derived/sections/PMC6400179.txt
+ create mode 100644 data/derived/sections/PMC6400191.txt
+ create mode 100644 data/derived/sections/PMC6502819.txt
+ create mode 100644 data/derived/sections/PMC6608631.txt
+ create mode 100644 data/derived/sections/PMC6608634.txt
+ create mode 100644 data/derived/sections/PMC6712007.txt
+ create mode 100644 data/derived/sections/PMC6820745.txt
+ create mode 100644 data/derived/sections/PMC6833979.txt
+ create mode 100644 data/derived/sections/PMC6878880.txt
+ create mode 100644 data/derived/sections/PMC6901479.txt
+ create mode 100644 data/derived/sections/PMC6952439.txt
+ create mode 100644 data/derived/sections/PMC7049125.txt
+ create mode 100644 data/derived/sections/PMC7055382.txt
+ create mode 100644 data/derived/sections/PMC7062842.txt
+ create mode 100644 data/derived/sections/PMC7156470.txt
+ create mode 100644 data/derived/sections/PMC7181844.txt
+ create mode 100644 data/derived/sections/PMC7236982.txt
+ create mode 100644 data/derived/sections/PMC7247560.txt
+ create mode 100644 data/derived/sections/PMC7336357.txt
+ create mode 100644 data/derived/sections/PMC7486785.txt
+ create mode 100644 data/derived/sections/PMC7504126.txt
+ create mode 100644 data/derived/sections/PMC7642777.txt
+ create mode 100644 data/derived/sections/PMC7823628.txt
+ create mode 100644 data/derived/sections/PMC7867343.txt
+ create mode 100644 data/derived/sections/PMC7919404.txt
+ create mode 100644 data/derived/sections/PMC7919407.txt
+ create mode 100644 data/derived/sections/PMC8086161.txt
+ create mode 100644 data/derived/sections/PMC8171066.txt
+ create mode 100644 data/derived/sections/PMC8298390.txt
+ create mode 100644 data/derived/sections/PMC8382735.txt
+ create mode 100644 data/derived/sections/PMC8411977.txt
+ create mode 100644 data/derived/sections/PMC8508948.txt
+ create mode 100644 data/derived/sections/PMC8647175.txt
+ create mode 100644 data/derived/sections/PMC9060491.txt
+ create mode 100644 data/derived/sections/PMC9070724.txt
+ create mode 100644 data/derived/sections/PMC9372077.txt
+ create mode 100644 data/derived/sections/PMC9416059.txt
+ create mode 100644 data/derived/sections/PMC9499402.txt
+ create mode 100644 data/derived/sections/PMC9579999.txt
+ create mode 100644 data/derived/sections/PMC9853864.txt
+ create mode 100644 data/derived/sections/PMC9916762.txt
+ create mode 100644 data/derived/sections/PMC9984388.txt
+ create mode 100644 data/derived/sections_manifest.csv
+ create mode 100644 main.py
+ create mode 100644 notebooks/data_exploration.hist
+ create mode 100644 notebooks/data_exploration.html
+ create mode 100644 notebooks/data_exploration.qmd
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-icons.css
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap-icons.woff
+ create mode 100644 notebooks/data_exploration_files/libs/bootstrap/bootstrap.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/clipboard/clipboard.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/anchor.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/popper.min.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/quarto.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tabsets/tabsets.js
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tippy.css
+ create mode 100644 notebooks/data_exploration_files/libs/quarto-html/tippy.umd.min.js
+ create mode 100644 pyproject.toml
+ create mode 100644 src/extract_sections.py
+ create mode 100644 src/fetch_entries.py
+ create mode 100644 src/recon_availability.py
+ create mode 100644 uv.lock
+murphy@legion:~/doc/data_extraction_project$ git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+On branch master
+nothing to commit, working tree clean
+murphy@legion:~/doc/data_extraction_project$ git add -A && git commit -m "stage 0-2: PDB fetch, paper recon, section extraction"
+On branch master
+nothing to commit, working tree clean
+murphy@legion:~/doc/data_extraction_project$ git remote add origin https://github.com/franciscomurphyperez1/crystallization_data_pdb_hewl.git
+murphy@legion:~/doc/data_extraction_project$ git branch -M main
+murphy@legion:~/doc/data_extraction_project$ git push -u origin main
+Username for 'https://github.com': franciscomurphyperez1
+Password for 'https://franciscomurphyperez1@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/franciscomurphyperez1/crystallization_data_pdb_hewl.git/'
+murphy@legion:~/doc/data_extraction_project$ git log --oneline
+git status --short
+550939a (HEAD -> main) stage 0-2: PDB fetch, paper recon, section extraction
+murphy@legion:~/doc/data_extraction_project$ git status --short
+murphy@legion:~/doc/data_extraction_project$ ssh-keygen -t ed25519 -C "franciscomurphyperez1@gmail.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/murphy/.ssh/id_ed25519): 
+Enter passphrase for "/home/murphy/.ssh/id_ed25519" (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/murphy/.ssh/id_ed25519
+Your public key has been saved in /home/murphy/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:c0dLS3NwzcrLR+sgiYfzywa1xDOYij3wAlBc+g5KY/g franciscomurphyperez1@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|  o...      . .o |
+| . ..        o  o|
+|  ..      + =... |
+|.  ...   o X =o .|
+|.+ ...= S * O. o.|
+|o.o oo = B * .o..|
+| .E  .. . = . o. |
+|          .o   . |
+|          .o.    |
++----[SHA256]-----+
+murphy@legion:~/doc/data_extraction_project$ eval "$(ssh-agent -s)"
+Agent pid 40582
+murphy@legion:~/doc/data_extraction_project$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICKI77spJAwVEyl4FvEYwcVVSIrtrCxEj3T6Z8MalIwx franciscomurphyperez1@gmail.com
+murphy@legion:~/doc/data_extraction_project$ git remote set-url origin git@github.com:franciscomurphyperez1/crystallization_data_pdb_hewl.git
+murphy@legion:~/doc/data_extraction_project$ ssh -T git@github.com
+The authenticity of host 'github.com (140.82.114.4)' can't be established.
+ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? y
+Please type 'yes', 'no' or the fingerprint: yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi franciscomurphyperez1! You've successfully authenticated, but GitHub does not provide shell access.
+murphy@legion:~/doc/data_extraction_project$ git push -u origin main
+Enumerating objects: 164, done.
+Counting objects: 100% (164/164), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (158/158), done.
+Writing objects: 100% (164/164), 552.13 KiB | 4.93 MiB/s, done.
+Total 164 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To github.com:franciscomurphyperez1/crystallization_data_pdb_hewl.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+murphy@legion:~/doc/data_extraction_project$ urphy@legion:~/doc/data_extraction_project$ ####################### next step
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx --limit 30 --skip-unpaywall
+loaded 30 entries
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                                 30
+----------------------------------------------------------
+  PDB crystallization details           28  ( 93.3%)
+  no PMID and no DOI                     0  (  0.0%)
+  Europe PMC full-text XML               1  (  3.3%)
+  OA PDF via Unpaywall only              0  (  0.0%)
+  no full text by either route          29  ( 96.7%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                    1  (  3.3%)
+==========================================================
+
+EPMC record found via:  doi=27
+
+Multi-structure papers: 5 papers cover 15 entries (50.0%)
+murphy@legion:~/doc/data_extraction_project$ ^Cphy@legion:~/doc/data_extraction_project$ ####################### next step
+murphy@legion:~/doc/data_extraction_project$ uv run src/recon_availability.py --email maricela.carrera@ibt.unam.mx --limit 30 --skip-unpaywall
+loaded 30 entries
+
+wrote data/derived/recon_availability.csv
+
+==========================================================
+entries                                 30
+----------------------------------------------------------
+  PDB crystallization details           28  ( 93.3%)
+  no PMID and no DOI                     0  (  0.0%)
+  Europe PMC full-text XML               1  (  3.3%)
+  OA PDF via Unpaywall only              0  (  0.0%)
+  no full text by either route          29  ( 96.7%)
+----------------------------------------------------------
+  REACHABLE FULL TEXT                    1  (  3.3%)
+==========================================================
+
+EPMC record found via:  doi=27
+
+Multi-structure papers: 5 papers cover 15 entries (50.0%)
+
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration.qmd
+
+Starting python3 kernel...Done
+
+Executing 'data_exploration.quarto_ipynb'
+  Cell 1/6: 'load'.................Done
+  Cell 2/6: 'paper-reachability'...Done
+  Cell 3/6: 'space-groups'.........Done
+  Cell 4/6: 'p41-cells'............Done
+  Cell 5/6: 'p41-contents'.........Done
+  Cell 6/6: 'ligands'..............Done
+
+pandoc 
+  to: html
+  output-file: data_exploration.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /usr/libexec/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: HEWL crystallization conditions — data exploration
+  subtitle: 'Stage 0: what the PDB gives us before we touch any papers'
+  jupyter: python3
+  
+Output created: data_exploration.html
+
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration.html 
+^Z
+[2]+  Stopped                    firefox notebooks/data_exploration.html
+murphy@legion:~/doc/data_extraction_project$ bg
+[2]+ firefox notebooks/data_exploration.html &
+murphy@legion:~/doc/data_extraction_project$ Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+
+[2]+  Done                       firefox notebooks/data_exploration.html
+murphy@legion:~/doc/data_extraction_project$ uv run quarto render notebooks/data_exploration2.qmd
+
+Starting python3 kernel...Done
+
+Executing 'data_exploration2.quarto_ipynb'
+  Cell 1/9: 'load-entries'....Done
+  Cell 2/9: 'citation-ids'....Done
+  Cell 3/9: 'space-groups'....Done
+  Cell 4/9: 'p41-cells'.......Done
+  Cell 5/9: 'ligands'.........Done
+  Cell 6/9: 'recon'...........Done
+  Cell 7/9: 'unique-papers'...Done
+  Cell 8/9: 'sections'........Done
+  Cell 9/9: 'headings'........Done
+
+pandoc 
+  to: html
+  output-file: data_exploration2.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /usr/libexec/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: HEWL crystallization conditions
+  subtitle: 'Stages 0–2: PDB metadata, paper availability, crystallization text'
+  jupyter: python3
+  
+Output created: data_exploration2.html
+
+murphy@legion:~/doc/data_extraction_project$ firefox notebooks/data_exploration2.html 
+Safe Browsing server returned a 400 during update:request url = https://safebrowsing.googleapis.com/v5/hashLists:batchGet?key=AIzaSyBPGXa4AYD4FC3HJK7LnIKxm4fDusVuuco, payload = 
+[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.
+murphy@legion:~/doc/data_extraction_project$ cd notebooks/
+murphy@legion:~/doc/data_extraction_project/notebooks$ ls -lrt
+

@@ -1,0 +1,70 @@
+entry_id,title,pdb_ph,paper_ph,ph_agrees,ph_is_pd,doi,author_year,note
+1AZF,CHICKEN EGG WHITE LYSOZYME CRYSTAL GROWN IN BROMIDE SOLUTION,4.6,4.6,yes,,10.1107/s0907444998002844,Lim1998,
+2D4I,Monoclinic hen egg-white lysozyme crystallized at pH4.5 form heavy water solution,4.5,4.5,yes,yes,10.1107/s0907444906001314,Harata2006,"pD (D2O), not pH"
+2D4J,Transformed monoclinic crystal of hen egg-white lysozyme from a heavy water solution,4.5,4.5,yes,,10.1107/s0907444906001314,Harata2006,2d4i after dehydration
+2D4K,Monoclinic hen egg-white lysozyme crystallized at 313K,7.6,7.6,yes,,10.1107/s0907444993013290,Harata1994,
+2XJW,Lysozyme-CO releasing molecule adduct,4.5,4.5,yes,,10.1021/ja108820s,Santos-Silva2011,conc. is midpoint of reported range
+2YDG,Ascorbate co-crystallized HEWL.,4.7,4.7,yes,,10.1107/s0909049511007163,DeLaMora2011,
+3A3Q,Structure of N59D HEN EGG-WHITE LYSOZYME in complex with (GlcNAc)3,4.7,4.7,yes,,10.1093/jb/mvp110,Ose2009,conc. is midpoint of reported range
+3A3R,Structure of N59D HEN EGG-WHITE LYSOZYME,4.7,4.7,yes,,10.1093/jb/mvp110,Ose2009,conc. is midpoint of reported range
+4LT0,HEWL co-crystallized with Carboplatin in non-NaCl conditions: crystal 1 processed using the EVAL software package,4.0,4.0,yes,,10.1107/s2053230x14016161,Tanley2014,carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE); 65% MPD precipitant also serves as cryoprotectant; not duplicated in cryo column
+4LT3,HEWL co-crystallized with Carboplatin in non-NaCl conditions: crystal 2 processed using the XDS software package,4.0,4.0,yes,,10.1107/s2053230x14016161,Tanley2014,carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE); 65% MPD precipitant also serves as cryoprotectant; not duplicated in cryo column
+5HMJ,Re-refinement of 4xan: hen lysozyme with carboplatin in sodium bromide solution,4.7,,uncomparable,,10.1107/s2053230x16000777,Tanley2016,re-refinement of obsolete 4NSF->4XAN; pH not stated in paper; cited Dauter&Dauter1999 / Lim1998 use 0.5 M NaBr in 0.1 M NaAc pH 4.6; carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE)
+4NSG,Carboplatin binding to HEWL in NaBr crystallisation conditions studied at an X-ray wavelength of 1.5418A,4.7,,uncomparable,,10.1107/s2053230x14016161,Tanley2014,pH not stated in paper; cited Dauter&Dauter1999 / Lim1998 use 0.5 M NaBr in 0.1 M NaAc pH 4.6; carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE)
+4NSH,"Carboplatin binding to HEWL in 0.2M NH4SO4, 0.1M NaAc in 25% PEG 4000 at pH 4.6",4.6,4.6,yes,,10.1107/s2053230x14016161,Tanley2014,carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE); PEG 4000 conc. nominal (polydisperse)
+4NSI,"Carboplatin binding to HEWL in 20% propanol, 20% PEG 4000 at pH5.6",5.6,5.6,yes,,10.1107/s2053230x14016161,Tanley2014,carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE); PEG 4000 conc. nominal (polydisperse)
+4NSJ,"Carboplatin binding to HEWL in 2M NH4formate, 0.1M HEPES at pH 7.5",7.5,7.5,yes,,10.1107/s2053230x14016161,Tanley2014,carboplatin dissolved in 75 uL DMSO (S counts as heavy atom in RADDOSE)
+5I4W,Exploring the onset of lysozyme denaturation by urea,3.5,3.5,yes,,10.1038/srep32277,Raskar2016,
+5I4X,Exploring onset of lysozyme denaturation by urea - soak period 2 hours,3.5,3.5,yes,,10.1038/srep32277,Raskar2016,"urea from soaking solution, not in crystallization drop"
+5I4Y,Exploring onset of lysozyme denaturation by urea: soak period 10 hours.,3.5,3.5,yes,,10.1038/srep32277,Raskar2016,"urea from soaking solution, not in crystallization drop"
+5I53,Exploring onset of lysozyme denaturation by urea - soak period 7 hours,3.5,3.5,yes,,10.1038/srep32277,Raskar2016,"urea from soaking solution, not in crystallization drop"
+5I54,Exploring onset of lysozyme denaturation by urea - soak period 4 hours,3.5,3.5,yes,,10.1038/srep32277,Raskar2016,"urea from soaking solution, not in crystallization drop"
+5KXL,"Hen Egg White Lysozyme at 100K, Data set 2",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,"ethylene glycol from cryoprotectant dip, not in crystallization drop; conc. is midpoint of reported range"
+5KXK,"Hen Egg White Lysozyme at 100K, Data set 1",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,"ethylene glycol from cryoprotectant dip, not in crystallization drop; conc. is midpoint of reported range"
+5KXM,"Hen Egg White Lysozyme at 100K, Data set 3",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,"ethylene glycol from cryoprotectant dip, not in crystallization drop; conc. is midpoint of reported range"
+5KXN,"Hen Egg White Lysozyme at 100K, Data set 4",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,"ethylene glycol from cryoprotectant dip, not in crystallization drop; conc. is midpoint of reported range"
+5KXO,"Hen Egg White Lysozyme at 278K, Data set 1",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXP,"Hen Egg White Lysozyme at 278K, Data set 2",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXR,"Hen Egg White Lysozyme at 278K, Data set 3",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXS,"Hen Egg White Lysozyme at 278K, Data set 4",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXT,"Hen Egg White Lysozyme at 278K, Data set 5",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXW,"Hen Egg White Lysozyme at 278K, Data set 6",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXX,"Hen Egg White Lysozyme at 278K, Data set 7",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXY,"Hen Egg White Lysozyme at 278K, Data set 8",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KXZ,"Hen Egg White Lysozyme at 278K, Data set 9",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+5KY1,"Hen Egg White Lysozyme at 278K, Data set 10",4.5,4.5,yes,,10.1107/s1600577516017343,Russi2017,
+6AD5,Crystal Structure of HEWL in complex with TEMED (in the aroma form) after 24 hours under fibrillation conditions,4.6,4.6,yes,,10.1371/journal.pone.0232953,Seraj2020,
+6ABN,Crystal Structure of HEWL at pH 8.6,4.6,,uncomparable,,10.1371/journal.pone.0232953,,
+6ADF,Structure of HEWL co-crystallised with TEMED,4.6,,uncomparable,,10.1371/journal.pone.0232953,,
+6AEA,Crystal Structure of HEWL in complex with TEMED (in the aroma form) after 5 hours under fibrillation conditions,,,uncomparable,,10.1371/journal.pone.0232953,,
+6SEU,X-ray structure of the gold/lysozyme adduct formed upon 21h exposure of protein crystals to compound 2,4.5,,uncomparable,,10.1039/c9dt02729g,Ferraro2019,
+6SET,X-ray structure of the gold/lysozyme adduct formed upon 3 days exposure of protein crystals to compound 1,4.5,,uncomparable,,10.1039/c9dt02729g,,
+6SEW,X-ray structure of the gold/lysozyme adduct formed upon 24h exposure of protein crystals to compound 2,4.5,,uncomparable,,10.1039/c9dt02729g,,
+6SEX,X-ray structure of the gold/lysozyme adduct formed upon 21h exposure of protein crystals to compound 1,4.5,,uncomparable,,10.1039/c9dt02729g,,
+6SEZ,X-ray structure of the gold/lysozyme adduct formed upon 24h exposure of protein crystals to compound 1,4.5,,uncomparable,,10.1039/c9dt02729g,,
+6YBF,RT structure of HEW Lysozyme obtained at 1.13 A resolution from crystal grown in a Kapton microchip.,4.5,4.5,yes,,10.1107/s2059798320008475,,
+6YBI,RT structure of HEW Lysozyme obtained at 1.12 A resolution from crystal grown in a Mylar microchip.,4.5,,uncomparable,,10.1107/s2059798320008475,,
+9MP8,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (750 ms),4.6,,uncomparable,,10.1107/s205225252500288x,Indergaard2025,
+9MP3,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (0 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MP4,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (8 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MP5,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (50 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MP6,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (150 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MP7,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (300 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MP9,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (1000 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+9MPA,Mix & Quench Time Resolved Lysozyme - NAG1 Complex (2000 ms),4.6,,uncomparable,,10.1107/s205225252500288x,,
+7BAZ,Lysozyme crystallized in the presence of the hydrated deep eutectic solvent Choline chloride-Glycerol 1:2,4.5,,uncomparable,,10.1021/acssuschemeng.1c01230,,
+6F9X,Lysozyme crystallized in presence of 100 mM lithium sulphate at pH 4.5,4.5,,uncomparable,,10.1107/s205979831800517x,,
+6WEB,Multi-Hit SFX using MHz XFEL sources,3.5,,uncomparable,,10.1038/s41467-022-32434-6,,
+9H3E,Hen egg white lysozyme crystallization and structure determination at room temperature in the CrystalChip,4.5,,uncomparable,,10.1002/2211-5463.13932,,
+7JMU,Hen egg-white lysozyme with ionic liquid ethylammonium nitrate,8.0,,uncomparable,,10.1016/j.jcis.2020.10.024,,
+9GI7,Hen Egg-White Lysozyme (HEWL) complexed with a Lindqvist-type hexavanadate (V6-OH) polyoxometalate,8.0,,uncomparable,,10.1002/anie.202423078,,
+1HSW,LYSOZYME (MUCOPEPTIDE N-ACETYLMURAMYL HYDROLASE),9.6,,uncomparable,,10.1107/s0907444998015522,,
+1HSX,LYSOZYME GROWN AT BASIC PH AND ITS LOW HUMIDITY VARIANT,9.6,,uncomparable,,10.1107/s0907444998015522,,
+1LKR,MONOCLINIC HEN EGG WHITE LYSOZYME IODIDE,8.0,,uncomparable,,10.1107/s0907444997016922,,
+1GPQ,"Structure of ivy complexed with its target, HEWL",9.0,,uncomparable,,10.1073/pnas.0611019104,,
+4B4J,"1.25 A Structure of Lysozyme Crystallized with (RS)-2-methyl-2,4- pentanediol",8.0,,uncomparable,,10.1107/s1399004714025061,,
+2I25,Crystal structure analysis of the nurse shark New antigen Receptor PBLA8 variable domain in complex with lysozyme,8.3,,uncomparable,,10.1016/j.jmb.2006.12.045,,
+6JB2,Crystal structure of nanobody D3-L11 mutant Y102A in complex with hen egg-white lysozyme,8.0,,uncomparable,,10.1038/s41598-019-50722-y,,
+4B49,"1.15 A Structure of Lysozyme Crystallized without 2-methyl-2,4- pentanediol",8.0,,uncomparable,,10.1107/s1399004714025061,,
+8BQR,Hen Egg-White Lysozyme (HEWL) complexed with biotin-functionalised Anderson-Evans polyoxometalate,8.5,,uncomparable,,10.1039/d2fd00161f,,
+2FBB,Crystal Structure Analysis of Hexagonal Lysozyme,8.4,,uncomparable,,10.1107/s0907444906000825,,
