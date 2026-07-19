@@ -72,9 +72,13 @@ PARA_CRYST = re.compile(
 )
 
 # --- is there a real concentration in the text? ---------------------------
+# NOTE: an earlier version used \bm\b for molar, which can never match "0.1M"
+# because there is no word boundary between a digit and a letter. Tables write
+# it unspaced, so molar concentrations were being missed wholesale.
+# Order matters: mM before M, and M(?![a-zA-Z]) stops "mg"/"min" matching.
 CONC = re.compile(
     r"\d+(?:\.\d+)?\s*"
-    r"(?:%|m\s*m|\u00b5m|\u03bcm|um|nm|\bm\b|mg\s*[/ ]\s*m[lL]|w\s*/\s*v|v\s*/\s*v)",
+    r"(?:%|mM|[\u00b5\u03bcu]M|nM|M(?![a-zA-Z])|mg\s*[/ ]?\s*m[lL]|w/v|v/v)",
     re.I,
 )
 
@@ -94,6 +98,18 @@ SKIP_TAGS = {"tex-math", "inline-formula", "disp-formula", "label", "xref"}
 
 
 @dataclass
+class Anchor:
+    """Text found elsewhere in the paper that names a specific PDB entry."""
+    entry_id: str = ""
+    pmcid: str = ""
+    doi: str = ""
+    kind: str = ""          # table | frontmatter | paragraph | caption
+    label: str = ""         # table row/column header, when there is one
+    text: str = ""
+    has_conc: bool = False
+
+
+@dataclass
 class Paper:
     pmcid: str = ""
     pmid: str = ""
@@ -110,6 +126,7 @@ class Paper:
     n_conc: int = 0
     defers: bool = False
     txt_path: str = ""
+    n_anchors: int = 0
 
 
 # --------------------------------------------------------------------------
@@ -227,6 +244,128 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
 
 
 # --------------------------------------------------------------------------
+# entry anchoring
+#
+# A paper that deposits several structures usually says which is which -- but
+# not in the methods section. It says it in Table 1 (a column or row per PDB
+# code), or in the IUCr-style "PDB references:" front-matter block, or in a
+# passing sentence. The section extractor only reads <p> inside <sec>, so all
+# of that was being thrown away. This pass scans the WHOLE document for the
+# entry ids we already know belong to the paper, and keeps their context.
+# --------------------------------------------------------------------------
+
+SENT_SPLIT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9(])")
+
+# Table rows worth keeping. Word-bounded: an earlier version used a bare "drop"
+# and matched "Hydrophobic" and "Droplet transport distance".
+ANCHOR_LABEL = re.compile(
+    r"crystalli\w*\s+(condition|solution|buffer|temp)|"
+    r"^\s*conditions?\b|precipitant|\bbuffer\b|cryoprotect|"
+    r"reservoir|mother\s+liquor|\bpH\b|\bdrop\b|\bsoak",
+    re.I,
+)
+
+
+def table_grid(tw: ET.Element) -> list[list[str]]:
+    """Flatten a JATS table into a rectangular grid of cell strings."""
+    grid = []
+    for tr in tw.iter("tr"):
+        row = []
+        for cellel in tr:
+            if cellel.tag in ("td", "th"):
+                txt = " ".join(node_text(cellel).split())
+                row.append(txt)
+                try:
+                    span = int(cellel.get("colspan", "1") or 1)
+                except ValueError:
+                    span = 1
+                row.extend([""] * (span - 1))
+        if row:
+            grid.append(row)
+    return grid
+
+
+def anchors_from_tables(root: ET.Element, entry_id: str) -> list[tuple[str, str]]:
+    """
+    Return (label, value) pairs for a PDB code found in a table.
+
+    Handles both layouts: one entry per row (label from the header row) and one
+    entry per column (label from the first cell of each row) -- Table 1 of the
+    carboplatin paper is the transposed kind.
+    """
+    pat = re.compile(rf"\b{re.escape(entry_id)}\b", re.I)
+    out: list[tuple[str, str]] = []
+
+    for tw in root.iter("table-wrap"):
+        grid = table_grid(tw)
+        if not grid:
+            continue
+        for r, row in enumerate(grid):
+            for cidx, cellval in enumerate(row):
+                if not pat.search(cellval):
+                    continue
+                # column-wise: this entry owns column cidx
+                for r2, row2 in enumerate(grid):
+                    if r2 == r or cidx >= len(row2):
+                        continue
+                    label, val = (row2[0] if row2 else ""), row2[cidx]
+                    if val and val != label:
+                        out.append((label, val))
+                # row-wise: this entry owns row r, headers in grid[0]
+                header = grid[0] if grid else []
+                for c2, val in enumerate(row):
+                    if c2 == cidx or not val:
+                        continue
+                    label = header[c2] if c2 < len(header) else ""
+                    if label and label != val:
+                        out.append((label, val))
+    return out
+
+
+def anchors_from_prose(root: ET.Element, entry_id: str) -> list[tuple[str, str]]:
+    """Sentences anywhere in the document that name this entry."""
+    pat = re.compile(rf"\b{re.escape(entry_id)}\b", re.I)
+    out = []
+    for tag, kind in (("p", "paragraph"), ("caption", "caption"),
+                      ("article-meta", "frontmatter"), ("notes", "frontmatter")):
+        for el in root.iter(tag):
+            txt = " ".join(node_text(el).split())
+            if not pat.search(txt):
+                continue
+            for sent in SENT_SPLIT.split(txt):
+                if pat.search(sent) and len(sent) < 700:
+                    out.append((kind, sent.strip()))
+    return out
+
+
+def collect_anchors(root: ET.Element, paper: Paper) -> list[Anchor]:
+    found: list[Anchor] = []
+    seen: set[tuple[str, str]] = set()
+
+    for entry_id in paper.entry_ids.split():
+        for label, val in anchors_from_tables(root, entry_id):
+            if not ANCHOR_LABEL.search(label):
+                continue
+            key = (entry_id, val[:120])
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append(Anchor(entry_id=entry_id, pmcid=paper.pmcid,
+                                doi=paper.doi, kind="table", label=label,
+                                text=val, has_conc=bool(CONC.search(val))))
+
+        for kind, sent in anchors_from_prose(root, entry_id):
+            key = (entry_id, sent[:120])
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append(Anchor(entry_id=entry_id, pmcid=paper.pmcid,
+                                doi=paper.doi, kind=kind, label="",
+                                text=sent, has_conc=bool(CONC.search(sent))))
+    return found
+
+
+# --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 
@@ -238,6 +377,8 @@ def main() -> None:
                     default=Path("data/derived/sections"))
     ap.add_argument("--manifest", type=Path,
                     default=Path("data/derived/sections_manifest.csv"))
+    ap.add_argument("--anchors", type=Path,
+                    default=Path("data/derived/entry_anchors.csv"))
     ap.add_argument("--cache", type=Path, default=Path(".cache_fulltext"))
     ap.add_argument("--email", default="anonymous@example.org")
     ap.add_argument("--limit", type=int, default=0)
@@ -257,6 +398,8 @@ def main() -> None:
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT.format(email=args.email)
 
+    all_anchors: list[Anchor] = []
+
     for i, p in enumerate(papers, 1):
         xml = fetch_xml(p.pmcid, session, args.cache)
         if not xml:
@@ -271,6 +414,10 @@ def main() -> None:
             continue
 
         p.status, p.sec_title, paras = find_section(root)
+
+        found = collect_anchors(root, p)
+        p.n_anchors = len(found)
+        all_anchors.extend(found)
 
         if paras:
             text = "\n\n".join(paras)
@@ -297,14 +444,22 @@ def main() -> None:
         w.writeheader()
         for p in papers:
             w.writerow(asdict(p))
+    with args.anchors.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=[f.name for f in fields(Anchor)])
+        w.writeheader()
+        for a in all_anchors:
+            w.writerow(asdict(a))
+    print(f"wrote {args.anchors}  ({len(all_anchors)} anchors)")
+
     print(f"\nwrote {args.manifest}")
     print(f"wrote {len(list(args.outdir.glob('*.txt')))} section files "
           f"to {args.outdir}")
 
-    report(papers)
+    report(papers, all_anchors)
 
 
-def report(papers: list[Paper]) -> None:
+def report(papers: list[Paper], anchors: list[Anchor] | None = None) -> None:
+    anchors = anchors or []
     n = len(papers)
     if not n:
         return
@@ -348,6 +503,24 @@ def report(papers: list[Paper]) -> None:
     print("-" * 58)
     print(f"PDB entries covered by usable text  {entries:4d}")
     print("=" * 58)
+
+    if anchors:
+        multi = [p for p in papers if p.n_entries > 1]
+        anchored = {a.entry_id for a in anchors}
+        multi_entries = {e for p in multi for e in p.entry_ids.split()}
+        with_conc = {a.entry_id for a in anchors if a.has_conc}
+        print("-" * 58)
+        print(f"anchors                             {len(anchors):4d}")
+        print(f"  entries named somewhere            {len(anchored):4d}")
+        print(f"  ...with a concentration nearby     {len(with_conc):4d}")
+        print(f"  multi-structure entries anchored   "
+              f"{len(anchored & multi_entries):4d} of {len(multi_entries)}")
+        by_kind = defaultdict(int)
+        for a in anchors:
+            by_kind[a.kind] += 1
+        for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]):
+            print(f"    {k:<14} {v:4d}")
+        print("=" * 58)
 
     print("\nmost common section headings matched:")
     titles: dict[str, int] = defaultdict(int)

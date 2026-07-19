@@ -1,0 +1,546 @@
+entry_id,pmcid,doi,kind,label,text,has_conc
+7YRK,PMC10140267,10.1038/s41598-023-33926-1,paragraph,,The atomic coordinates and structure factors were deposited in the PDB under accession code 7YRK.,False
+7YRK,PMC10140267,10.1038/s41598-023-33926-1,paragraph,,The atomic coordinates and structure factors for CuST@lysozyme were deposited in the Protein Data Bank (PDB) with accession code 7YRK.,False
+8B3L,PMC10161778,10.1107/S2052252523001653,paragraph,,"PDB reference: hen egg-white lysozyme 2s in situ crystallization, 8b3l",False
+8B3T,PMC10161778,10.1107/S2052252523001653,paragraph,,"PDB reference: hen egg white lysozyme 4s in situ crystallization, 8b3t",False
+8B3U,PMC10161778,10.1107/S2052252523001653,paragraph,,"PDB reference: hen egg-white lysozyme 6s in situ crystallization, 8b3u",False
+8B3V,PMC10161778,10.1107/S2052252523001653,paragraph,,"PDB reference: hen egg-white lysozyme 8s in situ crystallization, 8b3v",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,Ambient temperature structure of lysozyme (PDB ID: 8H3W).,False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,"(a,b) The chicken egg lysozyme structure at ambient temperature (PDB ID: 8H3W) is superposed with the cryogenic structure (PDB ID: 7Y6A) with RMSD value of 0.256.",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,"The highest BDamage value of 3.30 was observed on the Arg128 N atom (999) of the cryogenic lysozyme structure (PDB ID: 7Y6A) while in the ambient temperature structure (PDB ID: 8H3W), the highest BDamage value (2.06) was observed on the Arg61 N atom (480) (Fig. a).",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,"Bnet values calculated for the Asp and Glu side chain oxygen atoms, for the 7Y6A structure is Bnet = 2.1 and median is 0.95, and for the 8H3W structure Bnet = 2.6 and median is 0.97 (Fig. b).",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,(a) BDamage distribution plots of the cryogenic lysozyme (PDB ID: 7Y6A) and the ambient temperature lysozyme (PDB ID: 8H3W) structures.,False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,"Bnet = 2.1 and median is 0.95 for 7Y6A structure, and for the 8H3W structure Bnet = 2.6 and median is 0.97.",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,"Moreover, the radiation damage differences between the cryogenic (7Y6A) and ambient (8H3W) temperature structures determined using the same home-source XRD (Turkish DeLight) indicate that the overall BDamage (all atom calculation of BDamage values) value of the ambient structure (2.06) was less than our cryogenic structure (3.30), suggesting less radiation damage occurred (Fig. a).",False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,Coordinates of the lysozyme structure have been deposited in the Protein Data Bank under accession code 8H3W.,False
+8H3W,PMC10198979,10.1038/s41598-023-33989-0,paragraph,,The lysozyme structure in this article has been deposited to the Protein Data Bank under the accession number 8H3W (https://www.rcsb.org/structure/unreleased/8H3W).,False
+8OM8,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors of the adducts were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8OM8,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8OMS,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors of the adducts were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8OMS,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8OMT,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors of the adducts were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8OMT,PMC10230503,10.1021/acs.inorgchem.3c01041,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 8OM8, 8OMS, 8OMT.",False
+8F28,PMC10308327,10.1021/acs.analchem.3c00175,paragraph,,"The structure (PDB ID: 8F28) is most consistent with those structures that adopt a similar chemical environment (i.e., PDB: 1iee).",False
+8A9D,PMC10324489,10.1107/S2052252523003810,paragraph,,"Coordinate and data files were deposited in the Protein Data Bank with accession codes: 6sel (thermolysin), 6sva (hemoglobin), 6rzp (proteinase K), 6rvo (thaumatin), 8a9d (lysozyme grown in LCP), 7s6g and 7zck (MITS9220_PhnD), 8bs8 and 8cif (AbD08), 8ar9 (NCO), 8brl (PHCP), and 8brk (TTCP).",False
+8A9D,PMC10324489,10.1107/S2052252523003810,paragraph,,"PDB reference: lysozyme LCP at room temperature, 8a9d",False
+8F2G,PMC10325021,10.1107/S160057752300406X,paragraph,,Structure factors and final model coordinates are deposited at the PDB (ID 8f2g).,False
+7Y6A,PMC10387866,10.55730/1300-0152.2637,paragraph,,"(Lys: Chicken Egg Lysozyme, PDB: 7Y6A).",False
+7Y6A,PMC10387866,10.55730/1300-0152.2637,paragraph,,"Superposition of the lysozyme structure determined by the data collected at Turkish Light Source (light blue, PDB: 7Y6A) and the model lysozyme structure (gray, PDB: 3IJV).",False
+7Y6A,PMC10387866,10.55730/1300-0152.2637,paragraph,,Coordinates of the lysozyme structure has been deposited in the Protein Data Bank under accession codes 7Y6A.,False
+8GQ1,PMC10461459,10.1002/pro.4745,paragraph,,PDB Code(s): 8GQ1;,False
+8GQ1,PMC10461459,10.1002/pro.4745,paragraph,,Data collection and refinement statistics are summarized in Table and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.,False
+8SCY,PMC10565732,10.1107/S2059798323007027,paragraph,,The lysozyme and thaumatin synchrotron data have been deposited in the PDB (as PDB entries 8scy and 8fzw).,False
+8SCY,PMC10565732,10.1107/S2059798323007027,paragraph,,"PDB reference: lysozyme, 8scy",False
+8SIL,PMC10565732,10.1107/S2059798323007027,paragraph,,PDB reference: 8sil,False
+8P1A,PMC10619449,10.1107/S2052252523008618,paragraph,,This subset was processed using the same parameters as the full dataset and a 2.05 Å resolution structure could be obtained (PDB ID 8p1a).,False
+8P1A,PMC10619449,10.1107/S2052252523008618,paragraph,,"The presented lysozyme structures for 100 Hz, 1 kHz, 2 kHz and 2 kHz subset are available in the Protein Data Bank (PDB) under the PDB accession codes 8p1d, 8p1c, 8p1b and 8p1a, respectively.",False
+8P1A,PMC10619449,10.1107/S2052252523008618,paragraph,,"PDB reference: lysozyme subset collected at 2 kHz in 5 s, 8p1a",False
+8P1B,PMC10619449,10.1107/S2052252523008618,paragraph,,"The resulting 500 000 image lysozyme dataset was collected in 4 min and 10 s, without any lost frames (PDB ID 8p1b).",False
+8P1B,PMC10619449,10.1107/S2052252523008618,paragraph,,"The presented lysozyme structures for 100 Hz, 1 kHz, 2 kHz and 2 kHz subset are available in the Protein Data Bank (PDB) under the PDB accession codes 8p1d, 8p1c, 8p1b and 8p1a, respectively.",False
+8P1B,PMC10619449,10.1107/S2052252523008618,paragraph,,"PDB reference: lysozyme collected at 2 kHz, 8p1b",False
+8P1C,PMC10619449,10.1107/S2052252523008618,paragraph,,"To investigate if an increased frame rate could have a detrimental effect on data quality, we compared lysozyme data acquired at 1 kHz (PDB ID 8p1c) with data acquired at a more ‘standard’ 100 Hz rate (PDB ID 8p1d).",False
+8P1C,PMC10619449,10.1107/S2052252523008618,paragraph,,"The presented lysozyme structures for 100 Hz, 1 kHz, 2 kHz and 2 kHz subset are available in the Protein Data Bank (PDB) under the PDB accession codes 8p1d, 8p1c, 8p1b and 8p1a, respectively.",False
+8P1C,PMC10619449,10.1107/S2052252523008618,paragraph,,"PDB reference: lysozyme collected at 1 kHz, 8p1c",False
+8P1D,PMC10619449,10.1107/S2052252523008618,paragraph,,"To investigate if an increased frame rate could have a detrimental effect on data quality, we compared lysozyme data acquired at 1 kHz (PDB ID 8p1c) with data acquired at a more ‘standard’ 100 Hz rate (PDB ID 8p1d).",False
+8P1D,PMC10619449,10.1107/S2052252523008618,paragraph,,"The presented lysozyme structures for 100 Hz, 1 kHz, 2 kHz and 2 kHz subset are available in the Protein Data Bank (PDB) under the PDB accession codes 8p1d, 8p1c, 8p1b and 8p1a, respectively.",False
+8P1D,PMC10619449,10.1107/S2052252523008618,paragraph,,"PDB reference: lysozyme collected at 100 Hz, 8p1d",False
+8CL5,PMC10693631,10.1038/s41467-023-43523-5,paragraph,,"Coordinates and structure factors of the presented serial crystallographic SwissFEL structures have been deposited in the PDB database under accession codes: 8CL5 (Lysozyme, embedded in LCP), 8CL6 (Lysozyme, embedded in HEC), 8CL7 (KR2, dark state), 8CL9 (Tubulin (TD1), apo state), 8CLC (Tubulin (T2R-TTL), apo state), 8CLF (Tubulin (T2R-TTL), SolQ2Br bound state), 8CLB (Tubulin (T2R-TTL), Colchicine bound state), 8CLG (Tubulin (T2R-TTL), Epothilone A bound state), 8CLE (Tubulin (T2R-TTL), Vinblastine bound state), 8CLD (Tubulin (T2R-TTL), Ansamitocin P3 bound state), 8CLH (Tubulin (T2R-TTL), drug cocktail).",False
+8CL6,PMC10693631,10.1038/s41467-023-43523-5,paragraph,,"Coordinates and structure factors of the presented serial crystallographic SwissFEL structures have been deposited in the PDB database under accession codes: 8CL5 (Lysozyme, embedded in LCP), 8CL6 (Lysozyme, embedded in HEC), 8CL7 (KR2, dark state), 8CL9 (Tubulin (TD1), apo state), 8CLC (Tubulin (T2R-TTL), apo state), 8CLF (Tubulin (T2R-TTL), SolQ2Br bound state), 8CLB (Tubulin (T2R-TTL), Colchicine bound state), 8CLG (Tubulin (T2R-TTL), Epothilone A bound state), 8CLE (Tubulin (T2R-TTL), Vinblastine bound state), 8CLD (Tubulin (T2R-TTL), Ansamitocin P3 bound state), 8CLH (Tubulin (T2R-TTL), drug cocktail).",False
+8S2U,PMC10916287,10.1107/S2052252524001799,paragraph,,"PDB reference: lysozyme control, 8s2u",False
+8S2V,PMC10916287,10.1107/S2052252524001799,paragraph,,"PDB reference: lysozyme droplet, 8s2v",False
+8RGE,PMC10994175,10.1107/S2059798324001955,paragraph,,"PDB reference: HEWL, 8rge",False
+8RNV,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL), 8RNW (t-so-HEWL), 8RNX (1-so-HEWL), and 8RNY (2-so-HEWL).",False
+8RNV,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Overall structure and details of metalation sites in (A) 1-co-HEWL (PDBid: 5LVI, blue), (B) 2-co-HEWL (PDBid: 5LVJ, green), (C) c-co-HEWL (PDBid: 5LVG, red), (D) t-co-HEWL (PDBid: 5LVH, gray), (E) 2-HL (PDBid: 5LVK, yellow/pink), (F) 1-so-HEWL (PDBid: 8RNX, cyan), (G) 2-co-HEWL (PDBid: 8RNY, lemon), (H) c-co-HEWL (PDBid: 8RNV, orange), and (I) t-co-HEWL (PDBid: 8RNW, violet).",False
+8RNV,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"The names of the repository/repositories and accession number(s) can be found at: http://www.wwpdb.org/, 5LVG; http://www.wwpdb.org/, 5LVH; http://www.wwpdb.org/, 5LVI; http://www.wwpdb.org/, 5LVJ; http://www.wwpdb.org/, 5LVK; http://www.wwpdb.org/, 8RNV; http://www.wwpdb.org/, 8RNW; http://www.wwpdb.org/, 8RNX; http://www.wwpdb.org/, 8RNY.",False
+8RNW,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL), 8RNW (t-so-HEWL), 8RNX (1-so-HEWL), and 8RNY (2-so-HEWL).",False
+8RNW,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Overall structure and details of metalation sites in (A) 1-co-HEWL (PDBid: 5LVI, blue), (B) 2-co-HEWL (PDBid: 5LVJ, green), (C) c-co-HEWL (PDBid: 5LVG, red), (D) t-co-HEWL (PDBid: 5LVH, gray), (E) 2-HL (PDBid: 5LVK, yellow/pink), (F) 1-so-HEWL (PDBid: 8RNX, cyan), (G) 2-co-HEWL (PDBid: 8RNY, lemon), (H) c-co-HEWL (PDBid: 8RNV, orange), and (I) t-co-HEWL (PDBid: 8RNW, violet).",False
+8RNW,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"The names of the repository/repositories and accession number(s) can be found at: http://www.wwpdb.org/, 5LVG; http://www.wwpdb.org/, 5LVH; http://www.wwpdb.org/, 5LVI; http://www.wwpdb.org/, 5LVJ; http://www.wwpdb.org/, 5LVK; http://www.wwpdb.org/, 8RNV; http://www.wwpdb.org/, 8RNW; http://www.wwpdb.org/, 8RNX; http://www.wwpdb.org/, 8RNY.",False
+8RNX,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL), 8RNW (t-so-HEWL), 8RNX (1-so-HEWL), and 8RNY (2-so-HEWL).",False
+8RNX,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Overall structure and details of metalation sites in (A) 1-co-HEWL (PDBid: 5LVI, blue), (B) 2-co-HEWL (PDBid: 5LVJ, green), (C) c-co-HEWL (PDBid: 5LVG, red), (D) t-co-HEWL (PDBid: 5LVH, gray), (E) 2-HL (PDBid: 5LVK, yellow/pink), (F) 1-so-HEWL (PDBid: 8RNX, cyan), (G) 2-co-HEWL (PDBid: 8RNY, lemon), (H) c-co-HEWL (PDBid: 8RNV, orange), and (I) t-co-HEWL (PDBid: 8RNW, violet).",False
+8RNX,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"The names of the repository/repositories and accession number(s) can be found at: http://www.wwpdb.org/, 5LVG; http://www.wwpdb.org/, 5LVH; http://www.wwpdb.org/, 5LVI; http://www.wwpdb.org/, 5LVJ; http://www.wwpdb.org/, 5LVK; http://www.wwpdb.org/, 8RNV; http://www.wwpdb.org/, 8RNW; http://www.wwpdb.org/, 8RNX; http://www.wwpdb.org/, 8RNY.",False
+8RNY,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL), 8RNW (t-so-HEWL), 8RNX (1-so-HEWL), and 8RNY (2-so-HEWL).",False
+8RNY,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"Overall structure and details of metalation sites in (A) 1-co-HEWL (PDBid: 5LVI, blue), (B) 2-co-HEWL (PDBid: 5LVJ, green), (C) c-co-HEWL (PDBid: 5LVG, red), (D) t-co-HEWL (PDBid: 5LVH, gray), (E) 2-HL (PDBid: 5LVK, yellow/pink), (F) 1-so-HEWL (PDBid: 8RNX, cyan), (G) 2-co-HEWL (PDBid: 8RNY, lemon), (H) c-co-HEWL (PDBid: 8RNV, orange), and (I) t-co-HEWL (PDBid: 8RNW, violet).",False
+8RNY,PMC11024358,10.3389/fchem.2024.1371637,paragraph,,"The names of the repository/repositories and accession number(s) can be found at: http://www.wwpdb.org/, 5LVG; http://www.wwpdb.org/, 5LVH; http://www.wwpdb.org/, 5LVI; http://www.wwpdb.org/, 5LVJ; http://www.wwpdb.org/, 5LVK; http://www.wwpdb.org/, 8RNV; http://www.wwpdb.org/, 8RNW; http://www.wwpdb.org/, 8RNX; http://www.wwpdb.org/, 8RNY.",False
+8RUS,PMC11026113,10.1063/4.0000248,paragraph,,"Data merged in P43212 (PDB 8RUS) for most of data processing except for the anomalous difference maps shown in merged P422, a non-centrosymmetric point group.",False
+8RUS,PMC11026113,10.1063/4.0000248,paragraph,,"In , the 2Fo-Fc map of the data, cutoff to 1.38 Å, displays clear density for the aromatic groups (PDB: 8RUS). and report isomorphous difference maps at ±3σ, comparing the first Knackwurst to subsequent Knackwurst and the first hit to within a Knackwurst to the subsequent hits.",False
+8RUS,PMC11026113,10.1063/4.0000248,paragraph,,(aii) 2Fo-Fc map at 3σ (purple) to 3.5σ (blue) highlighting resolution of data with clear holes in density around aromatic groups (PDB: 8RUS).,False
+8QCU,PMC11067751,10.1107/S2052252524002598,paragraph,,"PDB reference: HEWL-[Re(CO)3-Im], 8qcu",False
+8WZF,PMC11217357,10.1038/s41467-024-49814-9,paragraph,,"Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).",False
+8WZG,PMC11217357,10.1038/s41467-024-49814-9,paragraph,,"Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).",False
+8WZR,PMC11217357,10.1038/s41467-024-49814-9,paragraph,,"Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).",False
+8WZT,PMC11217357,10.1038/s41467-024-49814-9,paragraph,,"Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).",False
+8WZV,PMC11217357,10.1038/s41467-024-49814-9,paragraph,,"Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).",False
+9FA5,PMC11696833,10.1021/acs.analchem.4c03484,paragraph,,The atomic coordinates and structure factors have been deposited in the PDB with accession code PDB 9FA5.,False
+9FA5,PMC11696833,10.1021/acs.analchem.4c03484,paragraph,,All structural data generated in this study are available in the Protein Data Bank repository (https://www.rcsb.org/) under accession code PDB 9FA5.,False
+9FUD,PMC11707155,10.1038/s42004-024-01404-y,paragraph,,"All crystallographic data have been deposited in the Protein Data Bank (PDB) under accession codes: 9FTU (Thaumatin using ASU HVE), 9FTS (Thaumatin using SACLA HVE), 9FTV (Thaumatin using MPI HVE), 9FTX (Proteinase K using small foils - 10 µm spacing), 9FTY (Proteinase K using small foils - 20 µm spacing), 9FU1 (Proteinase K using large foils - 50 µm spacing), 9FUD (Lysozyme apo using Si chip), 9FUE (Lysozyme-GlCNAc using Si-chip) and 9FUP (A2AR-Istradefylline using small foils).",True
+9FUE,PMC11707155,10.1038/s42004-024-01404-y,paragraph,,"All crystallographic data have been deposited in the Protein Data Bank (PDB) under accession codes: 9FTU (Thaumatin using ASU HVE), 9FTS (Thaumatin using SACLA HVE), 9FTV (Thaumatin using MPI HVE), 9FTX (Proteinase K using small foils - 10 µm spacing), 9FTY (Proteinase K using small foils - 20 µm spacing), 9FU1 (Proteinase K using large foils - 50 µm spacing), 9FUD (Lysozyme apo using Si chip), 9FUE (Lysozyme-GlCNAc using Si-chip) and 9FUP (A2AR-Istradefylline using small foils).",True
+8RPM,PMC11707691,10.1107/S2052252524011837,paragraph,,"Data-processing and model statistics are shown in Table 1, and the resulting model was deposited in the PDB with accession code 8rpm.",False
+8RPM,PMC11707691,10.1107/S2052252524011837,paragraph,,The lysozyme structure has been deposited in the Protein Data Bank with accession code 8rpm.,False
+8RPM,PMC11707691,10.1107/S2052252524011837,paragraph,,"PDB reference: lysozyme structure from data processed in real time, 8rpm",False
+9GYH,PMC11783178,10.1107/S2053230X2500010X,paragraph,,Coordinates and structure factors have been deposited in the PDB with accession code 9gyh.,False
+9GYH,PMC11783178,10.1107/S2053230X2500010X,paragraph,,"PDB reference: hen egg-white lysozyme, His15 functionalized with iodoacetamide, 9gyh",False
+9GYH,PMC11783178,10.1107/S2053230X2500010X,paragraph,,"Overlay obtained with UCSF Chimera (Pettersen et al., 2004) of two crystal copies for the tetragonal PDB entry 1iee with His15 in green and chain A of PDB entry 9gyh with the modified His15 in magenta.",False
+9MP3,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: lysozyme–NAG1, 0 ms, 9mp3",False
+9MP4,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 8 ms, 9mp4",False
+9MP5,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 50 ms, 9mp5",False
+9MP6,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 150 ms, 9mp6",False
+9MP7,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 300 ms, 9mp7",False
+9MP8,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 750 ms, 9mp8",False
+9MP9,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 1000 ms, 9mp9",False
+9MPA,PMC12044851,10.1107/S205225252500288X,paragraph,,"PDB reference: 2000 ms, 9mpa",False
+9HLK,PMC12076543,10.1021/acs.inorgchem.4c05424,paragraph,,"PDB validation server (www.rcsb.org) and Coot routines were used to validate the structures, which were deposited in the PDB with these codes: 9HLK, 9HMK, 9HMQ, 9HN6, 9HNB.",False
+9HMK,PMC12076543,10.1021/acs.inorgchem.4c05424,paragraph,,"PDB validation server (www.rcsb.org) and Coot routines were used to validate the structures, which were deposited in the PDB with these codes: 9HLK, 9HMK, 9HMQ, 9HN6, 9HNB.",False
+9HMQ,PMC12076543,10.1021/acs.inorgchem.4c05424,paragraph,,"PDB validation server (www.rcsb.org) and Coot routines were used to validate the structures, which were deposited in the PDB with these codes: 9HLK, 9HMK, 9HMQ, 9HN6, 9HNB.",False
+8ZST,PMC12167385,10.1038/s41526-025-00477-w,paragraph,,"The crystal structures were deposited in the RCSB Protein Data Bank with the accessing codes 8ZST and 8ZSU for Earth and space models, respectively.",False
+8ZST,PMC12167385,10.1038/s41526-025-00477-w,frontmatter,,"Data availabilityThe crystal structures were deposited in the RCSB Protein Data Bank with the accessing codes 8ZST and 8ZSU for Earth and space models, respectively.",False
+8ZSU,PMC12167385,10.1038/s41526-025-00477-w,paragraph,,"The crystal structures were deposited in the RCSB Protein Data Bank with the accessing codes 8ZST and 8ZSU for Earth and space models, respectively.",False
+8ZSU,PMC12167385,10.1038/s41526-025-00477-w,frontmatter,,"Data availabilityThe crystal structures were deposited in the RCSB Protein Data Bank with the accessing codes 8ZST and 8ZSU for Earth and space models, respectively.",False
+9RUV,PMC12294737,10.3390/ijms26146582,table,Crystallization condition,0.01 M HEPES pH 7.5 and 2.0 M sodium formate,True
+9RUV,PMC12294737,10.3390/ijms26146582,paragraph,,PDB code: 9RUV.,False
+9RUV,PMC12294737,10.3390/ijms26146582,paragraph,,"The overall structure of the Rh/HEWL adduct reported here, deposited in the PDB under the accession code 9RUV, is almost identical to that of the Rh/HEWL adduct formed by soaking procedure under the same experimental conditions at 20 °C and derived from data collected at 100 K (r.m.s.d. = 0.27 Å, PDB code: 7BE2).",False
+9RBG,PMC12308817,10.1039/d5qi01384d,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.",False
+9RBG,PMC12308817,10.1039/d5qi01384d,paragraph,,"For the “classic” method, an ensemble docking was performed, using the HEWL structures with PDB codes 2LYZ,8RTJ,8RTK, and the crystallographic structures A and B reported in this work (PDB codes 9RBG and 9RBT).",False
+9RBG,PMC12308817,10.1039/d5qi01384d,paragraph,,"Concerning the “symmetry mate” method, the docking was based on the two protein chains from crystallographic structures with codes 9RBG and 9RBT.",False
+9RBG,PMC12308817,10.1039/d5qi01384d,caption,,"Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, and 9RBT.",False
+9RBT,PMC12308817,10.1039/d5qi01384d,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.",False
+9RBT,PMC12308817,10.1039/d5qi01384d,paragraph,,"For the “classic” method, an ensemble docking was performed, using the HEWL structures with PDB codes 2LYZ,8RTJ,8RTK, and the crystallographic structures A and B reported in this work (PDB codes 9RBG and 9RBT).",False
+9RBT,PMC12308817,10.1039/d5qi01384d,paragraph,,"Concerning the “symmetry mate” method, the docking was based on the two protein chains from crystallographic structures with codes 9RBG and 9RBT.",False
+9RBT,PMC12308817,10.1039/d5qi01384d,caption,,"Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, and 9RBT.",False
+9RBV,PMC12308817,10.1039/d5qi01384d,paragraph,,"Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.",False
+9RBV,PMC12308817,10.1039/d5qi01384d,paragraph,,To collect X-ray diffraction data at 37 °C of HEWL crystals treated with Cs2[VV2O4(mal)2]·2H2O (PDB code: 9RBV) we have used the procedure described in our previous work.,False
+9ORV,PMC12337315,10.1073/pnas.2503780122,paragraph,,"Single-crystal XRD structures of lysozyme and lysozyme–ligand complexes: 9ORW (), 9ORV (), 9ORY (), and 9ORX ().",False
+9ORW,PMC12337315,10.1073/pnas.2503780122,paragraph,,"Single-crystal XRD structures of lysozyme and lysozyme–ligand complexes: 9ORW (), 9ORV (), 9ORY (), and 9ORX ().",False
+9ORX,PMC12337315,10.1073/pnas.2503780122,paragraph,,"Single-crystal XRD structures of lysozyme and lysozyme–ligand complexes: 9ORW (), 9ORV (), 9ORY (), and 9ORX ().",False
+9ORY,PMC12337315,10.1073/pnas.2503780122,paragraph,,"Single-crystal XRD structures of lysozyme and lysozyme–ligand complexes: 9ORW (), 9ORV (), 9ORY (), and 9ORX ().",False
+9OZ5,PMC12576687,10.1107/S2053230X25008398,paragraph,,"PDB reference: lysozyme, 9oz5",False
+9I6J,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures in its mother liquor are deposited under 9I6J, 9I6K, 9I6L, and 9I6M accession codes for 95%, 85%, 75%, and 65% relative humidity, respectively.",True
+9I6K,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures in its mother liquor are deposited under 9I6J, 9I6K, 9I6L, and 9I6M accession codes for 95%, 85%, 75%, and 65% relative humidity, respectively.",True
+9I6L,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures in its mother liquor are deposited under 9I6J, 9I6K, 9I6L, and 9I6M accession codes for 95%, 85%, 75%, and 65% relative humidity, respectively.",True
+9I6M,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures in its mother liquor are deposited under 9I6J, 9I6K, 9I6L, and 9I6M accession codes for 95%, 85%, 75%, and 65% relative humidity, respectively.",True
+9I6N,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,The lysozyme structure embedded in the LCP medium via HVE injection collected at the SPB/SFX instrument of European XFEL is deposited under the 9I6N accession code.,False
+9I6O,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures embedded in the LCP medium are deposited under 9I6O and 9I6P accession codes for 95% and 85% relative humidity, respectively.",True
+9I6P,PMC12594810,10.1038/s41598-025-25449-8,paragraph,,"The lysozyme structures embedded in the LCP medium are deposited under 9I6O and 9I6P accession codes for 95% and 85% relative humidity, respectively.",True
+9B7C,PMC12674120,10.1126/sciadv.adj2921,paragraph,,The monochromatic sodium iodide–soaked lysozyme structure presented here has been deposited in the PDB () with ID 9B7C.,False
+9HTI,PMC12794336,10.1039/d5sc05555e,paragraph,,"Protein crystallographic data for the adducts of HEWL with Ru4S and Ru4Se has been deposited at the PDB under accession numbers 9HTI and 9HTJ, respectively.",False
+9HTJ,PMC12794336,10.1039/d5sc05555e,paragraph,,"Protein crystallographic data for the adducts of HEWL with Ru4S and Ru4Se has been deposited at the PDB under accession numbers 9HTI and 9HTJ, respectively.",False
+9TBL,PMC13060402,10.1107/S1600576725011513,paragraph,,"PDB reference: lysozyme, 9tbl",False
+9UYR,PMC13060402,10.1107/S1600576725011513,paragraph,,"PDB reference: lysozyme, 9uyr",False
+9V3D,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3D,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3d,False
+9V3D,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3G,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3G,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3g,False
+9V3G,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3H,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3H,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3h,False
+9V3H,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3I,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3I,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3i,False
+9V3I,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3J,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3J,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3j,False
+9V3J,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3K,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3K,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3k,False
+9V3K,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3L,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3L,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3l,False
+9V3L,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3M,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3M,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3m,True
+9V3M,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3N,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3N,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3n,False
+9V3N,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3O,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3O,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3o,False
+9V3O,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3P,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3P,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3p,False
+9V3P,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3Q,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3Q,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3q,False
+9V3Q,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3R,PMC13060467,10.1107/S1600576726000063,paragraph,,"CIF files for PDB IDs: 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+9V3R,PMC13060467,10.1107/S1600576726000063,paragraph,,PDB reference: 9v3r,False
+9V3R,PMC13060467,10.1107/S1600576726000063,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with accession codes 9v3d, 9v3g, 9v3h, 9v3i, 9v3j, 9v3k, 9v3l, 9v3m, 9v3n, 9v3o, 9v3p, 9v3q and 9v3r.",True
+3B72,PMC2429906,10.1186/1472-6807-8-29,paragraph,,The atomic coordinates and structure factors have been deposited in the Protein Data Bank (3B6Land 3B72).,False
+3G3A,PMC2722044,10.1038/nsmb.1619,paragraph,,"Atomic coordinates and structure factors for VLRB.2D, VLRB.2D-HEL and VLRB.2DMut13-HEL have been deposited in the Protein Data Bank under accession codes 3G39, 3G3A and 3G3B, respectively.",False
+3G3B,PMC2722044,10.1038/nsmb.1619,paragraph,,"Atomic coordinates and structure factors for VLRB.2D, VLRB.2D-HEL and VLRB.2DMut13-HEL have been deposited in the Protein Data Bank under accession codes 3G39, 3G3A and 3G3B, respectively.",False
+4DT3,PMC3489106,10.1107/S0907444912024420,paragraph,,"PDB reference: zinc-bound lysozyme, 4dt3",False
+3TXB,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXD,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXE,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXF,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXG,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXH,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXI,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXJ,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+3TXK,PMC3547227,10.1107/S0021889812044172,paragraph,,"Processed and derived data have been deposited with the PDB [PDB codes 3txb, 3txd, 3txe, 3txf, 3txg, 3txh, 3txi, 3txj and 3txk (new to this paper);",False
+4H8X,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H8X,PMC3852651,10.1107/S0907444913022117,paragraph,,"PDB reference: lysozyme, 4h8x",False
+4H8Y,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H8Y,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h8y,False
+4H8Z,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H8Z,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h8z,False
+4H90,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H90,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h90,False
+4H91,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H91,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h91,False
+4H92,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H92,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h92,False
+4H93,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H93,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h93,False
+4H94,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H94,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h94,False
+4H9A,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9A,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9a,False
+4H9B,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9B,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9b,False
+4H9C,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9C,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9c,False
+4H9E,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9E,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9e,False
+4H9F,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9F,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9f,False
+4H9H,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9H,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9h,False
+4H9I,PMC3852651,10.1107/S0907444913022117,paragraph,,"The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.",False
+4H9I,PMC3852651,10.1107/S0907444913022117,paragraph,,PDB reference: 4h9i,False
+4GLA,PMC3896448,10.1371/journal.pone.0086050,paragraph,,"Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).",False
+4GLV,PMC3896448,10.1371/journal.pone.0086050,paragraph,,"Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).",False
+4GN3,PMC3896448,10.1371/journal.pone.0086050,paragraph,,"Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).",False
+4GN4,PMC3896448,10.1371/journal.pone.0086050,paragraph,,"Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).",False
+4GN5,PMC3896448,10.1371/journal.pone.0086050,paragraph,,"Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).",False
+4N8Z,PMC4014116,10.1107/S1399004713034603,paragraph,,"Benzamidine was also observed to bind to lysozyme, a previously unreported result (PDB entry 4n8z).",False
+4N8Z,PMC4014116,10.1107/S1399004713034603,paragraph,,"PDB reference: lysozyme, 4n8z",False
+4CJ2,PMC4019568,10.1371/JOURNAL.PONE.0097438,paragraph,,"The atomic coordinates and structure factors have been deposited in the Protein Data Bank with the following accession codes: 4CJ0 (CelD-E12), 4CJ1 (CelD-H3) and 4CJ2 (HEWL-H4).",False
+4CJ2,PMC4019568,10.1371/JOURNAL.PONE.0097438,paragraph,,"Glycosidases (PDB codes: 4CJ1 and 4CJ2, respectively) are colored in gray with catalytic clefts in blue and catalytic residues in red.",False
+4CJ2,PMC4019568,10.1371/JOURNAL.PONE.0097438,caption,,"Crystal structures of CelD and HEWL glycosidases.Glycosidases (PDB codes: 4CJ1 and 4CJ2, respectively) are colored in gray with catalytic clefts in blue and catalytic residues in red.",False
+4O34,PMC4107920,10.1107/S2052252514010070,paragraph,,"PDB reference: lysozyme by serial crystallography, 4o34",False
+4OWA,PMC4157406,10.1107/S2053230X14013995,paragraph,,"PDB reference: carboplatin/NaI, 4owa",False
+4OWB,PMC4157406,10.1107/S2053230X14013995,paragraph,,"PDB reference: cisplatin/NaBr, 4owb",False
+4OWC,PMC4157407,10.1107/S2053230X14014009,paragraph,,PDB reference: 4owc,False
+4OWE,PMC4157407,10.1107/S2053230X14014009,paragraph,,PDB reference: 4owe,False
+4OWH,PMC4157407,10.1107/S2053230X14014009,paragraph,,PDB reference: 4owh,False
+4LT0,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"65% MPD, 0.1M citric acid buffer pH 4.0 crystal 1 (after one week)",True
+4LT0,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: HEWL co-crystallized with carboplatin in MPD conditions: crystal 1 processed using the EVAL software package, 4lt0",False
+4LT3,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"65% MPD, 0.1M citric acid buffer pH 4.0 crystal 2 (after five weeks)",True
+4LT3,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: HEWL co-crystallized with carboplatin in MPD conditions: crystal 2 processed using the XDS software package, 4lt3",False
+4NSG,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"0.1M sodium acetate, 1M NaBr",True
+4NSG,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: carboplatin binding to HEWL in NaBr crystallization conditions studied at an X-ray wavelength of 1.5418 Å, 4nsg",False
+4NSH,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"0.2M ammonium sulfate, 0.1M sodium acetate, 25% PEG 4000 pH 4.6",True
+4NSH,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: carboplatin binding to HEWL in 0.2 M ammonium sulfate, 0.1 M sodium acetate in 25% PEG 4000 at pH 4.6, 4nsh",True
+4NSI,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"0.1M sodium citrate, 20% propanol, 20% PEG 4000 pH 5.6",True
+4NSI,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: carboplatin binding to HEWL in 20% propanol, 20% PEG 4000 at pH 5.6, 4nsi",True
+4NSJ,PMC4157408,10.1107/S2053230X14016161,table,Crystallization conditions,"2M ammonium formate, 0.1M HEPES pH 7.5",True
+4NSJ,PMC4157408,10.1107/S2053230X14016161,paragraph,,"PDB reference: carboplatin binding to HEWL in 2 M ammonium formate, 0.1 M HEPES at pH 7.5, 4nsj",True
+4N0J,PMC4266562,10.1039/C4SC02383H,paragraph,,4N0J (1.9 Å).,False
+4PRU,PMC4266562,10.1039/C4SC02383H,paragraph,,4PRU (2.2 Å) and ;,False
+4TWS,PMC4282448,10.1111/febs.12922,paragraph,,Coordinates and structure factors for the real data have been submitted to the Protein Data Bank under accession 4tws.,False
+4TWS,PMC4282448,10.1111/febs.12922,paragraph,,Coordinates and structure factors for the real data have been deposited in the Protein Data Bank under accession number 4tws.,False
+4P2E,PMC4304690,10.1107/S1399004714013728,paragraph,,"The structure of this derivative was readily solved (PDB entry 4p2e) using the anomalous diffraction from three bound Cu atoms (one at a twofold position near Leu129, another coordinated by His15 and Glu7, and a third discreetly disordered copper near Asp52; similar to Teichberg et al., 1974).",False
+4B49,PMC4356360,10.1107/S1399004714025061,paragraph,,"PDB reference: crystallized without 2-methyl-2,4-pentane­diol, 4b49",False
+4B4E,PMC4356360,10.1107/S1399004714025061,paragraph,,"The initial coordinates for (R)- and (S)-MPD were taken from PDB entries 4b4e and 4b4i, respectively, with H atoms added using the pdb2gmx utility of GROMACS.",False
+4B4E,PMC4356360,10.1107/S1399004714025061,paragraph,,"PDB reference: crystallized with (R)-2-methyl-2,4-pentanediol, 4b4e",False
+4B4E,PMC4356360,10.1107/S1399004714025061,paragraph,,Atom OXT (residue Leu129) was omitted during the refinement for structures 4b4e and 4b4j.,False
+4B4I,PMC4356360,10.1107/S1399004714025061,paragraph,,"The initial coordinates for (R)- and (S)-MPD were taken from PDB entries 4b4e and 4b4i, respectively, with H atoms added using the pdb2gmx utility of GROMACS.",False
+4B4I,PMC4356360,10.1107/S1399004714025061,paragraph,,"PDB reference: crystallized with (S)-2-methyl-2,4-pentanediol, 4b4i",False
+4B4J,PMC4356360,10.1107/S1399004714025061,paragraph,,"PDB reference: lysozyme, crystallized with (RS)-2-methyl-2,4-pentanediol, 4b4j",False
+4B4J,PMC4356360,10.1107/S1399004714025061,paragraph,,Atom OXT (residue Leu129) was omitted during the refinement for structures 4b4e and 4b4j.,False
+4WLD,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: HEWL, 0.1 MPa, 4wld",False
+4WLT,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 190 MPa, 4wlt",False
+4WLX,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 280 MPa, 4wlx",False
+4WLY,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 380 MPa, 4wly",False
+4WM1,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 500 MPa, 4wm1",False
+4WM2,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 600 MPa, 4wm2",False
+4WM3,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 710 MPa, 4wm3",False
+4WM4,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 800 MPa, 4wm4",False
+4WM5,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 890 MPa, 4wm5",False
+4WM6,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: 950 MPa, 4wm6",False
+4XEN,PMC4388261,10.1107/S1399004715000292,paragraph,,"PDB reference: complex with (GlcNAc)4, 920 MPa, 4xen",False
+4WMG,PMC4388268,10.1107/S1399004715002308,paragraph,,"The structure has been deposited in the Protein Data Bank (Berman et al., 2000, 2003) as entry 4wmg.",False
+4WMG,PMC4388268,10.1107/S1399004715002308,paragraph,,"PDB reference: hen egg-white lysozyme, 4wmg",False
+4RW1,PMC4416680,10.1107/S1600577515004002,paragraph,,The structures and structure factor amplitudes have been deposited in the Protein Data Bank as entries 4rw1 and 4rw2.,False
+4RW2,PMC4416680,10.1107/S1600577515004002,paragraph,,The structures and structure factor amplitudes have been deposited in the Protein Data Bank as entries 4rw1 and 4rw2.,False
+4WG1,PMC4427202,10.1107/S1399004715004514,paragraph,,"PDB reference: hen egg-white lysozyme, 4wg1",False
+4WG7,PMC4427202,10.1107/S1399004715004514,paragraph,,PDB reference: 4wg7,False
+4WL6,PMC4427202,10.1107/S1399004715004514,paragraph,,PDB reference: 4wl6,False
+4WL7,PMC4427202,10.1107/S1399004715004514,paragraph,,PDB reference: 4wl7,False
+4XJB,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJB,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-Native, 293 K, 4xjb",False
+4XJD,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJD,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-Native, 100 K, 4xjd",False
+4XJF,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJF,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-Br, 293 K, 4xjf",False
+4XJG,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJG,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-Br, 100 K, 4xjg",False
+4XJH,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJH,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-S, 293 K, 4xjh",False
+4XJI,PMC4461204,10.1107/S1399004715005210,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 4xjd, 4xjg, 4xji, 4xjb, 4xjf, 4xjh, 4xnj, 4xni, 4xnl and 4xnk.",False
+4XJI,PMC4461204,10.1107/S1399004715005210,paragraph,,"PDB reference: Lyso-S, 100 K, 4xji",False
+4PHI,PMC4498469,10.1002/cbic.201402597,paragraph,,"The X-ray structure (PDB ID: 4PHI) determination revealed that TEW molecules are part of the crystal lattice, thus demonstrating specific binding to HEWL with electrostatic interactions and hydrogen bonds.",False
+4PHI,PMC4498469,10.1002/cbic.201402597,paragraph,,The final X-ray structure was deposited to the PDB (ID: 4PHI).,False
+4ZIX,PMC4547822,10.1107/S2052252515013160,paragraph,,The final coordinates and structure factors were deposited in the PDB under accession codes 4zix (lysozyme) and 4ziz (PC).,False
+4ZIX,PMC4547822,10.1107/S2052252515013160,paragraph,,"PDB reference: lysozyme, 4zix",False
+4Z98,PMC4601365,10.1107/S1399004715015011,paragraph,,"PDB reference: hen egg-white lysozyme, 4z98",False
+5A3Z,PMC4631482,10.1107/S1399004715017927,paragraph,,"PDB reference: lysozyme, 5a3z",False
+4YOP,PMC4667287,10.1107/S139900471501857X,paragraph,,"Finally, we refined the structure to an R and R free of 15.7 and 19.1%, respectively (PDB entry 4yop).",True
+4YOP,PMC4667287,10.1107/S139900471501857X,paragraph,,"PDB reference: lysozyme, 4yop",False
+5D5C,PMC4756617,10.1107/S2059798315021683,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 5d52, 5d53, 5d54, 5d56, 5d57, 5d58, 5d59, 5d5a, 5d5b, 5d5c, 5d5d, 5d5e and 5d5f.",False
+5D5C,PMC4756617,10.1107/S2059798315021683,paragraph,,"PDB reference: lyso-N, IMISXcryo, 5d5c",False
+5D5F,PMC4756617,10.1107/S2059798315021683,paragraph,,"All diffraction data and refined models have been deposited in the Protein Data Bank as entries 5d52, 5d53, 5d54, 5d56, 5d57, 5d58, 5d59, 5d5a, 5d5b, 5d5c, 5d5d, 5d5e and 5d5f.",False
+5D5F,PMC4756617,10.1107/S2059798315021683,paragraph,,"PDB reference: lyso-Br, IMISXcryo, 5d5f",False
+5HMJ,PMC4774886,10.1107/S2053230X16000777,paragraph,,"The critical evaluation of the original PDB deposition (4xan), and the subsequent critical examination of the re-refined structure (4yem), has led to an improved model (PDB code 5hmj).",False
+5HMJ,PMC4774886,10.1107/S2053230X16000777,paragraph,,Overall our finalized model (PDB code 5hmj) (see Table S1 in the Supporting Information) is now improved over 4xan.,False
+5HMJ,PMC4774886,10.1107/S2053230X16000777,paragraph,,"PDB reference: re-refinement of 4xan, 5hmj",False
+5HLL,PMC4774887,10.1107/S2053230X16000856,paragraph,,"PDB reference: re-refinement of 4g4a, 5hll",False
+5EBH,PMC4822559,10.1107/S2059798316000954,table,Crystallization condition,"0.1 M sodium acetate, 1.25 M NaCl pH 4.6",True
+5EBH,PMC4822559,10.1107/S2059798316000954,paragraph,,"Structure factors and atomic models for all of the structures discussed in this work have been deposited in the Protein Data Bank (PDB entries 5amz, 5amx, 5ebh, 5ano, 5anl, 5amw, 5an4, 5dwp, 5ank, 5anj, 5ani, 5ang, 5ane and 5and).",False
+5EBH,PMC4822559,10.1107/S2059798316000954,paragraph,,"PDB reference: lysozyme, 5ebh",False
+5FDJ,PMC4858681,10.1038/srep25558,paragraph,,"Data Availability: Coordinates have been deposited in the Protein Data Bank under accession codes 5FDJ (levitation all), 5FEK (levitation small dataset) and 5FEL (conventional method).",False
+5FEK,PMC4858681,10.1038/srep25558,paragraph,,"Data Availability: Coordinates have been deposited in the Protein Data Bank under accession codes 5FDJ (levitation all), 5FEK (levitation small dataset) and 5FEL (conventional method).",False
+5FEL,PMC4858681,10.1038/srep25558,paragraph,,"Data Availability: Coordinates have been deposited in the Protein Data Bank under accession codes 5FDJ (levitation all), 5FEK (levitation small dataset) and 5FEL (conventional method).",False
+5HQ1,PMC4866959,10.1063/1.4948613,paragraph,,"We noticed a slight difference for 4mwm between the tabulated resolution 1.12 Å and that of the deposited data file 1.0 Å; in our re-refinement (5HQ1 for 4mwm), these are now consistent.",False
+5LIN,PMC5013597,10.1107/S2059798316012304,paragraph,,"The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5lin for the lysozyme 1° s−1 structure, 5lio for the lysozyme 360° s−1 structure and 5lis for the insulin 1 s native SAD structure.",False
+5LIN,PMC5013597,10.1107/S2059798316012304,paragraph,,"PDB reference: lysozyme, collected at 1° rotation per second, 5lin",False
+5LIO,PMC5013597,10.1107/S2059798316012304,paragraph,,"The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5lin for the lysozyme 1° s−1 structure, 5lio for the lysozyme 360° s−1 structure and 5lis for the insulin 1 s native SAD structure.",False
+5LIO,PMC5013597,10.1107/S2059798316012304,paragraph,,"PDB reference: collected at 360° rotation per second, 5lio",False
+5T3F,PMC5107899,10.1038/srep37123,paragraph,,"Accession codes: Protein Data Bank (PDB) codes: 5T3F (SeU-lysozyme), 5T3G (SerU-thaumatin), 5T3H (SeU-trypsin), 5T3I (SeU-CFP), 5T3J (SeU-HPP), 5T3L (SeU-DDD).",False
+5KKI,PMC5328415,10.1021/acs.cgd.6b00950,paragraph,,"Coordinates and structure factors have been deposited in the Protein Data Bank under accession codes 5KKH (in situ structure of HwBR at 100 K), 5KKI (in situ structure of HEWL at 100 K), 5KKJ (in situ structure of HEWL at 293 K), and 5KKK (in situ structure of SWMb-CO at 100 K).",False
+5KKI,PMC5328415,10.1021/acs.cgd.6b00950,frontmatter,,"Accession CodesCoordinates and structure factors have been deposited in the Protein Data Bank under accession codes 5KKH (in situ structure of HwBR at 100 K), 5KKI (in situ structure of HEWL at 100 K), 5KKJ (in situ structure of HEWL at 293 K), and 5KKK (in situ structure of SWMb-CO at 100 K).",False
+5KKJ,PMC5328415,10.1021/acs.cgd.6b00950,paragraph,,"Coordinates and structure factors have been deposited in the Protein Data Bank under accession codes 5KKH (in situ structure of HwBR at 100 K), 5KKI (in situ structure of HEWL at 100 K), 5KKJ (in situ structure of HEWL at 293 K), and 5KKK (in situ structure of SWMb-CO at 100 K).",False
+5KKJ,PMC5328415,10.1021/acs.cgd.6b00950,frontmatter,,"Accession CodesCoordinates and structure factors have been deposited in the Protein Data Bank under accession codes 5KKH (in situ structure of HwBR at 100 K), 5KKI (in situ structure of HEWL at 100 K), 5KKJ (in situ structure of HEWL at 293 K), and 5KKK (in situ structure of SWMb-CO at 100 K).",False
+3WPJ,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WPJ,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WPK,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WPK,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WPL,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WPL,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WU7,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WU7,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WU8,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WU8,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WU9,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WU9,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+3WUA,PMC5375977,10.1038/srep05731,paragraph,,"Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.",False
+3WUA,PMC5375977,10.1038/srep05731,paragraph,,"Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.",False
+5NBJ,PMC5414402,10.1107/S2052252517003475,paragraph,,The PDB deposition code for the DLS tetragonal refinement is 5nbj.,False
+5NBJ,PMC5414402,10.1107/S2052252517003475,paragraph,,"PDB reference: hen egg-white lysozyme with bound rhenium, 5nbj",False
+5NBJ,PMC5414402,10.1107/S2052252517003475,paragraph,,DLS tetragonal refinement : data submitted to PDB (PDB entry 5nbj)..,False
+5WR9,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,"We determined and refined the crystal structures of lysozyme [Protein Data Bank (PDB) ID: 5wr9] and thaumatin (PDB ID: 5wr8) at 1.8-Å and 1.55-Å resolution (Fig. ), respectively.",False
+5WR9,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,"Accession codes: The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 5wr9, 5wra and 5wrb for lysozyme, 5wr8 for thaumatin and 5wrc for proteinase K.",False
+5WRA,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,"The microcrystals were used to acquire data sets at 1.45-Å resolution with a completeness of 100% and a CC1/2 of 0.995 (PDB ID: 5wra, Table ).",True
+5WRA,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,"Accession codes: The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 5wr9, 5wra and 5wrb for lysozyme, 5wr8 for thaumatin and 5wrc for proteinase K.",False
+5WRB,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,We determined and refined the crystal structure of lysozyme (PDB ID: 5wrb) at 2.0-Å resolution.,False
+5WRB,PMC5429652,10.1038/s41598-017-00761-0,paragraph,,"Accession codes: The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 5wr9, 5wra and 5wrb for lysozyme, 5wr8 for thaumatin and 5wrc for proteinase K.",False
+5MYY,PMC5505155,10.1107/S2059798317006970,paragraph,,The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5myy for the HEWL–cadmium complex structure and 5mvv for the PfActI-G1–CdATP complex structure.,False
+5MYY,PMC5505155,10.1107/S2059798317006970,paragraph,,"PDB reference: hen egg-white lysozyme cocrystallized in the presence of cadmium sulfate, 5myy",False
+5UVJ,PMC5571807,10.1107/S205225251700570X,paragraph,,"PDB reference: lysozyme, 5uvj",False
+5NJM,PMC5599499,10.1038/s41467-017-00630-4,table,Flux (ph/s),3.9 × 1011,False
+5NJM,PMC5599499,10.1038/s41467-017-00630-4,paragraph,,"Coordinates and structure factors have been deposited in the Protein Data Bank with accession codes 5NJM, 5NLX, 5NM2, 5NM4, 5NQT, 5NM5, 505 W and 5NQU.",True
+5OER,PMC5660077,10.1038/s41467-017-00754-7,paragraph,,"All maps are contoured at 1.0 σ and are superimposed onto the final, refined structure (PDB code 5OER)",False
+5OER,PMC5660077,10.1038/s41467-017-00754-7,paragraph,,"Coordinates and structure factors derived from the 5,000 images lysozyme data have been deposited in the Protein Data Bank (http://www.wwpdb.org) under the accession code 5OER.",False
+5NJP,PMC5668862,10.1107/S2052252517013124,paragraph,,"PDB reference: lysozyme, complex with chitotriose, 2 s mixing time, phased using PDB entry 1hew, 5njp",False
+5NJQ,PMC5668862,10.1107/S2052252517013124,paragraph,,"PDB reference: phased using PDB entry 4et8, 5njq",False
+5NJR,PMC5668862,10.1107/S2052252517013124,paragraph,,"PDB reference: 50 s mixing time, phased using PDB entry 4et8, 5njr",False
+5NJS,PMC5668862,10.1107/S2052252517013124,paragraph,,"PDB reference: phased using PDB entry 1hew, 5njs",False
+6H0K,PMC6113309,10.1038/s41467-018-05953-4,paragraph,,"Coordinates and structure factor amplitudes have been deposited in the Protein Data Bank under accession codes 6H0K (lysozyme, 7.47 keV), 6H0L (lysozyme, 9.22 keV), 6GW9 (concanavalin A) and 6GWA (concanavalin B).",False
+6H0L,PMC6113309,10.1038/s41467-018-05953-4,paragraph,,"Coordinates and structure factor amplitudes have been deposited in the Protein Data Bank under accession codes 6H0K (lysozyme, 7.47 keV), 6H0L (lysozyme, 9.22 keV), 6GW9 (concanavalin A) and 6GWA (concanavalin B).",False
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,Detailed tables of data statistics and model refinement are available in Supplementary Table S1 for lysozyme (PDB entry 5o6q) and in Supplementary Table S2 for concanavalin A (PDB entry 5o6n).,False
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,"If pressurization and cooling are combined in this study, a shrinkage of 4.8% of the unit cell can be calculated (4wld to 5o6q).",True
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,"All structures were determined at similar resolutions, are similarly well refined and have a low r.m.s.d. of less than 0.41 Å for the main-chain atoms compared with PDB entry 5o6q (this study; see Fig.",False
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,"PDB reference: lysozyme, 5o6q",False
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,"5o6q (this study), blue.",False
+5O6Q,PMC6116161,10.1107/S2059798317016357,paragraph,,"The following abbreviations are used in the table: T, temperature; p, pressure; r.m.s.d., root-mean-square difference of the main-chain atoms calculated by the least-squares superpose tool in Coot with respect to PDB entry 5o6q or 5o6n;",False
+5O6Q,PMC6116161,10.1107/S2059798317016357,caption,,"Comparison of crystal structuresThe following abbreviations are used in the table: T, temperature; p, pressure; r.m.s.d., root-mean-square difference of the main-chain atoms calculated by the least-squares superpose tool in Coot with respect to PDB entry 5o6q or 5o6n;",False
+6D6E,PMC6130464,10.1107/S2059798318008793,paragraph,,"PDB reference: triclinic lysozyme, 6d6e",False
+6D6F,PMC6130464,10.1107/S2059798318008793,paragraph,,PDB reference: 6d6f,False
+6D6G,PMC6130464,10.1107/S2059798318008793,paragraph,,PDB reference: 6d6g,False
+6D6H,PMC6130464,10.1107/S2059798318008793,paragraph,,PDB reference: 6d6h,False
+6FTR,PMC6168542,10.1038/s41467-018-06156-7,paragraph,,Structures have been deposited with the Protein Data Bank (PDB) with the accession codes 6FTR (HEWL) and 6GTH (CTX-M-14).,False
+6IG6,PMC6385504,10.1038/s41598-019-39020-9,paragraph,,The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 6IG6 (lysozyme) and 6IG7 (Thermolysin).,False
+6QEA,PMC6387405,10.3390/ijms20030520,paragraph,,The coordinates and the structure factors have been deposited into the PDB with the codes 6QEA and 6QE9.,False
+6MUZ,PMC6400179,10.1107/S2052252519001453,paragraph,,"PDB reference: 6muz, lysozyme, 3° oscillation",False
+6HT2,PMC6400191,10.1107/S2052252518017657,paragraph,,"PDB reference: hen egg-white lysozyme, X-ray microfocus diffraction structure, 6ht2",False
+6IRJ,PMC6502819,10.1038/s41598-019-43485-z,paragraph,,The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 6IRJ (lysozyme) and 6IRK (Glucose Isomerase).,False
+6RO3,PMC6608631,10.1107/S2052252519006651,paragraph,,"The PDB deposition codes for the 1Yr-Y and 2Yr-X structures are 6ro5 and 6ro3, respectively.",False
+6RO3,PMC6608631,10.1107/S2052252519006651,paragraph,,"PDB reference: 2Yr-X, lysozyme with Re cluster, two years on the shelf, 6ro3",False
+6RO5,PMC6608631,10.1107/S2052252519006651,paragraph,,"The PDB deposition codes for the 1Yr-Y and 2Yr-X structures are 6ro5 and 6ro3, respectively.",False
+6RO5,PMC6608631,10.1107/S2052252519006651,paragraph,,"PDB reference: 1Yr-Y, lysozyme with Re cluster, one year on the shelf, 6ro5",False
+6QQC,PMC6608634,10.1107/S205225251900616X,paragraph,,"Structural coordinates and structure factors were deposited in the PDB (http://www.pdb.org/) with the following accession codes: 6qq8, 6qq9, 6qqa, 6qqb, 6qqc, 6qqd, 6qqe, 6qqf, 6qqh, 6qqi, 6qqj, 6qqk and 6qsa.",False
+6QQC,PMC6608634,10.1107/S205225251900616X,paragraph,,"PDB reference: hen egg-white lysozyme, cryogenic temperature structure, accumulated dose 110 kGy, 6qqc",False
+6QQD,PMC6608634,10.1107/S205225251900616X,paragraph,,"Structural coordinates and structure factors were deposited in the PDB (http://www.pdb.org/) with the following accession codes: 6qq8, 6qq9, 6qqa, 6qqb, 6qqc, 6qqd, 6qqe, 6qqf, 6qqh, 6qqi, 6qqj, 6qqk and 6qsa.",False
+6QQD,PMC6608634,10.1107/S205225251900616X,paragraph,,"PDB reference: cryogenic temperature structure, accumulated dose 10 MGy, 6qqd",False
+6QQE,PMC6608634,10.1107/S205225251900616X,paragraph,,"Structural coordinates and structure factors were deposited in the PDB (http://www.pdb.org/) with the following accession codes: 6qq8, 6qq9, 6qqa, 6qqb, 6qqc, 6qqd, 6qqe, 6qqf, 6qqh, 6qqi, 6qqj, 6qqk and 6qsa.",False
+6QQE,PMC6608634,10.1107/S205225251900616X,paragraph,,"PDB reference: room-temperature structure, accumulated dose 20 kGy, 6qqe",False
+6QQF,PMC6608634,10.1107/S205225251900616X,paragraph,,"Structural coordinates and structure factors were deposited in the PDB (http://www.pdb.org/) with the following accession codes: 6qq8, 6qq9, 6qqa, 6qqb, 6qqc, 6qqd, 6qqe, 6qqf, 6qqh, 6qqi, 6qqj, 6qqk and 6qsa.",False
+6QQF,PMC6608634,10.1107/S205225251900616X,paragraph,,"PDB reference: room-temperature structure, accumulated dose 100 kGy, 6qqf",False
+6QQ3,PMC6712007,10.1038/s41598-019-48612-4,paragraph,,"The lysozyme crystal structure (structure factors and coordinates have been deposited under Protein Data Bank (PDB) entry 6QQ3) was determined from a single continuous collection run of 5,000 images (yielding 4,086 merged and scaled diffraction patterns) on a drop containing an estimated 4–6 crystals with dimensions ranging from 100 to 800 μm.",True
+6QQ3,PMC6712007,10.1038/s41598-019-48612-4,paragraph,,Example electron density from the structure (available as PDB entry 6QQ3) is shown in Fig. .,False
+6QQ3,PMC6712007,10.1038/s41598-019-48612-4,paragraph,,PDB ID: 6QQ3.,False
+6QXW,PMC6760437,10.1107/S205225251900914X,paragraph,,"PDB reference: lysozyme, 5 µs exposure, 24 344 patterns merged (3 chips), 6qxw",False
+6QY0,PMC6760437,10.1107/S205225251900914X,paragraph,,"PDB reference: lysozyme, 5 µs exposure, 3 000 patterns merged, 6qy0",False
+6QY1,PMC6760437,10.1107/S205225251900914X,paragraph,,"PDB reference: lysozyme, 5 µs exposure, 1 500 patterns merged, 6qy1",False
+6QY2,PMC6760437,10.1107/S205225251900914X,paragraph,,"PDB reference: lysozyme, 5 µs exposure, 750 patterns merged, 6qy2",False
+6QY4,PMC6760437,10.1107/S205225251900914X,paragraph,,"PDB reference: lysozyme, 1 µs exposure, 14 793 patterns merged, 6qy4",False
+6JB2,PMC6820745,10.1038/s41598-019-50722-y,paragraph,,"The coordinates and structure factors of unbound D3-L11 (entry code 6JB9), WT D3-L11 in complex with HEL (entry code 6JB8), and Y102A D3-L11 in complex with HEL (entry codes 6JB2 and 6JB5) have been deposited in the Protein Data Bank.",False
+6JB5,PMC6820745,10.1038/s41598-019-50722-y,paragraph,,"The coordinates and structure factors of unbound D3-L11 (entry code 6JB9), WT D3-L11 in complex with HEL (entry code 6JB8), and Y102A D3-L11 in complex with HEL (entry codes 6JB2 and 6JB5) have been deposited in the Protein Data Bank.",False
+6JB8,PMC6820745,10.1038/s41598-019-50722-y,paragraph,,"The coordinates and structure factors of unbound D3-L11 (entry code 6JB9), WT D3-L11 in complex with HEL (entry code 6JB8), and Y102A D3-L11 in complex with HEL (entry codes 6JB2 and 6JB5) have been deposited in the Protein Data Bank.",False
+6SIJ,PMC6833979,10.1107/S2053273319011446,paragraph,,"PDB reference: hen egg-white lysozyme, continuous rotation data collection and multivariate analysis of Friedel pairs, 6sij",False
+6SIK,PMC6833979,10.1107/S2053273319011446,paragraph,,"PDB reference: hen egg-white lysozyme, continuous rotation, univariate, 6sik",False
+6SIL,PMC6833979,10.1107/S2053273319011446,paragraph,,"PDB reference: hen egg-white lysozyme, inverse-beam geometry data collection and multivariate analysis of Friedel pairs, 6sil",False
+6SIM,PMC6833979,10.1107/S2053273319011446,paragraph,,"PDB reference: hen egg-white lysozyme, inverse-beam geometry, univariate, 6sim",False
+6JZI,PMC6878880,10.1107/S1600576719012846,paragraph,,PDB reference: 6jzi,False
+6AHH,PMC6901479,10.1038/s41598-019-55082-1,table,pH 2.2,6AC2,False
+6AHL,PMC6901479,10.1038/s41598-019-55082-1,table,pH 2.2,6AC2,False
+6KCB,PMC6952439,10.1038/s41598-019-56135-1,paragraph,,"The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 6KCA (Glucose isomerase-shortening A), 6KCB (Lysozyme-shortening A), 6KCC (Glucose isomerase-shortening B), 6KCD (Lysozyme-shortening B).",False
+6KCD,PMC6952439,10.1038/s41598-019-56135-1,paragraph,,"The coordinates and structure factors have been deposited in the Protein Data Bank under the accession code 6KCA (Glucose isomerase-shortening A), 6KCB (Lysozyme-shortening A), 6KCC (Glucose isomerase-shortening B), 6KCD (Lysozyme-shortening B).",False
+6Q88,PMC7049125,10.1073/pnas.1821522117,paragraph,,"Models of the cryo- 40.3 MGy/s series dataset 1 (Protein Data Bank [PDB] ID code 6Q8T) and of the RT 2.4 MGy/s series dataset 1 (PDB ID code 6Q88) are superimposed on the difference Fourier maps in A and in C and E, respectively.",False
+6Q88,PMC7049125,10.1073/pnas.1821522117,paragraph,,"Data deposition: The atomic coordinates and structure factors have been deposited in the Protein Data Bank, https://www.wwpdb.org (PDB ID codes 6Q88 and 6Q8T).",False
+6Q8T,PMC7049125,10.1073/pnas.1821522117,paragraph,,"Models of the cryo- 40.3 MGy/s series dataset 1 (Protein Data Bank [PDB] ID code 6Q8T) and of the RT 2.4 MGy/s series dataset 1 (PDB ID code 6Q88) are superimposed on the difference Fourier maps in A and in C and E, respectively.",False
+6Q8T,PMC7049125,10.1073/pnas.1821522117,paragraph,,"Data deposition: The atomic coordinates and structure factors have been deposited in the Protein Data Bank, https://www.wwpdb.org (PDB ID codes 6Q88 and 6Q8T).",False
+6RXI,PMC7055382,10.1107/S2052252519016865,paragraph,,"PDB reference: lysozyme, 6rxi",False
+6O2H,PMC7062842,10.1038/s41467-020-14933-6,paragraph,,The atomic coordinates and structure factors have been deposited in the Protein Data Bank under accession code 6o2h.,False
+6O2H,PMC7062842,10.1038/s41467-020-14933-6,paragraph,,The lattice contacts were identified in the all-atom structure determined in this study (PDB ID 6o2h).,False
+6O2H,PMC7062842,10.1038/s41467-020-14933-6,frontmatter,,Data availabilityThe atomic coordinates and structure factors have been deposited in the Protein Data Bank under accession code 6o2h.,False
+6SR0,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR0,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR1,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR1,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR2,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR2,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR3,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR3,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR4,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR4,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR5,PMC7156470,10.1038/s41467-020-15610-4,paragraph,,"Coordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6SR5,PMC7156470,10.1038/s41467-020-15610-4,frontmatter,,"Data availabilityCoordinates have been deposited with the PDB (Accession codes: 6SRJ, 6SRQ, 6SRK, 6SRL, 6SRO, 6SRP, 6SR0, 6SR1, 6SR2, 6SR3, 6SR4, 6SR5).",False
+6W7P,PMC7181844,10.1038/s41526-020-0102-3,paragraph,,Structural data that support the findings of this study have been validated against reference standards and made publicly available within the Protein Data Bank with accession codes 6W7P (1 g lysozyme) and 6W8E (μg lysozyme).,False
+6W8E,PMC7181844,10.1038/s41526-020-0102-3,paragraph,,Structural data that support the findings of this study have been validated against reference standards and made publicly available within the Protein Data Bank with accession codes 6W7P (1 g lysozyme) and 6W8E (μg lysozyme).,False
+6ABN,PMC7236982,10.1371/journal.pone.0232953,paragraph,,"(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6ABN,PMC7236982,10.1371/journal.pone.0232953,caption,,"Shifts or rotamers of Arg128 and Asn19 in the different structures.(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6AD5,PMC7236982,10.1371/journal.pone.0232953,table,pH = 8.6,6ABN,False
+6AD5,PMC7236982,10.1371/journal.pone.0232953,paragraph,,"(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6AD5,PMC7236982,10.1371/journal.pone.0232953,caption,,"Shifts or rotamers of Arg128 and Asn19 in the different structures.(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6ADF,PMC7236982,10.1371/journal.pone.0232953,table,pH = 8.6,6ABN,False
+6ADF,PMC7236982,10.1371/journal.pone.0232953,paragraph,,"(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6ADF,PMC7236982,10.1371/journal.pone.0232953,caption,,"Shifts or rotamers of Arg128 and Asn19 in the different structures.(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6AEA,PMC7236982,10.1371/journal.pone.0232953,table,pH = 8.6,6ABN,False
+6AEA,PMC7236982,10.1371/journal.pone.0232953,paragraph,,"(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+6AEA,PMC7236982,10.1371/journal.pone.0232953,caption,,"Shifts or rotamers of Arg128 and Asn19 in the different structures.(a,e) HEWL at pH 8.6 (PDB ID 6ABN), (b,f) TEMED-co (PDB ID 6ADF), (c,g) TEMED5h (PDB ID 6AEA) and (d,h) TEMED24h (PDB ID 6AD5).",False
+7BVM,PMC7247560,10.3390/ijms21093332,paragraph,,"The structure factor and coordinate files have been deposited in the Protein Data Bank (Available online: www.rcsb.org/) under the PDB code 7BVL (glucose isomerase delivered in WS), 7BVM (lysozyme delivered in WS), 7BVN (glucose isomerase delivered in alginate), and 7BVO (lysozyme delivered in alginate).",False
+7BVO,PMC7247560,10.3390/ijms21093332,paragraph,,"The structure factor and coordinate files have been deposited in the Protein Data Bank (Available online: www.rcsb.org/) under the PDB code 7BVL (glucose isomerase delivered in WS), 7BVM (lysozyme delivered in WS), 7BVN (glucose isomerase delivered in alginate), and 7BVO (lysozyme delivered in alginate).",False
+6YJX,PMC7336357,10.1107/S2053230X20008328,paragraph,,"The coordinates and structure factors for the crystal structures of HEL and FaOMT determined with the help of the Pro/Ala polymer have been deposited in the PDB with accession codes 6yjw and 6yjx, respectively.",False
+6YJX,PMC7336357,10.1107/S2053230X20008328,paragraph,,"PDB reference: O-methyltransferase, 6yjx",False
+6P4A,PMC7486785,10.1073/pnas.2005102117,paragraph,,"(A) Structures of RigidR101D (in green) and FlexR101D (in yellow) antigens were determined in complex with Hy10 and Hy104X (with VH mutations L4F, Y33H, S56N, and Y58F) antibodies, respectively (PDB identifiers 6p4d and 6p4A).",False
+6P4A,PMC7486785,10.1073/pnas.2005102117,paragraph,,"Protein structure data have been deposited in Protein Data Bank (PDB) (entries 6p4a, 6p4b, 6p4c, and 6p4d).",False
+6P4B,PMC7486785,10.1073/pnas.2005102117,paragraph,,"Protein structure data have been deposited in Protein Data Bank (PDB) (entries 6p4a, 6p4b, 6p4c, and 6p4d).",False
+6P4D,PMC7486785,10.1073/pnas.2005102117,paragraph,,"(A) Structures of RigidR101D (in green) and FlexR101D (in yellow) antigens were determined in complex with Hy10 and Hy104X (with VH mutations L4F, Y33H, S56N, and Y58F) antibodies, respectively (PDB identifiers 6p4d and 6p4A).",False
+6P4D,PMC7486785,10.1073/pnas.2005102117,paragraph,,"Protein structure data have been deposited in Protein Data Bank (PDB) (entries 6p4a, 6p4b, 6p4c, and 6p4d).",False
+7CJZ,PMC7504126,10.3390/ijms21175977,paragraph,,The structure factors and coordinates have been deposited in the Protein Data Bank under the accession code 7CJZ (lysozyme delivered in lard) and 7CK0 (glucose isomerase delivered in lard).,False
+6YOB,PMC7642777,10.1107/S2052252520013238,paragraph,,"PDB reference: lysozyme from COC IMISX setup collected by rotation serial crystallography, 6yob",False
+6YOC,PMC7642777,10.1107/S2052252520013238,paragraph,,"PDB reference: lysozyme from COC IMISX setup collected by still serial crystallography, 6yoc",False
+6YOD,PMC7642777,10.1107/S2052252520013238,paragraph,,"PDB reference: lysozyme from SiN IMISX setup collected by rotation serial crystallography, 6yod",False
+6YOE,PMC7642777,10.1107/S2052252520013238,paragraph,,"PDB reference: lysozyme from SiN IMISX setup collected by still serial crystallography, 6yoe",False
+7A70,PMC7823628,10.3390/biom11010043,paragraph,,Coordinates and structure factors have been deposited at the PDB under the accession code 7A70.,False
+7BDZ,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BE0,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BE1,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BE2,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BEB,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BEC,PMC7867343,10.3390/ijms22031496,paragraph,,"The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.",False
+7BR5,PMC7919404,10.1107/S2059798321000346,paragraph,,"The atomic coordinates and structural factors of the lysozyme complex in H2O, the lysozyme complex in D2O and the lysozyme-only sample have been deposited in the Protein Data Bank as entries 7br5, 7deq and 7der, respectively.",False
+7BR5,PMC7919404,10.1107/S2059798321000346,paragraph,,"PDB reference: lysozyme, complex with (GlcNAc)4, obtained in H2O, 7br5",False
+7DEQ,PMC7919404,10.1107/S2059798321000346,paragraph,,"The atomic coordinates and structural factors of the lysozyme complex in H2O, the lysozyme complex in D2O and the lysozyme-only sample have been deposited in the Protein Data Bank as entries 7br5, 7deq and 7der, respectively.",False
+7DEQ,PMC7919404,10.1107/S2059798321000346,paragraph,,"PDB reference: obtained in D2O, 7deq",False
+7DER,PMC7919404,10.1107/S2059798321000346,paragraph,,"The atomic coordinates and structural factors of the lysozyme complex in H2O, the lysozyme complex in D2O and the lysozyme-only sample have been deposited in the Protein Data Bank as entries 7br5, 7deq and 7der, respectively.",False
+7DER,PMC7919404,10.1107/S2059798321000346,paragraph,,"PDB reference: without ligand, 7der",False
+7CDK,PMC7919407,10.1107/S2059798321001686,paragraph,,"PDB reference: lysozyme, 7cdk",False
+7CDM,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdm,False
+7CDN,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdn,False
+7CDO,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdo,False
+7CDP,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdp,False
+7CDQ,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdq,False
+7CDR,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdr,False
+7CDS,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cds,False
+7CDT,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdt,False
+7CDU,PMC7919407,10.1107/S2059798321001686,paragraph,,PDB reference: 7cdu,False
+7AVE,PMC8086161,10.1107/S2052252521001299,paragraph,,"The X-ray diffraction data and models have been deposited in the PDB with accession codes 7ave (D-HEWLEC), 7avf (H-HEWL) and 7avg (D-HEWLPP).",False
+7AVE,PMC8086161,10.1107/S2052252521001299,paragraph,,"PDB reference: perdeuterated, expressed in E. coli and refolded, 7ave",False
+7AVF,PMC8086161,10.1107/S2052252521001299,paragraph,,"The X-ray diffraction data and models have been deposited in the PDB with accession codes 7ave (D-HEWLEC), 7avf (H-HEWL) and 7avg (D-HEWLPP).",False
+7AVF,PMC8086161,10.1107/S2052252521001299,paragraph,,"PDB reference: hen egg-white lysozyme, hydrogenated, 7avf",False
+7AVG,PMC8086161,10.1107/S2052252521001299,paragraph,,"The X-ray diffraction data and models have been deposited in the PDB with accession codes 7ave (D-HEWLEC), 7avf (H-HEWL) and 7avg (D-HEWLPP).",False
+7AVG,PMC8086161,10.1107/S2052252521001299,paragraph,,"PDB reference: perdeuterated, produced in Pichia pastoris, 7avg",False
+7NJF,PMC8171066,10.1107/S2059798321003855,paragraph,,"2 d) for chip 3 (not centrifuged) and chip 4 (centrifuged) data sets from in-chip-grown crystals (Table 1) and the refined structures have been deposited in the Protein Data Bank (PDB entries 7nkf and 7njf, respectively).",False
+7NJF,PMC8171066,10.1107/S2059798321003855,paragraph,,"PDB reference: in-chip-crystallized lysozyme, with centrifugation, 7njf",False
+7NKF,PMC8171066,10.1107/S2059798321003855,paragraph,,"2 d) for chip 3 (not centrifuged) and chip 4 (centrifuged) data sets from in-chip-grown crystals (Table 1) and the refined structures have been deposited in the Protein Data Bank (PDB entries 7nkf and 7njf, respectively).",False
+7NKF,PMC8171066,10.1107/S2059798321003855,paragraph,,"PDB reference: in-chip-crystallized lysozyme, 7nkf",False
+7BHK,PMC8298390,10.1038/s41467-021-24757-7,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHK,PMC8298390,10.1038/s41467-021-24757-7,frontmatter,,"Data availabilityCoordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHL,PMC8298390,10.1038/s41467-021-24757-7,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHL,PMC8298390,10.1038/s41467-021-24757-7,frontmatter,,"Data availabilityCoordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHM,PMC8298390,10.1038/s41467-021-24757-7,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHM,PMC8298390,10.1038/s41467-021-24757-7,frontmatter,,"Data availabilityCoordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHN,PMC8298390,10.1038/s41467-021-24757-7,paragraph,,"All maps are at 1.45 Å resolution. b Cartoon representation of the HEWL structure (2 s mixing time point, PDB ID 7BHN).",False
+7BHN,PMC8298390,10.1038/s41467-021-24757-7,paragraph,,"Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BHN,PMC8298390,10.1038/s41467-021-24757-7,frontmatter,,"Data availabilityCoordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).",False
+7BMO,PMC8382735,10.1038/s41598-021-95186-1,paragraph,,"Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.",False
+7BMP,PMC8382735,10.1038/s41598-021-95186-1,paragraph,,"Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.",False
+7BMQ,PMC8382735,10.1038/s41598-021-95186-1,paragraph,,"Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.",False
+7BMR,PMC8382735,10.1038/s41598-021-95186-1,paragraph,,"Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.",False
+7BMS,PMC8382735,10.1038/s41598-021-95186-1,paragraph,,"Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.",False
+7AC2,PMC8411977,10.1107/S2059798321007324,paragraph,,"PDB reference: hen egg-white lysozyme, 7ac2",False
+7PNH,PMC8508948,10.3390/ijms221910551,table,Soaking time,12 days,False
+7PNH,PMC8508948,10.3390/ijms221910551,paragraph,,The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 7PNI (adduct with RNase A) and 7PNH (adduct with HEWL).,False
+7P6M,PMC8647175,10.1107/S2059798321010950,paragraph,,"With the aid of new X-ray crystallo­graphic data to 0.89 Å resolution for H-HEWLEC (PDB entry 7p6m), along with thermal stability and activity assays, we characterize the different effects in detail.",True
+7P6M,PMC8647175,10.1107/S2059798321010950,paragraph,,"PDB reference: hydrogenated refolded hen egg-white lysozyme, 7p6m",True
+7P6M,PMC8647175,10.1107/S2059798321010950,caption,,X-ray diffraction data-collection and model-refinement statistics for H-­HEWLEC (PDB entry 7p6m)Values in parentheses are for the outer resolution shell.,True
+7Q04,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Coordinates for the resulting apo and substrate-bound structures have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06).",False
+7Q04,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Crystallographic coordinates have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06) ().",False
+7Q05,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Coordinates for the resulting apo and substrate-bound structures have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06).",False
+7Q05,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Crystallographic coordinates have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06) ().",False
+7Q06,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Coordinates for the resulting apo and substrate-bound structures have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06).",False
+7Q06,PMC9060491,10.1073/pnas.2121426119,paragraph,,"Crystallographic coordinates have been deposited in PDB (ID codes 7Q04, 7Q05, and 7Q06) ().",False
+8DCT,PMC9254899,10.1107/S2053230X22006422,paragraph,,"Berman et al., 2000) as PDB entries 8dct (lysozyme from cluster 0003, double apo), 8dcu (lysozyme from cluster 0028, benzamidine ligand), 8dcv (lysozyme from cluster 0043, NAG ligand) and 8dcw (lysozyme from cluster 0062, NAG and benzamidine ligands).",False
+8DCT,PMC9254899,10.1107/S2053230X22006422,paragraph,,"PDB reference: lysozyme, apo, 8dct",False
+8DCU,PMC9254899,10.1107/S2053230X22006422,paragraph,,"Berman et al., 2000) as PDB entries 8dct (lysozyme from cluster 0003, double apo), 8dcu (lysozyme from cluster 0028, benzamidine ligand), 8dcv (lysozyme from cluster 0043, NAG ligand) and 8dcw (lysozyme from cluster 0062, NAG and benzamidine ligands).",False
+8DCU,PMC9254899,10.1107/S2053230X22006422,paragraph,,"PDB reference: complex with benzamidine, 8dcu",False
+8DCV,PMC9254899,10.1107/S2053230X22006422,paragraph,,"Berman et al., 2000) as PDB entries 8dct (lysozyme from cluster 0003, double apo), 8dcu (lysozyme from cluster 0028, benzamidine ligand), 8dcv (lysozyme from cluster 0043, NAG ligand) and 8dcw (lysozyme from cluster 0062, NAG and benzamidine ligands).",False
+8DCV,PMC9254899,10.1107/S2053230X22006422,paragraph,,"PDB reference: complex with NAG, 8dcv",False
+8DCW,PMC9254899,10.1107/S2053230X22006422,paragraph,,"Berman et al., 2000) as PDB entries 8dct (lysozyme from cluster 0003, double apo), 8dcu (lysozyme from cluster 0028, benzamidine ligand), 8dcv (lysozyme from cluster 0043, NAG ligand) and 8dcw (lysozyme from cluster 0062, NAG and benzamidine ligands).",False
+8DCW,PMC9254899,10.1107/S2053230X22006422,paragraph,,"PDB reference: complex with NAG and benzamidine, 8dcw",False
+6WEB,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"Three structures were solved, single hit structure (PDB accession code 6WEB), first hit structure (PDB accession code 7TUM) and second hit structure (PDB accession code 6WEC) which have been deposited into the PDB.",False
+6WEB,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"The structures have been deposited in the Protein Data Bank (PDB), accession codes 6WEB (single hit structure), 7TUM (first hit structure) and 6WEC (second hit structure).",False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,A comparison of the Difference Electron Density (DED) maps from the first (PDB code 7TUM) and second (PDB code 6WEC) hit structure is presented in Fig. .,False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.,False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"Three structures were solved, single hit structure (PDB accession code 6WEB), first hit structure (PDB accession code 7TUM) and second hit structure (PDB accession code 6WEC) which have been deposited into the PDB.",False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"To compare the first (7TUM) and second hit (6WEC) structures, difference electron density maps (DED),,,, were generated in CCP4i2.",False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"The structures have been deposited in the Protein Data Bank (PDB), accession codes 6WEB (single hit structure), 7TUM (first hit structure) and 6WEC (second hit structure).",False
+6WEC,PMC9372077,10.1038/s41467-022-32434-6,caption,,Lysozyme structural maps showing the active site pocket.The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.,False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,A comparison of the Difference Electron Density (DED) maps from the first (PDB code 7TUM) and second (PDB code 6WEC) hit structure is presented in Fig. .,False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.,False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"Three structures were solved, single hit structure (PDB accession code 6WEB), first hit structure (PDB accession code 7TUM) and second hit structure (PDB accession code 6WEC) which have been deposited into the PDB.",False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"To compare the first (7TUM) and second hit (6WEC) structures, difference electron density maps (DED),,,, were generated in CCP4i2.",False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,paragraph,,"The structures have been deposited in the Protein Data Bank (PDB), accession codes 6WEB (single hit structure), 7TUM (first hit structure) and 6WEC (second hit structure).",False
+7TUM,PMC9372077,10.1038/s41467-022-32434-6,caption,,Lysozyme structural maps showing the active site pocket.The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.,False
+7O2O,PMC9416059,10.3390/mi13081365,paragraph,,Crystallographic data have been deposited in the Protein Data Bank under Accession Number 7O2O.,False
+7YNU,PMC9499402,10.3390/ijms231810399,paragraph,,"Model building and structure refinement were performed using Phenix (, PDB ID: 7YNU) [].",False
+7YNU,PMC9499402,10.3390/ijms231810399,paragraph,,"The Protein Data Bank (PDB) entry codes were 7YNW for oNBTyrRS, 7YNU for HEWL_Y20oNBTyr, and 7YNV for “decaged” HEWL.",False
+7YNU,PMC9499402,10.3390/ijms231810399,frontmatter,,"Data Availability StatementThe Protein Data Bank (PDB) entry codes were 7YNW for oNBTyrRS, 7YNU for HEWL_Y20oNBTyr, and 7YNV for “decaged” HEWL.",False
+7YNV,PMC9499402,10.3390/ijms231810399,paragraph,,"The Protein Data Bank (PDB) entry codes were 7YNW for oNBTyrRS, 7YNU for HEWL_Y20oNBTyr, and 7YNV for “decaged” HEWL.",False
+7YNV,PMC9499402,10.3390/ijms231810399,frontmatter,,"Data Availability StatementThe Protein Data Bank (PDB) entry codes were 7YNW for oNBTyrRS, 7YNU for HEWL_Y20oNBTyr, and 7YNV for “decaged” HEWL.",False
+8AJ3,PMC9579999,10.1021/acs.inorgchem.2c02690,paragraph,,"Coordinates and structure factors of the adduct were deposited in the Protein Data Bank under the accession codes 8AJ3, 8AJ4, and 8AJ5.",False
+8AJ4,PMC9579999,10.1021/acs.inorgchem.2c02690,paragraph,,"Coordinates and structure factors of the adduct were deposited in the Protein Data Bank under the accession codes 8AJ3, 8AJ4, and 8AJ5.",False
+8AJ5,PMC9579999,10.1021/acs.inorgchem.2c02690,paragraph,,"Coordinates and structure factors of the adduct were deposited in the Protein Data Bank under the accession codes 8AJ3, 8AJ4, and 8AJ5.",False
+8BPH,PMC9846696,10.1021/acs.inorgchem.2c04103,paragraph,,"Coordinates and structure factors are deposited in the PDB with codes 8BPH (structure 1), 8BPU (structure 2), 8BPJ (structure 3), and 8BQM (structure 4).",False
+8BPJ,PMC9846696,10.1021/acs.inorgchem.2c04103,paragraph,,"Coordinates and structure factors are deposited in the PDB with codes 8BPH (structure 1), 8BPU (structure 2), 8BPJ (structure 3), and 8BQM (structure 4).",False
+8BPU,PMC9846696,10.1021/acs.inorgchem.2c04103,paragraph,,"Coordinates and structure factors are deposited in the PDB with codes 8BPH (structure 1), 8BPU (structure 2), 8BPJ (structure 3), and 8BQM (structure 4).",False
+8BQM,PMC9846696,10.1021/acs.inorgchem.2c04103,paragraph,,"Coordinates and structure factors are deposited in the PDB with codes 8BPH (structure 1), 8BPU (structure 2), 8BPJ (structure 3), and 8BQM (structure 4).",False
+8AAZ,PMC9853864,10.1021/jacs.2c09615,paragraph,,The structure coordinates were submitted to the Protein Data Bank under accession ID 8AAZ.,False
+8AAZ,PMC9853864,10.1021/jacs.2c09615,paragraph,,The structure was deposited to PDB (ID 8AAZ).,False
+8AAZ,PMC9853864,10.1021/jacs.2c09615,paragraph,,The coordinates of the lysozyme–ATP complex structure were deposited at PDB (ID 8AAZ).,False
+8BOV,PMC9916762,10.3390/ijms24032369,paragraph,,The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 8BOY and 8BOV.,False
+8BOY,PMC9916762,10.3390/ijms24032369,paragraph,,The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 8BOY and 8BOV.,False
+8DYZ,PMC9984388,10.1038/s41467-023-36734-3,paragraph,,The atomic coordinates and structure factors have been deposited in the Protein Data Bank (PDB) with accession codes 8dyz (tetragonal lysozyme) and 8dz7 (orthorhombic lysozyme).,False
+8DZ7,PMC9984388,10.1038/s41467-023-36734-3,paragraph,,The atomic coordinates and structure factors have been deposited in the Protein Data Bank (PDB) with accession codes 8dyz (tetragonal lysozyme) and 8dz7 (orthorhombic lysozyme).,False
