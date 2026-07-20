@@ -93,7 +93,7 @@ The core store is `data/derived/gold.db` (SQLite; schema in
 
 | table | grain | meaning |
 |---|---|---|
-| `entries` | one row per sampled PDB entry | read-only PDB fields (`pdb_ph`, `pdb_details`=`pdbx_details`, `pdb_source`, space group, resolution) plus curated `ph_curated`/`ph_is_pd`/`status` |
+| `entries` | one row per sampled PDB entry | read-only PDB fields (`pdb_ph`, `pdb_details`=`pdbx_details`, `pdb_source`, space group, resolution) plus curated `ph_curated`/`ph_is_pd`/`status`; `sample_set` (`random_v1` = the actual random draw, keep statistically clean for extractor scoring; `sister_of_random` = added by hand because it's the same crystal/experiment as a randomly-drawn entry — free coverage, but don't mix into extractor scoring) and `sister_group` (space-separated entry_ids of the related-structure family, when known) |
 | `papers` | one row per unique paper (deduped by DOI) | `paragraph_text` = the fetched crystallization text; `defers_flag` marks "as described previously" |
 | `components` | **one row per component**, not per entry | see below — the table that used to be `gold_components.csv` |
 | `flags` | one row per specific missing/uncertain fact | replaces the old free-text `needs_review` blob |
@@ -178,6 +178,23 @@ category. Don't add boolean flag columns for them.
    have none, because it depends on resolution and how the solvent was built.
    Positive labels only.
 
+10. **Vapor diffusion equilibrates to the reservoir; batch method does not.**
+    A hanging/sitting drop starts at roughly half the reservoir concentration
+    (1:1 mix with protein) but exchanges water with the reservoir until the
+    drop matches it — so the stated reservoir/precipitant concentration is
+    generally what's in the mature crystal, and should be curated as-is, not
+    halved. Batch method has no such exchange: two solutions are mixed once
+    and sealed, so if the paper states a pre-mix stock concentration, the
+    actual drop is fixed at the diluted value forever. 3WU8 is the proof —
+    batch method, protein in plain water, paper states the pre-mix recipe
+    (100 mM acetate, 1.4 M NaCl); `pdbx_details` independently shows exactly
+    the halved value (0.05 M, 0.7 M), confirming the drop really did stay at
+    the diluted concentration. When batch-method text is ambiguous about
+    pre- vs. post-mix, check whether `pdbx_details` corroborates the raw or
+    the halved value before deciding which to curate — it varies paper to
+    paper (compare 6Q88/7BHM/8WZV, where `pdbx_details` matches the raw,
+    un-halved precipitant recipe instead).
+
 ## Pipeline state
 
 | stage | status |
@@ -186,7 +203,7 @@ category. Don't add boolean flag columns for them.
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
 | 2 — crystallization text | done. 144 XML papers, 117 usable, 307 entries |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
-| 3 — gold set | **in progress.** 23 entries sampled (`--fraction 0.075 --seed 1337`), 0 curated |
+| 3 — gold set | **in progress.** 23 randomly-sampled entries curated + 6 sister entries (same crystal as 3WU8, a Pt soak-time series), 86 components, first pass done, being reviewed entry-by-entry |
 | 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
 | 5 — automatic extractor | not started. Score against the gold set |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |

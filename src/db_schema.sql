@@ -54,6 +54,18 @@ CREATE TABLE IF NOT EXISTS entries (
   -- provenance
   sampled_at      TEXT NOT NULL,
   sample_seed     INTEGER NOT NULL,
+  sample_set      TEXT NOT NULL DEFAULT 'random_v1',
+                  -- 'random_v1' = drawn by sample_gold.py's random sample (the
+                  -- extractor-scoring set -- keep this one statistically clean).
+                  -- 'sister_of_random' = added by hand because it's the same
+                  -- crystal/experiment as an entry that WAS randomly drawn
+                  -- (e.g. a soak time-series) -- free, high-confidence coverage,
+                  -- but NOT part of the random draw. Don't mix the two when
+                  -- scoring the automatic extractor later.
+  sister_group    TEXT,                 -- space-separated entry_ids of the full
+                                        -- related-structure family this entry
+                                        -- belongs to, when known (e.g. a dose/
+                                        -- soak-time series on one crystal)
   curated_at      TEXT
 );
 

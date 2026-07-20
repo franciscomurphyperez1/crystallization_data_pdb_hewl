@@ -127,6 +127,22 @@ def insert_flag(conn: sqlite3.Connection, entry_id: str, component_id: int | Non
     conn.commit()
 
 
+def resolve_open_flags(conn: sqlite3.Connection, entry_id: str,
+                       component_id: int | None, field: str) -> None:
+    """Mark open flags for this field as resolved once the gap they named is filled.
+
+    Flags are a record of what was missing, not a permanent tattoo: if a
+    later edit fills in the pH/concentration/identity/etc. a flag was
+    complaining about, the flag should stop showing as open.
+    """
+    conn.execute(
+        """UPDATE flags SET resolved=1
+           WHERE entry_id=? AND field=? AND resolved=0 AND component_id IS ?""",
+        (entry_id, field, component_id),
+    )
+    conn.commit()
+
+
 def touch_in_progress(conn: sqlite3.Connection, entry_id: str) -> None:
     conn.execute(
         "UPDATE entries SET status='in_progress' WHERE entry_id=? AND status='not_started'",
@@ -318,6 +334,8 @@ def cmd_set_ph(conn: sqlite3.Connection, entry_id: str) -> None:
     conn.commit()
     if ph is None:
         ask_missing_reason(conn, entry_id, None, "ph_not_stated", "ph_defers")
+    else:
+        resolve_open_flags(conn, entry_id, None, "ph")
     touch_in_progress(conn, entry_id)
 
 
@@ -364,6 +382,8 @@ def _prompt_component_fields(conn, entry_id: str, component_id: int | None,
             inchikey = looked_up
     if not inchikey:
         insert_flag(conn, entry_id, component_id, "identity_unresolved", name=name)
+    else:
+        resolve_open_flags(conn, entry_id, component_id, "identity")
 
     cur_conc = ""
     if d and d["conc_low"] is not None:
@@ -381,16 +401,22 @@ def _prompt_component_fields(conn, entry_id: str, component_id: int | None,
     else:
         ask_missing_reason(conn, entry_id, component_id, "conc_not_stated", "conc_defers",
                            role=role, name=name)
+    if conc_low is not None:
+        resolve_open_flags(conn, entry_id, component_id, "concentration")
 
     conc_unit = ask_menu("conc_unit", CONC_UNITS, (d["conc_unit"] if d else "") or "mM")
     conc_text = ask("verbatim", (d["conc_text"] if d else "") or "",
                     "exactly as written in the paper")
     if conc_low is not None and not conc_text:
         insert_flag(conn, entry_id, component_id, "conc_text_missing", role=role, name=name)
+    elif conc_text:
+        resolve_open_flags(conn, entry_id, component_id, "conc_text")
 
     reported_as = ask_menu("reported_as", REPORTED_AS, (d["reported_as"] if d else "") or "unspecified")
     if reported_as == "unspecified":
         insert_flag(conn, entry_id, component_id, "reported_as_unspecified", role=role, name=name)
+    else:
+        resolve_open_flags(conn, entry_id, component_id, "reported_as")
 
     source = ask_menu("source", SOURCES, (d["source"] if d else "") or "paper")
 
