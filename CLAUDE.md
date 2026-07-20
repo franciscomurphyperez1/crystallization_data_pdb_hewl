@@ -203,7 +203,7 @@ category. Don't add boolean flag columns for them.
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
 | 2 — crystallization text | done. 144 XML papers, 117 usable, 307 entries |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
-| 3 — gold set | **in progress.** 23 randomly-sampled entries curated + 6 sister entries (same crystal as 3WU8, a Pt soak-time series), 86 components, first pass done, being reviewed entry-by-entry |
+| 3 — gold set | **in progress.** 23 randomly-sampled entries + 20 sister entries (3WU8's Pt soak-time series, 4H94's disulfide radiation-damage dose series), 128 components, first pass done, being reviewed entry-by-entry |
 | 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
 | 5 — automatic extractor | not started. Score against the gold set |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |
