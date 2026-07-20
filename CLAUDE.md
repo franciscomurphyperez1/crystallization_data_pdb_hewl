@@ -167,11 +167,32 @@ category. Don't add boolean flag columns for them.
    No fuzzy string matching, no hand-maintained synonym table. The ~22-entry
    `SYSTEM_MAP` is a chemical grouping, not a spelling-variant list.
 
-8. **A crystal remembers its last solution.** Twelve hours in a 12% NaCl
-   harvesting solution overwrites two days of growth in 2–10%. For questions
-   about atomic composition, the last stage matters most — so the same chemical
-   may need several rows at different `reported_as` stages. `curate.py` has `d`
-   to duplicate a row for this.
+8. **A crystal remembers its last solution — but only if it had time to get
+   there.** Twelve hours in a 12% NaCl harvesting solution overwrites two days
+   of growth in 2–10% (2XJW). Multi-day soaks do too (7A70's 5-day TiBALDH
+   soak, 9RBT's 7-day decavanadate soak, 8QCU's 38-week incubation). But growth
+   itself takes days to weeks, and the last step before flash-freezing is
+   often a quick cryo-dip — seconds to a couple of minutes, and frequently not
+   even stated. That dip does not have time to displace a growth-scale
+   equilibration. There is no fixed cutoff — it depends on the solute (a
+   specifically-*binding* heavy atom is slower than a free ion, since it's
+   binding-rate-limited, not just diffusion-limited) and the crystal (solvent
+   content, temperature). Mizutani et al. 2014 (3WU8's paper) is a useful
+   calibration, not a universal number: even 40 minutes of soaking a HEWL
+   crystal in K2PtCl6 hadn't reached the same state as 44 hours — Pt was still
+   redistributing from kinetically fast sites to thermodynamically favored
+   ones — but that's specific Pt–protein coordination chemistry, not a simple
+   ion equilibrating through solvent channels, so it's not directly
+   transferable to e.g. NaCl in a cryo bath.
+
+   Practically: when a soak/dip duration is unstated (the common case for
+   cryoprotection), curate both the growth-stage and dip-stage values as
+   separate rows (`curate.py`'s `d` duplicates a row for exactly this), but
+   note that the growth-stage value is more likely representative of the
+   crystal's bulk composition — days/weeks of growth against seconds/minutes
+   of dipping. When a duration *is* stated and exceeds roughly an hour, flag
+   it for a closer look rather than trusting "last solution wins" outright.
+   Trust it at face value only for soaks stated in hours-to-days.
 
 9. **Presence is evidence, absence is not.** A modelled Cl⁻ means NaCl was
    present. No modelled Cl⁻ means nothing — a third of NaCl-grown HEWL entries
