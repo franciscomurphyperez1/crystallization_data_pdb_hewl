@@ -2,10 +2,4 @@
 # entries: 3B6L 3B72
 # section: Crystallization   [cryst_sec]
 
-Crystals of hen egg-white lysozyme solubilized in 4 mM SDS, a usually denaturing condition, and 2 M MPD were obtained, without any cross-linking, contrary to the study of Yonath et al. [], in two different conditions (see Materials and Methods). Tetragonal crystals, called "form I" crystals, were obtained from a classical sodium acetate solution at pH 4.6. In this condition, few MPD, slightly volatile, is expected to remain in the drop after equilibration of the protein droplet with the MPD-free reservoir solution (Table ). To enhance the concentration of SDS and MPD into the drop, and taking into account results from the literature [], crystals were also obtained by equilibrating protein solutions with reservoir solutions of 50 mM Tris pH8, 70% MPD and 6 mM SDS resulting in "form II" crystals. Both crystals belong to the same tetragonal space group, P43212. Form I crystals diffracted X-rays to 2.3 and form II diffracted to 1.75Å.
-
-Statistics of data collection and structure refinement
-
-Values listed in parentheses are for the highest resolution.
-
-a Rfactor = ∑||Fo| - |Fc||/∑|Fo|. Rfree was calculated with 5% of the reflections set aside randomly throughout the refinement.
+Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein). Crystals were grown at room temperature by the hanging drop vapor diffusion method using two different conditions. First 4 μl of the protein solution was mixed with 4 μl of a MPD-free reservoir solution containing 100 mM sodium acetate buffer pH 4.6 and 2 M sodium formate (condition I), and equilibrated with 1 mL of reservoir solution. In the second condition, the reservoir solution consists of 50 mM Tris pH8, 70% (~4.6 M) MPD (racemic form) and 6 mM SDS (condition II).

@@ -201,9 +201,9 @@ category. Don't add boolean flag columns for them.
 |---|---|
 | 0 — PDB metadata | done. 1320 entries, 93.6% with crystallization details |
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
-| 2 — crystallization text | done. 144 XML papers, 117 usable, 307 entries |
+| 2 — crystallization text | done. 144 XML papers, 118 usable, 309 entries |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
-| 3 — gold set | **in progress.** 23 randomly-sampled entries + 20 sister entries (3WU8's Pt soak-time series, 4H94's disulfide radiation-damage dose series), 128 components, first pass done, being reviewed entry-by-entry |
+| 3 — gold set | **in progress.** 23 randomly-sampled entries + 20 sister entries (3WU8's Pt soak-time series, 4H94's disulfide radiation-damage dose series), 134 components, first pass done, being reviewed entry-by-entry |
 | 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
 | 5 — automatic extractor | not started. Score against the gold set |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |
@@ -243,6 +243,19 @@ they disagree.
   often lists several conditions without saying which PDB code got which — but
   Table 1 and the IUCr `PDB reference:` front-matter block usually do. Scan the
   whole document, not just `<sec>/<p>`.
+- **A Results subsection can out-title the real Methods section.** "Structures
+  ... Obtained by Cocrystallization" or "Crystallisation with X at the Y
+  region" are Results/Discussion subheadings that match the `crystalli[sz]`
+  regex just as readily as a real Methods subsection like "Protein
+  crystallisation" — and since the search took the first match in document
+  order, the narrative subsection (which appears earlier, under Results) won
+  even when a proper Methods/Experimental Section existed later in the same
+  paper (confirmed twice: 4PHI, 7BEB). Fixed by rejecting a crystallization-
+  titled match if any ancestor `<sec>` is titled Results/Discussion/Conclusion
+  (`SEC_NARRATIVE_EXCLUDE` in `extract_sections.py`). Known remaining gap: a
+  paper studying two proteins can have two genuinely-Methods
+  "...Crystallization..." subsections, one per protein, and the first match
+  isn't necessarily the lysozyme one.
 
 ## Conventions
 

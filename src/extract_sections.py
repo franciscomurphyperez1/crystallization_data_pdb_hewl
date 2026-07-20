@@ -60,6 +60,20 @@ SEC_METHODS = re.compile(
     re.I,
 )
 
+# A Results/Discussion subsection can be titled "Crystallisation with X at the
+# Y region" or "Structures ... Obtained by Cocrystallization" -- narrative
+# explanation of why/how crystals formed, not the growth recipe -- and SEC_CRYST
+# matches it just as readily as a real Methods subsection like "Protein
+# crystallisation". Confirmed twice (4PHI, 7BEB): the real recipe sits in an
+# "Experimental Section" / "Materials and Methods" elsewhere in the same paper,
+# never reached because the narrative match already returned. A SEC_CRYST match
+# is only trusted if none of its ancestors look like one of these.
+SEC_NARRATIVE_EXCLUDE = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
+    r"(results(\s+and\s+discussion)?|discussion|conclusions?|summary)\s*\.?\s*$",
+    re.I,
+)
+
 # --- paragraph filter for the fallback ------------------------------------
 # Keeps only paragraphs that are plausibly about growing/handling crystals.
 # This is the cheap stand-in for embedding-based retrieval.
@@ -218,6 +232,25 @@ def sec_paragraphs(sec: ET.Element,
     return out
 
 
+def build_parent_map(root: ET.Element) -> dict[ET.Element, ET.Element]:
+    """xml.etree gives no parent pointers; build one for the ancestor check."""
+    return {c: p for p in root.iter() for c in p}
+
+
+def has_narrative_ancestor(sec: ET.Element, parent_map: dict) -> bool:
+    """True if any ancestor <sec> is titled Results/Discussion/Conclusion --
+    a crystallization-titled subsection inside one of these is narrative
+    explanation, not the growth recipe (see SEC_NARRATIVE_EXCLUDE)."""
+    cur = parent_map.get(sec)
+    while cur is not None:
+        if cur.tag == "sec":
+            title = sec_title(cur)
+            if title and SEC_NARRATIVE_EXCLUDE.match(title):
+                return True
+        cur = parent_map.get(cur)
+    return False
+
+
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     """
     Return (status, title, paragraphs).
@@ -227,10 +260,11 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     else entirely.
     """
     secs = list(root.iter("sec"))
+    parent_map = build_parent_map(root)
 
     for sec in secs:
         title = sec_title(sec)
-        if title and SEC_CRYST.search(title):
+        if title and SEC_CRYST.search(title) and not has_narrative_ancestor(sec, parent_map):
             return "cryst_sec", title, sec_paragraphs(sec)
 
     for sec in secs:

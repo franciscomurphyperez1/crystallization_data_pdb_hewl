@@ -1,97 +1,11 @@
 # PMC8382735  doi:10.1038/s41598-021-95186-1  2021
 # entries: 7BMO 7BMP 7BMQ 7BMR 7BMS 7BMT
-# section: HEWL crystallization and phasing   [cryst_sec]
+# section: Crystallization   [cryst_sec]
 
-As a proof of concept for the feasibility of our strategy, we initiated our analysis with different approaches to HEWL crystallization. As outlined above, we introduced CsCl at different stages in the crystallization process. Starting with the substitution of standard buffer components like KCl or NaCl we supplemented HEWL with 0.25 M CsCl, a salt concentration that is commonly used in protein buffers for crystallization. Additionally, we supplemented CsCl in the crystallization buffer and/or the cryo-protectant solution (see Table ). In the case of HEWL the addition of CsCl did not affect crystal growth in any of the evaluated approaches. Crystal morphology or the space group were not affected either indicating no major impact on protein quality or crystallization behaviour (Fig. ). Subsequently, data sets were collected from the crystals obtained from these different approaches to compare the feasibility and success rate. All approaches led to crystals that could be phased using the anomalous signal as described in the methods section. All cesium sites that were identified during the different approaches have been numbered and are depicted in Fig. .
+Crystallization experiments were performed using the vapor diffusion method. All solutions used for crystallization were filtered through 0.2 µm filters (Sartorius Stedim Biotech) prior to use.
 
-Crystallization and cryo-protectant conditions of HEWL crystals.
+Crystallization of HEWL was pursued via the hanging drop method in 24 well plates (Crystalgen). 3 µl of protein solution at a concentration of 50 mg/ml was mixed with 3 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Crystals appeared within 1 or 2 days with edge lengths mostly between 200 und 500 µm. Crystallization and cryo-protectant conditions are listed in Table .
 
-50 mM NaAc pH 4.5
+Crystallization trays of p62 PH were set up via the hanging drop method in 24 well plates. 1 µl of protein solution at a concentration of 11–13 mg/ml was mixed with 1 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Plate like crystals appeared within 1 or 2 days with edge lengths mostly between 200 and 600 µm, and a thickness of 20–30 µm. Crystallization and cryo-protectant conditions are listed in Table .
 
-1.71 M NaCl
-
-50 mM NaAc pH 4.5
-
-1.71 M NaCl
-
-15% (v/v) EGa
-
-50 mM NaAc pH 4.5
-
-1.71 M NaCl
-
-50 mM NaAc pH 4.5
-
-0.25 M CsCl
-
-1.46 M NaCl
-
-15% (v/v) EG
-
-50 mM NaAc pH 4.5
-
-1.71 M NaCl
-
-50 mM NaAc pH 4.5
-
-1.71 M CsCl
-
-15% (v/v) EG
-
-50 mM NaAc pH 4.5
-
-1.71 M NaCl
-
-50 mM NaAc pH 4.5
-
-1.71 M CsCl
-
-15% (v/v) EG
-
-50 mM NaAc pH 4.5
-
-1.5 M CsCl
-
-50 mM NaAc pH 4.5
-
-1.5 M CsCl
-
-20% (v/v) EG
-
-aEthylene glycol.
-
-Crystallization of HEWL. (a) HEWL crystallized in the presence of NaCl. (b) HEWL crystallized in the presence of CsCl.
-
-Overview of all observed cesium sites in HEWL. Numbering is coherent with Table . HEWL is represented as surface, cesium ions as spheres. (a) Front view. (b) Side view left. (c) Back view. (d) Side view right.
-
-The cesium substructure, after supplementing with CsCl at the different stages towards crystallization, is depicted in Fig. . The substructure of CsCl only present in the protein buffer is not shown, as no bound cesium ions could be observed. The data collection and refinement statistics and the statistics for the different steps in the structure solution process provided by the Crank2 pipeline are shown in Tables , and , respectively. The occurrence and occupancies of the cesium sites for all HEWL datasets are summarized in Table .
-
-Cesium substructure of HEWL after supplementing with CsCl. HEWL is represented as grey surface, cesium ions are represented as spheres. Orange meshes display the anomalous density contoured at 3 σ. (a) Dataset #2: Protein dissolved in a solution containing 0.25 M CsCl and supplemented with 0.25 M CsCl in the cryo-protectant solution. (b) Dataset #3: Protein dissolved in H2O and supplemented with 1.71 M CsCl in the cryo-protectant solution. (c) Dataset #4: Protein dissolved in a solution containing 0.25 M CsCl and supplemented with 1.71 M CsCl in the cryo-protectant solution.
-
-Data collection and refinement statistics of HEWL datasets.
-
-Statistics for the highest resolution shell are given in parentheses.
-
-Phasing procedure for HEWL datasets.
-
-Phasing and structure solution data for HEWL.
-
-Data collection strategy was optimized for S-SAD.
-
-Occurrence, occupancy and B factor of cesium sites in HEWL for the different datasets.
-
-aOccupancy/B factor of observed sites is given. Numbers correspond to sites in Fig. .
-
-bCsCl concentration in mol/l HEWL was dissolved in.
-
-cSupplement of CsCl to crystallization condition in mol/l.
-
-dSupplement of CsCl to cryo-protectant in mol/l.
-
-eTotal number of observed sites.
-
-fSum of occupancies of all observed sites.
-
-gAverage occupancy per site.
-
-Table shows that cesium sites could only be observed when CsCl was used in the buffer and was at least present in the cryo-protectant. The anomalous signal of the data where CsCl is present in the experiment also improves supporting that Cs is incorporated at stable positions (Table). In line with this the HEWL dataset #1 in which no Cs site could be detected shows the smallest anomalous signal as indicated by the RCR (Rms Correlation Ratio) anomalous. However, this dataset could still be solved using the standardized approach indicating that the sulfur signal was picked up for successful phasing. The phasing success rate and the statistics given at each step for the Crank2 pipeline (Table ) support the observation that Cs incorporation is beneficial for phasing HEWL. We observe a clear step and concentration dependent effect of CsCl in the figure of merit (FOM) derived from the initial phases and after initial density modification (Tables and ) thus further supporting that HEWL phasing has benefited from the described procedure and phasing statistics have improved as compared to dataset #1. In addition, the number of sites show a clear concentration dependent effect (Table ). When comparing datasets #3 and #4, one additional site and a higher overall occupancy sum could be observed for the latter. In comparison to dataset #2 both, #3 and #4, are superior with respect to sites and occupancy. Incorporating CsCl at high concentrations in the crystallization condition and the cryo-protectant yields a high number of sites with the highest occupancy as indicated in dataset #5. In summary, our data indicate that CsCl is a feasible phasing option and is easily incorporated into protein structures using different approaches. More importantly, we could observe that CsCl is readily interchangeable with commonly used salts like KCl and NaCl. However, one caveat in this experimental approach was that the structure of HEWL could also be solved using the standardised SAD procedure for Cs phasing in the absence of Cs sites indicating that the anomalous signal derived from the sulfur sites is also present in the phasing procedure for Cs thus impairing a final judgement on the feasibility of this strategy.
+Crystals were harvested with cryo-loops (Hampton Research) and flash frozen in liquid nitrogen.
