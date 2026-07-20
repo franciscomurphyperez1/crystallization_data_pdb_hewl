@@ -277,6 +277,16 @@ they disagree.
   paper studying two proteins can have two genuinely-Methods
   "...Crystallization..." subsections, one per protein, and the first match
   isn't necessarily the lysozyme one.
+- **`gold.db` writes can sit in the WAL file, invisible to `git diff`.**
+  `curate.py` sets `PRAGMA journal_mode=WAL`, and that's a property of the
+  database file itself, not the connection — any later script that opens
+  `gold.db` with plain `sqlite3.connect()` inherits WAL mode too. A commit
+  can land in `gold.db-wal` without ever touching `gold.db` on disk, so
+  `git status`/`git diff` show nothing changed even though the write
+  succeeded (confirmable by querying the db directly — the data's there,
+  just not checkpointed). Run `conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")`
+  before diffing or committing after any ad-hoc script that writes to
+  `gold.db` outside of `curate.py`'s own session (which checkpoints on close).
 
 ## Conventions
 
