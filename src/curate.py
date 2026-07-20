@@ -208,7 +208,8 @@ def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
         "SELECT * FROM components WHERE entry_id=? ORDER BY component_id", (entry_id,)
     ).fetchall()
     flags = conn.execute(
-        "SELECT * FROM flags WHERE entry_id=? ORDER BY flag_id", (entry_id,)
+        "SELECT * FROM flags WHERE entry_id=? AND (resolved=0 OR field='note') "
+        "ORDER BY flag_id", (entry_id,)
     ).fetchall()
 
     os.system("clear" if os.name != "nt" else "cls")
