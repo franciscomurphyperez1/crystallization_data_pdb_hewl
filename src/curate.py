@@ -50,7 +50,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 import chem_identity  # noqa: E402
 
 ROLES = ["buffer", "precipitant", "ligand", "additive", "cryoprotectant", "scavenger"]
-REPORTED_AS = ["reservoir", "drop", "mother_liquor", "protein_stock",
+# No "reservoir": a crystal never physically sits in the reservoir
+# compartment, so its concentration can never explain anything about the
+# crystal, regardless of whether it happens to match the drop numerically
+# (it usually does, at vapor-diffusion equilibrium -- beside the point).
+# Growth-stage components are always `drop`, whatever vessel the paper
+# happened to state the number for.
+REPORTED_AS = ["drop", "mother_liquor", "protein_stock",
                "harvesting", "cryo_soak", "ligand_soak", "unspecified"]
 SOURCES = ["paper", "pdb", "inferred"]
 CONC_UNITS = ["mM", "M", "%(w/v)", "%(v/v)", "mg/mL", "uM"]
@@ -97,7 +103,7 @@ FLAG_TEMPLATES = {
         f"source string"),
     "reported_as_unspecified": ("reported_as", lambda role, name, **_:
         f"paper does not say which solution {role} ({name}) was reported "
-        f"in (reservoir / drop / mother liquor / etc.)"),
+        f"in (drop / mother liquor / cryo soak / etc.)"),
     "identity_unresolved": ("identity", lambda name, **_:
         f"inchikey not resolved for {name} (re-run curate.py --resolve to "
         f"look it up)"),

@@ -84,8 +84,11 @@ CREATE TABLE IF NOT EXISTS components (
   conc_high       REAL,                -- equal to conc_low for a single value
   conc_unit       TEXT NOT NULL DEFAULT 'mM',
   conc_text       TEXT,                -- verbatim string from the source
+  -- No "reservoir": a crystal never physically sits in the reservoir
+  -- compartment, so its concentration can't explain anything about the
+  -- crystal. Growth-stage components are always 'drop'.
   reported_as     TEXT NOT NULL DEFAULT 'unspecified' CHECK (reported_as IN
-                  ('reservoir','drop','mother_liquor','protein_stock',
+                  ('drop','mother_liquor','protein_stock',
                    'harvesting','cryo_soak','ligand_soak','unspecified')),
   source          TEXT NOT NULL DEFAULT 'paper' CHECK (source IN ('paper','pdb','inferred')),
   duplicated_from INTEGER REFERENCES components(component_id),  -- rule 8 lineage

@@ -111,7 +111,7 @@ The core store is `data/derived/gold.db` (SQLite; schema in
 | `conc_low`, `conc_high` | equal when a single value was reported |
 | `conc_text` | **verbatim** string from the source |
 | `conc_unit` | the paper's own unit (mM, M, %(w/v), …) — no forced mM conversion |
-| `reported_as` | what the paper called the solution |
+| `reported_as` | which stage the crystal was actually in — `drop` (growth; also covers batch-method mixes and anything the paper calls "reservoir"), `mother_liquor`, `protein_stock`, `harvesting`, `cryo_soak`, `ligand_soak`, `unspecified`. No `reservoir`: a crystal never physically sits there, so its concentration can't explain anything about the crystal — the CHECK constraint enforces this |
 | `source` | paper / pdb / inferred |
 | `duplicated_from` | lineage for rule 8 clones |
 
@@ -287,6 +287,16 @@ they disagree.
   just not checkpointed). Run `conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")`
   before diffing or committing after any ad-hoc script that writes to
   `gold.db` outside of `curate.py`'s own session (which checkpoints on close).
+- **`reservoir` is not a place a crystal is ever in.** Early curation used
+  `reported_as='reservoir'` for the vapor-diffusion well solution, reasoning
+  that it converges to the drop's concentration at equilibrium anyway — true,
+  but beside the point. The reservoir compartment never physically contains
+  the crystal, so its concentration could never be *why* an entry's Bnet
+  looks the way it does — only the drop's chemistry could. 27 components
+  across 13 entries had to be relabeled to `drop` (including two batch-method
+  entries mislabeled `reservoir` when batch method has no reservoir at all).
+  Fixed structurally, not just by convention: `reservoir` removed from the
+  `reported_as` CHECK constraint and from `curate.py`'s menu entirely.
 
 ## Conventions
 
