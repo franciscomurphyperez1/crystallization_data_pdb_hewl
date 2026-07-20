@@ -9,6 +9,49 @@ Where they disagree, the disagreement is the result.
 Test case is HEWL (UniProt P00698) because it has 1320 X-ray entries spanning six
 decades, a tiny condition space, and enough repetition to make errors visible.
 
+## Why (the actual objective)
+
+This database is instrumental, not the end goal. The deliverable is a boxplot
+of **Bnet** (specific radiation damage, computed by RABDAM from the deposited
+structure's B-factors — see `GarmanGroup/RABDAM`) on the y-axis against
+categorical variables on the x-axis, across all HEWL X-ray entries, for a PhD
+thesis on radiation damage in protein crystallography. Bnet itself needs only
+the PDB coordinate file; the hard part, and the reason this whole
+paper-vs-`pdbx_details` reconciliation pipeline exists, is building reliable
+categorical labels for every entry.
+
+x-axis categories:
+
+- acidic vs. basic crystallization pH
+- synchrotron vs. home/rotating-anode X-ray source
+- nitrate precipitant/additive vs. other — nitrate is a known electron
+  scavenger (radioprotector) at cryotemperatures: De la Mora et al. 2011
+  (J. Synchrotron Rad. 18, 346-357, HEWL-specific) showed 0.5 M nitrate
+  roughly doubles global dose tolerance and delays disulfide-bond damage
+  >5-fold by intercepting solvated electrons (NO₃⁻ + e⁻_aq → NO₂ + ...).
+  Note this is the electron/reductive-damage pathway; Bnet specifically
+  measures Glu/Asp decarboxylation, the hole/•OH-scavenging pathway that
+  ascorbate (not nitrate) protects best — so nitrate's effect on Bnet may be
+  weaker than its effect on disulfide-based damage metrics.
+- heavy atoms present vs. absent in the crystallization drop — "heavy atom"
+  follows RADDOSE-3D's own cutoff (`SOLVENTHEAVYCONC` docs, section 2.24):
+  **atomic number > 8 (heavier than oxygen)**; "oxygen and lighter elements
+  should not be specified." So H/He/Li/Be/B/C/N/O don't count, and
+  everything from F/Na upward does — S, P (outside nucleotides), Cl, Na, Mg,
+  Ca, transition metals, classic phasing heavy atoms (Hg, Pt, Au, Gd, …), etc.
+  RADDOSE-3D auto-derives protein heavy atoms from a PDB entry's modelled
+  coordinates but *cannot* derive solvent/drop heavy-atom content from the PDB
+  file at all — that value has to come from the paper or `pdbx_details`,
+  which is exactly what this category supplies.
+
+Curation is a **random sample**, not a deliberately selected pilot. An
+earlier 20-acid/20-basic-pH pilot (plus "sister" entries — same crystal/study,
+different deposited structures, e.g. 4LT0 with 4LT3/4NSG/4NSH/4NSI/4NSJ/4NSF —
+sampled for a related Cα RMSD boxplot at `/home/murphy/doc/rmsd/rmsd.qmd`,
+separate repo, same PhD) was retired: a hand-picked set of pH extremes is the
+wrong shape for scoring an automatic extractor's accuracy honestly. See
+`sample_gold.py` below for the current sampling method.
+
 ## Environment
 
 `uv` manages everything. Never call `pip` or a bare `python`.
@@ -17,8 +60,8 @@ decades, a tiny condition space, and enough repetition to make errors visible.
 uv run src/fetch_entries.py            # PDB metadata -> data/raw/hewl_entries.json
 uv run src/recon_availability.py --email <e>   # can we reach the papers?
 uv run src/extract_sections.py --email <e>     # crystallization text + anchors
-uv run src/migrate_gold.py --in data/derived/manual_data_for_sampling.csv --resolve --email <e>
-uv run src/curate.py --role buffer      # interactive curation
+uv run src/sample_gold.py --fraction 0.075 --seed 1337   # random gold sample -> gold.db
+uv run src/curate.py                    # interactive curation, entry-centric
 uv run quarto render notebooks/data_exploration.qmd
 ```
 
@@ -31,22 +74,35 @@ and the `hewl` jupyter kernel.
 src/          importable modules. Anything slow, networked, or cached lives here.
 notebooks/    .qmd exploration. Imports from src/, never redefines it.
 data/raw/     API dumps. Gitignored, regenerable.
-data/derived/ parsed tables and extracted spans. Tracked.
+data/derived/ parsed tables, extracted spans, and gold.db. Tracked.
 .cache_*/     API response caches. Gitignored. Re-runs are free.
 ```
+
+`gold.db` (SQLite) is tracked as a binary, same as the CSVs it replaced —
+git handles the diff opaquely but the file is small. `curate.py` copies it to
+`gold.bak` once per session automatically; that backup is gitignored.
 
 A chunk stays in the notebook while it is still changing, and graduates to
 `src/` once it stops.
 
 ## Data model
 
-The core table is `data/derived/gold_components.csv`: **one row per component**,
-not per entry. Wide format cannot express a cryoprotectant and a precipitant
-coming from different solutions.
+The core store is `data/derived/gold.db` (SQLite; schema in
+`src/db_schema.sql`), populated by `sample_gold.py` and filled in by
+`curate.py`. Four tables:
+
+| table | grain | meaning |
+|---|---|---|
+| `entries` | one row per sampled PDB entry | read-only PDB fields (`pdb_ph`, `pdb_details`=`pdbx_details`, `pdb_source`, space group, resolution) plus curated `ph_curated`/`ph_is_pd`/`status` |
+| `papers` | one row per unique paper (deduped by DOI) | `paragraph_text` = the fetched crystallization text; `defers_flag` marks "as described previously" |
+| `components` | **one row per component**, not per entry | see below — the table that used to be `gold_components.csv` |
+| `flags` | one row per specific missing/uncertain fact | replaces the old free-text `needs_review` blob |
+
+`components` columns (unchanged in spirit from the retired CSV):
 
 | column | meaning |
 |---|---|
-| `entry_id`, `title`, `doi` | which structure |
+| `entry_id` | which structure (joins to `entries`) |
 | `role` | buffer / precipitant / ligand / additive / cryoprotectant / scavenger |
 | `name_raw` | exactly as the curator or paper wrote it |
 | `inchikey` | molecular identity, resolved via PubChem |
@@ -54,10 +110,24 @@ coming from different solutions.
 | `polymer_mw` | for PEG and friends, which have no single InChIKey |
 | `conc_low`, `conc_high` | equal when a single value was reported |
 | `conc_text` | **verbatim** string from the source |
+| `conc_unit` | the paper's own unit (mM, M, %(w/v), …) — no forced mM conversion |
 | `reported_as` | what the paper called the solution |
 | `source` | paper / pdb / inferred |
-| `evidence_ref` | joins to `gold_papers.csv` for the full span |
-| `needs_review` | non-empty means a human must look |
+| `duplicated_from` | lineage for rule 8 clones |
+
+Every value a curator can't fill in gets a row in `flags` instead of a blank
+with no explanation: `field` (`ph`/`concentration`/`reported_as`/`conc_text`/
+`identity`/`multi_structure`/`defers`/`note`), `flag_text` (a specific
+sentence, e.g. *"could not find a concentration value for buffer (sodium
+acetate) in paper"*), `origin` (`auto` = the tool generated it, `curator` =
+typed in response to a "why is this blank" prompt).
+
+"Heavy atom in the drop" and "nitrate vs. other" (the two Bnet-plot
+categories that need curation — see Why, above) are **not** separate
+columns. They're derived at query time from `components.name_raw` /
+`system` / `inchikey`: any resolved element with Z>8 is heavy, any
+precipitant/additive whose system or name contains nitrate is the nitrate
+category. Don't add boolean flag columns for them.
 
 ### Rules — these are not negotiable
 
@@ -80,10 +150,13 @@ coming from different solutions.
    numbers came from. Precedence (prefer paper, fall back to PDB) is applied at
    query time, not by mutating the table.
 
-5. **Every value needs an evidence span.** The literal sentence it came from.
-   Prefer text fetched from Europe PMC XML over hand-pasted PDF text: no OCR
-   damage, and it is the same text the automatic extractor will read, which is
-   what makes the eventual comparison fair.
+5. **Every value needs an evidence span.** The literal sentence it came from —
+   `papers.paragraph_text` (and `entries.anchor_text` for multi-structure
+   disambiguation). The gold sample is restricted to entries with fetched
+   Europe PMC XML text in the first place (see Why, above), so there is no
+   hand-pasted-PDF fallback to keep track of: it is always the same text the
+   automatic extractor will read, which is what makes the eventual comparison
+   fair.
 
 6. **Store ranges, never midpoints.** "2–10% NaCl" is `conc_low=2,
    conc_high=10`. The midpoint is a number nobody pipetted, and a range usually
@@ -111,9 +184,9 @@ coming from different solutions.
 |---|---|
 | 0 — PDB metadata | done. 1320 entries, 93.6% with crystallization details |
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
-| 2 — crystallization text | done. 144 XML papers, 82 usable, 215 entries |
+| 2 — crystallization text | done. 144 XML papers, 117 usable, 307 entries |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
-| 3 — gold set | **in progress.** 86 components, curating `needs_review` |
+| 3 — gold set | **in progress.** 23 entries sampled (`--fraction 0.075 --seed 1337`), 0 curated |
 | 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
 | 5 — automatic extractor | not started. Score against the gold set |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |
@@ -157,11 +230,14 @@ they disagree.
 ## Conventions
 
 - Cache every network response; re-runs must be free.
-- Flag rather than guess. Anything inferred gets a `needs_review` reason.
+- Flag rather than guess. Anything left blank or uncertain gets a specific
+  row in `flags`, not a generic marker.
 - Scripts print a summary table at the end — coverage percentages, not just
   "done".
 - Never commit publisher PDFs. Commit the manifest, the extracted spans, and
   cc-by material only.
-- `data/derived/gold_components.csv` is hand-curated. **Re-running
-  `migrate_gold.py` overwrites it.** Check `gold_components.backup.csv` before
-  regenerating.
+- `data/derived/gold.db` is hand-curated. `sample_gold.py` **refuses to touch
+  an existing db** unless you pass `--append` (adds only entries not already
+  present, never modifies existing rows) or `--force` (wipes it — same
+  destructive intent as the old `migrate_gold.py` overwrite, use deliberately).
+  `curate.py` copies it to `gold.bak` once per session automatically.

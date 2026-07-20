@@ -5,7 +5,13 @@ format:
   html:
     toc: true
     df-print: paged
-jupyter: python3
+jupyter:
+  kernelspec:
+    name: python3
+    language: python
+    display_name: Python 3
+    path: /home/murphy/doc/data_extraction_project/.venv/share/jupyter/kernels/python3
+
 ---
 
 ::: {.callout-note}
@@ -328,22 +334,227 @@ for t, c in titles.most_common(10):
     print(f"  {c:3d}  {t}")
 ```
 
+
+## Entry anchoring
+
+232 papers cover 911 entries, so most crystallization text describes several
+structures at once. The carboplatin paper (Tanley *et al.*, 2014) is the extreme
+case: its methods section lists seven different conditions and never says in
+prose which PDB code got which.
+
+::: {.callout-warning}
+## Mistake 4: assuming the paper could not resolve it
+Claude concluded the text was entry-ambiguous and that `pdbx_details` was the
+only way to assign conditions. Wrong — Table 1 has a column per PDB code, and
+IUCr journals carry a `PDB reference:` block in the front matter naming each
+entry with its condition. The pipeline was discarding both, because
+`sec_paragraphs()` only reads `<p>` inside `<sec>`.
+:::
+
+So a second pass scans the *whole* document for the entry IDs already known to
+belong to each paper, and keeps their context: table cells (grids read both
+row-wise and column-wise, since Table 1 is transposed), captions, front matter,
+and any sentence naming an ID.
+
+```{python}
+#| label: anchors
+anchors = list(csv.DictReader(open("../data/derived/entry_anchors.csv")))
+print(f"{len(anchors)} anchors over "
+      f"{len({a['entry_id'] for a in anchors})} entries\n")
+
+for kind, k in collections.Counter(a["kind"] for a in anchors).most_common():
+    print(f"  {kind:<12} {k:4d}")
+
+print("\nthe paper that motivated this:")
+for a in anchors:
+    if a["entry_id"] in ("4LT0", "4LT3", "4NSH") and a["kind"] == "table":
+        print(f"  {a['entry_id']}  {a['text'][:66]}")
+```
+
+275 of 326 multi-structure entries (84%) can now be individually resolved.
+Almost all of that comes from the prose anchors — table anchoring is precise but
+rare, since only ~6 papers tabulate conditions per structure.
+
+::: {.callout-warning}
+## Mistake 5: a regex that could never match
+The concentration pattern used `\bm\b` for molar, which cannot match `0.1M` —
+there is no word boundary between a digit and a letter. Tables write it
+unspaced, so molar values were being missed wholesale. Fixing it moved no
+paper-level count, because any methods paragraph with a molar concentration also
+had a `%` or `mM` somewhere, but it matters for the extractor, which will read
+individual values rather than a boolean. A related slip: an unanchored `drop` in
+the anchor filter matched "Hy**drop**hobic" and "**Drop**let transport distance".
+:::
+
+---
+
+# Stage 3 — the gold set
+
+A hand-curated set of 69 entries existed, built by hand-typing a wide
+spreadsheet (one row per entry, a column per role) and then reshaping it with
+a migration script into the long, per-component schema below. Both are
+retired. The reshape step was solving a problem the spreadsheet itself
+created — a wide format cannot express a cryoprotectant and a precipitant
+coming from different solutions in the first place — and the 69 entries were
+a *deliberately selected* pilot (20 acidic pH, 20 basic pH, plus their sister
+depositions), not a random sample. That's the wrong shape for a set whose job
+is to score an automatic extractor honestly: an extractor that only ever gets
+evaluated on hand-picked pH extremes tells you nothing about its accuracy on
+the rest of the distribution.
+
+The gold set now comes straight from `sample_gold.py`, with no spreadsheet in
+between. It draws a random sample from the population that can actually
+support the paper-vs-`pdbx_details` comparison this whole project exists to
+make — papers with a usable extracted crystallization paragraph (a real
+concentration, no OCR damage, the same text an automatic extractor will
+read) — and writes the seed directly into `data/derived/gold.db` for
+`curate.py` to fill in.
+
+Three schema decisions carried over unchanged from the retired pilot, because
+they were right, not because the CSV forced them:
+
+**Concentrations are ranges, never midpoints.** "2–10% NaCl" is `conc_low=2,
+conc_high=10` plus a verbatim `conc_text` — the value is always re-derivable
+from what the paper actually said, and the midpoint is a number nobody ever
+pipetted.
+
+**Names are not identifiers.** `sodium citrate/HCl`, `sodium citrate` and
+`citric acid` are three strings for one buffer system. InChIKey (via PubChem)
+handles molecular identity; `system` (22 entries of controlled vocabulary,
+e.g. acetate/citrate/HEPES) handles the buffer-family grouping InChIKey can't,
+since citric acid and sodium citrate are genuinely different molecules;
+`polymer_mw` covers polydisperse things like PEG 4000 that have no single
+InChIKey.
+
+**The stage of the experiment is a field, not a comment.** A component can be
+reported as `reservoir`, `drop`, `mother_liquor`, `harvesting`, `cryo_soak`,
+etc. — this is why the table is long, one row per component: a cryoprotectant
+and a precipitant in the same experiment came from different solutions, and a
+single chemical may need several rows at different stages (`curate.py`'s `d`
+command clones a row for this — see 2XJW below).
+
+::: {.callout-warning}
+## Mistake 6: an assumption stored as data
+An early version defaulted `solution` to `reservoir` for buffers and
+precipitants. Nothing in the papers says that — authors report reservoir, drop,
+mother liquor or protein stock interchangeably, and those are different numbers.
+The field is `reported_as`, recording what the paper *said*, defaulting to
+`unspecified` — and `curate.py` writes a flag every time a row is left at that
+default, since "unspecified" is itself something a human should have to
+confirm, not something the tool should quietly accept.
+:::
+
+```bash
+# sample once; re-rendering must not silently resample/overwrite a hand-curated gold.db
+test -f ../data/derived/gold.db || \
+    uv run src/sample_gold.py --fraction 0.075 --seed 1337
+```
+
+```{python}
+#| label: gold
+import sqlite3
+conn = sqlite3.connect("../data/derived/gold.db")
+conn.row_factory = sqlite3.Row
+
+comps = conn.execute("SELECT * FROM components").fetchall()
+gpapers = conn.execute("SELECT * FROM papers").fetchall()
+
+print(f"{len(comps)} components over {len(gpapers)} papers\n")
+for role, k in collections.Counter(c["role"] for c in comps).most_common():
+    print(f"  {role:<16} {k:4d}")
+
+print()
+for status, k in collections.Counter(p["section_status"] for p in gpapers).most_common():
+    print(f"  section_status={status or '(none)':<18} {k:3d} papers")
+
+left = conn.execute("SELECT COUNT(*) FROM flags WHERE resolved=0").fetchone()[0]
+print(f"\n  open flags       {left:4d}")
+```
+
+Every sampled entry's evidence is fetched XML — the population is *restricted*
+to papers with a usable extracted paragraph in the first place, so there is no
+second-tier hand-pasted-PDF evidence source to track anymore, and no
+`evidence_source` column: `papers.paragraph_text` is always the fetched text.
+
+## Curation
+
+`src/curate.py` walks the sampled *entries* one at a time — not one component
+row at a time. Each screen shows the PDB's own `pH` / `pdbx_details` /
+modelled ligands next to the fetched paper paragraph, and lets you add, edit,
+duplicate or remove however many components that entry needs before moving
+on. Meant to run with the paper open in a PDF viewer (Zotero) alongside the
+terminal.
+
+```bash
+uv run src/curate.py
+uv run src/curate.py --status not_started
+```
+
+Leaving a field blank prompts for *why* — not stated in the paper, or the
+paper defers to an earlier publication — and writes a flag naming the exact
+role and chemical, e.g. *"could not find a concentration value for buffer
+(sodium acetate) in paper"*, so reopening a flagged entry says precisely what
+to go looking for, instead of a generic `needs_review`.
+
+Two findings from the retired pilot are still why the schema looks the way it
+does, even though that 69-entry set was itself replaced by the random sample
+above.
+
+**3A3Q — never inherit across a citation.** The paper says crystals were
+obtained *with a protocol similar to that described previously (14)* and gives
+no buffer concentration. Reference 14 says 20 mM sodium acetate. The PDB says
+0.1 M. Five-fold apart, and the depositor ran *this* experiment while ref 14 is
+a different one — the word *similar* was doing real work. So a paper that does
+not state a value leaves the field blank, `source=paper`, and the PDB fills it
+as a separate row with `source=pdb`. A blank with a source is a measurement; an
+inherited number is a guess.
+
+**2XJW — a crystal remembers its last solution.** Crystals grew in 2–10% NaCl,
+then sat overnight in a 12% NaCl harvesting solution, then took CORM-3 and 30%
+glycerol. For atomic composition the 12% matters more than the growth range:
+twelve hours of equilibration overwrites what came before. So the same
+chemical needs several rows at different stages, which the long format
+allows and the wide one could not express — `curate.py`'s `d` command exists
+precisely to clone a component into its next stage.
+
+```{python}
+#| label: ph-agreement
+rows = conn.execute("""
+  SELECT CASE WHEN pdb_ph IS NULL OR ph_curated IS NULL THEN 'uncomparable'
+              WHEN ABS(pdb_ph - ph_curated) <= 0.05 THEN 'yes'
+              ELSE 'no' END AS ph_agrees
+  FROM entries
+""").fetchall()
+for k, v in collections.Counter(r["ph_agrees"] for r in rows).most_common():
+    print(f"  pH {k:<14} {v:4d}")
+```
+
+Preliminary, and against the project's own premise: where both are available,
+paper and PDB agree on pH every time. The interesting disagreements are
+elsewhere — in the fields the PDB has no slot for.
+
+---
+
 ## Where this leaves us
 
-- **1320** HEWL X-ray entries, 93.6% with PDB crystallization details
-- **705** entries reachable (53%), across **280** unique papers
-- **144** papers on the clean XML route, 0% fetch failures
-- **82** usable papers covering **215** PDB entries with paper-grade text
+| | |
+|---|---|
+| PDB entries | 1320, 93.6% with crystallization details |
+| Reachable papers | 705 entries / 280 papers (53%) |
+| Clean XML route | 144 papers, 0 fetch failures |
+| Usable text (gold population) | 117 papers → 307 entries |
+| Entry anchors | 545, resolving 275 of 326 multi-structure entries |
+| Gold set | random sample of the 307 usable-text entries, seeded (`sample_gold.py --seed`), in `gold.db` |
 
 Next:
 
-1. a first extractor on the 82, as a half-hour spike — the failures become the
-   annotation guidelines
-2. a 50-paper gold set, hand-annotated
-3. the PDF route: 315 entries in Unpaywall, untouched
+1. finish curating the random sample — clear open `flags`, then the gold set
+   is usable as truth
+2. a PDB-side extractor: parse `pdbx_details` into the same component schema
+   with `source=pdb`, then join and count where the two sources disagree
+3. an automatic extractor over the 307 usable-text entries, scored against the
+   gold set
+4. the PDF route: 315 entries reachable via Unpaywall, untouched
 
-One schema note already settled by a single paper. In PMC10140267 the Cu complex
-entered by **soaking an existing crystal**, and the ethylene glycol by a second
-soak. Neither was in the growth cocktail. A `solution ∈ {reservoir, drop,
-protein, cryo, soak}` field is not optional — without it that record is wrong
-however good the extraction is.
+Step 2 is the actual result of the project. Everything so far has been getting
+the two sides into a shape where they can be compared.

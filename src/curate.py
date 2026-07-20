@@ -1,46 +1,59 @@
 #!/usr/bin/env python3
 """
-curate.py -- step through the flagged components one at a time.
+curate.py -- step through the sampled entries, one at a time.
 
-Shows each component next to the evidence span from its paper, prompts for the
-fields that need fixing, and writes back after every edit so nothing is lost if
-you stop halfway.
+Entry-centric, not component-row-centric: one screen shows everything known
+about a PDB entry (its own pdbx_details, pH, modelled ligands, and the
+fetched paper paragraph) and lets you add/edit every component -- buffer,
+precipitant, ligand, additive, cryoprotectant, scavenger -- before moving on.
+Meant to run with the paper open in Zotero next to this terminal.
 
-    uv run src/curate.py                 # only rows with needs_review set
-    uv run src/curate.py --all           # every row
-    uv run src/curate.py --role buffer   # filter by role
-    uv run src/curate.py --entry 5KXK    # one entry
+    uv run src/curate.py                              # not_started, then in_progress, by entry_id
+    uv run src/curate.py --status not_started
+    uv run src/curate.py --entry 4LT0
+    uv run src/curate.py --resolve --email you@example.org   # live PubChem lookups
 
-Keys at any prompt:
-    <enter>   keep the current value
-    s         skip this component
-    b         back to the previous one
-    d         duplicate this row (same chemical, another stage)
-    q         save and quit
+Menu, at any entry:
+    a       add a component
+    e N     edit component #N
+    r N     remove component #N
+    d N     duplicate component #N (rule 8: a crystal remembers its last solution)
+    p       set pH
+    f       add a free-typed flag/note
+    m       mark entry status
+    n / b   next / previous entry
+    g       go to a specific entry_id
+    q       save and quit
 
-Concentrations accept "500" (single) or "400-600" (range).
+Blank fields are never silently guessed. Leaving pH or a concentration blank
+prompts you to say WHY (not stated in the paper / paper defers to an earlier
+publication / just leave it) and writes a specific flag recording exactly
+what's missing -- so re-opening a flagged entry tells you precisely what to
+hunt for, without re-reading the whole paper from scratch.
+
 Stdlib only.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
+import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
-# What the PAPER called the solution -- not where the molecule ended up.
+sys.path.insert(0, str(Path(__file__).parent))
+import chem_identity  # noqa: E402
+
+ROLES = ["buffer", "precipitant", "ligand", "additive", "cryoprotectant", "scavenger"]
 REPORTED_AS = ["reservoir", "drop", "mother_liquor", "protein_stock",
                "harvesting", "cryo_soak", "ligand_soak", "unspecified"]
-
-# Where the VALUE came from. Never inherit across a citation: if the paper says
-# "as described previously", the field stays blank and the PDB fills it in a
-# separate pass. 3A3Q is why -- the cited paper says 20 mM sodium acetate, the
-# depositor says 0.1 M, and the depositor ran this experiment.
 SOURCES = ["paper", "pdb", "inferred"]
+CONC_UNITS = ["mM", "M", "%(w/v)", "%(v/v)", "mg/mL", "uM"]
 
 # ANSI, disabled when not a tty or when NO_COLOR is set
 _TTY = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
@@ -63,52 +76,76 @@ class Quit(Exception):
     pass
 
 
-class Back(Exception):
-    pass
+# --------------------------------------------------------------------------
+# flag templates -- one place, enumerable. `field` groups them for querying;
+# the text is what the curator actually reads when they reopen a flagged row.
+# --------------------------------------------------------------------------
+
+FLAG_TEMPLATES = {
+    "ph_not_stated": ("ph", lambda entry_id, **_:
+        f"could not find a pH value in the paper for {entry_id}"),
+    "ph_defers": ("ph", lambda entry_id, **_:
+        "paper defers to a previous publication for pH -- not copying the "
+        "cited paper's value (rule 2)"),
+    "conc_not_stated": ("concentration", lambda role, name, **_:
+        f"could not find a concentration value for {role} ({name}) in paper"),
+    "conc_defers": ("concentration", lambda role, name, **_:
+        f"paper defers to a previous publication for {role} ({name})'s "
+        f"concentration -- not copying the cited paper's value (rule 2)"),
+    "conc_text_missing": ("conc_text", lambda role, name, **_:
+        f"concentration entered for {role} ({name}) without a verbatim "
+        f"source string"),
+    "reported_as_unspecified": ("reported_as", lambda role, name, **_:
+        f"paper does not say which solution {role} ({name}) was reported "
+        f"in (reservoir / drop / mother liquor / etc.)"),
+    "identity_unresolved": ("identity", lambda name, **_:
+        f"inchikey not resolved for {name} (re-run curate.py --resolve to "
+        f"look it up)"),
+    "duplicated": ("reported_as", lambda orig_id, role, name, **_:
+        f"duplicated from component #{orig_id} ({role}, {name}): set "
+        f"reported_as and concentration for this stage"),
+}
 
 
-class Skip(Exception):
-    pass
-
-
-class Duplicate(Exception):
-    """Same chemical, another stage of the experiment (growth vs harvesting)."""
-    pass
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 # --------------------------------------------------------------------------
-# io
+# db helpers
 # --------------------------------------------------------------------------
 
-def load_pdb_details(path: Path) -> dict[str, dict]:
-    """entry_id -> {details, ph, temp} from the raw PDB dump, if present."""
-    if not path.exists():
-        return {}
-    import json
-    out = {}
-    for r in json.loads(path.read_text()):
-        g = (r["data"].get("exptl_crystal_grow") or [{}])[0] or {}
-        out[r["identifier"]] = {
-            "details": g.get("pdbx_details") or "",
-            "ph": g.get("pH"),
-            "temp": g.get("temp"),
-        }
-    return out
+def insert_flag(conn: sqlite3.Connection, entry_id: str, component_id: int | None,
+                template: str, origin: str = "auto", **kwargs) -> None:
+    field, fn = FLAG_TEMPLATES[template]
+    text = fn(entry_id=entry_id, **kwargs)
+    conn.execute(
+        """INSERT INTO flags (entry_id, component_id, field, flag_text, origin, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (entry_id, component_id, field, text, origin, now()),
+    )
+    conn.commit()
 
 
-def load(path: Path) -> tuple[list[dict], list[str]]:
-    with path.open() as fh:
-        r = csv.DictReader(fh)
-        return list(r), list(r.fieldnames or [])
+def touch_in_progress(conn: sqlite3.Connection, entry_id: str) -> None:
+    conn.execute(
+        "UPDATE entries SET status='in_progress' WHERE entry_id=? AND status='not_started'",
+        (entry_id,),
+    )
+    conn.commit()
 
 
-def save(path: Path, rows: list[dict], cols: list[str]) -> None:
-    tmp = path.with_suffix(".tmp")
-    with tmp.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        w.writerows(rows)
-    tmp.replace(path)
+def load_queue(conn: sqlite3.Connection, status: str, entry: str) -> list[str]:
+    q = "SELECT entry_id FROM entries WHERE 1=1"
+    params: list = []
+    if status:
+        q += " AND status=?"
+        params.append(status)
+    if entry:
+        q += " AND entry_id=?"
+        params.append(entry.upper())
+    q += " ORDER BY CASE status WHEN 'not_started' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END, entry_id"
+    return [r[0] for r in conn.execute(q, params)]
 
 
 # --------------------------------------------------------------------------
@@ -128,227 +165,480 @@ def wrap(text: str, width: int = 76, indent: str = "    ") -> str:
     return "\n".join(out)
 
 
-def highlight(span: str, name: str) -> str:
-    """Invert every mention of the chemical, and dim-highlight numbers+units."""
+CONC_HILITE = re.compile(
+    r"(\d+(?:\.\d+)?\s*(?:[-–−]\s*\d+(?:\.\d+)?)?\s*"
+    r"(?:%\s*\([wv]/[wv]\)|%|mM|M|mg\s*ml[^\s]*|K\b))"
+)
+
+
+def highlight(span: str, name: str = "") -> str:
     if not span:
         return ""
     out = span
     stem = name.split()[0] if name else ""
     if stem and len(stem) > 2:
-        out = re.sub(f"({re.escape(stem)})", lambda m: INVERT(m.group(1)),
-                     out, flags=re.I)
-    out = re.sub(
-        r"(\d+(?:\.\d+)?\s*(?:[-\u2013\u2212]\s*\d+(?:\.\d+)?)?\s*"
-        r"(?:%\s*\([wv]/[wv]\)|%|mM|M|mg\s*ml[^\s]*|K\b))",
-        lambda m: YELLOW(m.group(1)), out)
+        out = re.sub(f"({re.escape(stem)})", lambda m: INVERT(m.group(1)), out, flags=re.I)
+    out = re.sub(CONC_HILITE, lambda m: YELLOW(m.group(1)), out)
     return out
 
 
-def show(row: dict, span: str, i: int, total: int, pdb: dict | None = None) -> None:
-    os.system("clear" if os.name != "nt" else "cls")
-    print(BOLD(f"[{i}/{total}]  {row['entry_id']}   {row['doi']}"))
-    if row.get("title"):
-        print(DIM("  " + row["title"][:74]))
-    print("=" * 78)
-    print(f"  role       {CYAN(row['role'])}")
-    print(f"  name       {BOLD(row['name_raw'])}")
-    ident = row.get("inchikey") or ""
-    extra = " ".join(x for x in (row.get("system"), row.get("polymer_mw")) if x)
-    print(f"  identity   {DIM(ident)}  {GREEN(extra)}")
-    print(f"  conc       {row['conc_low']} - {row['conc_high']} {row['conc_unit']}"
-          f"   verbatim: {YELLOW(row['conc_text'] or '-')}")
-    print(f"  reported   {CYAN(row['reported_as'] or '-')}")
-    if row.get("ph"):
-        print(f"  pH         {row['ph']}")
-    print("-" * 78)
-    print(RED("  FLAG: ") + row["needs_review"])
-    print("-" * 78)
-    if span:
-        print(DIM("  paper:"))
-        print(wrap(highlight(span, row["name_raw"])))
-    else:
-        print(DIM("  paper: (no span recorded)"))
+def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
+    e = conn.execute("SELECT * FROM entries WHERE entry_id=?", (entry_id,)).fetchone()
+    paper = None
+    if e["paper_id"] is not None:
+        paper = conn.execute("SELECT * FROM papers WHERE paper_id=?", (e["paper_id"],)).fetchone()
+    ligands = conn.execute("SELECT * FROM pdb_ligands WHERE entry_id=?", (entry_id,)).fetchall()
+    comps = conn.execute(
+        "SELECT * FROM components WHERE entry_id=? ORDER BY component_id", (entry_id,)
+    ).fetchall()
+    flags = conn.execute(
+        "SELECT * FROM flags WHERE entry_id=? ORDER BY flag_id", (entry_id,)
+    ).fetchall()
 
-    if pdb and pdb.get("details"):
-        print("-" * 78)
-        extra = []
-        if pdb.get("ph") is not None:
-            extra.append(f"pH {pdb['ph']}")
-        if pdb.get("temp") is not None:
-            extra.append(f"{pdb['temp']} K")
-        tag = f"  PDB pdbx_details  {DIM('(' + ', '.join(extra) + ')') if extra else ''}"
-        print(tag)
-        print(wrap(highlight(pdb["details"], row["name_raw"])))
+    os.system("clear" if os.name != "nt" else "cls")
+    status_color = {"not_started": DIM, "in_progress": YELLOW, "done": GREEN}[e["status"]]
+    print(BOLD(f"[{pos + 1}/{total}]  {entry_id}   {status_color(e['status'])}   {e['doi']}"))
+    if e["title"]:
+        print(DIM("  " + e["title"][:74]))
     print("=" * 78)
+
+    print(BOLD("  PDB (read-only)"))
+    extras = [x for x in (
+        f"pH {e['pdb_ph']}" if e["pdb_ph"] is not None else "",
+        f"{e['pdb_growth_temp']} K" if e["pdb_growth_temp"] is not None else "",
+        e["pdb_source"], e["space_group"],
+        f"{e['resolution']} A" if e["resolution"] is not None else "",
+    ) if x]
+    print(DIM("  " + "  |  ".join(extras)))
+    if e["pdb_details"]:
+        print(wrap(highlight(e["pdb_details"])))
+    if ligands:
+        print(DIM("  ligands: ") + ", ".join(
+            f"{l['comp_id']}" + (f" x{l['n_molecules']}" if l["n_molecules"] else "")
+            for l in ligands))
+    print("-" * 78)
+
+    print(BOLD("  PAPER"))
+    if paper is None:
+        print(RED("  no paper on record for this entry"))
+    else:
+        print(DIM(f"  {paper['section_status']}: {paper['section_title']}"))
+        if paper["defers_flag"]:
+            print(RED("  ⚠ 'as described previously' pattern matched -- do not copy "
+                      "the cited paper's numbers (rule 2)"))
+        if paper["paragraph_text"]:
+            print(wrap(highlight(paper["paragraph_text"])))
+        else:
+            print(DIM("  (no paragraph text)"))
+    if e["anchor_text"]:
+        print(DIM("  anchors:"))
+        print(wrap(e["anchor_text"]))
+    print("-" * 78)
+
+    print(BOLD("  CURATED"))
+    ph_str = f"{e['ph_curated']}" if e["ph_curated"] is not None else DIM("(not set)")
+    print(f"  pH  {ph_str}" + ("  " + YELLOW("(pD, heavy water)") if e["ph_is_pd"] else ""))
+    if not comps:
+        print(DIM("  no components yet"))
+    for i, comp in enumerate(comps, 1):
+        conc = (f"{comp['conc_low']}-{comp['conc_high']}" if comp["conc_low"] != comp["conc_high"]
+                else (comp["conc_low"] if comp["conc_low"] is not None else "-"))
+        print(f"  {i:>2}  {CYAN(comp['role']):<24} {BOLD(comp['name_raw'])}   "
+              f"{conc} {comp['conc_unit']}   {DIM(comp['reported_as'])}")
+    if flags:
+        print(RED("  flags:"))
+        for f in flags:
+            tag = DIM("[auto]") if f["origin"] == "auto" else DIM("[note]")
+            print(f"    {tag} {f['flag_text']}")
+    print("=" * 78)
+    print("  a=add  e#=edit  r#=remove  d#=duplicate  p=pH  f=note  "
+          "m=status  n=next  b=prev  g=goto  q=save+quit")
 
 
 # --------------------------------------------------------------------------
 # prompts
 # --------------------------------------------------------------------------
 
-def ask(label: str, current: str, hint: str = "") -> str:
+def ask(label: str, current: str = "", hint: str = "") -> str:
     suffix = f"  {DIM(hint)}" if hint else ""
     prompt = f"  {label} [{GREEN(current) if current else DIM('empty')}]{suffix}: "
     val = input(prompt).strip()
-    if val == "":
-        return current
-    if val == "q":
-        raise Quit
-    if val == "s":
-        raise Skip
-    if val == "b":
-        raise Back
-    if val == "d":
-        raise Duplicate
-    if val == "-":          # explicit clear
-        return ""
-    return val
+    return current if val == "" else ("" if val == "-" else val)
 
 
-CONC_RANGE = re.compile(r"^\s*([\d.]+)\s*(?:[-\u2013\u2212]\s*([\d.]+))?\s*$")
+def ask_menu(label: str, options: list[str], current: str = "") -> str:
+    opts = " ".join(f"{i + 1}={o}" for i, o in enumerate(options))
+    val = ask(label, current, opts)
+    if val.isdigit() and 1 <= int(val) <= len(options):
+        return options[int(val) - 1]
+    if val in options:
+        return val
+    matches = [o for o in options if o.startswith(val.lower())]
+    if len(matches) == 1:
+        return matches[0]
+    print(RED(f"    not one of {options}, unchanged"))
+    input(DIM("    <enter>"))
+    return current
 
 
-def ask_conc(row: dict) -> None:
-    cur = row["conc_low"]
-    if row["conc_high"] and row["conc_high"] != row["conc_low"]:
-        cur = f"{row['conc_low']}-{row['conc_high']}"
+CONC_RANGE = re.compile(r"^\s*([\d.]+)\s*(?:[-–−]\s*([\d.]+))?\s*$")
 
-    val = ask("conc (mM)", cur, "single '500' or range '400-600'")
-    if val == cur:
-        return
-    m = CONC_RANGE.match(val)
-    if not m:
-        print(RED("    not a number or range, unchanged"))
+
+def ask_missing_reason(conn, entry_id: str, component_id: int | None,
+                       not_stated_tpl: str, defers_tpl: str, **kwargs) -> None:
+    print("    [1] not stated in paper  [2] paper defers to an earlier publication  [3] leave blank")
+    choice = input("    reason: ").strip()
+    if choice == "1":
+        insert_flag(conn, entry_id, component_id, not_stated_tpl, origin="curator", **kwargs)
+    elif choice == "2":
+        insert_flag(conn, entry_id, component_id, defers_tpl, origin="curator", **kwargs)
+
+
+# --------------------------------------------------------------------------
+# actions
+# --------------------------------------------------------------------------
+
+def cmd_set_ph(conn: sqlite3.Connection, entry_id: str) -> None:
+    cur = conn.execute("SELECT ph_curated, ph_is_pd FROM entries WHERE entry_id=?",
+                       (entry_id,)).fetchone()
+    val = ask("pH", str(cur["ph_curated"]) if cur["ph_curated"] is not None else "")
+    ph = None
+    if val:
+        try:
+            ph = float(val)
+        except ValueError:
+            print(RED("    not a number, unchanged"))
+            input(DIM("    <enter>"))
+            return
+    is_pd = input(f"  pD (heavy water)? [{'y' if cur['ph_is_pd'] else 'N'}/y]: ").strip().lower()
+    is_pd_val = (1 if is_pd == "y" else 0 if is_pd == "n" else cur["ph_is_pd"])
+
+    conn.execute("UPDATE entries SET ph_curated=?, ph_is_pd=? WHERE entry_id=?",
+                (ph, is_pd_val, entry_id))
+    conn.commit()
+    if ph is None:
+        ask_missing_reason(conn, entry_id, None, "ph_not_stated", "ph_defers")
+    touch_in_progress(conn, entry_id)
+
+
+def cmd_add_note(conn: sqlite3.Connection, entry_id: str) -> None:
+    text = input("  note: ").strip()
+    if text:
+        conn.execute(
+            """INSERT INTO flags (entry_id, component_id, field, flag_text, origin, created_at)
+               VALUES (?, NULL, 'note', ?, 'curator', ?)""",
+            (entry_id, text, now()),
+        )
+        conn.commit()
+        touch_in_progress(conn, entry_id)
+
+
+def cmd_mark_status(conn: sqlite3.Connection, entry_id: str) -> None:
+    n_comps = conn.execute("SELECT COUNT(*) FROM components WHERE entry_id=?",
+                           (entry_id,)).fetchone()[0]
+    status = ask_menu("status", ["not_started", "in_progress", "done"])
+    if status == "done" and n_comps == 0:
+        confirm = input(RED("    zero components curated -- paper genuinely stated "
+                            "nothing usable? [y/N]: ")).strip().lower()
+        if confirm != "y":
+            return
+    curated_at = now() if status == "done" else None
+    conn.execute("UPDATE entries SET status=?, curated_at=? WHERE entry_id=?",
+                (status, curated_at, entry_id))
+    conn.commit()
+
+
+def _prompt_component_fields(conn, entry_id: str, component_id: int | None,
+                              role: str, name: str, resolve: bool, email: str,
+                              cache: dict, defaults: sqlite3.Row | None = None) -> dict:
+    """Prompt for the fields shared by add/edit. Returns a dict of column values."""
+    d = defaults
+    sys_default, mw_default = chem_identity.classify(name)
+    system = ask("system", (d["system"] if d else "") or sys_default)
+    polymer_mw = ask("polymer_mw", (d["polymer_mw"] if d else "") or mw_default)
+
+    inchikey = (d["inchikey"] if d else "") or ""
+    if resolve:
+        looked_up = chem_identity.resolve_inchikey(name, cache, email)
+        if looked_up:
+            inchikey = looked_up
+    if not inchikey:
+        insert_flag(conn, entry_id, component_id, "identity_unresolved", name=name)
+
+    cur_conc = ""
+    if d and d["conc_low"] is not None:
+        cur_conc = (str(d["conc_low"]) if d["conc_low"] == d["conc_high"]
+                    else f"{d['conc_low']}-{d['conc_high']}")
+    conc_val = ask("conc", cur_conc, "single '500' or range '400-600'")
+    conc_low = conc_high = None
+    if conc_val:
+        m = CONC_RANGE.match(conc_val)
+        if m:
+            conc_low = float(m.group(1))
+            conc_high = float(m.group(2)) if m.group(2) else conc_low
+        else:
+            print(RED("    not a number or range, left blank"))
+    else:
+        ask_missing_reason(conn, entry_id, component_id, "conc_not_stated", "conc_defers",
+                           role=role, name=name)
+
+    conc_unit = ask_menu("conc_unit", CONC_UNITS, (d["conc_unit"] if d else "") or "mM")
+    conc_text = ask("verbatim", (d["conc_text"] if d else "") or "",
+                    "exactly as written in the paper")
+    if conc_low is not None and not conc_text:
+        insert_flag(conn, entry_id, component_id, "conc_text_missing", role=role, name=name)
+
+    reported_as = ask_menu("reported_as", REPORTED_AS, (d["reported_as"] if d else "") or "unspecified")
+    if reported_as == "unspecified":
+        insert_flag(conn, entry_id, component_id, "reported_as_unspecified", role=role, name=name)
+
+    source = ask_menu("source", SOURCES, (d["source"] if d else "") or "paper")
+
+    return dict(system=system, polymer_mw=polymer_mw, inchikey=inchikey,
+               conc_low=conc_low, conc_high=conc_high, conc_unit=conc_unit,
+               conc_text=conc_text, reported_as=reported_as, source=source)
+
+
+def cmd_add_component(conn: sqlite3.Connection, entry_id: str, resolve: bool,
+                      email: str, cache: dict) -> None:
+    while True:
+        role = ask_menu("role", ROLES, ROLES[0])
+        name = input("  name: ").strip()
+        if not name:
+            print(DIM("    no name given, aborted"))
+            return
+
+        conn.execute(
+            """INSERT INTO components
+               (entry_id, role, name_raw, inchikey, system, polymer_mw,
+                conc_low, conc_high, conc_unit, conc_text, reported_as, source,
+                created_at, updated_at)
+               VALUES (?, ?, ?, '', '', '', NULL, NULL, 'mM', '', 'unspecified',
+                       'paper', ?, ?)""",
+            (entry_id, role, name, now(), now()),
+        )
+        conn.commit()
+        component_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+
+        fields = _prompt_component_fields(conn, entry_id, component_id, role, name,
+                                          resolve, email, cache)
+        conn.execute(
+            """UPDATE components SET system=?, polymer_mw=?, inchikey=?, conc_low=?,
+               conc_high=?, conc_unit=?, conc_text=?, reported_as=?, source=?,
+               updated_at=? WHERE component_id=?""",
+            (fields["system"], fields["polymer_mw"], fields["inchikey"],
+             fields["conc_low"], fields["conc_high"], fields["conc_unit"],
+             fields["conc_text"], fields["reported_as"], fields["source"],
+             now(), component_id),
+        )
+        conn.commit()
+        touch_in_progress(conn, entry_id)
+
+        again = input("  add another component? [y/N]: ").strip().lower()
+        if again != "y":
+            return
+
+
+def _component_by_index(conn, entry_id: str, idx: int) -> sqlite3.Row | None:
+    comps = conn.execute(
+        "SELECT * FROM components WHERE entry_id=? ORDER BY component_id", (entry_id,)
+    ).fetchall()
+    if 1 <= idx <= len(comps):
+        return comps[idx - 1]
+    return None
+
+
+def cmd_edit_component(conn: sqlite3.Connection, entry_id: str, idx: int,
+                       resolve: bool, email: str, cache: dict) -> None:
+    comp = _component_by_index(conn, entry_id, idx)
+    if comp is None:
+        print(RED(f"    no component #{idx}"))
         input(DIM("    <enter>"))
         return
-    lo, hi = m.group(1), m.group(2) or m.group(1)
-    row["conc_low"], row["conc_high"] = lo, hi
+    role = ask_menu("role", ROLES, comp["role"])
+    name = ask("name", comp["name_raw"])
+    fields = _prompt_component_fields(conn, entry_id, comp["component_id"], role, name,
+                                      resolve, email, cache, defaults=comp)
+    conn.execute(
+        """UPDATE components SET role=?, name_raw=?, system=?, polymer_mw=?, inchikey=?,
+           conc_low=?, conc_high=?, conc_unit=?, conc_text=?, reported_as=?, source=?,
+           updated_at=? WHERE component_id=?""",
+        (role, name, fields["system"], fields["polymer_mw"], fields["inchikey"],
+         fields["conc_low"], fields["conc_high"], fields["conc_unit"],
+         fields["conc_text"], fields["reported_as"], fields["source"],
+         now(), comp["component_id"]),
+    )
+    conn.commit()
+    touch_in_progress(conn, entry_id)
 
 
-def ask_source(row: dict) -> None:
-    opts = " ".join(f"{i + 1}={s}" for i, s in enumerate(SOURCES))
-    val = ask("source", row.get("source", "paper"), opts)
-    if val.isdigit() and 1 <= int(val) <= len(SOURCES):
-        row["source"] = SOURCES[int(val) - 1]
-    elif val in SOURCES:
-        row["source"] = val
-
-
-def ask_reported_as(row: dict) -> None:
-    opts = " ".join(f"{i + 1}={s}" for i, s in enumerate(REPORTED_AS))
-    val = ask("reported_as", row["reported_as"], opts)
-    if val == row["reported_as"]:
+def cmd_remove_component(conn: sqlite3.Connection, entry_id: str, idx: int) -> None:
+    comp = _component_by_index(conn, entry_id, idx)
+    if comp is None:
+        print(RED(f"    no component #{idx}"))
+        input(DIM("    <enter>"))
         return
-    if val.isdigit() and 1 <= int(val) <= len(REPORTED_AS):
-        row["reported_as"] = REPORTED_AS[int(val) - 1]
-    elif val in REPORTED_AS:
-        row["reported_as"] = val
-    else:
-        matches = [s for s in REPORTED_AS if s.startswith(val.lower())]
-        if len(matches) == 1:
-            row["reported_as"] = matches[0]
+    confirm = input(f"  remove {comp['role']} {comp['name_raw']}? [y/N]: ").strip().lower()
+    if confirm == "y":
+        conn.execute("DELETE FROM components WHERE component_id=?", (comp["component_id"],))
+        conn.commit()
+
+
+def cmd_duplicate_component(conn: sqlite3.Connection, entry_id: str, idx: int) -> None:
+    """Rule 8: a crystal remembers its last solution. Same chemical, another stage."""
+    comp = _component_by_index(conn, entry_id, idx)
+    if comp is None:
+        print(RED(f"    no component #{idx}"))
+        input(DIM("    <enter>"))
+        return
+    conn.execute(
+        """INSERT INTO components
+           (entry_id, role, name_raw, inchikey, system, polymer_mw,
+            conc_low, conc_high, conc_unit, conc_text, reported_as, source,
+            duplicated_from, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, ?, '', 'unspecified', ?, ?, ?, ?)""",
+        (entry_id, comp["role"], comp["name_raw"], comp["inchikey"], comp["system"],
+         comp["polymer_mw"], comp["conc_unit"], comp["source"], comp["component_id"],
+         now(), now()),
+    )
+    conn.commit()
+    new_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+    insert_flag(conn, entry_id, new_id, "duplicated", orig_id=comp["component_id"],
+               role=comp["role"], name=comp["name_raw"])
+    print(GREEN("  duplicated -- same chemical, now editing reported_as / concentration "
+               "for this stage"))
+
+    conc_val = ask("conc", "", "single '500' or range '400-600', for the NEW stage")
+    conc_low = conc_high = None
+    if conc_val:
+        m = CONC_RANGE.match(conc_val)
+        if m:
+            conc_low = float(m.group(1))
+            conc_high = float(m.group(2)) if m.group(2) else conc_low
         else:
-            print(RED(f"    not one of {REPORTED_AS}, unchanged"))
-            input(DIM("    <enter>"))
+            print(RED("    not a number or range, left blank"))
+    else:
+        ask_missing_reason(conn, entry_id, new_id, "conc_not_stated", "conc_defers",
+                           role=comp["role"], name=comp["name_raw"])
+    conc_unit = ask_menu("conc_unit", CONC_UNITS, comp["conc_unit"] or "mM")
+    conc_text = ask("verbatim", "", "exactly as written in the paper")
+    if conc_low is not None and not conc_text:
+        insert_flag(conn, entry_id, new_id, "conc_text_missing",
+                   role=comp["role"], name=comp["name_raw"])
+    reported_as = ask_menu("reported_as", REPORTED_AS, "unspecified")
+    if reported_as == "unspecified":
+        insert_flag(conn, entry_id, new_id, "reported_as_unspecified",
+                   role=comp["role"], name=comp["name_raw"])
+
+    conn.execute(
+        """UPDATE components SET conc_low=?, conc_high=?, conc_unit=?, conc_text=?,
+           reported_as=?, updated_at=? WHERE component_id=?""",
+        (conc_low, conc_high, conc_unit, conc_text, reported_as, now(), new_id),
+    )
+    conn.commit()
 
 
 # --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 
+CMD_EDIT = re.compile(r"^e\s*(\d+)$", re.I)
+CMD_REMOVE = re.compile(r"^r\s*(\d+)$", re.I)
+CMD_DUP = re.compile(r"^d\s*(\d+)$", re.I)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--components", type=Path,
-                    default=Path("data/derived/gold_components.csv"))
-    ap.add_argument("--papers", type=Path,
-                    default=Path("data/derived/gold_papers.csv"))
-    ap.add_argument("--all", action="store_true",
-                    help="visit every row, not just flagged ones")
-    ap.add_argument("--role", default="", help="only this role")
-    ap.add_argument("--entry", default="", help="only this PDB entry")
-    ap.add_argument("--entries", type=Path,
-                    default=Path("data/raw/hewl_entries.json"),
-                    help="show pdbx_details alongside the paper span")
+    ap = argparse.ArgumentParser(description=__doc__,
+                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--db", type=Path, default=Path("data/derived/gold.db"))
+    ap.add_argument("--status", default="", choices=["", "not_started", "in_progress", "done"])
+    ap.add_argument("--entry", default="")
+    ap.add_argument("--resolve", action="store_true", help="look up InChIKeys via PubChem live")
+    ap.add_argument("--email", default="anonymous@example.org")
+    ap.add_argument("--cache", type=Path, default=Path(".cache_inchikey.json"))
     ap.add_argument("--no-backup", action="store_true")
     args = ap.parse_args()
 
-    if not args.components.exists():
-        sys.exit(f"not found: {args.components}")
-
-    rows, cols = load(args.components)
-    pdb_details = load_pdb_details(args.entries)
-    papers = {p["doi"]: p["evidence"]
-              for p in load(args.papers)[0]} if args.papers.exists() else {}
+    if not args.db.exists():
+        sys.exit(f"not found: {args.db}  (run sample_gold.py first)")
 
     if not args.no_backup:
-        bak = args.components.with_suffix(".backup.csv")
+        bak = args.db.with_suffix(".bak")
         if not bak.exists():
-            shutil.copy(args.components, bak)
+            shutil.copy(args.db, bak)
             print(f"backup -> {bak}")
 
-    todo = [
-        i for i, r in enumerate(rows)
-        if (args.all or r["needs_review"])
-        and (not args.role or r["role"] == args.role)
-        and (not args.entry or r["entry_id"].upper() == args.entry.upper())
-    ]
-    if not todo:
+    conn = sqlite3.connect(args.db)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA journal_mode = WAL")
+
+    cache = json.loads(args.cache.read_text()) if args.cache.exists() else {}
+
+    queue = load_queue(conn, args.status, args.entry)
+    if not queue:
         print("nothing to curate")
         return
 
-    print(f"{len(todo)} components to review. "
-          f"enter=keep, s=skip, b=back, d=duplicate, q=save+quit")
+    print(f"{len(queue)} entries queued. paper open in Zotero, this on the side.")
     input(DIM("<enter> to start"))
 
     pos = 0
-    while 0 <= pos < len(todo):
-        idx = todo[pos]
-        row = rows[idx]
-        show(row, papers.get(row["doi"], ""), pos + 1, len(todo),
-             pdb_details.get(row["entry_id"]))
+    try:
+        while 0 <= pos < len(queue):
+            entry_id = queue[pos]
+            show(conn, entry_id, pos, len(queue))
+            cmd = input("> ").strip()
 
-        try:
-            ask_conc(row)
-            row["conc_text"] = ask("verbatim", row["conc_text"],
-                                   "exactly as written in the paper")
-            ask_reported_as(row)
-            ask_source(row)
-            if row["role"] == "buffer":
-                row["ph"] = ask("pH", row["ph"])
+            if cmd == "q":
+                break
+            elif cmd == "n":
+                pos += 1
+            elif cmd == "b":
+                pos = max(0, pos - 1)
+            elif cmd == "g":
+                target = input("  goto entry_id: ").strip().upper()
+                if target in queue:
+                    pos = queue.index(target)
+                else:
+                    print(RED(f"    {target} not in queue"))
+                    input(DIM("    <enter>"))
+            elif cmd == "a":
+                cmd_add_component(conn, entry_id, args.resolve, args.email, cache)
+            elif cmd == "p":
+                cmd_set_ph(conn, entry_id)
+            elif cmd == "f":
+                cmd_add_note(conn, entry_id)
+            elif cmd == "m":
+                cmd_mark_status(conn, entry_id)
+            elif CMD_EDIT.match(cmd):
+                idx = int(CMD_EDIT.match(cmd).group(1))
+                cmd_edit_component(conn, entry_id, idx, args.resolve, args.email, cache)
+            elif CMD_REMOVE.match(cmd):
+                idx = int(CMD_REMOVE.match(cmd).group(1))
+                cmd_remove_component(conn, entry_id, idx)
+            elif CMD_DUP.match(cmd):
+                idx = int(CMD_DUP.match(cmd).group(1))
+                cmd_duplicate_component(conn, entry_id, idx)
+            else:
+                print(RED(f"    unrecognized: {cmd!r}"))
+                input(DIM("    <enter>"))
+    except (EOFError, KeyboardInterrupt):
+        pass
+    finally:
+        args.cache.write_text(json.dumps(cache, indent=2))
+        conn.close()
 
-            done = input(f"  {BOLD('clear the flag?')} [Y/n]: ").strip().lower()
-            if done in ("", "y", "yes"):
-                row["needs_review"] = ""
-            elif done == "q":
-                raise Quit
-
-            save(args.components, rows, cols)
-            pos += 1
-
-        except Duplicate:
-            clone = dict(row)
-            clone["needs_review"] = "duplicated row: set stage and concentration"
-            clone["conc_low"] = clone["conc_high"] = clone["conc_text"] = ""
-            rows.insert(idx + 1, clone)
-            todo = [t + 1 if t > idx else t for t in todo]
-            todo.insert(pos + 1, idx + 1)
-            save(args.components, rows, cols)
-            print(GREEN("  duplicated -- next screen is the copy"))
-            pos += 1
-        except Skip:
-            pos += 1
-        except Back:
-            pos = max(0, pos - 1)
-        except Quit:
-            break
-        except (EOFError, KeyboardInterrupt):
-            break
-
-    save(args.components, rows, cols)
-
-    left = sum(1 for r in rows if r["needs_review"])
-    print(f"\nsaved {args.components}")
-    print(f"{len(rows) - left}/{len(rows)} components clear, {left} still flagged")
+    conn = sqlite3.connect(args.db)
+    counts = dict(conn.execute(
+        "SELECT status, COUNT(*) FROM entries GROUP BY status"
+    ).fetchall())
+    total = sum(counts.values())
+    print(f"\nsaved {args.db}")
+    print(f"  done          {counts.get('done', 0):4d} / {total}")
+    print(f"  in_progress   {counts.get('in_progress', 0):4d} / {total}")
+    print(f"  not_started   {counts.get('not_started', 0):4d} / {total}")
+    conn.close()
 
 
 if __name__ == "__main__":

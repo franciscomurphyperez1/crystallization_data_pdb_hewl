@@ -1,0 +1,124 @@
+-- gold.db schema -- curated HEWL crystallization-conditions gold set.
+--
+-- Applied fresh by sample_gold.py (CREATE TABLE IF NOT EXISTS, so --append
+-- runs are safe against an existing db) and asserted by curate.py.
+--
+-- One entry has many components (buffer/precipitant/ligand/additive/
+-- cryoprotectant/scavenger) -- that one-to-many relationship is the whole
+-- reason this is SQLite and not three CSVs.
+
+PRAGMA foreign_keys = ON;
+
+-- One row per unique paper (dedup key: normalized DOI). A paper with several
+-- deposited structures owns several `entries` rows.
+CREATE TABLE IF NOT EXISTS papers (
+  paper_id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  doi                  TEXT UNIQUE,
+  pmcid                TEXT,
+  pmid                 TEXT,
+  year                 INTEGER,
+  n_entries_in_corpus  INTEGER,        -- how many PDB entries this paper covers overall
+  section_status       TEXT,           -- cryst_sec | methods_filtered
+  section_title        TEXT,
+  paragraph_text       TEXT,           -- sections/{pmcid}.txt, header lines stripped
+  defers_flag          INTEGER NOT NULL DEFAULT 0   -- "as described previously" hit
+);
+
+-- One row per sampled PDB entry. Read-only PDB-side fields plus curated
+-- entry-level fields (pH; the rest of the curated data lives in `components`).
+CREATE TABLE IF NOT EXISTS entries (
+  entry_id        TEXT PRIMARY KEY,
+  -- read-only, from hewl_entries.json
+  title           TEXT,
+  doi             TEXT,
+  pmid            TEXT,
+  year            INTEGER,
+  pdb_ph          REAL,
+  pdb_ph_range    TEXT,
+  pdb_details     TEXT,                -- pdbx_details, verbatim
+  pdb_growth_temp REAL,
+  pdb_source      TEXT,                -- diffrn_source.source, display-only:
+                                        -- the real synchrotron/anode label for
+                                        -- the full 1320-entry Bnet plot comes
+                                        -- from hewl_entries.json, not this db.
+  space_group     TEXT,
+  resolution      REAL,
+  -- read-only, from recon_availability.csv / sections_manifest.csv / entry_anchors.csv
+  paper_id        INTEGER REFERENCES papers(paper_id),
+  anchor_text     TEXT,                -- per-entry anchor sentences, for multi-structure papers
+  -- curated
+  ph_curated      REAL,
+  ph_is_pd        INTEGER NOT NULL DEFAULT 0,   -- heavy water: pD, not pH
+  status          TEXT NOT NULL DEFAULT 'not_started'
+                  CHECK (status IN ('not_started','in_progress','done')),
+  -- provenance
+  sampled_at      TEXT NOT NULL,
+  sample_seed     INTEGER NOT NULL,
+  curated_at      TEXT
+);
+
+-- THE table. One row per curated chemical component. Replaces gold_components.csv.
+CREATE TABLE IF NOT EXISTS components (
+  component_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  entry_id        TEXT NOT NULL REFERENCES entries(entry_id) ON DELETE CASCADE,
+  role            TEXT NOT NULL CHECK (role IN
+                  ('buffer','precipitant','ligand','additive',
+                   'cryoprotectant','scavenger')),
+  name_raw        TEXT NOT NULL,       -- exactly as the curator/paper wrote it
+  inchikey        TEXT,                -- resolved via PubChem, optional
+  system          TEXT,                -- buffer family: acetate, citrate, ... (SYSTEM_MAP)
+  polymer_mw      TEXT,                -- PEG/Jeffamine nominal MW, no single InChIKey
+  conc_low        REAL,
+  conc_high       REAL,                -- equal to conc_low for a single value
+  conc_unit       TEXT NOT NULL DEFAULT 'mM',
+  conc_text       TEXT,                -- verbatim string from the source
+  reported_as     TEXT NOT NULL DEFAULT 'unspecified' CHECK (reported_as IN
+                  ('reservoir','drop','mother_liquor','protein_stock',
+                   'harvesting','cryo_soak','ligand_soak','unspecified')),
+  source          TEXT NOT NULL DEFAULT 'paper' CHECK (source IN ('paper','pdb','inferred')),
+  duplicated_from INTEGER REFERENCES components(component_id),  -- rule 8 lineage
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_components_entry    ON components(entry_id);
+CREATE INDEX IF NOT EXISTS idx_components_inchikey ON components(inchikey);
+CREATE INDEX IF NOT EXISTS idx_components_system   ON components(system);
+
+-- Specific, generated-at-curation-time flags. Replaces the free-text
+-- needs_review blob -- one row per concrete missing/uncertain fact.
+CREATE TABLE IF NOT EXISTS flags (
+  flag_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  entry_id        TEXT NOT NULL REFERENCES entries(entry_id) ON DELETE CASCADE,
+  component_id    INTEGER REFERENCES components(component_id) ON DELETE CASCADE,  -- NULL = entry-level
+  field           TEXT NOT NULL,       -- ph | concentration | reported_as | conc_text |
+                                        -- identity | multi_structure | defers | note
+  flag_text       TEXT NOT NULL,
+  origin          TEXT NOT NULL CHECK (origin IN ('auto','curator')),
+  resolved        INTEGER NOT NULL DEFAULT 0,
+  created_at      TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_flags_entry     ON flags(entry_id);
+CREATE INDEX IF NOT EXISTS idx_flags_component ON flags(component_id);
+
+-- Read-only reference: every deposited ligand/ion, from fetch_entries.py's
+-- nonpolymer_entities. NOT curated -- per rule 9 ("presence is evidence,
+-- absence is not"), a modelled ligand does not by itself become a
+-- `components` row; it's shown to the curator for context only.
+CREATE TABLE IF NOT EXISTS pdb_ligands (
+  entry_id        TEXT NOT NULL REFERENCES entries(entry_id) ON DELETE CASCADE,
+  entity_id       TEXT NOT NULL,
+  comp_id         TEXT NOT NULL,       -- chem_comp.id, e.g. 'NA', 'SO4'
+  name            TEXT,
+  formula         TEXT,
+  formula_weight  REAL,
+  inchikey        TEXT,
+  smiles          TEXT,
+  n_molecules     INTEGER,
+  PRIMARY KEY (entry_id, entity_id)
+);
+
+-- Sampling provenance, for reproducibility (seed, fraction/n, source paths).
+CREATE TABLE IF NOT EXISTS sample_meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT
+);
