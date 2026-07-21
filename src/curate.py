@@ -281,7 +281,9 @@ def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
     if flags:
         print(RED("  flags:"))
         for f in flags:
-            tag = DIM("[auto]") if f["origin"] == "auto" else DIM("[note]")
+            # field says WHAT is missing (ph/concentration/reported_as/...);
+            # origin says WHO flagged it -- both are useful, show both.
+            tag = DIM(f"[{f['field']}/{f['origin']}]")
             print(f"    {tag} {f['flag_text']}")
     print("=" * 78)
     print("  a=add  e#=edit  r#=remove  d#=duplicate  p=pH  f=note  "
