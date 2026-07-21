@@ -371,6 +371,10 @@ entry_id,diffrn_temp,temp_status,crystals_number,title_serial_hint,flagged_multi
 6RNB,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3 50ms diffusion time"
 6RNC,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3 - 100ms diffusion time."
 6RXI,293.0,out_of_range,1,True,True,In-flow serial synchrotron crystallography using a 3D-printed microfluidic device (3D-MiXD): Lysozyme
+6SIJ,100.0,in_range,1,False,True,SAD structure of Hen Egg White Lysozyme recovered by continuous rotation data collection and multivariate analysis of Friedel pairs
+6SIK,100.0,in_range,1,False,True,SAD structure of Hen Egg White Lysozyme recovered by continuous rotation data collection and univariate analysis
+6SIL,100.0,in_range,1,False,True,SAD structure of Hen Egg White Lysozyme recovered by inverse beam geometry data collection and multivariate analysis of Friedel pairs
+6SIM,100.0,in_range,1,False,True,SAD structure of Hen Egg White Lysozyme recovered by inverse beam geometry data collection and univariate analysis
 6SR0,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: single colour reference data
 6SR1,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 35 fs time delay
 6SR2,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 37 fs time delay

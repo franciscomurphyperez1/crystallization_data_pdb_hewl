@@ -70,13 +70,22 @@ single coherent crystal's damage state. `exptl.crystals_number` catches this
 *when populated* (reliable positive signal — the corpus has entries
 recording thousands to tens of thousands of crystals, unmistakably serial/
 SFX) but is **not a reliable negative signal**: several confirmed serial/SFX
-entries in this project's gold set (6Q88, 6WEB, 6YOC, 6YOE, 7BHM, 8WZV,
-9RVO) record `crystals_number=1` in PDB metadata despite being inherently
-multi-crystal by method — title/method keywords (serial, SFX, XFEL,
-microcrystal, fixed-target, drop-on-drop) are the only way to catch those,
-and that's a heuristic, not a guarantee. 6Q88 is a sharper version of the
-same gap: the keyword ("serial synchrotron crystallography") is only in
-the paper's own citation title, not this PDB entry's `struct.title` ("RT
+entries in this project's gold set (6Q88, 6SIJ, 6SIK, 6SIL, 6SIM, 6WEB,
+6YOC, 6YOE, 7BHM, 8WZV, 9RVO) record `crystals_number=1` in PDB metadata
+despite being inherently multi-crystal by method — title/method keywords
+(serial, SFX, XFEL, microcrystal, fixed-target, drop-on-drop) are the only
+way to catch those, and that's a heuristic, not a guarantee. This one
+isn't even serial/SFX: 6SIJ/6SIK/6SIL/6SIM merge 4-5 separate crystals
+each (Garcia-Bonete & Katona 2019's SAD-phasing paper) purely because
+higher multiplicity helps recover a weak anomalous signal — no keyword at
+all hints at that, the title just describes the data-processing method
+(CR/IBG, univariate/multivariate). Note the paper is internally
+inconsistent about the exact split (Table 1 says lysozyme CR=5/IBG=4
+crystals, the Methods text says CR=4/IBG=5) — Table 1 taken as
+authoritative here, but flagged as unresolved in `gold.db`. 6Q88 is a
+sharper version of the title-hint gap specifically: the keyword ("serial
+synchrotron crystallography") is only in the paper's own citation title,
+not this PDB entry's `struct.title` ("RT
 structure of HEWL at 5 kGy") — the two titles aren't the same string and a
 regex checking only one will miss hits sitting in the other.
 
