@@ -157,15 +157,12 @@ def touch_in_progress(conn: sqlite3.Connection, entry_id: str) -> None:
     conn.commit()
 
 
-def load_queue(conn: sqlite3.Connection, status: str, entry: str) -> list[str]:
+def load_queue(conn: sqlite3.Connection, status: str) -> list[str]:
     q = "SELECT entry_id FROM entries WHERE 1=1"
     params: list = []
     if status:
         q += " AND status=?"
         params.append(status)
-    if entry:
-        q += " AND entry_id=?"
-        params.append(entry.upper())
     q += " ORDER BY CASE status WHEN 'not_started' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END, entry_id"
     return [r[0] for r in conn.execute(q, params)]
 
@@ -610,15 +607,22 @@ def main() -> None:
 
     cache = json.loads(args.cache.read_text()) if args.cache.exists() else {}
 
-    queue = load_queue(conn, args.status, args.entry)
+    queue = load_queue(conn, args.status)
     if not queue:
         print("nothing to curate")
         return
 
     print(f"{len(queue)} entries queued. paper open in Zotero, this on the side.")
-    input(DIM("<enter> to start"))
 
     pos = 0
+    if args.entry:
+        target = args.entry.upper()
+        if target in queue:
+            pos = queue.index(target)
+        else:
+            sys.exit(f"not found (or excluded by --status): {target}")
+    input(DIM("<enter> to start"))
+
     try:
         while 0 <= pos < len(queue):
             entry_id = queue[pos]
