@@ -76,6 +76,22 @@ multi-crystal by method — title/method keywords (serial, SFX, XFEL,
 microcrystal, fixed-target, drop-on-drop) are the only way to catch those,
 and that's a heuristic, not a guarantee.
 
+Don't just discard multi-crystal/out-of-scope entries from the analysis
+without a second thought, though. **True XFEL entries are a plausible
+damage-free control**, not just noise to exclude: femtosecond pulses are
+specifically designed to outrun radiation damage ("diffraction before
+destruction"), unlike synchrotron-based serial/multi-crystal methods (used
+for other reasons — dose-spreading, experimental design — with no such
+outrunning property). Of this project's flagged entries, 6WEB, 7BHM, 8WZV,
+and 9RVO are true XFEL (`pdb_source='FREE ELECTRON LASER'`); 5APC/5APD/
+5APE/5APF, 6YOC and 6YOE are synchrotron-based and don't get the same
+benefit of the doubt. If Bnet is real signal, the XFEL entries should
+cluster near baseline/zero — worth plotting deliberately as a reference
+point, not just filtering out. None of this project's curated entries are
+removed from `gold.db` for any Bnet-scope reason — the crystallization-
+chemistry curation stays valid regardless of Bnet applicability; these
+flags are for filtering at Bnet-analysis time only.
+
 `data/derived/bnet_scope_exclusions.csv` lists, for all 1320 entries, which
 of these two concerns apply (`temp_status`: in_range/out_of_range/unknown;
 `flagged_multi_crystal`: bool, from `crystals_number` or a title hint) —
