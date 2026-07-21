@@ -70,11 +70,15 @@ single coherent crystal's damage state. `exptl.crystals_number` catches this
 *when populated* (reliable positive signal — the corpus has entries
 recording thousands to tens of thousands of crystals, unmistakably serial/
 SFX) but is **not a reliable negative signal**: several confirmed serial/SFX
-entries in this project's gold set (6WEB, 6YOC, 6YOE, 7BHM, 8WZV, 9RVO)
-record `crystals_number=1` in PDB metadata despite being inherently
+entries in this project's gold set (6Q88, 6WEB, 6YOC, 6YOE, 7BHM, 8WZV,
+9RVO) record `crystals_number=1` in PDB metadata despite being inherently
 multi-crystal by method — title/method keywords (serial, SFX, XFEL,
 microcrystal, fixed-target, drop-on-drop) are the only way to catch those,
-and that's a heuristic, not a guarantee.
+and that's a heuristic, not a guarantee. 6Q88 is a sharper version of the
+same gap: the keyword ("serial synchrotron crystallography") is only in
+the paper's own citation title, not this PDB entry's `struct.title` ("RT
+structure of HEWL at 5 kGy") — the two titles aren't the same string and a
+regex checking only one will miss hits sitting in the other.
 
 Don't just discard multi-crystal/out-of-scope entries from the analysis
 without a second thought, though. **True XFEL entries are a plausible
@@ -84,7 +88,7 @@ destruction"), unlike synchrotron-based serial/multi-crystal methods (used
 for other reasons — dose-spreading, experimental design — with no such
 outrunning property). Of this project's flagged entries, 6WEB, 7BHM, 8WZV,
 and 9RVO are true XFEL (`pdb_source='FREE ELECTRON LASER'`); 5APC/5APD/
-5APE/5APF, 6YOC and 6YOE are synchrotron-based and don't get the same
+5APE/5APF, 6YOC, 6YOE and 6Q88 are synchrotron-based and don't get the same
 benefit of the doubt. If Bnet is real signal, the XFEL entries should
 cluster near baseline/zero — worth plotting deliberately as a reference
 point, not just filtering out. None of this project's curated entries are

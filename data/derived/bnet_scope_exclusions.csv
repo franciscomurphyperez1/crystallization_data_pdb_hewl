@@ -355,7 +355,8 @@ entry_id,diffrn_temp,temp_status,crystals_number,title_serial_hint,flagged_multi
 6LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
 6MUZ,298.0,out_of_range,1,True,True,"Lysozyme, room temperature structure solved by serial 3 degree oscillation crystallography"
 6O2H,298.0,out_of_range,1,False,False,Hen lysozyme in triclinic space group at ambient temperature - diffuse scattering dataset
-6Q88,293.0,out_of_range,1,False,False,RT structure of HEWL at 5 kGy
+6Q88,293.0,out_of_range,1,False,True,RT structure of HEWL at 5 kGy
+6Q8T,100.0,in_range,1,False,True,Cryo structure of HEWL at 81 kGy
 6QNB,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3"
 6QQ3,294.0,out_of_range,1,False,False,The room temperature structure of lysozyme via the acoustic levitation of a droplet
 6QQF,293.0,out_of_range,1,False,False,Room temperature structure of Hen Egg White Lysozyme recorded after an accumulated dose of 100 kGy
