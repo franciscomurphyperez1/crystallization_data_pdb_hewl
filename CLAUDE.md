@@ -44,6 +44,44 @@ x-axis categories:
   file at all — that value has to come from the paper or `pdbx_details`,
   which is exactly what this category supplies.
 
+### Bnet scope — most of the 1320 entries can't be used at all
+
+RABDAM's `filter=True` option checks four *official* requirements before
+trusting a Bnet/Bnet-percentile value (confirmed from the raw README, not a
+summary): `Rfree < 0.4`, `resolution <= 3.5 Å`, **`80 K <= temperature <=
+120 K`**, and no Glu/Asp residue with occupancy < 1 across conformers. The
+temperature one is brutal at corpus scale: only **670 of 1320 entries
+(50.8%)** are confirmed within 80–120 K (`diffrn.ambient_temp`, the
+*collection* temperature — not `exptl_crystal_grow.temp`, which is growth
+temperature and irrelevant here). 572 are confirmed outside it, 78 have no
+recorded value at all (unknown, not assumed in-range). This isn't noise —
+it tracks the historical adoption of cryo-crystallography (~0% out-of-range
+in the 1970s pre-cryo era, rising to over half of entries by the 2020s,
+reflecting the current popularity of deliberately-room-temperature methods:
+SFX, serial crystallography, RT radiation-damage comparisons — exactly the
+kind of papers this gold set keeps landing on).
+
+Separately — **not an official RABDAM criterion, our own reasoning, don't
+conflate the two** — a structure whose deposited model is merged/averaged
+from many crystals (serial/SFX methods, or explicit multi-crystal series
+like 5APD/5APC's 7-crystal THz comparison or 5APE/5APF's 12-crystal
+reference) represents a different, unvalidated kind of Bnet than one from a
+single coherent crystal's damage state. `exptl.crystals_number` catches this
+*when populated* (reliable positive signal — the corpus has entries
+recording thousands to tens of thousands of crystals, unmistakably serial/
+SFX) but is **not a reliable negative signal**: several confirmed serial/SFX
+entries in this project's gold set (6WEB, 6YOC, 6YOE, 7BHM, 8WZV, 9RVO)
+record `crystals_number=1` in PDB metadata despite being inherently
+multi-crystal by method — title/method keywords (serial, SFX, XFEL,
+microcrystal, fixed-target, drop-on-drop) are the only way to catch those,
+and that's a heuristic, not a guarantee.
+
+`data/derived/bnet_scope_exclusions.csv` lists, for all 1320 entries, which
+of these two concerns apply (`temp_status`: in_range/out_of_range/unknown;
+`flagged_multi_crystal`: bool, from `crystals_number` or a title hint) —
+regenerate from `hewl_entries.json`, no new fetch needed. Whoever builds the
+actual Bnet dataset should filter on this before running RABDAM, not after.
+
 Curation is a **random sample**, not a deliberately selected pilot. An
 earlier 20-acid/20-basic-pH pilot (plus "sister" entries — same crystal/study,
 different deposited structures, e.g. 4LT0 with 4LT3/4NSG/4NSH/4NSI/4NSJ/4NSF —
@@ -224,7 +262,7 @@ category. Don't add boolean flag columns for them.
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
 | 2 — crystallization text | done. 144 XML papers, 118 usable, 309 entries |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
-| 3 — gold set | **in progress.** 23 randomly-sampled entries + 20 sister entries (3WU8's Pt soak-time series, 4H94's disulfide radiation-damage dose series), 134 components, first pass done, being reviewed entry-by-entry |
+| 3 — gold set | **in progress.** 23 randomly-sampled entries + 23 sister entries (3WU8's Pt soak-time series, 4H94's disulfide radiation-damage dose series, 5APD's THz on/off + reference series), 143 components, first pass done, being reviewed entry-by-entry |
 | 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
 | 5 — automatic extractor | not started. Score against the gold set |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |

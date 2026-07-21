@@ -1,0 +1,659 @@
+entry_id,diffrn_temp,temp_status,crystals_number,title_serial_hint,flagged_multi_crystal,title
+132L,,unknown,,False,False,STRUCTURAL CONSEQUENCES OF REDUCTIVE METHYLATION OF LYSINE RESIDUES IN HEN EGG WHITE LYSOZYME: AN X-RAY ANALYSIS AT 1.8 ANGSTROMS RESOLUTION
+193L,,unknown,,False,False,THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME
+194L,,unknown,,False,False,THE 1.40 A STRUCTURE OF SPACEHAB-01 HEN EGG WHITE LYSOZYME
+1AKI,298.0,out_of_range,1,False,False,THE STRUCTURE OF THE ORTHORHOMBIC FORM OF HEN EGG-WHITE LYSOZYME AT 1.5 ANGSTROMS RESOLUTION
+1AT5,277.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME WITH A SUCCINIMIDE RESIDUE
+1AZF,298.0,out_of_range,1,False,False,CHICKEN EGG WHITE LYSOZYME CRYSTAL GROWN IN BROMIDE SOLUTION
+1B0D,293.0,out_of_range,1,False,False,Structural effects of monovalent anions on polymorphic lysozyme crystals
+1B2K,293.0,out_of_range,1,False,False,Structural effects of monovalent anions on polymorphic lysozyme crystals
+1BGI,283.0,out_of_range,1,False,False,ORTHORHOMBIC LYSOZYME CRYSTALLIZED AT HIGH TEMPERATURE (310K)
+1BHZ,124.0,out_of_range,1,False,False,LOW TEMPERATURE MIDDLE RESOLUTION STRUCTURE OF HEN EGG WHITE LYSOZYME FROM MASC DATA
+1BVK,277.0,out_of_range,1,False,False,HUMANIZED ANTI-LYSOZYME FV COMPLEXED WITH LYSOZYME
+1BVX,293.0,out_of_range,1,False,False,THE 1.8 A STRUCTURE OF GEL GROWN TETRAGONAL HEN EGG WHITE LYSOZYME
+1BWH,293.0,out_of_range,1,False,False,THE 1.8 A STRUCTURE OF GROUND CONTROL GROWN TETRAGONAL HEN EGG WHITE LYSOZYME
+1BWI,293.0,out_of_range,1,False,False,THE 1.8 A STRUCTURE OF MICROBATCH OIL DROP GROWN TETRAGONAL HEN EGG WHITE LYSOZYME
+1BWJ,293.0,out_of_range,1,False,False,THE 1.8 A STRUCTURE OF MICROGRAVITY GROWN TETRAGONAL HEN EGG WHITE LYSOZYME
+1C08,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HYHEL-10 FV-HEN LYSOZYME COMPLEX
+1C10,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HEW LYSOZYME UNDER PRESSURE OF XENON (8 BAR)
+1DQJ,298.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF THE ANTI-LYSOZYME ANTIBODY HYHEL-63 COMPLEXED WITH HEN EGG WHITE LYSOZYME
+1F0W,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF ORTHORHOMBIC LYSOZYME GROWN AT PH 6.5
+1F10,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF ORTHORHOMBIC LYSOZYME GROWN AT PH 6.5 AT 88% RELATIVE HUMIDITY
+1FDL,,unknown,,False,False,CRYSTALLOGRAPHIC REFINEMENT OF THE THREE-DIMENSIONAL STRUCTURE OF THE FAB D1.3-LYSOZYME COMPLEX AT 2.5-ANGSTROMS RESOLUTION
+1FLQ,295.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME MUTANT WITH ALANINE SUBSTITUTED FOR GLYCINE
+1FLU,295.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME MUTANT WITH ALANINE SUBSTITUTED FOR GLYCINE
+1FLW,295.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME MUTANT WITH ALANINE SUBSTITUTED FOR GLYCINE
+1FLY,295.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME MUTANT WITH ALANINE SUBSTITUTED FOR GLYCINE
+1FN5,295.0,out_of_range,1,False,False,HEN EGG WHITE LYSOZYME MUTANT WITH ALANINE SUBSTITUTED FOR GLYCINE
+1G7I,298.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HEN EGG WHITE LYSOZYME (HEL) COMPLEXED WITH THE MUTANT ANTI-HEL MONOCLONAL ANTIBODY D1.3 (VLW92F)
+1G7M,298.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HEN EGG WHITE LYSOZYME (HEL) COMPLEXED WITH THE MUTANT ANTI-HEL MONOCLONAL ANTIBODY D1.3 (VLW92V)
+1HC0,150.0,out_of_range,1,False,False,structure of lysozyme with periodate
+1HEL,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEM,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEN,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEO,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEP,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEQ,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HER,298.0,out_of_range,,False,False,STRUCTURAL AND THERMODYNAMIC ANALYSIS OF COMPENSATING MUTATIONS WITHIN THE CORE OF CHICKEN EGG WHITE LYSOZYME
+1HEW,,unknown,,False,False,REFINEMENT OF AN ENZYME COMPLEX WITH INHIBITOR BOUND AT PARTIAL OCCUPANCY. HEN EGG-WHITE LYSOZYME AND TRI-N-ACETYLCHITOTRIOSE AT 1.75 ANGSTROMS RESOLUTION
+1HF4,293.0,out_of_range,1,False,False,STRUCTURAL EFFECTS OF MONOVALENT ANIONS ON POLYMORPHIC LYSOZYME CRYSTALS
+1HSW,293.0,out_of_range,1,False,False,LYSOZYME (MUCOPEPTIDE N-ACETYLMURAMYL HYDROLASE)
+1HSX,293.0,out_of_range,1,False,False,LYSOZYME GROWN AT BASIC PH AND ITS LOW HUMIDITY VARIANT
+1IC4,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HYHEL-10 FV MUTANT(HD32A)-HEN LYSOZYME COMPLEX
+1IC5,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HYHEL-10 FV MUTANT(HD99A)-HEN LYSOZYME COMPLEX
+1IC7,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HYHEL-10 FV MUTANT(HD32A99A)-HEN LYSOZYME COMPLEX
+1IOQ,296.0,out_of_range,1,False,False,STABILIZATION OF HEN EGG WHITE LYSOZYME BY A CAVITY-FILLING MUTATION
+1IOR,296.0,out_of_range,1,False,False,STABILIZATION OF HEN EGG WHITE LYSOZYME BY A CAVITY-FILLING MUTATION
+1IOS,296.0,out_of_range,1,False,False,STABILIZATION OF HEN EGG WHITE LYSOZYME BY A CAVITY-FILLING MUTATION
+1IOT,296.0,out_of_range,1,False,False,STABILIZATION OF HEN EGG WHITE LYSOZYME BY A CAVITY-FILLING MUTATION
+1IR7,296.0,out_of_range,1,False,False,IM mutant of lysozyme
+1IR8,296.0,out_of_range,1,False,False,IM mutant of lysozyme
+1IR9,296.0,out_of_range,1,False,False,IM mutant of lysozyme
+1JIS,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF TETRAGONAL LYSOZYME GROWN AT PH 4.6
+1JIT,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF TETRAGONAL LYSOZYME GROWN IN PRESENCE 30% TREHALOSE
+1JIY,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF TETRAGONAL LYSOZYME GROWN IN PRESENCE 20% SORBITOL
+1JJ0,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF TETRAGONAL LYSOZYME GROWN IN PRESENCE of 30% SUCROSE
+1JJ1,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF ORTHORHOMBIC LYSOZYME GROWN AT PH 4.6 IN PRESENCE OF 5% SORBITOL
+1JJ3,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN AT PH 4.6
+1JPO,,unknown,,False,False,LOW TEMPERATURE ORTHORHOMBIC LYSOZYME
+1JTO,298.0,out_of_range,2,False,True,Degenerate interfaces in antigen-antibody complexes
+1KIP,,unknown,,False,False,FV MUTANT Y(B 32)A (VH DOMAIN) OF MOUSE MONOCLONAL ANTIBODY D1.3 COMPLEXED WITH HEN EGG WHITE LYSOZYME
+1KIQ,,unknown,,False,False,FV MUTANT Y(B 101)F (VH DOMAIN) OF MOUSE MONOCLONAL ANTIBODY D1.3 COMPLEXED WITH HEN EGG WHITE LYSOZYME
+1KIR,,unknown,,False,False,FV MUTANT Y(A 50)S (VL DOMAIN) OF MOUSE MONOCLONAL ANTIBODY D1.3 COMPLEXED WITH HEN EGG WHITE LYSOZYME
+1KXW,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1KXX,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1KXY,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1LCN,283.0,out_of_range,1,False,False,"Monoclinic hen egg white lysozyme, thiocyanate complex"
+1LJ3,298.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN AT PH 4.6
+1LJ4,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN AT PH 4.6
+1LJE,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 10% SUCROSE
+1LJF,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 10% SUCROSE
+1LJG,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 5% GLYCEROL
+1LJH,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 5% GLYCEROL
+1LJI,298.0,out_of_range,,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE 10% SORBITOL
+1LJJ,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 10% TREHALOSE
+1LJK,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF MONOCLINIC LYSOZYME GROWN IN PRESENCE OF 15% TREHALOSE
+1LKR,298.0,out_of_range,1,False,False,MONOCLINIC HEN EGG WHITE LYSOZYME IODIDE
+1LKS,,unknown,,False,False,HEN EGG WHITE LYSOZYME NITRATE
+1LMA,,unknown,,False,False,PROTEIN HYDRATION AND WATER STRUCTURE: X-RAY ANALYSIS OF A CLOSELY PACKED PROTEIN CRYSTAL WITH VERY LOW SOLVENT CONTENT
+1LPI,278.0,out_of_range,1,False,False,HEW LYSOZYME: TRP...NA CATION-PI INTERACTION
+1LSA,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSB,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSC,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSD,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSE,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSF,,unknown,,False,False,THE INFLUENCE OF TEMPERATURE ON LYSOZYME CRYSTALS. STRUCTURE AND DYNAMICS OF PROTEIN AND WATER
+1LSG,,unknown,,False,False,THREE-DIMENSIONAL STRUCTURE OF THE PLATELET INTEGRIN RECOGNITION SEGMENT OF THE FIBRINOGEN GAMMA CHAIN OBTAINED BY CARRIER PROTEIN-DRIVEN CRYSTALLIZATION
+1LSM,,unknown,,False,False,"THERMAL STABILITY DETERMINANTS OF CHICKEN EGG-WHITE LYSOZYME CORE MUTANTS: HYDROPHOBICITY, PACKING VOLUME AND CONSERVED BURIED WATER MOLECULES"
+1LSN,,unknown,,False,False,"THERMAL STABILITY DETERMINANTS OF CHICKEN EGG-WHITE LYSOZYME CORE MUTANTS: HYDROPHOBICITY, PACKING VOLUME AND CONSERVED BURIED WATER MOLECULES"
+1LSY,,unknown,,False,False,CRYSTAL STRUCTURE OF THE MUTANT D52S HEN EGG WHITE LYSOZYME WITH AN OLIGOSACCHARIDE PRODUCT
+1LSZ,,unknown,,False,False,CRYSTAL STRUCTURE OF THE MUTANT D52S HEN EGG WHITE LYSOZYME WITH AN OLIGOSACCHARIDE PRODUCT
+1LYO,285.0,out_of_range,1,False,False,CROSS-LINKED LYSOZYME CRYSTAL IN NEAT WATER
+1LYS,,unknown,,False,False,X-RAY STRUCTURE OF A MONOCLINIC FORM OF HEN EGG-WHITE LYSOZYME CRYSTALLIZED AT 313K. COMPARISON OF TWO INDEPENDENT MOLECULES
+1LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+1LZA,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZB,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZC,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZD,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZE,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZG,,unknown,,False,False,DISSECTION OF PROTEIN-CARBOHYDRATE INTERACTIONS IN MUTANT HEN EGG-WHITE LYSOZYME COMPLEXES AND THEIR HYDROLYTIC ACTIVITY
+1LZH,,unknown,,False,False,THE STRUCTURES OF THE MONOCLINIC AND ORTHORHOMBIC FORMS OF HEN EGG-WHITE LYSOZYME AT 6 ANGSTROMS RESOLUTION.
+1LZT,,unknown,,False,False,REFINEMENT OF TRICLINIC LYSOZYME
+1MEL,298.0,out_of_range,2,False,True,CRYSTAL STRUCTURE OF A CAMEL SINGLE-DOMAIN VH ANTIBODY FRAGMENT IN COMPLEX WITH LYSOZYME
+1MLC,,unknown,1,False,False,MONOCLONAL ANTIBODY FAB D44.1 RAISED AGAINST CHICKEN EGG-WHITE LYSOZYME COMPLEXED WITH LYSOZYME
+1NBY,,unknown,,False,False,Crystal Structure of HyHEL-63 complexed with HEL mutant K96A
+1NBZ,,unknown,1,False,False,Crystal Structure of HyHEL-63 complexed with HEL mutant K97A
+1NDG,,unknown,1,False,False,Crystal structure of Fab fragment of antibody HyHEL-8 complexed with its antigen lysozyme
+1NDM,,unknown,,False,False,Crystal structure of Fab fragment of antibody HyHEL-26 complexed with lysozyme
+1QTK,277.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HEW LYSOZYME UNDER PRESSURE OF KRYPTON (55 BAR)
+1RCM,,unknown,,False,False,CRYSTAL STRUCTURE OF A UBIQUITIN-DEPENDENT DEGRADATION SUBSTRATE: A THREE-DISULFIDE FORM OF LYSOZYME
+1RFP,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UC0,283.0,out_of_range,1,False,False,"Crystal structure of wild-type hen-egg white lysozyme singly labeled with 2',3'-epoxypropyl beta-glycoside of N-acetyllactosamine"
+1UCO,,unknown,,False,False,"HEN EGG-WHITE LYSOZYME, LOW HUMIDITY FORM"
+1UIA,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIB,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIC,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UID,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIE,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIF,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIG,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1UIH,295.0,out_of_range,1,False,False,ANALYSIS OF THE STABILIZATION OF HEN LYSOZYME WITH THE HELIX DIPOLE AND CHARGED SIDE CHAINS
+1V7S,290.0,out_of_range,2,False,True,Triclinic hen lysozyme crystallized at 313K from a D2O solution
+1VDP,293.0,out_of_range,1,False,False,The crystal structure of the monoclinic form of hen egg white lysozyme at 1.7 angstroms resolution in space
+1VDQ,293.0,out_of_range,1,False,False,The crystal structure of the orthorhombic form of hen egg white lysozyme at 1.5 angstroms resolution
+1VDS,293.0,out_of_range,1,False,False,The crystal structure of the tetragonal form of hen egg white lysozyme at 1.6 angstroms resolution in space
+1VDT,293.0,out_of_range,1,False,False,The crystal structure of the tetragonal form of hen egg white lysozyme at 1.7 angstroms resolution under basic conditions in space
+1VED,293.0,out_of_range,1,False,False,The crystal structure of the orthorhombic form of hen egg white lysozyme at 1.9 angstroms resolution in space
+1VFB,,unknown,,False,False,BOUND WATER MOLECULES AND CONFORMATIONAL STABILIZATION HELP MEDIATE AN ANTIGEN-ANTIBODY ASSOCIATION
+1WTM,296.0,out_of_range,8,False,True,X-ray structure of HEW Lysozyme Orthorhombic Crystal formed in the Earth's magnetic field
+1WTN,296.0,out_of_range,8,False,True,The structure of HEW Lysozyme Orthorhombic Crystal Growth under a High Magnetic Field
+1XEI,293.0,out_of_range,1,False,False,THE CRYSTAL STRUCTURES OF LYSOZYME AT VERY LOW LEVELS OF HYDRATION
+1XEJ,293.0,out_of_range,1,False,False,THE CRYSTAL STRUCTURES OF LYSOZYME AT VERY LOW LEVELS OF HYDRATION
+1XEK,293.0,out_of_range,1,False,False,THE CRYSTAL STRUCTURES OF LYSOZYME AT VERY LOW LEVELS OF HYDRATION
+1XGP,,unknown,,False,False,Structure for antibody HyHEL-63 Y33A mutant complexed with hen egg lysozyme
+1XGQ,,unknown,,False,False,Structure for antibody HyHEL-63 Y33V mutant complexed with hen egg lysozyme
+1XGR,,unknown,,False,False,Structure for antibody HyHEL-63 Y33I mutant complexed with hen egg lysozyme
+1XGT,,unknown,,False,False,Structure for antibody HyHEL-63 Y33L mutant complexed with hen egg lysozyme
+1XGU,,unknown,,False,False,Structure for antibody HyHEL-63 Y33F mutant complexed with hen egg lysozyme
+1YKX,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1YKY,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1YKZ,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1YL0,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1YL1,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1Z55,298.0,out_of_range,1,False,False,Effect of alcohols on protein hydration
+1ZV5,298.0,out_of_range,1,False,False,Crystal structure of the variable domain of the camelid heavy-chain antibody D2-L29 in complex with hen egg white lysozyme
+2AUB,,unknown,,False,False,Lysozyme structure derived from thin-film-based crystals
+2CDS,285.0,out_of_range,,False,False,LYSOZYME
+2D4I,290.0,out_of_range,1,False,False,Monoclinic hen egg-white lysozyme crystallized at pH4.5 form heavy water solution
+2D4J,290.0,out_of_range,1,False,False,Transformed monoclinic crystal of hen egg-white lysozyme from a heavy water solution
+2D4K,290.0,out_of_range,1,False,False,Monoclinic hen egg-white lysozyme crystallized at 313K
+2DQG,,unknown,1,False,False,Crystal structure of hyhel-10 FV mutant (Hy53f) complexed with hen egg lysozyme
+2EPE,293.0,out_of_range,5,False,True,Crystal structure analysis of Hen egg white lysozyme grown by capillary method
+2F2N,277.0,out_of_range,1,False,False,Triclinic hen egg lysozyme cross-linked by glutaraldehyde
+2F30,277.0,out_of_range,1,False,False,Triclinic cross-linked Lysozyme soaked with 4.5M urea
+2F4A,277.0,out_of_range,1,False,False,Triclinic cross-linked lysozyme soaked with thiourea 1.5M
+2F4G,277.0,out_of_range,1,False,False,Triclinic cross-linked lysozyme soaked in bromoethanol 1M
+2FBB,10.0,out_of_range,1,False,False,Crystal Structure Analysis of Hexagonal Lysozyme
+2IFF,,unknown,,False,False,STRUCTURE OF AN ANTIBODY-LYSOZYME COMPLEX: EFFECT OF A CONSERVATIVE MUTATION
+2LYM,,unknown,,False,False,CRYSTAL STRUCTURE OF HEN EGG-WHITE LYSOZYME AT A HYDROSTATIC PRESSURE OF 1000 ATMOSPHERES
+2LYO,285.0,out_of_range,1,False,False,CROSS-LINKED CHICKEN LYSOZYME CRYSTAL IN 90% ACETONITRILE-WATER
+2LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+2LZH,,unknown,,False,False,THE STRUCTURES OF THE MONOCLINIC AND ORTHORHOMBIC FORMS OF HEN EGG-WHITE LYSOZYME AT 6 ANGSTROMS RESOLUTION.
+2LZT,,unknown,,False,False,REFINEMENT OF TRICLINIC LYSOZYME. II. THE METHOD OF STEREOCHEMICALLY RESTRAINED LEAST-SQUARES
+2Q0M,,unknown,1,False,False,Tricarbonylmanganese(I)-lysozyme complex : a structurally characterized organometallic protein
+2YVB,293.0,out_of_range,1,False,False,High resolution X-ray crystal structure of Tetragonal Hen egg white lysozyme
+2ZQ3,,unknown,1,False,False,The crystal structure of the orthorhombic form of hen egg white lysozyme at 1.6 angstroms resolution
+2ZQ4,,unknown,1,False,False,The crystal structure of the orthorhombic form of hen egg white lysozyme at 2.0 angstroms resolution
+3A3Q,281.0,out_of_range,1,False,False,Structure of N59D HEN EGG-WHITE LYSOZYME in complex with (GlcNAc)3
+3A3R,281.0,out_of_range,1,False,False,Structure of N59D HEN EGG-WHITE LYSOZYME
+3AW6,300.0,out_of_range,1,False,False,Crystal structure of tetragonal hen egg white lysozyme at 84.2% relative humidity
+3AW7,300.6,out_of_range,1,False,False,Crystal structure of tetragonal hen egg white lysozyme at 71.9% relative humidity
+3HFM,,unknown,,False,False,STRUCTURE OF AN ANTIBODY-ANTIGEN COMPLEX. CRYSTAL STRUCTURE OF THE HY/HEL-10 FAB-LYSOZYME COMPLEX
+3LYM,,unknown,,False,False,CRYSTAL STRUCTURE OF HEN EGG-WHITE LYSOZYME AT A HYDROSTATIC PRESSURE OF 1000 ATMOSPHERES
+3LYO,285.0,out_of_range,1,False,False,CROSS-LINKED CHICKEN LYSOZYME CRYSTAL IN 95% ACETONITRILE-WATER
+3LYT,,unknown,,False,False,COMPARISON OF RADIATION-INDUCED DECAY AND STRUCTURE REFINEMENT FROM X-RAY DATA COLLECTED FROM LYSOZYME CRYSTALS AT LOW AND AMBIENT TEMPERATURES
+3LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+3M3U,293.0,out_of_range,1,False,False,Effect of temperature on tryptophan fluorescence in lysozyme crystals
+3N9A,293.0,out_of_range,1,False,False,Mite-y Lysozyme: Vegemite
+3N9C,293.0,out_of_range,1,False,False,Mite-y Lysozyme: Marmite
+3N9E,293.0,out_of_range,1,False,False,Mite-y Lysozyme: Promite
+3OJP,293.0,out_of_range,1,False,False,D52N Mutant of Hen Egg White Lysozyme (HEWL)
+3OK0,293.0,out_of_range,1,False,False,E35A Mutant of Hen Egg White Lysozyme (HEWL)
+3P4Z,123.2,out_of_range,1,False,False,Time-dependent and Protein-directed In Situ Growth of Gold Nanoparticles in a Single Crystal of Lysozyme
+3P64,123.2,out_of_range,1,False,False,Time-dependent and Protein-directed In Situ Growth of Gold Nanoparticles in a Single Crystal of Lysozyme
+3P65,123.2,out_of_range,1,False,False,Time-dependent and Protein-directed In Situ Growth of Gold Nanoparticles in a Single Crystal of Lysozyme
+3P66,123.2,out_of_range,1,False,False,Time-dependent and Protein-directed In Situ Growth of Gold Nanoparticles in a Single Crystal of Lysozyme
+3P68,123.2,out_of_range,1,False,False,Time-dependent and Protein-directed In Situ Growth of Gold Nanoparticles in a Single Crystal of Lysozyme
+3QY4,293.0,out_of_range,1,False,False,Crystallization and in situ data collection of Lysozyme using the Crystal Former
+3TMU,295.0,out_of_range,1,False,False,X-Ray Radiation Damage to HEWL Crystals soaked in 100mM Sodium Nitrate (Undosed)
+3TMV,295.0,out_of_range,,False,False,X-Ray Radiation Damage to HEWL Crystals soaked in 100mM Sodium Nitrate (Dose=0.12MGy)
+3TXK,100.0,in_range,3,False,True,HEWL co-crystallization with cisplatin in DMSO media with paratone as the cryoprotectant at pH 6.5
+3WPJ,300.0,out_of_range,1,False,False,SPATIOTEMPORAL DEVELOPMENT of SOAKED PROTEIN CRYSTAL; NATIVE
+3WPK,300.0,out_of_range,1,False,False,SPATIOTEMPORAL DEVELOPMENT of SOAKED PROTEIN CRYSTAL; 750 SEC
+3WPL,300.0,out_of_range,1,False,False,SPATIOTEMPORAL DEVELOPMENT of SOAKED PROTEIN CRYSTAL; 2510 SEC
+3WU7,300.0,out_of_range,1,False,False,Spatiotemporal development of soaked protein crystal; derivative 250 sec
+3WU8,300.0,out_of_range,1,False,False,Spatiotemporal development of soaked protein crystal; derivative 1080 sec
+3WU9,300.0,out_of_range,1,False,False,Spatiotemporal development of soaked protein crystal; derivative 1580 sec
+3WUA,300.0,out_of_range,1,False,False,Spatiotemporal development of soaked protein crystal; derivative 3610 sec
+3WUL,293.0,out_of_range,34438,False,True,Crystal structure of hen egg-white lysozyme
+3WUM,293.0,out_of_range,26646,False,True,Crystal structure of hen egg-white lysozyme
+3WUN,293.0,out_of_range,3226,False,True,Crystal structure of hen egg-white lysozyme
+3WXT,293.0,out_of_range,14595,False,True,Crystal structure of hen egg-white lysozyme
+3WXU,293.0,out_of_range,29323,False,True,Crystal structure of hen egg-white lysozyme
+3ZEK,298.0,out_of_range,1,False,False,Hen egg-white lysozyme structure determined at room temperature by in- situ diffraction in ChipX
+3ZVQ,298.0,out_of_range,1,False,False,Crystal Structure of proteolyzed lysozyme
+4AGA,63.0,out_of_range,1,False,False,Hofmeister effects of ionic liquids in protein crystallization: direct and water-mediated interactions
+4B1A,160.0,out_of_range,1,False,False,Crystal structure of lysozyme with Keggin molecule
+4BS7,298.0,out_of_range,1,False,False,Hen egg-white lysozyme structure determined at room temperature by in- situ diffraction and SAD phasing in ChipX
+4E3U,123.0,out_of_range,1,False,False,Crystal Structure of Hen Egg White Lysozyme Cryoprotected in Proline
+4ET8,293.0,out_of_range,12247,False,True,Hen egg-white lysozyme solved from 40 fs free-electron laser pulse data
+4ET9,293.0,out_of_range,10575,False,True,Hen egg-white lysozyme solved from 5 fs free-electron laser pulse data
+4ETA,293.0,out_of_range,1,False,False,"Lysozyme, room temperature, 400 kGy dose"
+4ETB,293.0,out_of_range,1,False,False,"lysozyme, room temperature, 200 kGy dose"
+4ETC,293.0,out_of_range,1,False,False,"Lysozyme, room temperature, 24 kGy dose"
+4ETD,293.0,out_of_range,1,False,False,"Lysozyme, room-temperature, rotating anode, 0.0026 MGy"
+4ETE,293.0,out_of_range,1,False,False,"Lysozyme, room-temperature, rotating anode, 0.0021 MGy"
+4G49,295.0,out_of_range,1,False,False,Room temperature X-ray diffraction of cisplatin binding to HEWL in aqueous media after 15 months of crystal storage
+4G4B,295.0,out_of_range,1,False,False,Room temperature X-ray diffraction study of cisplatin binding to HEWL in DMSO media with NAG after 7 months of crystal storage
+4G4C,295.0,out_of_range,1,False,False,Room temperature X-ray diffraction study of carboplatin binding to HEWL in DMSO media after 13 months of crystal storage
+4GCC,300.0,out_of_range,1,False,False,"Room temperature X-ray diffraction study of a 6-fold molar excess of a cisplatin/carboplatin mixture binding to HEWL, Dataset 1"
+4GCD,300.0,out_of_range,1,False,False,"Room temperature X-ray diffraction study of a 6-fold molar excess of a cisplatin/carboplatin mixture binding to HEWL, Dataset 2"
+4GCE,300.0,out_of_range,1,False,False,"Room temperature X-ray diffraction study of a 6-fold molar excess of a cisplatin/carboplatin mixture binding to HEWL, Dataset 3"
+4GCF,300.0,out_of_range,1,False,False,"Room temperature X-ray diffraction study of a 6-fold molar excess of a cisplatin/carboplatin mixture binding to HEWL, Dataset 4"
+4HV2,,unknown,1,False,False,Laser-induced microfragmentation of lysozyme crystals allows X-ray nanodiffraction characterization of individual domains (lb5)
+4I8S,,unknown,1,False,False,Hen Lysozyme protein crystallization via standard hanging drop vapor diffusion
+4IAS,,unknown,1,False,False,HEW Lysozyme by langmuir- blodgett modified vapour diffusion
+4IAT,,unknown,1,False,False,HEW Lysozyme by langmuir- blodgett modified vapour diffusion
+4J1A,,unknown,1,False,False,X-ray structure of the adduct between hen egg white lysozyme and AziRu (green crystal)
+4LFX,,unknown,,False,False,"X-ray structure of the adduct between hen egg white lysozyme and Auoxo6, a dinuclear gold(III) complex with -dioxo bridges linking the two metal centers"
+4LGK,,unknown,1,False,False,"X-ray structure of the adduct between hen egg white lysozyme and Au2Phen, a dinuclear gold(III) complex with -dioxo bridges linking the two metal centers"
+4LT2,127.0,out_of_range,1,False,False,HEWL co-crystallized with Carboplatin in non-NaCl conditions: crystal 2 processed using the EVAL software package
+4LT3,127.0,out_of_range,1,False,False,HEWL co-crystallized with Carboplatin in non-NaCl conditions: crystal 2 processed using the XDS software package
+4LYM,,unknown,,False,False,CRYSTAL STRUCTURE OF LOW HUMIDITY TETRAGONAL LYSOZYME AT 2.1-ANGSTROMS RESOLUTION. VARIABILITY IN HYDRATION SHELL AND ITS STRUCTURAL CONSEQUENCES
+4LYO,285.0,out_of_range,1,False,False,"CROSS-LINKED CHICKEN LYSOZYME CRYSTAL IN NEAT ACETONITRILE, THEN BACK-SOAKED IN WATER"
+4LYT,,unknown,,False,False,COMPARISON OF RADIATION-INDUCED DECAY AND STRUCTURE REFINEMENT FROM X-RAY DATA COLLECTED FROM LYSOZYME CRYSTALS AT LOW AND AMBIENT TEMPERATURES
+4LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+4LZT,295.0,out_of_range,3,False,True,ATOMIC RESOLUTION REFINEMENT OF TRICLINIC HEW LYSOZYME AT 295K
+4MR1,,unknown,1,False,False,X-ray structure of the adduct between hen egg white lysozyme and cis-diamminediiodoplatinum(II)
+4N0J,198.8,out_of_range,1,False,False,Crystal structure of dimethyllysine hen egg-white lysozyme in complex with sclx4 at 1.9 A resolution
+4N5R,293.0,out_of_range,59667,False,True,Hen egg-white lysozyme phased using free-electron laser data
+4NEB,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 0.5 M MnCl2
+4NFV,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 1.1 M MnCl2
+4NG1,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 1.9 M CsCl
+4NGI,125.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme crystallized in 1.0 M RbCl and collected at 125K
+4NGK,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 0.2 M CoCl2
+4NGL,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 0.6 M CoCl2
+4NGO,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 1.0 M CoCl2
+4NGV,295.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme batch crystallized in 0.5 M YbCl3
+4NGZ,125.0,out_of_range,1,False,False,Previously de-ionized HEW lysozyme crystallized in 0.5 M YbCl3/30% (v/v) glycerol and collected at 125K
+4NWE,298.0,out_of_range,1,False,False,Lysozyme UNDER 30 BAR PRESSURE OF NITROUS OXIDE
+4NWH,298.0,out_of_range,1,False,False,Lysozyme UNDER 30 BAR PRESSURE OF XENON
+4O34,296.0,out_of_range,40233,True,True,Room temperature macromolecular serial crystallography using synchrotron radiation
+4RLM,293.0,out_of_range,11081,True,True,"Hen egg-white lysozyme solved from serial crystallography at a synchrotron source, data processed with CrystFEL"
+4RLN,293.0,out_of_range,5190,True,True,"Hen egg-white lysozyme solved from serial crystallography at a synchrotron source, data processed with nXDS"
+4RW1,293.0,out_of_range,12894,False,True,Hen egg-white lysozyme structure from a spent-beam experiment at LCLS: original beam
+4RW2,293.0,out_of_range,9649,False,True,Hen egg-white lysozyme structure from a spent-beam experiment at LCLS: refocused beam
+4WG1,293.0,out_of_range,,True,True,Room temperature crystal structure of lysozyme determined by serial synchrotron crystallography (micro focused beam - crystFEL)
+4WG7,293.0,out_of_range,,True,True,Room-temperature crystal structure of lysozyme determined by serial synchrotron crystallography using a nano focused beam.
+4WL6,293.0,out_of_range,,False,False,Raster-scanning protein crystallography using micro and nano-focused synchrotron beams
+4WL7,293.0,out_of_range,,True,True,Room-temperature crystal structure of lysozyme determined by serial synchrotron crystallography using a micro focused beam (Conventional resolution cut-off)
+4WLD,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 0.1 MPa
+4WLT,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 190 MPa
+4WLX,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 280 MPa
+4WLY,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 380 MPa
+4WM1,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 500 MPa
+4WM2,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 600 MPa
+4WM3,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 710 MPa
+4WM4,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 800 MPa
+4WM5,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 890 MPa
+4WM6,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme at 950 MPa
+4WMG,294.0,out_of_range,,False,False,Structure of hen egg-white lysozyme from a microfludic harvesting device using synchrotron radiation (2.5A)
+4XEN,298.0,out_of_range,,False,False,High pressure protein crystallography of hen egg white lysozyme in complex with Tetra-N-acetylchitotetraose at 920 MPa
+4XJB,293.0,out_of_range,,False,False,X-ray structure of Lysozyme1
+4XJF,293.0,out_of_range,,False,False,X-ray structure of Lysozyme B1
+4XJH,293.0,out_of_range,,False,False,X-ray structure of LysozymeS1
+4XN6,298.0,out_of_range,1,False,False,Crystal structure at room temperature of hen-egg lysozyme in complex with benzamidine
+4YEN,295.0,out_of_range,1,False,False,Room temperature X-ray diffraction studies of cisplatin binding to HEWL in DMSO media after 14 months of crystal storage - new refinement
+4YEO,150.0,out_of_range,1,False,False,"Triclinic HEWL co-crystallised with cisplatin, studied at a data collection temperature of 150K - new refinement"
+4YM8,293.0,out_of_range,1,False,False,Crystal structure of hen egg-white lysozyme
+4YOP,293.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF HEN EGG-WHITE LYSOZYME
+4Z98,293.0,out_of_range,1,True,True,Crystal Structure of Hen Egg White Lysozyme using Serial X-ray Diffraction Data Collection
+4ZIX,273.0,out_of_range,1,True,True,Structure of HEWL using Serial Femtosecond Crystallography of Soluble Proteins in Lipidic Cubic Phase
+5APC,297.0,out_of_range,7,False,True,Hen Egg White Lysozyme illuminated with 0.4THz radiation
+5APD,297.0,out_of_range,7,False,True,Hen Egg White Lysozyme not illuminated with 0.4THz radiation
+5APE,297.0,out_of_range,12,False,True,Hen Egg White Lysozyme reference dataset odd frames
+5APF,297.0,out_of_range,12,False,True,Hen Egg White Lysozyme reference dataset even frames
+5B1F,300.0,out_of_range,,False,False,Crystal structure of hen egg-white lysozyme
+5B1G,300.0,out_of_range,,False,False,Crystal structure of hen egg-white lysozyme
+5C6I,291.0,out_of_range,1,False,False,Crystal Structure of Gadolinium derivative of HEWL solved using Free-Electron Laser radiation
+5C6J,291.0,out_of_range,1,False,False,Crystal Structure of Gadolinium derivative of HEWL solved using Free-Electron Laser radiation
+5C6L,291.0,out_of_range,1,False,False,Crystal Structure of Gadolinium derivative of HEWL solved using intense Free-Electron Laser radiation
+5D5C,100.0,in_range,,True,True,In meso in situ serial X-ray crystallography structure of lysozyme at 100 K
+5D5F,100.0,in_range,,True,True,In meso in situ serial X-ray crystallography structure of lysozyme by bromine-SAD at 100 K
+5DM9,293.0,out_of_range,1,True,True,XFEL structure of hen egg-white lysozyme solved using a droplet injector at SACLA
+5E4P,293.0,out_of_range,,True,True,X-ray Crystal Structure Analysis of Magnetically Oriented Microcrystals of Lysozyme at 1.8 angstrom Resolution
+5F81,295.0,out_of_range,,True,True,Acoustic injectors for drop-on-demand serial femtosecond crystallography
+5FDJ,298.0,out_of_range,,False,False,Hen egg lysozyme at room temperature solved from datasets acquired by ultrasonic acoustic levitation method and processed by CrystFEL
+5FEK,293.0,out_of_range,,False,False,Hen egg lysozyme at room temperature solved from 3600 diffraction images acquired by ultrasonic acoustic levitation method and processed by CrystFEL
+5FEL,293.0,out_of_range,,False,False,Hen egg lysozyme at room temperature solved from dataset acquired by oscillation method
+5HLL,300.0,out_of_range,1,False,False,Re-refinement of 4g4a: room-temperature X-ray diffraction study of cisplatin and its binding to His15 of HEWL after 14 months chemical exposure in the presence of DMSO.
+5HMV,150.0,out_of_range,1,False,False,Re refinement of 4mwk.
+5HNC,293.0,out_of_range,1,True,True,Synchrotron X-ray single crystal diffraction from protein microcrystals via magnetically oriented microcrystal arrays in gels
+5HNL,293.0,out_of_range,1,True,True,In-house X-ray single crystal diffraction from protein microcrystals via magnetically oriented microcrystal arrays in gels
+5HQ1,200.0,out_of_range,1,False,False,"Comment on S. W. M. Tanley and J. R. Helliwell Structural dynamics of cisplatin binding to histidine in a protein Struct. Dyn. 1, 034701 (2014) regarding the refinement of 4mwk, 4mwm, 4mwn and 4oxe and the method we have adopted."
+5I5Q,294.0,out_of_range,1,False,False,Re refinement of 4mwn.
+5IDD,200.0,out_of_range,1,False,False,"Comment on S. W. M. Tanley and J. R. Helliwell Structural dynamics of cisplatin binding to histidine in a protein Struct. Dyn. 1, 034701 (2014) regarding the refinement of 4mwk, 4mwm, 4mwn and 4oxe and the method we have adopted."
+5KKJ,293.0,out_of_range,1,False,False,2.0-Angstrom In situ Mylar structure of hen egg-white lysozyme (HEWL) at 293 K
+5KXO,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 1"
+5KXP,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 2"
+5KXR,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 3"
+5KXS,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 4"
+5KXT,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 5"
+5KXW,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 6"
+5KXX,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 7"
+5KXY,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 8"
+5KXZ,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 9"
+5KY1,278.0,out_of_range,1,False,False,"Hen Egg White Lysozyme at 278K, Data set 10"
+5L9J,298.0,out_of_range,1,False,False,Room temperature X-ray diffraction of tetragonal HEWL. First data set (0.31 MGy)
+5LA5,298.0,out_of_range,1,False,False,Room temperature X-ray diffraction of tetragonal HEWL. Second data set (0.62 MGy)
+5LAN,298.0,out_of_range,1,False,False,Room temperature X-ray diffraction of tetragonal HEWL with 1M of uridine. Third data set (0.93 MGy)
+5LYM,,unknown,,False,False,STUDIES OF MONOCLINIC HEN EGG WHITE LYSOZYME. IV. X-RAY REFINEMENT AT 1.8 ANGSTROM RESOLUTION AND A COMPARISON OF THE VARIABLE REGIONS IN THE POLYMORPHIC FORMS
+5LYT,,unknown,,False,False,COMPARISON OF RADIATION-INDUCED DECAY AND STRUCTURE REFINEMENT FROM X-RAY DATA COLLECTED FROM LYSOZYME CRYSTALS AT LOW AND AMBIENT TEMPERATURES
+5LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+5MJJ,293.0,out_of_range,1,True,True,Single-shot pink beam serial crystallography: Lysozyme
+5NE0,293.0,out_of_range,1,False,False,Room temperature in-situ structure of hen egg-white lysozyme from crystals enclosed between ultrathin silicon nitride membranes
+5NJM,293.0,out_of_range,1,True,True,Lysozyme room-temperature structure determined by serial millisecond crystallography
+5NJP,295.0,out_of_range,1,True,True,"Mix-and-diffuse serial synchrotron crystallography: structure of N,N',N''-Triacetylchitotriose bound to Lysozyme with 1s time-delay, phased with 1HEW"
+5NJQ,295.0,out_of_range,1,True,True,"Mix-and-diffuse serial synchrotron crystallography: structure of N,N',N''-Triacetylchitotriose bound to Lysozyme with 1s time-delay, phased with 4ET8"
+5NJR,295.0,out_of_range,1,True,True,"Mix-and-diffuse serial synchrotron crystallography: structure of N,N',N''-Triacetylchitotriose bound to Lysozyme with 50s time-delay, phased with 4ET8"
+5NJS,295.0,out_of_range,1,True,True,"Mix-and-diffuse serial synchrotron crystallography: structure of N,N',N''-Triacetylchitotriose bound to Lysozyme with 50s time-delay, phased with 1HEW"
+5OER,293.0,out_of_range,1,False,False,Hen egg-white lysozyme refined against 5000 9 keV diffraction patterns
+5UVJ,298.0,out_of_range,1,True,True,Serial Millisecond Crystallography of Membrane and Soluble Protein Micro-crystals using Synchrotron Radiation
+5WR9,299.0,out_of_range,1,False,False,Crystal structure of hen egg-white lysozyme
+5WRA,299.0,out_of_range,1,False,False,Crystal structure of hen egg-white lysozyme
+5WRB,299.0,out_of_range,1,False,False,Crystal structure of hen egg-white lysozyme
+6APM,298.0,out_of_range,1,True,True,"Hen egg-white lysozyme (WT), solved with serial millisecond crystallography using synchrotron radiation"
+6D6E,295.0,out_of_range,1,False,False,Triclinic lysozyme (295 K) in the presence of 47% xylose
+6D6G,295.0,out_of_range,1,False,False,Triclinic lysozyme (295 K) in the presence of 47% MPD
+6FTR,293.0,out_of_range,1,True,True,Serial Femtosecond Crystallography at Megahertz pulse rates
+6G5C,130.0,out_of_range,1,False,False,Interaction of TiO2 nanoparticles (NM-101) with Lysozyme
+6GF0,293.0,out_of_range,1,True,True,Lysozyme structure determined from SFX data using a Sheet-on-Sheet chipless chip
+6H0K,293.0,out_of_range,1,True,True,"Hen egg-white lysozyme structure determined with data from the EuXFEL, the first MHz free electron laser, 7.47 keV photon energy"
+6H0L,293.0,out_of_range,1,True,True,"Hen egg-white lysozyme structure determined with data from the EuXFEL, 9.22 keV photon energy"
+6H79,293.0,out_of_range,1,False,False,SSX structure of Lysozyme in flow - metal-kapton microfluidic device
+6IG6,296.0,out_of_range,1,True,True,Crystal structure of lysozyme delivered in polyacrylamide using x-ray free electron laser
+6IRJ,296.0,out_of_range,1,True,True,Crystal structure of lysozyme by fixed-target serial femtosecond crystallography
+6JXP,298.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in LCP by serial millisecond crystallography
+6JXQ,298.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in polyacrylamide by serial millisecond crystallography
+6JZI,293.0,out_of_range,1,True,True,Structure of hen egg-white lysozyme obtained from SFX experiments under atmospheric pressure
+6K8G,293.0,out_of_range,1,False,False,H/D exchanged Hen egg-white lysozyme
+6KCB,293.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in shortening A by serial millisecond crystallography
+6KCD,293.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in shortening B by serial millisecond crystallography
+6KD1,298.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in agarose by serial millisecond crystallography
+6LL3,297.0,out_of_range,1,True,True,Crystal structure of lysozyme by fixed-target serial femtosecond crystallography
+6LYT,,unknown,,False,False,COMPARISON OF RADIATION-INDUCED DECAY AND STRUCTURE REFINEMENT FROM X-RAY DATA COLLECTED FROM LYSOZYME CRYSTALS AT LOW AND AMBIENT TEMPERATURES
+6LYZ,,unknown,,False,False,Real-space refinement of the structure of hen egg-white lysozyme
+6MUZ,298.0,out_of_range,1,True,True,"Lysozyme, room temperature structure solved by serial 3 degree oscillation crystallography"
+6O2H,298.0,out_of_range,1,False,False,Hen lysozyme in triclinic space group at ambient temperature - diffuse scattering dataset
+6Q88,293.0,out_of_range,1,False,False,RT structure of HEWL at 5 kGy
+6QNB,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3"
+6QQ3,294.0,out_of_range,1,False,False,The room temperature structure of lysozyme via the acoustic levitation of a droplet
+6QQF,293.0,out_of_range,1,False,False,Room temperature structure of Hen Egg White Lysozyme recorded after an accumulated dose of 100 kGy
+6QXW,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 24344 patterns merged (3 chips)"
+6QXX,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 14793 patterns merged"
+6QXY,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 8813 patterns merged (1 chip)"
+6QY0,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 3000 patterns merged"
+6QY1,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 1500 patterns merged"
+6QY2,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 5 us exposure, 750 patterns merged"
+6QY4,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 1 us exposure, 14793 patterns merged"
+6QY5,298.0,out_of_range,1,True,True,"Pink beam serial crystallography: Lysozyme, 1 us exposure, 4448 patterns merged (1 chip)"
+6RNB,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3 50ms diffusion time"
+6RNC,293.0,out_of_range,1,True,True,"Liquid Application Method for time-resolved Analyses (LAMA) by serial synchrotron crystallography, Lysozyme with GlcNAc3 - 100ms diffusion time."
+6RXI,293.0,out_of_range,1,True,True,In-flow serial synchrotron crystallography using a 3D-printed microfluidic device (3D-MiXD): Lysozyme
+6SR0,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: single colour reference data
+6SR1,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 35 fs time delay
+6SR2,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 37 fs time delay
+6SR3,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 62 fs time delay
+6SR4,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 112 fs time delay
+6SR5,293.0,out_of_range,1,False,False,X-ray pump X-ray probe on lysozyme.Gd nanocrystals: 102 fs time delay
+6TVY,293.0,out_of_range,1,False,False,Structure of hen egg white lysozyme crystallized in the presence of Tb-Xo4 crystallophore in the XtalController device
+6WEB,293.0,out_of_range,1,True,True,Multi-Hit SFX using MHz XFEL sources
+6WEC,293.0,out_of_range,1,True,True,Multi-Hit SFX using MHz XFEL sources
+6YBF,293.5,out_of_range,1,False,False,RT structure of HEW Lysozyme obtained at 1.13 A resolution from crystal grown in a Kapton microchip.
+6YBI,293.5,out_of_range,1,False,False,RT structure of HEW Lysozyme obtained at 1.12 A resolution from crystal grown in a Mylar microchip.
+6YOB,100.0,in_range,1,True,True,Structure of Lysozyme from COC IMISX setup collected by rotation serial crystallography on crystals prelocated by 2D X-ray phase-contrast imaging
+6YOC,100.0,in_range,1,True,True,Structure of Lysozyme from COC IMISX setup collected by still serial crystallography on crystals prelocated by 2D X-ray phase-contrast imaging
+6YOD,100.0,in_range,1,True,True,Structure of Lysozyme from SiN IMISX setup collected by rotation serial crystallography on crystals prelocated by 2D X-ray phase-contrast imaging
+6YOE,100.0,in_range,1,True,True,Structure of Lysozyme from SiN IMISX setup collected by still serial crystallography on crystals prelocated by 2D X-ray phase-contrast imaging
+7AC2,100.0,in_range,1,True,True,Structure of Hen Egg White Lysozyme collected by rotation serial crystallography on a COC membrane at a synchrotron source
+7BHK,308.0,out_of_range,1,True,True,Crystal structure of hen egg white lysozyme using drop-on-drop SFX method.
+7BHL,308.0,out_of_range,1,True,True,Crystal structure of hen egg white lysozyme using drop-on-drop SFX method - 0.2 s mixing with N-acetyl-D-glucosamine.
+7BHM,308.0,out_of_range,1,True,True,Crystal structure of hen egg white lysozyme using drop-on-drop SFX method - 0.7 s mixing with N-acetyl-D-glucosamine.
+7BHN,308.0,out_of_range,1,True,True,Crystal structure of hen egg white lysozyme using drop-on-drop SFX method - 2 s mixing with N-acetyl-D-glucosamine.
+7BVM,298.15,out_of_range,1,False,False,Crystal structure of lysozyme delivered in wheat starch
+7BVO,298.15,out_of_range,1,False,False,Crystal structure of lysozyme delivered in alginate
+7BYO,293.0,out_of_range,1,False,False,Lysozyme structure SS1 from SS mode
+7BYP,293.0,out_of_range,1,False,False,Lysozyme structure SASE1 from SASE mode
+7C09,293.0,out_of_range,1,True,True,Structure of lysozyme obtained in SSRF using serial crystallography
+7CDK,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 42 kGy (4500 images from 1st half of data set)"
+7CDM,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 42 kGy (4500 images from 2nd half of data set)"
+7CDN,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 42 kGy (9000 images)"
+7CDO,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 21 kGy (3000 images)"
+7CDP,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 42 kGy (3000 images)"
+7CDQ,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 83 kGy (3000 images)"
+7CDR,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 210 kGy (3000 images)"
+7CDS,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 420 kGy (3000 images)"
+7CDT,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 830 kGy (3000 images)"
+7CDU,298.0,out_of_range,1,False,False,"Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 1700 kGy (3000 images)"
+7CJZ,298.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in lard by serial millisecond crystallography
+7CVJ,298.15,out_of_range,1,True,True,Crystal structure of lysozyme by fixed-target serial synchrotron crystallography (100 ms)
+7CVL,298.15,out_of_range,1,True,True,Crystal structure of lysozyme by fixed-target serial synchrotron crystallography (500 ms)
+7D01,293.0,out_of_range,1,False,False,Lysozyme structure SS2 from SS mode
+7D02,293.0,out_of_range,1,False,False,Lysozyme structure SASE2 from SASE mode
+7D04,293.0,out_of_range,1,False,False,Lysozyme structure SS3 from SS mode
+7D05,293.0,out_of_range,1,False,False,Lysozyme structure SASE3 from SASE mode
+7DLN,298.0,out_of_range,1,True,True,Structure of lysozyme obtained on SSRF using serial synchrotron crystallography
+7DTB,298.15,out_of_range,1,True,True,Room tempeature structure of lysozyme by fixed-target serial crystallography
+7DTF,298.15,out_of_range,1,True,True,Room temperature structure of lysozyme by serial millisecond crystallography
+7E02,293.15,out_of_range,1,True,True,Room temperature structure of lysozyme delivered in beef tallow by serial millisecond crystallography
+7F26,297.0,out_of_range,1,False,False,Crystal structure of lysozyme
+7FCU,298.0,out_of_range,1,False,False,X-ray structure of D2O-solvent lysozyme
+7FCW,298.0,out_of_range,1,False,False,X-ray structure of H2O-solvent lysozyme
+7FG8,293.0,out_of_range,1,False,False,H/D exchanged Hen egg-white lysozyme denatured in acidic conditions and refolded in solution
+7FGU,293.0,out_of_range,1,False,False,H/D exchanged Hen egg-white lysozyme denatured in basic conditions and refolded in solution
+7FGV,293.0,out_of_range,1,False,False,H/D exchanged Hen egg-white lysozyme denatured in heat condition and refolded in solution
+7L84,295.0,out_of_range,1,False,False,Hen Egg White Lysozyme by Native S-SAD at Room Temperature
+7LLP,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, crystal structure, dataset 1"
+7LN8,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, crystal structure, dataset 3"
+7LN9,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, dataset 1"
+7LOQ,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, dataset 2"
+7LOR,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, dataset 3"
+7LP6,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, dataset 2 (merged)"
+7LPL,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, dataset 3 (merged)"
+7LPM,277.0,out_of_range,1,False,False,"X-ray radiation damage series on Lysozyme at 277K, multi-conformer model, crystal 2"
+7LYZ,,unknown,,False,False,PROTEIN MODEL BUILDING BY THE USE OF A CONSTRAINED-RESTRAINED LEAST-SQUARES PROCEDURE
+7NJF,293.0,out_of_range,1,True,True,Hen egg white lysozyme (HEWL) grown inside HARE serial crystallography chip
+7NKF,293.0,out_of_range,1,True,True,Hen egg white lysozyme (HEWL) Grown inside (Not centrifuged) HARE serial crystallography chip.
+7O2O,298.15,out_of_range,1,False,False,Lysozyme structure from microfluidic-based in situ data collection
+7S27,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S28,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S29,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2A,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2B,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2C,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2D,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2E,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2F,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2G,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2Q,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2U,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2V,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S2W,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S30,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S31,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S32,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S33,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S34,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S35,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+7S4W,298.0,out_of_range,1,True,True,Serial Macromolecular Crystallography at ALBA Synchrotron Light Source - Lysozyme
+7TUM,293.0,out_of_range,1,True,True,Multi-Hit SFX using MHz XFEL sources- first hit
+7WKR,293.15,out_of_range,1,True,True,Room temperature structure of lysozyme solved by serial synchrotron crystallography
+7WUC,298.15,out_of_range,1,True,True,Room-temperature structure of lysozyme by serial femtosecond crystallography (BITS)
+8A9D,293.0,out_of_range,21,False,True,Multicrystal room temperature structure of Lysozyme collected using a double multilayer monochromator.
+8A9E,293.0,out_of_range,1,False,False,"Lysozyme, 9-11 fs FEL pulses as determined by XTCAV"
+8B3L,293.0,out_of_range,1,False,False,Hen Egg White Lysozyme 2s in situ crystallization
+8B3T,293.0,out_of_range,1,False,False,Hen Egg White Lysozyme 4s in situ crystallization
+8B3U,293.0,out_of_range,1,False,False,Hen Egg White Lysozyme 6s in situ crystallization
+8B3V,293.0,out_of_range,1,False,False,Hen Egg White Lysozyme 8s in situ crystallization
+8CL5,295.0,out_of_range,1,False,False,Lysozyme in matrix of lipidic cubic phase of monoolein (LCP)
+8CL6,295.0,out_of_range,1,False,False,Lysozyme in matrix of hydroxyethylcellulose (HEC)
+8CVU,291.0,out_of_range,1,True,True,20ns Temperature-Jump (Light) XFEL structure of Lysozyme
+8CVV,291.0,out_of_range,1,True,True,20ns Temperature-Jump (Dark1) XFEL structure of Lysozyme
+8CVW,291.0,out_of_range,1,True,True,20ns Temperature-Jump (Dark2) XFEL structure of Lysozyme
+8CW0,291.0,out_of_range,1,True,True,20us Temperature-Jump (Light) XFEL structure of Lysozyme
+8CW1,291.0,out_of_range,1,True,True,20us Temperature-Jump (Dark1) XFEL structure of Lysozyme
+8CW3,291.0,out_of_range,1,True,True,20us Temperature-Jump (Dark2) XFEL structure of Lysozyme
+8CW5,291.0,out_of_range,1,True,True,200us Temperature-Jump (Light) XFEL structure of Lysozyme
+8CW6,291.0,out_of_range,1,True,True,200us Temperature-Jump (Dark1) XFEL structure of Lysozyme
+8CW7,291.0,out_of_range,1,True,True,200us Temperature-Jump (Dark2) XFEL structure of Lysozyme
+8CW8,291.0,out_of_range,1,True,True,Laser Off Temperature-Jump XFEL structure of Lysozyme
+8CWB,291.0,out_of_range,1,True,True,"Laser Off Temperature-Jump XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWC,291.0,out_of_range,1,True,True,"20ns Temperature-Jump (Light) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWD,291.0,out_of_range,1,True,True,"20ns Temperature-Jump (Dark1) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWE,291.0,out_of_range,1,True,True,"20ns Temperature-Jump (Dark2) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWF,291.0,out_of_range,1,True,True,"200us Temperature-Jump (Light) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWG,291.0,out_of_range,1,True,True,"200us Temperature-Jump (Dark1) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8CWH,291.0,out_of_range,1,True,True,"200us Temperature-Jump (Dark2) XFEL structure of Lysozyme Bound to N,N'-diacetylchitobiose"
+8D5W,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 125 Kelvin
+8D5X,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 125 Kelvin (Duplicate)
+8D5Z,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 125 Kelvin (Triplicate)
+8D60,150.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 150 Kelvin
+8D61,150.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 150 Kelvin (Duplicate)
+8D62,150.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 150 Kelvin (Triplicate)
+8D69,175.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 175 Kelvin
+8D6B,175.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 175 Kelvin (Duplicate)
+8D6I,175.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 175 Kelvin (Triplicate)
+8D75,200.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 200 Kelvin
+8D77,200.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 200 Kelvin (Duplicate)
+8D7A,200.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 200 Kelvin (Triplicate)
+8D7B,225.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 225 Kelvin
+8D7C,225.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 225 Kelvin (Duplicate)
+8D7D,225.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 225 Kelvin (Triplicate)
+8D7J,250.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 250 Kelvin
+8D7L,250.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 250 Kelvin (Duplicate)
+8D7Q,250.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 250 Kelvin (Triplicate)
+8D7S,275.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 275 Kelvin
+8D8A,275.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 275 Kelvin (Duplicate)
+8D8B,275.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 275 Kelvin (Triplicate)
+8D8C,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin
+8D8D,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin (Duplicate)
+8D8E,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin (Triplicate)
+8D8F,325.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 325 Kelvin
+8D8G,325.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 325 Kelvin (Duplicate)
+8D8H,325.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 325 Kelvin (Triplicate)
+8DYZ,298.0,out_of_range,1,False,False,Hen lysozyme in tetragonal space group at ambient temperature - diffuse scattering dataset
+8DZ7,298.0,out_of_range,1,False,False,Hen lysozyme in orthorhombic space group at ambient temperature - diffuse scattering dataset
+8EZO,220.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 220 K and 7.1 keV
+8EZP,260.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 260 K and 7.1 keV
+8EZU,273.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 273 K and 7.1 keV
+8EZX,293.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 293 K and 7.1 keV
+8F00,293.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 293 K and 12 keV
+8F0B,240.0,out_of_range,1,False,False,Lysozyme Anomalous Dataset at 240 K and 7.1 keV
+8F2G,298.0,out_of_range,1,False,False,Crystal structure of Hen Egg White Lysozyme at 0.44 GPa
+8FP6,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FP7,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FP8,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPB,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPD,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPM,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPN,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPP,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPR,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FPU,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FRY,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FS0,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FS9,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSA,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSC,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSF,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSG,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSH,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSM,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSN,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FST,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSU,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSV,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSW,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSX,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FSY,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FT0,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FT1,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FT2,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8FT3,125.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme
+8H3W,298.0,out_of_range,1,False,False,Crystal structure of chicken egg lysozyme at ambient temperature
+8H8T,299.5,out_of_range,1,True,True,"Room-temperature structure of lysozyme by pink-beam serial crystallography (50 ms, edge)"
+8H8U,299.5,out_of_range,1,True,True,"Room-temperature structure of lysozyme by pink-beam serial crystallography (50 ms, center)"
+8H8V,299.15,out_of_range,1,True,True,"Room-temperature structure of lysozyme by pink-beam serial crystallography (100 ms, edge)"
+8H8W,299.15,out_of_range,1,True,True,"Room-temperature structure of lysozyme by pink-beam serial crystallography (100 ms, center)"
+8JQV,293.0,out_of_range,1,False,False,Hen egg-white lysozyme solved from 1D fixed target delivery system
+8LYZ,,unknown,,False,False,AN X-RAY STUDY OF THE STRUCTURE AND BINDING PROPERTIES OF IODINE-INACTIVATED LYSOZYME
+8P1A,293.0,out_of_range,1,True,True,Lysozyme structure solved from serial crystallography data collected at 2 kHz for 5 seconds with JUNGFRAU detector at MAXIV
+8P1B,293.0,out_of_range,1,True,True,Lysozyme structure solved from serial crystallography data collected at 2 kHz with JUNGFRAU detector at MAXIV
+8P1C,293.0,out_of_range,1,True,True,Lysozyme structure solved from serial crystallography data collected at 1 kHz with JUNGFRAU detector at MAXIV
+8P1D,293.0,out_of_range,1,True,True,Lysozyme structure solved from serial crystallography data collected at 100 Hz with JUNGFRAU detector at MAXIV
+8REG,293.15,out_of_range,1,True,True,Lysozyme measured via serial crystallography from a kapton HARE-chip (50 micron)
+8REH,293.15,out_of_range,1,True,True,Lysozyme measured via serial crystallography from a kapton HARE-chip (125 micron)
+8RGE,298.0,out_of_range,1,True,True,Serial synchrotron in plate room temperature structure of Lysozyme.
+8RLF,298.0,out_of_range,1,False,False,Hydrogenated hen egg-white lysozyme at room temperature
+8RLG,298.0,out_of_range,1,False,False,Perdeuterated hen egg-white lysozyme at room temperature
+8RPM,295.0,out_of_range,1,True,True,Lysozyme structure based on automated real-time serial crystallography data processing using CrystFEL
+8RSH,293.15,out_of_range,1,True,True,Lysozyme measured via serial crystallography from a silicon HARE chip
+8RUS,298.0,out_of_range,1,True,True,"Hen egg-white lysozyme (HEWL) structure from EuXFEL FXE, multi-hit Droplet-on-Demand (DoD) injection, 9.3 keV photon energy, space group P432121"
+8S2U,293.0,out_of_range,1,False,False,SSX structure of Lysozyme grown in batch conditions
+8S2V,293.0,out_of_range,1,False,False,SSX structure of Lysozyme grown in microfluidic droplets
+8SCY,295.0,out_of_range,1,False,False,Lysozyme crystallized in cyclic olefin copolymer-based microfluidic chips
+8SIL,295.0,out_of_range,1,False,False,Lysozyme crystallized in cyclic olefin copolymer-based microfluidic chips
+8W6K,293.0,out_of_range,1,False,False,in situ room temperature Laue crystallography
+8WDI,295.0,out_of_range,1,True,True,Crystal structure of lysozyme by fixed-target pink-beam serial synchrotron crystallography
+8WZF,298.0,out_of_range,1,True,True,Dark state SFX structure of hen egg white lysozyme microcrystals immobilized with a Mn carbonyl complex at RT.
+8WZG,298.0,out_of_range,1,True,True,"SFX structure of an Mn-carbonyl complex immobilized in hen egg white lysozyme microcrystals, 10 ns after photoexcitation at RT."
+8WZR,298.0,out_of_range,1,True,True,"SFX structure of an Mn-carbonyl complex immobilized in hen egg white lysozyme microcrystals, 100 ns after photoexcitation at RT."
+8WZT,298.0,out_of_range,1,True,True,"SFX structure of an Mn-carbonyl complex immobilized in hen egg white lysozyme microcrystals, 1 microsecond after photoexcitation at RT."
+8WZV,298.0,out_of_range,1,True,True,"SFX structure of an Mn-carbonyl complex immobilized in hen egg white lysozyme microcrystals, 1 microsecond after photoexcitation with 40 microJoules laser intensity at RT."
+8Y1R,293.0,out_of_range,1,False,False,in situ room temperature Laue crystallography
+8Y1S,293.0,out_of_range,1,False,False,in situ room temperature Laue crystallography
+8Y9W,300.0,out_of_range,1,False,False,CRYSTAL STRUCTURE OF A LYSOZYME FROM HEN EGG WHITE
+8YA4,300.0,out_of_range,1,False,False,Crystal structure of a lysozyme form hen egg white
+8YBG,299.0,out_of_range,1,True,True,Crystal structure of lysozyme by serial synchrotron crystallography
+9B7C,295.0,out_of_range,1,False,False,high-resolution ambient temperature structure of lysozyme soaked with sodium iodide
+9EVU,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 99% relative humidity
+9FA5,295.0,out_of_range,1,True,True,Lysozyme structure at room temperature by serial synchrotron crystallography with COC chips
+9FC3,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 99% relative humidity
+9FC4,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 94% relative humidity
+9FC5,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 99% relative humidity
+9FC6,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 87% relative humidity
+9FC7,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 99% relative humidity
+9FC8,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 60% relative humidity
+9FC9,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 50% relative humidity
+9FCA,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 40% relative humidity
+9FCB,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 34% relative humidity
+9FCC,298.0,out_of_range,1,False,False,HEN EGG-WHITE Lysozyme incubated at 80% relative humidity
+9FUD,293.0,out_of_range,1,True,True,Serial microseconds crystallography at ID29 using fixed-target (Si Chip): Lysozyme - without ligand GlcNAc (apo)
+9FUE,293.0,out_of_range,1,True,True,Serial microseconds crystallography at ID29 using fixed-target (Si Chip): Lysozyme - with ligand GlcNAc
+9GHX,310.15,out_of_range,1,False,False,"Lysozyme covalently bound to fac-[Re(CO)3-imidazole] complex, incubated for 112 weeks. Data collection done at mammalian body temperature."
+9H3E,293.0,out_of_range,1,False,False,Hen egg white lysozyme crystallization and structure determination at room temperature in the CrystalChip
+9I6J,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure embedded in LCP medium at 95% relative humidity
+9I6K,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure at 85% relative humidity
+9I6L,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure at 75% relative humidity
+9I6M,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure at 65% relative humidity
+9I6N,297.0,out_of_range,1,True,True,Hen egg-white lysozyme structure collected at EuXFEL SPB/SFX with HVE injection method
+9I6O,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure embedded in LCP medium at 95% relative humidity
+9I6P,297.0,out_of_range,1,False,False,Hen egg-white lysozyme structure embedded in LCP medium at 85% relative humidity
+9I8L,310.0,out_of_range,1,False,False,X-ray structure of a polyoxidovanadate/lysozyme adduct obtained when the protein is treated with [VIVO(acac)2</sub>] at 310 K
+9K9Z,298.5,out_of_range,1,True,True,Room-temperature structure of lysozyme determined by serial synchrotron crystallography (MOSFLM)
+9KA0,298.5,out_of_range,1,True,True,Room-temperature structure of lysozyme determined by serial synchrotron crystallography (XGANDALF)
+9L9R,298.5,out_of_range,1,True,True,Room-temperature structure of lysozyme determined by serial synchrotron crystallography
+9LMK,298.0,out_of_range,1,True,True,Room temperature structure of lysozyme by serial synchrotron crystallography (XDS)
+9LML,298.0,out_of_range,1,True,True,Room temperature structure of lysozyme by serial synchrotron crystallography (MOSFLM)
+9LYZ,,unknown,,False,False,X-RAY CRYSTALLOGRAPHY OF THE BINDING OF THE BACTERIAL CELL WALL TRISACCHARIDE NAM-NAG-NAM TO LYSOZYME
+9OZ5,294.0,out_of_range,1,False,False,Gradient equilibration of tetragonal lysozyme from 8% NaCl to 3% NaCl over 40 minutes
+9P12,293.0,out_of_range,1,False,False,"Lysozyme Room-Temperature In-Situ, Shipped"
+9P13,293.0,out_of_range,1,False,False,"Lysozyme Room-Temperature In-Situ, Grown On-Site"
+9P61,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon N
+9P62,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon N (Duplicate)
+9P63,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon N (Triplicate)
+9P64,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon T
+9P65,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon T (Duplicate)
+9P66,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Apiezon T (Triplicate)
+9P67,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Vaseline
+9P68,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Vaseline (Duplicate)
+9P69,300.0,out_of_range,1,False,False,Crystal structure of hen egg white lysozyme at 300 Kelvin with Vaseline (Triplicate)
+9QTL,293.15,out_of_range,1,True,True,SFX crystal structure of hen egg-white lysozyme (HEWL) using a guanosine derivative hydrogel as crystal matrix
+9RBV,310.0,out_of_range,1,False,False,X-ray structure of lysozyme when is treated with Cs2[V(V)2O4(mal)2]2H2O at 310K
+9RRK,298.0,out_of_range,1,True,True,"Hen egg-white lysozyme (HEWL) collected at the European XFEL, SPB/SFX at the Interaction Region Downstream with 9.6 keV photon energy"
+9RRL,298.0,out_of_range,1,True,True,"Hen egg-white lysozyme (HEWL) collected at the European XFEL, SPB/SFX at the Interaction Region Downstream with 12.25 keV photon energy"
+9RUV,310.0,out_of_range,1,False,False,X-ray structure of the adduct formed upon reaction of dirhodium-tetraacetate with lysozyme at body temperature
+9RV6,293.0,out_of_range,1,True,True,5 micrometer HEWL crystals solved at room-temperature using fixed-target serial crystallography.
+9RVI,293.0,out_of_range,1,True,True,10 micrometer HEWL crystals solved at room-temperature using fixed-target serial crystallography.
+9RVO,293.0,out_of_range,1,True,True,25 micrometer HEWL crystals solved at room-temperature using fixed-target serial crystallography.
+9TEJ,298.0,out_of_range,1,True,True,Lysozyme crystal structure by beam sweeping serial crystallography with pink beam
+9TEK,298.0,out_of_range,1,True,True,Lysozyme crystal structure by beam sweeping serial crystallography
+9TOQ,293.0,out_of_range,1,True,True,Room temperature serial crystal structure of hen egg white lysozyme uncomplexed resting state at DLS I24 on silicon chips
+9TOR,293.0,out_of_range,1,True,True,"Drop on fixed target room temperature serial crystal structure of hen egg white lysozyme, drop on fixed target at DLS, 1.9 s mix with N-acetyl glucosamine."
+9TOS,293.0,out_of_range,1,True,True,"Drop on fixed target room temperature serial crystal structure of hen egg white lysozyme, drop on fixed target at DLS, 1.9 s checkerboard control (N-acetyl glucosamine)."
+9TOT,293.0,out_of_range,1,True,True,"Fixed target room temperature serial crystal structure of hen egg white lysozyme at DLS I24, 600 s mix with N-acetyl glucosamine."
+9UGI,298.5,out_of_range,1,True,True,Room temperature structure of lysozyme by serial synchrotron crystallography
+9UYR,298.0,out_of_range,1,False,False,In situ structure of egg-white lysozyme using a goniometer-compatible chip-based platform
+9V3D,293.0,out_of_range,1,True,True,SFX structure of 3-5 micrometers Lysozyme microcrystals
+9V3G,293.0,out_of_range,1,True,True,SFX structure of 1 micrometer Lysozyme microcrystals
+9V3H,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 3-5 micrometers Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 2 seconds delay
+9V3I,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 3-5 micrometers Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 5 seconds delay
+9V3J,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 3-5 micrometers Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 9.7 seconds delay
+9V3K,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 1.3 seconds delay
+9V3L,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 5.0 seconds delay
+9V3M,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 7.5 seconds delay
+9V3N,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 226 mM N-Acetyl-D-glucosamine at 9.7 seconds delay
+9V3O,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 452 mM N-Acetyl-D-glucosamine at 1.3 seconds delay
+9V3P,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 452 mM N-Acetyl-D-glucosamine at 2.5 seconds delay
+9V3Q,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 452 mM N-Acetyl-D-glucosamine at 4 seconds delay
+9V3R,293.0,out_of_range,1,True,True,Time-Resolved mixing crystallography structure of 1 micrometer Lysozyme microcrystals with 452 mM N-Acetyl-D-glucosamine at 5.0 seconds delay

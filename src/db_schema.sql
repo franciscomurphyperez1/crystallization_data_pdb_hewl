@@ -36,7 +36,17 @@ CREATE TABLE IF NOT EXISTS entries (
   pdb_ph          REAL,
   pdb_ph_range    TEXT,
   pdb_details     TEXT,                -- pdbx_details, verbatim
-  pdb_growth_temp REAL,
+  pdb_growth_temp REAL,                -- exptl_crystal_grow.temp -- GROWTH temp
+  diffrn_temp     REAL,                -- diffrn.ambient_temp -- COLLECTION temp;
+                                        -- RABDAM/Bnet is only validated for 80-120 K
+                                        -- (RADDOSE-3D docs + Shelley & Garman 2022) --
+                                        -- this is the field that check is against,
+                                        -- not pdb_growth_temp.
+  crystals_number INTEGER,             -- exptl.crystals_number -- >1 or a serial/SFX
+                                        -- method means this deposited model averages
+                                        -- over multiple crystals; not an official
+                                        -- RABDAM exclusion criterion, but a caution
+                                        -- (see CLAUDE.md)
   pdb_source      TEXT,                -- diffrn_source.source, display-only:
                                         -- the real synchrotron/anode label for
                                         -- the full 1320-entry Bnet plot comes
