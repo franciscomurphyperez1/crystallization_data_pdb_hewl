@@ -387,7 +387,9 @@ def _prompt_component_fields(conn, entry_id: str, component_id: int | None,
         looked_up = chem_identity.resolve_inchikey(name, cache, email)
         if looked_up:
             inchikey = looked_up
-    if not inchikey:
+    if not inchikey and not polymer_mw:
+        # polymer_mw is the identity field for polydisperse polymers (rule 7)
+        # -- a PEG never gets an inchikey, so don't flag it as unresolved.
         insert_flag(conn, entry_id, component_id, "identity_unresolved", name=name)
     else:
         resolve_open_flags(conn, entry_id, component_id, "identity")
