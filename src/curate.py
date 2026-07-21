@@ -158,13 +158,26 @@ def touch_in_progress(conn: sqlite3.Connection, entry_id: str) -> None:
 
 
 def load_queue(conn: sqlite3.Connection, status: str) -> list[str]:
-    q = "SELECT entry_id FROM entries WHERE 1=1"
+    # Ordered by family, not status: status changes over the course of a
+    # review pass (e.g. a sister goes done before its parent, or vice
+    # versa), and sorting on it would scatter a family's members across
+    # the queue the moment their statuses diverge. sister_group lists a
+    # family's full membership on every row -- use its lowest entry_id as
+    # a stable family key so the whole family sorts contiguously
+    # regardless of individual status, then order by entry_id within it.
+    q = "SELECT entry_id, sister_group FROM entries WHERE 1=1"
     params: list = []
     if status:
         q += " AND status=?"
         params.append(status)
-    q += " ORDER BY CASE status WHEN 'not_started' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END, entry_id"
-    return [r[0] for r in conn.execute(q, params)]
+    rows = conn.execute(q, params).fetchall()
+
+    def family_key(row) -> str:
+        entry_id, sister_group = row
+        return min(sister_group.split()) if sister_group else entry_id
+
+    rows.sort(key=lambda r: (family_key(r), r[0]))
+    return [r[0] for r in rows]
 
 
 # --------------------------------------------------------------------------
