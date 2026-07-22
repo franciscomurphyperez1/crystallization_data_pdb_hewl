@@ -399,6 +399,48 @@ def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
     return paras + callouts
 
 
+def keep_relevant_blocks(paras: list[str], paragraph_filter: re.Pattern) -> list[str]:
+    """
+    A flat "Experimental Section" (bold run-in labels, not real nested
+    <sec>s -- see sec_paragraphs) needs the same category-based inclusion
+    widen_to_sibling_subsections gives real subsections, not just a per-
+    paragraph keyword filter: 4PHI's "Sample preparation:" block states the
+    protein stock's own buffer/pH ("lyophilised HEWL was reconstituted in
+    NaOAc (0.1 m, pH 4.8)...") but that sentence contains none of
+    PARA_CRYST's crystallization-specific trigger words, so a pure keyword
+    filter silently drops it even though it's exactly the kind of thing
+    this project needs. Group paragraphs by their "## Label" block (from
+    sec_paragraphs' run-in-label splitting) and keep a whole block if its
+    label is protein-prep/crystallization/data-collection-shaped -- only
+    fall back to the per-paragraph keyword filter for paragraphs with no
+    such label to key off (e.g. this journal has no run-in labels at all).
+    """
+    blocks: list[tuple[str | None, list[str]]] = []
+    for p in paras:
+        if p.startswith("## "):
+            blocks.append((p[3:], []))
+        elif blocks:
+            blocks[-1][1].append(p)
+        else:
+            blocks.append((None, [p]))
+
+    out = []
+    for label, block_paras in blocks:
+        relevant_label = label is not None and (
+            SEC_PROTEIN_PREP.match(label) or SEC_CRYST.search(label)
+            or SEC_DATA_COLLECTION.match(label)
+        )
+        if relevant_label:
+            out.append(f"## {label}")
+            out.extend(block_paras)
+        else:
+            kept = [p for p in block_paras if paragraph_filter.search(p)]
+            if kept and label is not None:
+                out.append(f"## {label}")
+            out.extend(kept)
+    return out
+
+
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     """
     Return (status, title, paragraphs).
@@ -422,7 +464,7 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     for sec in secs:
         title = sec_title(sec)
         if title and SEC_METHODS.match(title):
-            paras = sec_paragraphs(sec, PARA_CRYST)
+            paras = keep_relevant_blocks(sec_paragraphs(sec), PARA_CRYST)
             if paras:
                 paras = tag_hewl_paragraphs(paras)
                 paras = resolve_table_references(paras, root)

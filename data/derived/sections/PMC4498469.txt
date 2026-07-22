@@ -2,6 +2,14 @@
 # entries: 4PHI
 # section: Experimental Section   [methods_filtered]
 
+## Materials
+
+[HEWL] Hen egg-white lysozyme was purchased as lyophilised powder from Sigma–Aldrich; Na6[TeW6O24]⋅22 H2O was synthesised as described elsewhere.[] All other chemicals were purchased from Carl Roth.
+
+## Sample preparation
+
+[HEWL] In order to initiate liquid–liquid phase separation the sample was prepared as reported by Muschol and Rosenberger.[] Briefly, lyophilised HEWL was reconstituted in NaOAc (0.1 m, pH 4.8) and NaCl (5–9 %, w/v). The pH was adjusted to 4.8 after protein reconstitution. The protein solution was applied to a Superdex 200 10/300 GL column (GE Healthcare) equilibrated with the above buffer. Protein monomer fractions were pooled and concentrated (maximum, 135 mg mL−1) in a Vivaspin 20 (cut-off 10 kDa; Sartorius, Göttingen, Germany).
+
 ## Protein crystallisation
 
 [HEWL] Crystals were obtained by the hanging drop vapour diffusion method at 293 K in a 15-well EasyXtal plate (Qiagen). HEWL protein solution (1 μL, 130–135 mg mL−1) was mixed with reservoir solution (1 μL) and Na6[TeW6O24]⋅22 H2O (1 μL, 20 mm), equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v)). Crystals appeared between 5 and 30 days. The best crystals grew at 7 % NaCl and in the presence of TEW.
