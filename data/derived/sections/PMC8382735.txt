@@ -36,6 +36,10 @@ Crystals were harvested with cryo-loops (Hampton Research) and flash frozen in l
 Crystallization and cryo-protectant conditions are listed in Table 1.
 # ---
 
+# --- see Table 6 ---
+Crystallization and cryo-protectant conditions are listed in Table 6.
+# ---
+
 # --- see Table 2 ---
 Data collection and processing statistics are given in Tables 2 and 7 for HEWL and p62 PH, respectively.
 # ---

@@ -9,3 +9,7 @@ Subsequent crystallization trays were set up under identical conditions to allow
 [HEWL] Examples of the HEWL-Re-Imi crystals grown with co-crystallization of HEWL with fac-[Et4N]2[Re(CO)3(Br)3] and excess imidazole as viewed through a polarizing microscope at 45× magnification in sitting-drop 96-well plates. Both crystal images are from the same crystallization plate, the different external crystal morphologies are typically affected by small changes in the crystallization media and are unlikely to be related to the presence of rhenium (Liu et al., 2010; Pusey & Nadarajah, 2002; Judge et al., 1999).
 
 Statistics for the highest-resolution shell are shown in parentheses. SI indicates supporting information.
+
+# --- see Table 1 ---
+Table 1 ▸ summarizes the diffraction data collection, processing and model-refinement statistics.
+# ---

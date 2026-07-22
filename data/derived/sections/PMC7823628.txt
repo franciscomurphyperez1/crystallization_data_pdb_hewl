@@ -13,3 +13,7 @@ where Ii(hkl) is the mean intensity of the i-th observation of symmetry-related 
 where Fcalc is the calculated protein structure factor from the atomic model (Rfree was calculated with a randomly selected 5% of the reflections).
 
 Data collection and refinement statistics.
+
+# --- see Table 1 ---
+Data processing and refinement statistics are shown in Table 1.
+# ---

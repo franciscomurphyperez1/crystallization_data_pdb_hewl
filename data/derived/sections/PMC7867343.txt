@@ -21,3 +21,7 @@ X-ray diffraction data collection was carried out on six different crystals at 1
 [HEWL] Phaser [] was used to solve the structures with the molecular replacement method; PDB code 193L [] was used as a starting model. Restrained refinement was performed using Refmac5 []. Model building was carried out using Coot []. Besides Rh atoms and water molecules, nitrate and acetate ions were added to the structures. Nitrate ions were located in positions corresponding to those of other nitrate ions in structures of HEWL reported in the PDB. Acetate ions were placed in the remaining trigonal planar electron density maps when proper interactions with protein residues were formed. The presence of Rh centers was verified by inspection of anomalous difference maps. Rh occupancy was evaluated minimizing the peaks in correspondence of the Rh center in the 2Fo-Fc electron density maps.
 
 Structures were validated using the PDB validation server (www.rcsb.org) and Coot routines []. Figures were generated using Pymol (www.pymol.org). The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.
+
+# --- see Table 1 ---
+Data collection and refinement statistics are reported in Table 1.
+# ---

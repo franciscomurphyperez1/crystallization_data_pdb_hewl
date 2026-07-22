@@ -13,3 +13,7 @@
 ## Data Collection.
 
 Two x-ray diffraction data sets were collected to 2.9-Å resolution and 2.7-Å resolution, each from a single crystal at 4°C, using an r-axis detector. The two data sets were processed (Table 1) with DENZO and SCALEPACK (). The lower resolution data set, truncated to 3.5 Å, was used initially for determining the molecular replacement solution. Refinement was carried out when the higher resolution data set became available.
+
+# --- see Table 1 ---
+The two data sets were processed (Table 1) with DENZO and SCALEPACK ().
+# ---

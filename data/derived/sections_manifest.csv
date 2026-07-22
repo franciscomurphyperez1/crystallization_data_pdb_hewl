@@ -17,7 +17,7 @@ PMC10916287,38446456,10.1107/S2052252524001799,2024,2,8S2U 8S2V,cryst_sec,"Prote
 PMC10994175,38488731,10.1107/S2059798324001955,2024,1,8RGE,methods_filtered,Methods,1,2353,True,4,False,data/derived/sections/PMC10994175.txt,1
 PMC11024358,38638879,10.3389/fchem.2024.1371637,2024,4,8RNV 8RNW 8RNX 8RNY,methods_filtered,2 Materials and methods,2,3963,True,20,False,data/derived/sections/PMC11024358.txt,12
 PMC11026113,38638699,10.1063/4.0000248,2024,1,8RUS,methods_filtered,METHODS,1,2206,True,6,False,data/derived/sections/PMC11026113.txt,3
-PMC11067751,38639558,10.1107/S2052252524002598,2024,1,8QCU,cryst_sec,Crystallization conditions,4,2296,True,5,False,data/derived/sections/PMC11067751.txt,1
+PMC11067751,38639558,10.1107/S2052252524002598,2024,1,8QCU,cryst_sec,Crystallization conditions,5,2423,True,5,False,data/derived/sections/PMC11067751.txt,1
 PMC11217357,38951539,10.1038/s41467-024-49814-9,2024,5,8WZF 8WZG 8WZR 8WZT 8WZV,methods_filtered,Methods,2,1426,True,5,False,data/derived/sections/PMC11217357.txt,5
 PMC11226158,38838167,10.1107/S160057752400359X,2024,2,9B7E 9B7F,no_sections,,0,0,False,0,False,,0
 PMC11448921,39291627,10.1107/S2059798324008659,2024,1,9GCV,cryst_sec,Protein crystallization and structure determination,9,4434,True,27,False,data/derived/sections/PMC11448921.txt,0
@@ -28,7 +28,7 @@ PMC11783178,39804568,10.1107/S2053230X2500010X,2025,1,9GYH,methods_filtered,Mate
 PMC11961392,39572886,10.1002/2211-5463.13932,2025,1,9H3E,cryst_sec,Setting up crystallization assays,9,1686,False,0,False,data/derived/sections/PMC11961392.txt,0
 PMC12044851,40277177,10.1107/S205225252500288X,2025,8,9MP3 9MP4 9MP5 9MP6 9MP7 9MP8 9MP9 9MPA,no_sections,,0,0,False,0,False,,8
 PMC12076543,40312957,10.1021/acs.inorgchem.4c05424,2025,3,9HLK 9HMK 9HMQ,cryst_sec,Crystallization of the Adducts Formed by I-Picoplatin with HEWL and RNase A / Crystallization of the I-Picoplatin/HSA Adduct / Data Collection and Refinement,10,3776,True,15,True,data/derived/sections/PMC12076543.txt,3
-PMC12167385,40517138,10.1038/s41526-025-00477-w,2025,2,8ZST 8ZSU,cryst_sec,Protein crystallization / Data collection and processing,7,4838,True,13,False,data/derived/sections/PMC12167385.txt,4
+PMC12167385,40517138,10.1038/s41526-025-00477-w,2025,2,8ZST 8ZSU,cryst_sec,Protein crystallization / Data collection and processing,8,4934,True,13,False,data/derived/sections/PMC12167385.txt,4
 PMC12262623,40666996,10.1101/2025.06.12.659325,2025,2,9P12 9P13,cryst_sec,Crystallization,3,2651,True,11,False,data/derived/sections/PMC12262623.txt,0
 PMC12294737,40724832,10.3390/ijms26146582,2025,1,9RUV,cryst_sec,3.1. Crystallization of HEWL and Formation of Rh/HEWL Adduct at 37 °C,1,847,True,3,False,data/derived/sections/PMC12294737.txt,3
 PMC12308817,40757088,10.1039/d5qi01384d,2025,3,9RBG 9RBT 9RBV,cryst_sec,Crystallization and data collection,2,1695,True,6,False,data/derived/sections/PMC12308817.txt,10
@@ -40,10 +40,10 @@ PMC12674120,41337576,10.1126/sciadv.adj2921,2025,1,9B7C,methods_filtered,MATERIA
 PMC12794336,41531762,10.1039/d5sc05555e,2026,2,9HTI 9HTJ,no_sections,,0,0,False,0,False,,2
 PMC13060402,41959872,10.1107/S1600576725011513,2026,2,9TBL 9UYR,cryst_sec,"Design of a chip-based framework for hanging-drop crystallization, crystal transportation and data collection",1,2742,True,4,True,data/derived/sections/PMC13060402.txt,2
 PMC13060467,41959871,10.1107/S1600576726000063,2026,13,9V3D 9V3G 9V3H 9V3I 9V3J 9V3K 9V3L 9V3M 9V3N 9V3O 9V3P 9V3Q 9V3R,no_sections,,0,0,False,0,False,,39
-PMC2212146,9463398,10.1084/jem.187.4.479,1998,1,1BVK,cryst_sec,Protein Expression. / Crystallization. / Data Collection.,6,2224,True,9,False,data/derived/sections/PMC2212146.txt,0
+PMC2212146,9463398,10.1084/jem.187.4.479,1998,1,1BVK,cryst_sec,Protein Expression. / Crystallization. / Data Collection.,7,2325,True,9,False,data/derived/sections/PMC2212146.txt,0
 PMC2429906,18522744,10.1186/1472-6807-8-29,2008,2,3B6L 3B72,cryst_sec,Crystallization,1,649,True,11,False,data/derived/sections/PMC2429906.txt,1
 PMC2722044,19543291,10.1038/nsmb.1619,2009,2,3G3A 3G3B,cryst_sec,Protein preparation / Crystallization and data collection,6,3160,True,24,False,data/derived/sections/PMC2722044.txt,2
-PMC3489106,22948927,10.1107/S0907444912024420,2012,1,4DT3,cryst_sec,Protein preparation and crystallization / Data collection,9,3543,True,22,True,data/derived/sections/PMC3489106.txt,1
+PMC3489106,22948927,10.1107/S0907444912024420,2012,1,4DT3,cryst_sec,Protein preparation and crystallization / Data collection,9,3573,True,22,True,data/derived/sections/PMC3489106.txt,1
 PMC3547227,23396873,10.1107/S0021889812044172,2013,9,3TXB 3TXD 3TXE 3TXF 3TXG 3TXH 3TXI 3TXJ 3TXK,methods_filtered,Materials and methods,2,1120,False,0,True,data/derived/sections/PMC3547227.txt,9
 PMC3852651,24311579,10.1107/S0907444913022117,2013,15,4H8X 4H8Y 4H8Z 4H90 4H91 4H92 4H93 4H94 4H9A 4H9B 4H9C 4H9E 4H9F 4H9H 4H9I,cryst_sec,Crystal preparation,1,893,True,5,False,data/derived/sections/PMC3852651.txt,30
 PMC3896448,24465865,10.1371/journal.pone.0086050,2014,5,4GLA 4GLV 4GN3 4GN4 4GN5,methods_filtered,Materials and Methods,2,2299,True,16,False,data/derived/sections/PMC3896448.txt,5
@@ -63,7 +63,7 @@ PMC4416680,25931079,10.1107/S1600577515004002,2015,2,4RW1 4RW2,no_sections,,0,0,
 PMC4427202,25945583,10.1107/S1399004715004514,2015,4,4WG1 4WG7 4WL6 4WL7,methods_filtered,Materials and methods,1,317,True,1,False,data/derived/sections/PMC4427202.txt,4
 PMC4448500,26022615,10.1038/srep10451,2015,1,4X3B,methods_filtered,Methods,3,1029,True,4,False,data/derived/sections/PMC4448500.txt,0
 PMC4461204,26057665,10.1107/S1399004715005210,2015,6,4XJB 4XJD 4XJF 4XJG 4XJH 4XJI,cryst_sec,"Protein-laden mesophase, manual and robot-based crystallization and shipping",2,3547,True,12,True,data/derived/sections/PMC4461204.txt,12
-PMC4498469,25521080,10.1002/cbic.201402597,2015,1,4PHI,methods_filtered,Experimental Section,2,1109,True,10,False,data/derived/sections/PMC4498469.txt,2
+PMC4498469,25521080,10.1002/cbic.201402597,2015,1,4PHI,methods_filtered,Experimental Section,3,1207,True,10,False,data/derived/sections/PMC4498469.txt,2
 PMC4547822,,10.1107/S2052252515013160,2015,1,4ZIX,methods_filtered,Methods,3,1842,True,12,False,data/derived/sections/PMC4547822.txt,2
 PMC4601365,26457423,10.1107/S1399004715015011,2015,1,4Z98,cryst_sec,Crystal growth and chip loading for optical imaging of microcrystals within silicon nitride chips,3,2090,True,6,True,data/derived/sections/PMC4601365.txt,1
 PMC4631482,26527148,10.1107/S1399004715017927,2015,1,5A3Z,methods_filtered,Methods,1,3570,False,0,False,data/derived/sections/PMC4631482.txt,1
@@ -75,7 +75,7 @@ PMC4772699,26926993,10.1038/srep22475,2016,5,4D9Z 4DC4 4EOF 4II8 4R0F,cryst_sec,
 PMC4774886,26919531,10.1107/S2053230X16000777,2016,1,5HMJ,no_sections,,0,0,False,0,False,,3
 PMC4774887,26948967,10.1107/S2053230X16000856,2016,1,5HLL,no_sections,,0,0,False,0,False,,1
 PMC4822559,27050125,10.1107/S2059798316000954,2016,1,5EBH,cryst_sec,Protein production and crystallization,7,6655,True,51,True,data/derived/sections/PMC4822559.txt,3
-PMC4858681,27150272,10.1038/srep25558,2016,3,5FDJ 5FEK 5FEL,methods_filtered,Methods,2,3106,True,7,False,data/derived/sections/PMC4858681.txt,3
+PMC4858681,27150272,10.1038/srep25558,2016,3,5FDJ 5FEK 5FEL,methods_filtered,Methods,3,3187,True,7,False,data/derived/sections/PMC4858681.txt,3
 PMC4866959,27226979,10.1063/1.4948613,2016,4,5HMV 5HQ1 5I5Q 5IDD,no_sections,,0,0,False,0,False,,1
 PMC5004150,27573790,10.1038/srep32277,2016,5,5I4W 5I4X 5I4Y 5I53 5I54,methods_filtered,Materials and Methods,1,1091,True,5,False,data/derived/sections/PMC5004150.txt,0
 PMC5013597,27599736,10.1107/S2059798316012304,2016,2,5LIN 5LIO,cryst_sec,Protein and crystallization,1,580,True,7,False,data/derived/sections/PMC5013597.txt,4
@@ -88,7 +88,7 @@ PMC5414402,28512575,10.1107/S2052252517003475,2017,1,5NBJ,cryst_sec,Crystallizat
 PMC5429652,28386083,10.1038/s41598-017-00761-0,2017,3,5WR9 5WRA 5WRB,methods_filtered,Materials and Methods,2,3018,True,19,True,data/derived/sections/PMC5429652.txt,6
 PMC5505155,28695858,10.1107/S2059798317006970,2017,1,5MYY,cryst_sec,Sample preparation and crystallization / Data collection and processing,6,3784,True,6,False,data/derived/sections/PMC5505155.txt,2
 PMC5571807,28875031,10.1107/S205225251700570X,2017,1,5UVJ,methods_filtered,Materials and methods,5,7873,True,37,True,data/derived/sections/PMC5571807.txt,1
-PMC5599499,28912485,10.1038/s41467-017-00630-4,2017,1,5NJM,methods_filtered,Methods,7,7167,True,65,False,data/derived/sections/PMC5599499.txt,2
+PMC5599499,28912485,10.1038/s41467-017-00630-4,2017,1,5NJM,methods_filtered,Methods,9,7566,True,67,False,data/derived/sections/PMC5599499.txt,2
 PMC5660077,29079797,10.1038/s41467-017-00754-7,2017,1,5OER,methods_filtered,Methods,2,1566,True,9,True,data/derived/sections/PMC5660077.txt,2
 PMC5668862,29123679,10.1107/S2052252517013124,2017,4,5NJP 5NJQ 5NJR 5NJS,methods_filtered,Experimental procedure,3,3305,True,15,False,data/derived/sections/PMC5668862.txt,4
 PMC6113309,30154468,10.1038/s41467-018-05953-4,2018,2,6H0K 6H0L,cryst_sec,Crystallization,1,1571,True,15,False,data/derived/sections/PMC6113309.txt,2
@@ -102,7 +102,7 @@ PMC6400179,30867928,10.1107/S2052252519001453,2019,1,6MUZ,cryst_sec,Protein crys
 PMC6400191,30867915,10.1107/S2052252518017657,2019,1,6HT2,cryst_sec,Protein crystallization,1,732,True,2,False,data/derived/sections/PMC6400191.txt,1
 PMC6502819,31061502,10.1038/s41598-019-43485-z,2019,1,6IRJ,methods_filtered,Methods,1,870,True,11,False,data/derived/sections/PMC6502819.txt,1
 PMC6608631,31316813,10.1107/S2052252519006651,2019,2,6RO3 6RO5,cryst_sec,Crystallization,1,938,True,4,False,data/derived/sections/PMC6608631.txt,4
-PMC6608634,31316810,10.1107/S205225251900616X,2019,4,6QQC 6QQD 6QQE 6QQF,cryst_sec,Protein expression and purification / Protein crystallization / X-ray data collection,7,4463,True,24,True,data/derived/sections/PMC6608634.txt,8
+PMC6608634,31316810,10.1107/S205225251900616X,2019,4,6QQC 6QQD 6QQE 6QQF,cryst_sec,Protein expression and purification / Protein crystallization / X-ray data collection,10,4961,True,25,True,data/derived/sections/PMC6608634.txt,8
 PMC6712007,31455801,10.1038/s41598-019-48612-4,2019,1,6QQ3,methods_filtered,Methods,2,2146,True,16,False,data/derived/sections/PMC6712007.txt,3
 PMC6760437,31576225,10.1107/S205225251900914X,2019,8,6QXW 6QXX 6QXY 6QY0 6QY1 6QY2 6QY4 6QY5,no_sections,,0,0,False,0,False,,5
 PMC6820745,31664051,10.1038/s41598-019-50722-y,2019,3,6JB2 6JB5 6JB8,cryst_sec,Crystallization / Data collection and refinement,4,2006,True,11,False,data/derived/sections/PMC6820745.txt,3
@@ -121,14 +121,14 @@ PMC7336357,32627748,10.1107/S2053230X20008328,2020,1,6YJX,methods_filtered,Mater
 PMC7486785,32855302,10.1073/pnas.2005102117,2020,3,6P4A 6P4B 6P4D,methods_filtered,Materials and Methods,2,3459,True,16,False,data/derived/sections/PMC7486785.txt,5
 PMC7504126,32825186,10.3390/ijms21175977,2020,1,7CJZ,cryst_sec,4.2. Crystallization and Mixing of Crystals with the Lard Matrix / 4.3. X-ray Data Collection,4,3295,True,13,True,data/derived/sections/PMC7504126.txt,1
 PMC7642777,33209324,10.1107/S2052252520013238,2020,4,6YOB 6YOC 6YOD 6YOE,cryst_sec,"Protein production, crystallization and sample preparation",3,2234,True,14,False,data/derived/sections/PMC7642777.txt,4
-PMC7823628,33396930,10.3390/biom11010043,2020,1,7A70,cryst_sec,"2.1. Crystallization, Data Collection, and Structure Solution",6,2429,True,6,False,data/derived/sections/PMC7823628.txt,1
-PMC7867343,33540880,10.3390/ijms22031496,2021,6,7BDZ 7BE0 7BE1 7BE2 7BEB 7BEC,cryst_sec,"3.1. Preparation, Characterization in Solution and Crystallization of the Adduct Formed Upon Reaction of [Rh2(μ-O2CCH3)4] with HEWL / 3.2. Data Collection and Refinement",10,4758,True,25,False,data/derived/sections/PMC7867343.txt,6
+PMC7823628,33396930,10.3390/biom11010043,2020,1,7A70,cryst_sec,"2.1. Crystallization, Data Collection, and Structure Solution",7,2522,True,6,False,data/derived/sections/PMC7823628.txt,1
+PMC7867343,33540880,10.3390/ijms22031496,2021,6,7BDZ 7BE0 7BE1 7BE2 7BEB 7BEC,cryst_sec,"3.1. Preparation, Characterization in Solution and Crystallization of the Adduct Formed Upon Reaction of [Rh2(μ-O2CCH3)4] with HEWL / 3.2. Data Collection and Refinement",11,4854,True,25,False,data/derived/sections/PMC7867343.txt,6
 PMC7919404,33645532,10.1107/S2059798321000346,2021,3,7BR5 7DEQ 7DER,cryst_sec,Sample crystallization for X-ray and neutron diffraction,3,1987,True,24,False,data/derived/sections/PMC7919404.txt,6
 PMC7919407,,10.1107/S2059798321001686,2021,10,7CDK 7CDM 7CDN 7CDO 7CDP 7CDQ 7CDR 7CDS 7CDT 7CDU,methods_filtered,Experimental,1,1352,True,8,False,data/derived/sections/PMC7919407.txt,10
 PMC8086161,33953924,10.1107/S2052252521001299,2021,3,7AVE 7AVF 7AVG,cryst_sec,Protein crystallization,2,1642,True,11,True,data/derived/sections/PMC8086161.txt,6
 PMC8171066,34076595,10.1107/S2059798321003855,2021,2,7NJF 7NKF,cryst_sec,Protein preparation and crystallization / In situ protein crystallization,14,8098,True,24,True,data/derived/sections/PMC8171066.txt,4
 PMC8298390,34294694,10.1038/s41467-021-24757-7,2021,4,7BHK 7BHL 7BHM 7BHN,cryst_sec,Crystal preparation,2,2288,True,23,False,data/derived/sections/PMC8298390.txt,9
-PMC8382735,34426585,10.1038/s41598-021-95186-1,2021,6,7BMO 7BMP 7BMQ 7BMR 7BMS 7BMT,cryst_sec,"Reagents, buffers, and protein preparation / Crystallization / Data collection and processing",18,3579,True,20,False,data/derived/sections/PMC8382735.txt,5
+PMC8382735,34426585,10.1038/s41598-021-95186-1,2021,6,7BMO 7BMP 7BMQ 7BMR 7BMS 7BMT,cryst_sec,"Reagents, buffers, and protein preparation / Crystallization / Data collection and processing",19,3678,True,20,False,data/derived/sections/PMC8382735.txt,5
 PMC8411977,34473086,10.1107/S2059798321007324,2021,1,7AC2,cryst_sec,Protein production and crystallization,7,5248,True,39,True,data/derived/sections/PMC8411977.txt,1
 PMC8508948,34638887,10.3390/ijms221910551,2021,1,7PNH,cryst_sec,4.5. Crystallization and X-ray Diffraction Data Collection,4,2062,True,7,False,data/derived/sections/PMC8508948.txt,2
 PMC8647175,34866613,10.1107/S2059798321010950,2021,1,7P6M,cryst_sec,Protein crystallization,1,332,True,4,False,data/derived/sections/PMC8647175.txt,3
@@ -142,4 +142,4 @@ PMC9579999,36205235,10.1021/acs.inorgchem.2c02690,2022,3,8AJ3 8AJ4 8AJ5,cryst_se
 PMC9846696,36597851,10.1021/acs.inorgchem.2c04103,2023,4,8BPH 8BPJ 8BPU 8BQM,no_sections,,0,0,False,0,False,,4
 PMC9853864,36608272,10.1021/jacs.2c09615,2023,1,8AAZ,methods_filtered,Experimental Procedures,2,1967,True,9,False,data/derived/sections/PMC9853864.txt,3
 PMC9916762,36768690,10.3390/ijms24032369,2023,2,8BOV 8BOY,cryst_sec,"3.8. Crystallization of the Adducts Formed by the Reaction of 1-Me,Me with HEWL",4,437,True,8,False,data/derived/sections/PMC9916762.txt,2
-PMC9984388,36869043,10.1038/s41467-023-36734-3,2023,2,8DYZ 8DZ7,cryst_sec,"Crystallization, X-ray data collection, and structure refinement",3,2920,True,11,False,data/derived/sections/PMC9984388.txt,2
+PMC9984388,36869043,10.1038/s41467-023-36734-3,2023,2,8DYZ 8DZ7,cryst_sec,"Crystallization, X-ray data collection, and structure refinement",4,3027,True,11,False,data/derived/sections/PMC9984388.txt,2

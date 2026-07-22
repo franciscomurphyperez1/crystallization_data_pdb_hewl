@@ -354,12 +354,17 @@ def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
     spot rather than buried mid-paragraph -- the curator still opens the
     actual PDF/screenshot for the table itself, same as before, but never
     misses the cue to go do it.
+
+    Not scoped to [HEWL]-tagged paragraphs: tried that first, but a sentence
+    can reference a table without repeating the protein name in that exact
+    sentence (confirmed on 4PHI, single-protein -- its "Data collection...
+    Table 1" sentence never says HEWL/lysozyme, so scoping silently dropped
+    a real reference). A multi-protein paper occasionally pulling in an
+    unrelated table too (7BMO's Table 7) is a smaller cost than that.
     """
-    hewl_tagged = [p for p in paras if p.startswith("[HEWL] ")]
-    scope = hewl_tagged or paras
     seen: set[str] = set()
     callouts = []
-    for p in scope:
+    for p in paras:
         for sent in SENT_SPLIT.split(p):
             m = TABLE_REF.search(sent)
             if not m:

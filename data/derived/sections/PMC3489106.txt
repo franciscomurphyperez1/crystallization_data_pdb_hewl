@@ -19,5 +19,5 @@ A 2.3 Å resolution SAD data set for TON_0340 was collected at the zinc absorpti
 [HEWL] A 1.8 Å resolution SAD data set for hen egg-white lysozyme was collected at a wavelength of 1.2829 Å using an ADSC Quantum 270 CCD on the microfocus beamline PF-17A at the Photon Factory, Japan. A total of 180 frames of 1° oscillation were collected with the crystal-to-detector distance set to 176 mm (Table 1 ▶).
 
 # --- see Table 1 ---
-A total of 180 frames of 1° oscillation were collected with the crystal-to-detector distance set to 176 mm (Table 1 ▶).
+For each data set, 180 diffraction images with a 1° oscillation width were collected with the crystal-to-detector distance set to 180 mm (Table 1 ▶).
 # ---
