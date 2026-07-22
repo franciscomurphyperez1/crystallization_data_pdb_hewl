@@ -55,7 +55,7 @@ except ImportError:
 sys.path.insert(0, str(Path(__file__).parent))
 import chem_identity  # noqa: E402
 
-ROLES = ["buffer", "precipitant", "ligand", "additive", "cryoprotectant", "scavenger"]
+ROLES = ["buffer", "precipitant", "ligand", "additive", "cryoprotectant", "scavenger", "ligand_solvent"]
 # No "reservoir": a crystal never physically sits in the reservoir
 # compartment, so its concentration can never explain anything about the
 # crystal, regardless of whether it happens to match the drop numerically

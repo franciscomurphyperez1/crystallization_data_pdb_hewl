@@ -98,7 +98,13 @@ CREATE TABLE IF NOT EXISTS components (
   entry_id        TEXT NOT NULL REFERENCES entries(entry_id) ON DELETE CASCADE,
   role            TEXT NOT NULL CHECK (role IN
                   ('buffer','precipitant','ligand','additive',
-                   'cryoprotectant','scavenger')),
+                   'cryoprotectant','scavenger','ligand_solvent')),
+                  -- 'ligand_solvent': what a ligand/heavy-atom complex was
+                  -- dissolved in before being introduced to the drop/soak
+                  -- (e.g. DMSO carrying a Pt(II) complex, 6QEA) -- distinct
+                  -- from 'additive', which is itself doing something to the
+                  -- crystallization chemistry, not just delivering another
+                  -- component.
   name_raw        TEXT NOT NULL,       -- exactly as the curator/paper wrote it
   inchikey        TEXT,                -- resolved via PubChem, optional
   system          TEXT,                -- buffer family: acetate, citrate, ... (SYSTEM_MAP)
