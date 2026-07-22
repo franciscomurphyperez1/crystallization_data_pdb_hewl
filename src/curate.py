@@ -229,6 +229,16 @@ CONC_HILITE = re.compile(
     r"(?:%\s*\([wv]/[wv]\)|%|mM|M|mg\s*ml[^\s]*|K\b))"
 )
 
+# Detector/instrument brand names that precede a model number ending in a
+# bare unit letter -- "PILATUS 6M", "EIGER X 16M", "ePix10k2M" -- which
+# CONC_HILITE's bare-M alternative can't distinguish from a real molar
+# concentration by pattern alone (both "PILATUS 6M" and "1.4 M NaCl" have a
+# space before M; real unspaced concentrations exist too, e.g. "0.1M
+# Na-acetate", so requiring a space isn't a valid rule either -- checked
+# against the actual corpus, both spaced and unspaced real concentrations
+# occur). Checked for in the ~20 chars immediately before the match instead.
+DETECTOR_BRAND = re.compile(r"\b(PILATUS|EIGER|DECTRIS|MARMOSAIC|RAYONIX|ADSC|SATURN|EPIX)\b", re.I)
+
 
 def highlight(span: str, name: str = "") -> str:
     if not span:
@@ -237,7 +247,14 @@ def highlight(span: str, name: str = "") -> str:
     stem = name.split()[0] if name else ""
     if stem and len(stem) > 2:
         out = re.sub(f"({re.escape(stem)})", lambda m: INVERT(m.group(1)), out, flags=re.I)
-    out = re.sub(CONC_HILITE, lambda m: YELLOW(m.group(1)), out)
+    def _conc_hilite(m: re.Match) -> str:
+        # skip "PILATUS 6M" / "EIGER X 16M" style detector model numbers --
+        # check the text immediately before this match for a brand name.
+        preceding = m.string[max(0, m.start() - 20):m.start()]
+        if DETECTOR_BRAND.search(preceding):
+            return m.group(1)
+        return YELLOW(m.group(1))
+    out = re.sub(CONC_HILITE, _conc_hilite, out)
     # extract_sections.py tags paragraphs naming HEWL/lysozyme/HEL with a
     # plain-text "[HEWL] " prefix in multi-protein papers -- make it pop.
     out = re.sub(r"\[HEWL\]", lambda m: GREEN(BOLD(m.group(0))), out)
