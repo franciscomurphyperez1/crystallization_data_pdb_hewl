@@ -1,5 +1,11 @@
 # PMC8647175  doi:10.1107/S2059798321010950  2021
 # entries: 7P6M
-# section: Protein crystallization   [cryst_sec]
+# section: Protein crystallization / X-ray diffraction data collection and processing   [cryst_sec]
+
+## Protein crystallization
 
 [HEWL] Triclinic H-HEWLEC crystals were obtained by microseeding triclinic H-HEWL in microbatch under oil at 18°C. The crystallization drop consisted of 2.5 µl 20 mg ml−1 refolded H-HEWLEC, 2.5 µl 0.3 M NaNO3 and 50 mM sodium acetate pH 4.5 in H2O and 0.5 µl H-HEWL seeds. Crystals of approximately 0.1 mm3 appeared within one week.
+
+## X-ray diffraction data collection and processing
+
+A triclinic crystal of H-HEWLEC was flash-cooled in liquid nitrogen after soaking in a solution consisting of 30%(v/v) glycerol, 0.4 M NaNO3, 50 mM sodium acetate pH 4.5 in H2O. X-ray diffraction data at 100 K were measured on the BioMAX beamline (Ursby et al., 2020) at MAX IV Laboratory. Data to 0.89 Å resolution were recorded at two different κ orientations with 180° scans to maximize reciprocal-space coverage and data completeness. Data reduction was performed using XDS (Kabsch, 2010) and the two 180° scans were scaled using XSCALE (Kabsch, 2010). The data were converted to SHELX format using XDSCONV (Kabsch, 2010) and 5% of the reflections were randomly flagged for R free calculations.

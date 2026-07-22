@@ -73,7 +73,10 @@ SEC_PROTEIN_PREP = re.compile(
 )
 SEC_DATA_COLLECTION = re.compile(
     r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
-    r"((x-?ray\s+|diffraction\s+)?data\s+collection(\s+and\s+(processing|refinement))?)\s*\.?\s*$",
+    # x-ray and diffraction are each optional and independent -- a title can
+    # have neither, either, or both in sequence ("X-ray diffraction data
+    # collection", PMC6833979, has both; a bare alternation only allowed one).
+    r"((x-?ray\s+)?(diffraction\s+)?data\s+collection(\s+and\s+(processing|refinement))?)\s*\.?\s*$",
     re.I,
 )
 

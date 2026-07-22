@@ -1,7 +1,21 @@
 # PMC6833979  doi:10.1107/S2053273319011446  2019
 # entries: 6SIJ 6SIK 6SIL 6SIM
-# section: Protein purification and crystallization   [cryst_sec]
+# section: Protein purification and crystallization / X-ray diffraction data collection   [cryst_sec]
+
+## Protein purification and crystallization
 
 [HEWL] Tetragonal lysozyme crystals [Fig. 1 ▸(c)] were grown according to the method described previously (Lundholm et al., 2015), using lyophilized hen egg-white lysozyme (Sigma–Aldrich, St Louis, Missouri, USA). The crystals were cryo-cooled in liquid nitro­gen.
 
 Survivin was expressed in Escherichia coli and purified according to the protocol described previously (Garcia-Bonete et al., 2017). The His-tag was removed by thrombin digestion and a subsequent gel-filtration purification step. The crystallization conditions were discovered in the PACT crystallization screening (Molecular Dimensions) using a Mosquito LCP robot (TTPLabtech). The protein was concentrated in a buffer containing 50 mM Tris pH 8.0, 150 mM NaCl and 1 mM DTT (dithiothreitol) to 20 mg ml−1 and mixed 1:1 with the precipitation solution (0.2 M sodium citrate pH 6.5, 0.1 M bistris propane and 20% PEG 3500). The crystals were grown using the sitting-drop vapour diffusion method at room temperature (20°C). The rod-like crystals [Fig. 1 ▸(a)] appeared in approximately 1–3 days and were cryo-cooled in liquid nitro­gen using 20% glycerol as additional cryoprotectant on micro-loops (MiTeGen).
+
+## X-ray diffraction data collection
+
+The data were collected at beamline ID30B at the European Synchrotron Radiation Facility (ESRF, Grenoble, France). This beamline is a tunable-wavelength end-station, which covers the energy range of 6–20 keV (de Sanctis et al., 2016; McCarthy et al., 2018). The zinc X-ray absorption edge was identified by an X-ray fluorescence scan performed prior to the diffraction data collection. The beamline is equipped with a DECTRIS Pilatus 6M-F detector and an MD2-S X-ray Microdiffractometer. The diffractometer has a maximum speed of 720° s−1 (dynamic precision 2.3 mdeg). The maximum speed was 120° s−1 during the experiment when the crystal was reoriented during IBG data collection. At this speed, the dynamic precision is approximately 0.3 mdeg. The sphere of confusion at kappa 0° is 1 µm at the maximum speed. The X-ray beam is controlled by a vacuum-compatible rotary shutter developed at the ESRF. The shutter is controlled by the MD2-S control software and it is synchronized to the detector with an accuracy of 1 to 3 ms.
+
+Two different types of data aquisition were tested: CR and IBG data collection (Fig. 2 ▸). The CR data collection consisted of collecting 360° rotation range in a single sweep. During IBG data collection, after every 10° rotation wedge the crystal was reoriented by a 180° rotation and a complementary inverse rotation wedge was collected containing the Friedel’s pairs of the first wedge. In both cases, the crystals were initially randomly oriented. The IBG collection was performed using the beamline control software to assign starting angles, image and run numbering for each data set. The data collection parameters were determined with the help of EDNA software (Incardona et al., 2009). The individual data sets and the estimated absorbed doses are summarized in Table S1 in the supporting information. The absorbed dose was estimated with the program RADDOSE-3D (Bury et al., 2018). R D values for the individual data sets were calculated with the program XDSSTAT (Diederichs, 2006) and they are plotted in Figs. S1, S2 and S3.
+
+Comparison of CR and IBG collection approaches. The crystal is represented in yellow and the I(+) and I(−) reflections as plus and minus symbols.
+
+[HEWL] The X-ray wavelengths were adjusted according to the different scattering elements in the survivin and lysozyme crystals, Zn [λ = 1.273 Å (9.66 keV)] and S, Na and Cl [λ = 1.550 Å (8.00 keV)], respectively. The beam size was always the same, 50 µm (horizontal) × 30 µm (vertical), and the estimated flux after attenuation is listed in Table S1. The X-ray beam in all cases intersected the spindle axis.
+
+[HEWL] X-ray diffraction data were collected from four survivin crystals (two CR and two IBG collections) and nine lysozyme crystals (four CR and five IBG collections).
