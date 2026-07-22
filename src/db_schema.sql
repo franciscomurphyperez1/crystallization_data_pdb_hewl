@@ -76,6 +76,19 @@ CREATE TABLE IF NOT EXISTS entries (
                                         -- related-structure family this entry
                                         -- belongs to, when known (e.g. a dose/
                                         -- soak-time series on one crystal)
+  family_order    REAL,                 -- this entry's position on its family's
+                                        -- natural experimental axis (soak
+                                        -- seconds, dose, hit count, whatever
+                                        -- the paper's own series is ordered
+                                        -- by) -- NOT a display rank, the actual
+                                        -- value where known (e.g. 1080 for
+                                        -- 3WU8's 1080 s Pt-soak time point) so
+                                        -- it stays meaningful outside the
+                                        -- queue too. NULL when the family has
+                                        -- no single natural order (e.g. a
+                                        -- pH-route split like 7BEB) --
+                                        -- curate.py's queue falls back to
+                                        -- alphabetical entry_id in that case.
   curated_at      TEXT
 );
 

@@ -165,7 +165,7 @@ def load_queue(conn: sqlite3.Connection, status: str) -> list[str]:
     # family's full membership on every row -- use its lowest entry_id as
     # a stable family key so the whole family sorts contiguously
     # regardless of individual status, then order by entry_id within it.
-    q = "SELECT entry_id, sister_group FROM entries WHERE 1=1"
+    q = "SELECT entry_id, sister_group, family_order FROM entries WHERE 1=1"
     params: list = []
     if status:
         q += " AND status=?"
@@ -173,10 +173,19 @@ def load_queue(conn: sqlite3.Connection, status: str) -> list[str]:
     rows = conn.execute(q, params).fetchall()
 
     def family_key(row) -> str:
-        entry_id, sister_group = row
+        entry_id, sister_group, _ = row
         return min(sister_group.split()) if sister_group else entry_id
 
-    rows.sort(key=lambda r: (family_key(r), r[0]))
+    # Within a family: order by family_order (the paper's own natural axis --
+    # soak seconds, dose, hit count) when set, else alphabetical entry_id.
+    # family_order is per-family, not global, so it only needs to sort
+    # correctly against siblings -- mixing None (unset) and a real number
+    # would break comparison in Python 3, so None becomes +inf (sorts last).
+    def order_key(row):
+        _, _, family_order = row
+        return float("inf") if family_order is None else family_order
+
+    rows.sort(key=lambda r: (family_key(r), order_key(r), r[0]))
     return [r[0] for r in rows]
 
 
