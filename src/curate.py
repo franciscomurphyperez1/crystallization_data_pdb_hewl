@@ -290,7 +290,11 @@ def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
     print(BOLD("  PDB (read-only)"))
     extras = [x for x in (
         f"pH {e['pdb_ph']}" if e["pdb_ph"] is not None else "",
-        f"{e['pdb_growth_temp']} K" if e["pdb_growth_temp"] is not None else "",
+        f"grown {e['pdb_growth_temp']} K" if e["pdb_growth_temp"] is not None else "",
+        # diffrn_temp (COLLECTION temp) is the one RABDAM/Bnet validity checks
+        # against, not pdb_growth_temp -- was missing from this display
+        # entirely, so every entry's collection temp was silently invisible.
+        f"collected {e['diffrn_temp']} K" if e["diffrn_temp"] is not None else "",
         e["pdb_source"], e["space_group"],
         f"{e['resolution']} A" if e["resolution"] is not None else "",
     ) if x]
