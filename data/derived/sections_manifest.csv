@@ -45,7 +45,7 @@ PMC2429906,18522744,10.1186/1472-6807-8-29,2008,2,3B6L 3B72,cryst_sec,Crystalliz
 PMC2722044,19543291,10.1038/nsmb.1619,2009,2,3G3A 3G3B,cryst_sec,Protein preparation / Crystallization and data collection,6,3160,True,24,False,data/derived/sections/PMC2722044.txt,2
 PMC3489106,22948927,10.1107/S0907444912024420,2012,1,4DT3,cryst_sec,Protein preparation and crystallization / Data collection,9,3543,True,22,True,data/derived/sections/PMC3489106.txt,1
 PMC3547227,23396873,10.1107/S0021889812044172,2013,9,3TXB 3TXD 3TXE 3TXF 3TXG 3TXH 3TXI 3TXJ 3TXK,methods_filtered,Materials and methods,2,1120,False,0,True,data/derived/sections/PMC3547227.txt,9
-PMC3852651,24311579,10.1107/S0907444913022117,2013,15,4H8X 4H8Y 4H8Z 4H90 4H91 4H92 4H93 4H94 4H9A 4H9B 4H9C 4H9E 4H9F 4H9H 4H9I,cryst_sec,Crystal preparation,1,886,True,5,False,data/derived/sections/PMC3852651.txt,30
+PMC3852651,24311579,10.1107/S0907444913022117,2013,15,4H8X 4H8Y 4H8Z 4H90 4H91 4H92 4H93 4H94 4H9A 4H9B 4H9C 4H9E 4H9F 4H9H 4H9I,cryst_sec,Crystal preparation,1,893,True,5,False,data/derived/sections/PMC3852651.txt,30
 PMC3896448,24465865,10.1371/journal.pone.0086050,2014,5,4GLA 4GLV 4GN3 4GN4 4GN5,methods_filtered,Materials and Methods,2,2299,True,16,False,data/derived/sections/PMC3896448.txt,5
 PMC4014116,24816088,10.1107/S1399004713034603,2014,1,4N8Z,cryst_sec,In situ crystallization on micromeshes secured in pin platform boxes / In situ co-crystallization of proteins with fragment libraries,11,9608,True,16,True,data/derived/sections/PMC4014116.txt,2
 PMC4019568,24823716,10.1371/JOURNAL.PONE.0097438,2014,1,4CJ2,cryst_sec,Crystallization of Complexes / Diffraction Data Collection,4,1188,True,11,False,data/derived/sections/PMC4019568.txt,3

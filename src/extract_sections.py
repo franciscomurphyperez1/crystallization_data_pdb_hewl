@@ -80,7 +80,11 @@ SEC_DATA_COLLECTION = re.compile(
 # Paragraphs naming the protein directly -- used to highlight (never to drop)
 # the HEWL-relevant sentences inside a subsection shared with other proteins
 # (multi-protein papers like Koelmel et al. 2021's HEWL + p62 PH).
-HEWL_MENTION = re.compile(r"\bHEWL\b|\blysozyme\b|\bHEL\b", re.I)
+# CEWL = "chicken egg-white lysozyme", the same protein as HEWL ("hen") --
+# some papers (e.g. Sutton, Black et al. 2013, PMC3852651 / 4H94's family)
+# use CEWL as their own abbreviation throughout and never spell out
+# "lysozyme" in the crystallization text itself.
+HEWL_MENTION = re.compile(r"\bHEWL\b|\blysozyme\b|\bHEL\b|\bCEWL\b", re.I)
 
 # A Results/Discussion subsection can be titled "Crystallisation with X at the
 # Y region" or "Structures ... Obtained by Cocrystallization" -- narrative
