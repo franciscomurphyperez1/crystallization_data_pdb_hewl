@@ -316,7 +316,7 @@ def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
             print(f"    {tag} {f['flag_text']}")
     print("=" * 78)
     print("  a=add  e#=edit  r#=remove  d#=duplicate  p=pH  f=note  "
-          "m=status  n=next  b=prev  g=goto  q=save+quit")
+          "m=status  n=next ->  <- b=prev  g=goto  q=save+quit")
 
 
 # --------------------------------------------------------------------------
