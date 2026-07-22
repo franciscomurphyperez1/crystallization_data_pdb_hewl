@@ -2,6 +2,10 @@
 # entries: 8AJ3 8AJ4 8AJ5
 # section: Crystallization / Data Collection and Refinement   [cryst_sec]
 
+## Crystallization
+
 [HEWL] HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: (i) 2.0 M sodium formate and 0.1 M Hepes at pH 7.5 (structures A and A′) and (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B′). These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days.
+
+## Data Collection and Refinement
 
 [HEWL] X-ray diffraction data were collected on four crystals of HEWL soaked with [VIVO(malt)2] (two crystals for each condition). HEWL crystals diffract X-ray in the resolution range of 1.13–1.31 Å. Data collections were carried out on Beamline XRD2 at Elettra synchrotron (Trieste, Italy), using a wavelength of 1.00 Å and a cold nitrogen stream of 100 K. Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol. Data processing and scaling were performed using a Global Phasing autoPROC pipeline. Data collection statistics are reported in the Supporting Information. Since the structures of B and B′ are basically identical to each other (root mean square deviation (rmsd) 0.065 Å and the same V-containing fragments bound to the same V-binding sites), only the structure B is reported.

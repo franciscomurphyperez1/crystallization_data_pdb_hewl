@@ -6,24 +6,6 @@ Crystals of lysozyme were prepared by using the hanging-drop vapour diffusion me
 
 As a reference, a conventional X-ray diffraction experiment that used the standard oscillation method was conducted at room temperature with a crystal taken from the same crystallization batch as for the acoustic levitation experiments. After fishing a crystal on a kapton loop, we sealed it in a plastic capillary tube with a drop of crystallization buffer to avoid dehydration of the crystal during the experiment, using a room temperature experimental kit (MicroRT, MiTeGen, Ithaca, NY, USA). The crystal was rotated by a single phi axis goniometer at an oscillation range of 0.2°, and the diffraction images were collected at an exposure time of 0.1 second at a detector distance of 300 mm. We translated the crystal by 10 μ m for every 10 degrees of rotation to minimize the radiation damage. This procedure mimics the constant renewal of the crystal region exposed to X-rays in the levitation method, due to the spinning and orbiting of the crystal within the droplet. We collected 900 diffraction images in total. The dataset obtained was indexed and processed with XDS and XSCALE. We then solved the crystal structure by applying the molecular replacement method using MOLREP and refined by using REFMAC in the CCP4 program suite. The PDB code 4XJB was used as the model structure for the molecular replacement. See Table 1 for the detailed processing statistics.
 
-[Table 1] Experimental conditions and statistics of the data processing.
-Method | Acoustic levitation | Acoustic levitation (small dataset) | Oscillation
-Detector | EIGER X 16 M | EIGER X 16 M | PILATUS 6 M
-Data processing suite | CrystFEL 0.6.0 | CrystFEL 0.6.0 | XDS/XSCALE
-Wavelength (Å) | 1.000 | 1.000 | 1.000
-Flux (photons/s) | 1.0 × 1012 | 1.0 × 1012 | 8.0 × 109
-Dose per frame (Gy) | 2430 | 2430 | 647
-Frame rate (Hz) | 133 | 133 | 10
-Oscillation range (°) | – | – | 0.2
-Space group | P43212 | P43212 | P43212
-Unit cell a/c (Å) | 80.23/38.50 | 80.23/38.50 | 80.02/37.69
-Total no. of images | 36,000 | 3,600 | 900
-No. of indexed images | 7,283 | 2,045 | 900
-Resolution range (Å) | 50.0–1.8 (1.83–1.80) | 50.0–1.8 (1.83–1.80) | 50.0–1.8 (1.91–1.80)
-Total no. of spots | 4,719,209 (136,313) | 1,422,292 (20,757) | 150,034 (23,866)
-Redundancy | 406.7 (121.1) | 114.7 (29.1) | 6.96 (6.90)
-Completeness (%) | 99.7 (97.4) | 99.0 (58.7) | 99.9 (99.9)
-I/sigma | 15.90 (10.11) | 11.62 (7.23) | 27.89 (13.55)
-Rmerge | – | – | 5.0 (11.4)
-Rsplit | 7.46 (13.74) | 9.96 (18.77) | –
-cc1/2 | 0.98 (0.81) | 0.972 (0.71) | 0.999 (0.99)
+# --- see Table 1 ---
+See Table 1 for the detailed processing statistics.
+# ---

@@ -14,29 +14,6 @@ where Fcalc is the calculated protein structure factor from the atomic model (Rf
 
 Data collection and refinement statistics.
 
-[Table 1] Data collection and refinement statistics.
-Diffraction Source | BRUKER D8 Venture
-Wavelength (Å) | 1.541
-Temperature (K) | 100
-Detector | PHOTON II
-Crystal-detector distance (mm) | 50
-Oscillation range (°) | 0.5
-Total rotation range (°) | 360
-Exposure time/image (s) | 30
-Space group | P43212
-a, b, c (Å) | 78.1, 78.1, 37.3
-Mosaicity (°) | 0.3
-Resolution range (Å) | 50.00–1.80 (1.91–1.80)
-Total reflections | 274,135 (24,437)
-Unique reflections | 20,052 (2909)
-Completeness (%) | 97.8 (89)
-CC1/2 | 99.9 (45.1)
-I/(σI) | 16.1 (1.7)
-Rmerge † | 0.12 (0.91)
-Wilson B factor (Å2) | 29.9
-Rcryst/Rfree ‡ (%) | 19.6/25.6
-Protein atoms | 1001
-Water molecules | 82
-Ligand atoms | 13
-RMSD bond lengths (Å) | 0.010
-RMSD bond angles (º) | 1.950
+# --- see Table 1 ---
+Data processing and refinement statistics are shown in Table 1.
+# ---

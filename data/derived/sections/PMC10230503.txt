@@ -2,6 +2,10 @@
 # entries: 8OM8 8OMS 8OMT
 # section: Crystallization / Data Collection and Refinement   [cryst_sec]
 
+## Crystallization
+
 [HEWL] HEWL crystals were grown by using the hanging drop vapor diffusion method under three different experimental conditions: (i) 1.1 M sodium chloride, 0.1 M sodium acetate at pH 4.0 (structure A), (ii) 0.8 M succinic acid at pH 7.0 (structure B), and (iii) 2.0 M sodium formate and 0.1 M Hepes at pH 7.5 (structure C). These crystals were then exposed to stabilizing solutions containing the mother liquor saturated with [VIVO(empp)2] for a soaking time in the range of 22–25 days.
+
+## Data Collection and Refinement
 
 Soaked crystals were fished after a few minutes’ incubation in a solution of the reservoir with 25% glycerol and flash-cooled in liquid nitrogen. X-ray diffraction data were collected on three different crystals that diffract X-rays at ultrahigh resolution (1.08–1.10 Å). Data collections were carried out on Beamline XRD2 at Elettra synchrotron (Trieste, Italy), using a wavelength of 1.00 Å and a cold nitrogen stream at 100 K. Data processing and scaling were performed using a Global Phasing autoPROC pipeline. Data collection statistics are reported in Table S1.

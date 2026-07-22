@@ -6,8 +6,6 @@ Hen egg-white lysozyme (HEWL) (Sigma–Aldrich) was dissolved to a final concent
 
 All values are given as final concentrations after 1:1 mixing of protein and crystallization-buffer solutions.
 
-[Table 1] Crystal sizes and concentrations grown from different HEWL solutions and crystallization-buffer concentrationsAll values are given as final concentrations after 1:1 mixing of protein and crystallization-buffer solutions.
-HEWL (mg ml−1) | Crystallization buffer [%(v/v)] | Crystal (crystals ml−1) | Longest dimension (µm)
-25.0 | 40 | 3.2 × 108 | 5 ± 1
-25.0 | 35 | 1.0 × 108 | 10 ± 2
-12.5 | 40 | 6.9 × 106 | 25 ± 7
+# --- see Table 1 ---
+Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1 ▸).
+# ---

@@ -2,11 +2,17 @@
 # entries: 9HLK 9HMK 9HMQ
 # section: Crystallization of the Adducts Formed by I-Picoplatin with HEWL and RNase A / Crystallization of the I-Picoplatin/HSA Adduct / Data Collection and Refinement   [cryst_sec]
 
+## Crystallization of the Adducts Formed by I-Picoplatin with HEWL and RNase A
+
 [HEWL] HEWL and RNase A (XIIA) from Sigma-Aldrich were used without further purification. I-picoplatin has been synthesized according to the procedure previously described. Crystals of the adduct of the metal complex with the two proteins have been obtained by a soaking procedure, by treating crystals of the two proteins with a saturated solution of the Pt-compound. Crystals of metal-free proteins were grown using hanging drop vapor diffusion. One μL of protein and 1 μL of the reservoir were mixed in the drop. HEWL crystals were grown using a protein concentration of 15 mg mL–1 and 1.1 M NaCl and 0.1 M sodium acetate at pH 4.5 for structure A, 0.8 M succinic acid at pH 7.0 for structure B, 2.0 M sodium formate, and 0.1 Hepes buffer pH 7.5 for structure C. RNase A crystals were grown using a protein concentration of 22 mg mL–1 and 20% PEG4000, 0.1 M sodium citrate pH 5.1. Crystals were exposed to I-picoplatin solution for 3 and 7 days in the case of HEWL and RNase A, respectively.
+
+## Crystallization of the I-Picoplatin/HSA Adduct
 
 HSA was purchased from Merck and extensively purified before crystallization trials. To purify the protein sample from its oligomeric forms, a Superdex 200 HL 16/60 prep grade SEC column connected with an ÄKTA Purifier chromatograph (Cytiva, Milan, Italy) was used. The column was equilibrated with 25 mM Tris pH 7.4, 100 mM NaCl, and the same buffer was used as a running buffer at 1.0 mL min–1 flow rate. HSA was identified by SDS PAGE and concentrated up to more than 100 mg mL–1 with Amicon Plus 10 kDa c.off ultrafilters (Merck-Millipore) in ddH2O.
 
 Crystals of the adduct of I-picoplatin with HSA have been obtained by a soaking procedure, following the protocol used to obtain crystals of the adduct of HSA with cisplatin. Briefly, HSA crystals were grown by the sitting drop vapor diffusion method using equal volumes of 100 mg mL–1 HSA and of a solution consisting of 25–30% (w/v) PEG3350, 50 mM potassium phosphate, pH 7.5 (reservoir). Then, HSA crystals were soaked for 7 days in a solution of the reservoir, which was previously saturated with I-picoplatin.
+
+## Data Collection and Refinement
 
 [HEWL] X-ray diffraction data collection on HEWL, RNase A, and HSA crystals treated with I-picoplatin has been carried out on frozen crystals, which have been cryoprotected using a solution of the reservoir containing 30% (v/v) glycerol.
 

@@ -16,37 +16,10 @@ The construct was expressed in the baculovirus system and purified as follows: m
 
 To collect classical crystallography data, we used crystals originally prepared for SMX to allow comparison between the two techniques. Crystals were harvested and cryo-cooled in liquid nitrogen. The crystals were pre-screened and from the best crystals data were collected to obtain a complete data set. We needed overall 4 h of synchrotron beamtime to obtain a full data set merged from six of the best crystals, not counting the time for harvesting and cryo-cooling of the sample. Overall 350° of data from six different crystals were collected at beamline X06SA with a 20 × 5 μm2 beam and 10% transmission (see Supplementary Table 1). The average crystal used in the data set diffracted to ~2.2 Å with only one crystal diffracting to higher resolution. Data were processed using XDS.
 
-[Table 1] Data statistics
-Data set | Lysozyme | A2AR | A2AR | A2AR 19 h | A2AR | TD1Apo | TD1Col | MOSTO
- |  | SMX | Cryo | 6 keV | SFX |  |  | 
-X-ray energy (keV) | 12.4 | 12.4 | 12.4 | 6.0 | 9.5 | 12.4 | 12.4 | 12.4
-Measurement time (h) | 0.3 | 6.6 | ~ 4 | 19.4 | 0.36 | 7.7 | 8.6 | 5.9
-Nozzle size | 50 | 50 | – | 50 | 50 | 50 | 75 | 75/100
-Beam size (μm) | 5 × 5 | 20 × 5 | 20 × 5 | 15 × 5 | 1 × 1 | 20 × 5/10 × 5 | 10 × 5 | 20 × 5/40 × 5
-Flux (ph/s) | 3.9 × 1011 | 1.5 × 1012 | 1.5 × 1011 | 4 × 1011 | 2.4 × 1011 a | 1.5 × 1012/0.7 × 1012 | 0.7 × 1012 | 1.5 × 1012
-Frame rate | 50 Hz | 50 Hz | 10 Hz | 50 Hz | 120 Hzb | 50 Hz | 50 Hz | 50 Hz
-Crystal size (μm3) | 15 × 10 × 10 | 30 × 30 × 5 | 30 × 30 × 5 | 30 × 30 × 5 | 30 × 30 × 5 | 15 × 10 × 10 | 15 × 10 × 10 | 50 × 20 × 20
-Dose per imagecrystal (kGy) | 10 | 30 | 6,000–13,000 | 13c | 6760 | 30/30 | 60 | 30/30
-Oscillation range | – | – | 0.1 | – | – | – | – | –
-Jet speed (μm/s) | 250 | 250 | – | 250 | 1747 | 250 | 110 | 250/125
-Space group | P41212 | C2221 | C2221 | C2221 | C2221 | P21 | P21 | P6322
-Unit cell (a, b, c in Å, β/γ in °) | 78.6, 78.6, 38.9, 90 | 40.3, 180.1, 142.7, 90 | 39.4, 179.6, 139.9, 90 | 40.3, 180.1, 142.7, 90 | 39.9, 179.2, 141.2, 90 | 74.0, 91.4, 83.6, 96.8 | 72.9, 85.0, 84.3, 97.3 | 117.4, 117.4, 233.4, 120.00
-Collected images | 58,000 | 1,180,705 | 3500 | 3,496,230 | 155,241 | 1,388,078 | 1,544,487 | 1,054,366
-Crystals used | – | – | 6 | – | – | – | – | –
-Indexed patterns | 27,000 | 128,086 | 3500 | 186,688 | 3563 | 6,6271 | 6,2245 | 68,788
-Patterns indexed (%) | 46.5 | 10.8 | 100 | 5.3 | 2.3 | 4.8 | 4.0 | 6.5
-Resolution | 24.84–1.50 | 25.2–2.14 | 50.0–1.95 | 34.0–2.67 | 20.2–1.70 | 36.1–2.13 | 35.0–2.05 | 24.2–1.70
-Number of reflections | 9,140,532 | 31,065,416 | 306,759 | 58,802,388 | 1,325,959 | 26,000,036 | 12,155,884 | 84,306,711
-Number of unique reflections | 20,181 | 30,837 | 32,392 | 30,230 | 56,793 | 65,679 | 62,424 | 110,141
-Multiplicity | 452.9 (4.6) | 1007.4 (8.1) | 9.5 (2.0) | 1945.2 (684.7) | 23.3 (3.0) | 395.9 (21.8) | 194.5 (6.2) | 765.4 (113.8)
-Completeness | 94.7 (49.23) | 99.4 (93.83) | 87.6 (61.7) | 100 (100) | 93.7 (53.6) | 100 (100) | 91.9 (49.5) | 100 (100)
-I/ sigma | 8.35 (0.72) | 13.17 (0.70) | 10.36 (1.13) | 24.76 (3.57) | 2.93 (0.44) | 6.56 (0.74) | 5.19 (0.52) | 5.29 (0.32)
-CC* | 0.99 (0.53) | 0.99 (0.47) | 0.99 (0.79) | 0.99 (0.35) | 0.99 (0.45) | 0.99 (0.56) | 0.99 (0.82) | 0.99 (0.83)
-CC1/2 | 0.996 (0.17) | 0.99 (0.12) | 0.99 (0.46) | 0.99 (0.07) | 0.97 (0.11) | 0.99 (0.19) | 0.99 (0.51) | 0.99 (0.53)
-Rsplit/ Rmeas | 5.54 (220.70) | 4.66 (211.76) | 16.8 (91.8) | 2.50 (182.03) | 17.94 (315.36) | 6.38 (190.09) | 7.85 (236.65) | 10.85 (331.03)
-Rcryst/Rfree | 15.8/19.9 | 20.7/23.1 | 18.1/21.1 | – | 21.7/23.1 | 17.9/22.6 | 19.3/23.9 | 18.0/20.1
-Ramachandran favored/ allowed/outliers | 129/2/0 | 378/10/0 | 425/3/0 | – | 384/5/0 | 998/24/1 | 966/30/4 | 497/14/0
-RMSZ (bonds) | 0.45 | 0.25 | 0.29 | – | 0.25 | 0.51 | 0.51 | 0.45
-RMSZ (angles) | 0.62 | 0.40 | 0.42 | – | 0.40 | 0.64 | 0.66 | 0.59
-Average B-factor | 37.0 | 78.0 | 52.0 | – | 77.0 | 74.0 | 86.0 | 47.0
-PDB code | 5NJM | 5NLX | 5NM2 | – | 5NM4 | 5NQT | 5NM5 | 5O5W
+# --- see Table 5 ---
+Synthetic DNA encoding for the DARPin D1 was cloned into a pET-based expression vector (see Supplementary Table 5) and expressed in Escherichia coli BL21 DE3 (purchased from Stratagen).
+# ---
+
+# --- see Table 1 ---
+Overall 350° of data from six different crystals were collected at beamline X06SA with a 20 × 5 μm2 beam and 10% transmission (see Supplementary Table 1).
+# ---

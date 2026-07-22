@@ -8,15 +8,6 @@ For the CTX-M-14 β-lactamase the gene was cloned into a pRSET A plasmid and tra
 
 Delivery of suspensions of crystal solution followed the principle of a gas dynamic virtual nozzle– in which a liquid stream is focused and accelerated by the virtual orifice created by a co-propagating helium gas flow. The sample was delivered to the injector using a syringe approach in which a high-pressure liquid chromatography (HPLC) pump (Shimadzu) delivered water to drive the plunger in a sample reservoir, forcing sample through a syringe into the injector lines. The pump delivers a constant flow even at high pressures and thus allows for stable and steady delivery of the sample suspension. The sample flow rate was additionally monitored by a liquid flow meter (Sensirion) located in the water stream between the HPLC pump and the sample syringe/reservoir. Gas flow was controlled using a GP1 gas pressure regulator (Proportion-air) and the flow rate was monitored with a gas flow meter (Bronkhorst). Nozzle tips were produced by three-dimensional (3D) printing following the design shown in Fig. 1. A 50 µm internal diameter injector sample line was used for improved stability with the crystal sizes used, placing an upper limit on achievable jet speed in this experiment. Three different conditions were chosen for sample delivery spanning the range of 50–100 m/s jet speed, significantly faster than previous jet velocities that were usually below 30 m/s. Jet speeds were estimated during the experiment based on the flow conditions and known geometry of the 3D-printed nozzle, and subsequently verified by high-speed imaging in the laboratory using the same flow conditions as listed in Table 1. Laboratory measurement with both water and HEWL crystal suspension showed similar jet speeds, as reported in Table 1. The speed of the 25 m/s jet was calculated with less precision from movement of the X-ray-induced gaps at EuXFEL. No crystal diffraction data were collected with the 25 m/s jet. For simplicity in the main text and figures we refer to these conditions as jets with a speed of 100, 75, 50 and 25 m/s, values which retain physical meaning but do not over-estimate the stability of the jet speed over time.
 
-[Table 1] Measured jet speeds
-Condition | 50 m/s | 75 m/s | 100 m/s | 25 m/s
-Liquid flow (µL/min) | 15 | 13 | 13 | 41
-Gas flow (mg/min) | 23 | 50 | 80 | 20
-Water |  |  |  | 
-Delay time (ns) | 200 | 130 | 80 | ~2000
-Distance by imaging in lab (µm) | 10 | 10 | 9 | ~50
-Speed by imaging in lab (m/s) | 50 | 77 | 110 | 25
-Lysozyme crystal suspension |  |  |  | 
-Delay time (ns) | 500 | 400 | 200 | –
-Distance by imaging in lab (µm) | 21 | 31 | 21 | –
-Speed by imaging in lab (m/s) | 42 | 78 | 105 | –
+# --- see Table 1 ---
+Jet speeds were estimated during the experiment based on the flow conditions and known geometry of the 3D-printed nozzle, and subsequently verified by high-speed imaging in the laboratory using the same flow conditions as listed in Table 1.
+# ---

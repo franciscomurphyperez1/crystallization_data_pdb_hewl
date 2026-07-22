@@ -2,40 +2,18 @@
 # entries: 5MYY
 # section: Sample preparation and crystallization / Data collection and processing   [cryst_sec]
 
+## Sample preparation and crystallization
+
 [HEWL] To understand the binding of cadmium ions to proteins, three different samples were chosen. Hen egg-white lysozyme (HEWL; 129 residues) was used for its ability to bind multiple ions (Bénas et al., 2014). ETR1 is a plant ethylene receptor which contains a histidine kinase domain (183 residues) and for which cadmium ions from the precipitant solution are essential for crystallization (Panneerselvam et al., 2013). The P. falciparum actin I–gelsolin segment 1 complex (PfActI-G1; 505 residues) requires divalent-cation-coordinated adenosine triphosphate (ATP) or ADP in the actin active site, and was therefore chosen for the cadmium-substitution experiment. Crystallization details are presented in the Supporting Information. In brief, prior to crystallization, 50 mg ml−1 HEWL solution was incubated with 25 mM cadmium sulfate for 30 min at 293 K. ETR1 was crystallized in 50 mM cadmium sulfate, 0.1 M HEPES pH 7.5, 1.0 M sodium acetate. Prior to crystallization, the PfActI-G1 complex was treated with an excess of EGTA to remove calcium ions from the active-site ATP and was subsequently incubated with 1.5 mM CdCl2 for substitution.
+
+## Data collection and processing
 
 [HEWL] A single crystal was selected for each sample and X-ray diffraction data sets were collected on beamline P11 at PETRA III, DESY for HEWL and the PfActI-G1 complex and on beamline X06DA at the Swiss Light Source (SLS) for ETR1. Data-collection details are summarized in Table 1 ▸. The diffraction data sets were processed using XDS and scaled with XSCALE (Kabsch, 2010). The (hkl) and (−h −k −l) reflections were treated separately in all steps, including scaling and merging. In the integration and scaling steps, the parameters FRIDEL’S_LAW=FALSE and STRICT_ABSORPTION_CORRECTION=TRUE were used. To determine the minimum amount of data required for successful phasing and model building, a data set from a single data-collection run was divided into smaller parts and labelled according to the total rotation range. Initial SAD phasing protocols were carried out using SHELXC/D/E (Sheldrick, 2010) through HKL2MAP (Pape & Schneider, 2004). Further analysis was performed with a shell script using various combinations of parameters as discussed below. Heavy-atom sites were compared with their respective reference sets from the final refined model with SITCOM (Dall’Antonia & Schneider, 2006). For the low-resolution cutoff analysis, data sets were truncated at the scaling step with XSCALE. Successful SHELXE models were fed into phenix.autobuild to complete the automatic building (Adams et al., 2010). Some of the low-resolution SHELXE-built models were further optimized with Auto-Rickshaw (Panjikar et al., 2005) using the MRSAD protocol, in which several programs such as Phaser (McCoy et al., 2007), ARP/wARP (Langer et al., 2008), RESOLVE (Terwilliger, 2000) and Buccaneer (Cowtan, 2006) are used. Models were manually analyzed and built using Coot (Emsley & Cowtan, 2004) and final refinements were performed using phenix.refine (Afonine et al., 2012) and the PDB_REDO server (Joosten et al., 2012). Final refinement statistics are provided in Table 2 ▸. The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5myy for the HEWL–cadmium complex structure and 5mvv for the PfActI-G1–CdATP complex structure. The ETR1 crystal structure was initially determined by molecular replacement and has been described elsewhere (PDB entry 4pl9; Mayerhofer et al., 2015). The figures were generated using PyMOL v1.7.6.0 (http://www.pymol.org).
 
-[Table 1] Data-collection parameters
- | HEWL |  |  | ETR1 | PfActI-G1 |  | 
-Run No. | 1 | 2 | 3 | 1 | 1 | 2 | 3
-X-ray source | P11, PETRA |  |  | X06DA, SLS | P11, PETRA |  | 
-Wavelength (Å) | 1.0332 |  |  | 0.998 | 0.9806 |  | 
-Detector | PILATUS 6M |  |  | PILATUS 2M | PILATUS 6M |  | 
-Distance (mm) | 368.1 | 154.6 | 800.1 | 180 | 189.3 | 189.3 | 189.3
-Beam transmission (%) | 5 | 11 | 11 | 100 | 21 | 21 | 21
-Total No. of frames | 9000 | 9000 | 9000 | 800 | 1800 | 1800 | 3600
-Oscillation (°) | 0.04 | 0.04 | 0.04 | 0.45 | 0.2 | 0.2 | 0.1
-Exposure time (ms) | 50 | 50 | 50 | 450 | 100 | 100 | 100
+# --- see Table 1 ---
+Data-collection details are summarized in Table 1 ▸.
+# ---
 
-[Table 2] Refinement statistics
- | HEWL | PfActI-G1
-PDB code | 5myy | 5mvv
-Resolution (Å) | 40–1.10 (1.13–1.10) | 45–1.40 (1.42–1.40)
-Total reflections | 95463 (9366) | 2458494 (85980)
-Unique reflections | 90284 (4671) | 107914 (5233)
-R work/R free (%) | 13.0/14.3 | 12.9/15.8
-No. of protein residues | 129 | 475
-No. of ligand/ion atoms | 21 | 6
-Mean B factors (Å2) |  | 
-Overall | 15.84 | 19.48
-Protein | 14.56 | 18.48
-Ligands | 22.57 | 12.34
-Solvent | 25.58 | 29.47
-R.m.s.d. |  | 
-Bond lengths (Å) | 0.014 | 0.016
-Angles (°) | 1.61 | 1.77
-Ramachandran plot |  | 
-Favoured (%) | 99.21 | 98.00
-Allowed (%) | 0.79 | 1.71
-Disallowed (%) | 0.00 | 0.19
+# --- see Table 2 ---
+Final refinement statistics are provided in Table 2 ▸.
+# ---

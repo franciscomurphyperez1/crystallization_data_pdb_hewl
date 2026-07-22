@@ -2,8 +2,14 @@
 # entries: 1BVK
 # section: Protein Expression. / Crystallization. / Data Collection.   [cryst_sec]
 
+## Protein Expression.
+
 [HEWL] The HuLys protein used in this study was a high affinity form with variable domain sequences identical to those published previously (). This molecule was expressed as an Fv fragment in the Escherichia coli strain 25F2, using the vector pAK19 (). In brief, 15 liters of defined medium () supplemented with 0.15% casamino acids, 1% glucose, and 20 μg/ml tetracycline was inoculated with 400 ml of a starter culture (absorbance at 600 nm 1.5–2) and grown in a fermentor (New Brunswick Scientific MPP, Edison, NJ) for 20 h at 37°C. Cells were harvested by centrifugation and subjected to osmotic shock to release periplasmic proteins (). The periplasmic fraction was clarified by centrifugation (30 min at 14,500 g) and passed through a lysozyme–Sepharose column. After extensive washes with PBS and high salt buffer (500 mM NaCl, 50 mM Tris, pH 8.5), the Fv was eluted with 50 mM diethylamine.
 
+## Crystallization.
+
 [HEWL] The purified Fv was complexed with lysozyme and crystallized from phosphate buffer. Lysozyme (three times crystallized) was purchased from Sigma Chemical Co. (St. Louis, MO) and dissolved in PBS. HuLys–lysozyme complex was prepared by mixing the two in equimolar proportions, letting the solution sit for 30 min, and diluting to 10 μg/ml with PBS. There was immediate slight cloudiness upon mixing; the solution was spun in a bench-top centrifuge before setting up crystallizations. Crystallization was by vapor diffusion; both hanging drops and sitting drops in microbridges were used. Protein concentration was 7 or 10 mg/ml. The reservoir was 1.6 or 1.7 M phosphate (made by mixing equal volumes of K2HPO4 and NaH2PO4), and 0.1 M Hepes, pH 6.5. Equal volumes of protein and reservoir solutions were mixed to make the drop.
+
+## Data Collection.
 
 Two x-ray diffraction data sets were collected to 2.9-Å resolution and 2.7-Å resolution, each from a single crystal at 4°C, using an r-axis detector. The two data sets were processed (Table 1) with DENZO and SCALEPACK (). The lower resolution data set, truncated to 3.5 Å, was used initially for determining the molecular replacement solution. Refinement was carried out when the higher resolution data set became available.

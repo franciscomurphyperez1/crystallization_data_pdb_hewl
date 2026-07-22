@@ -185,15 +185,27 @@ def load_queue(conn: sqlite3.Connection, status: str) -> list[str]:
 # --------------------------------------------------------------------------
 
 def wrap(text: str, width: int = 76, indent: str = "    ") -> str:
-    out, line = [], ""
-    for word in text.split():
-        if len(line) + len(word) + 1 > width:
-            out.append(indent + line)
-            line = word
+    """Word-wraps text, but preserves paragraph breaks and never wraps a
+    marker line (## subsection header, # --- table-reference callout) --
+    those are meant to stand alone, not get buried mid-paragraph."""
+    out = []
+    for para in text.split("\n\n"):
+        lines = para.split("\n")
+        if len(lines) > 1 or lines[0].lstrip().startswith("#"):
+            out.extend(indent + line.strip() for line in lines if line.strip())
         else:
-            line = f"{line} {word}".strip()
-    if line:
-        out.append(indent + line)
+            line = ""
+            for word in para.split():
+                if len(line) + len(word) + 1 > width:
+                    out.append(indent + line)
+                    line = word
+                else:
+                    line = f"{line} {word}".strip()
+            if line:
+                out.append(indent + line)
+        out.append("")
+    if out and out[-1] == "":
+        out.pop()
     return "\n".join(out)
 
 
@@ -214,6 +226,11 @@ def highlight(span: str, name: str = "") -> str:
     # extract_sections.py tags paragraphs naming HEWL/lysozyme/HEL with a
     # plain-text "[HEWL] " prefix in multi-protein papers -- make it pop.
     out = re.sub(r"\[HEWL\]", lambda m: GREEN(BOLD(m.group(0))), out)
+    # "## Subsection Title" (widened-section header) and "# --- see Table N
+    # ---" (table-reference callout) marker lines -- bold, so they read as
+    # structure rather than more prose. wrap() keeps these on their own line.
+    out = re.sub(r"^##.*$", lambda m: BOLD(CYAN(m.group(0))), out, flags=re.M)
+    out = re.sub(r"^#\s*---.*---\s*$", lambda m: BOLD(m.group(0)), out, flags=re.M)
     return out
 
 

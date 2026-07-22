@@ -2,6 +2,10 @@
 # entries: 6JB2 6JB5 6JB8
 # section: Crystallization / Data collection and refinement   [cryst_sec]
 
+## Crystallization
+
 [HEWL] For the crystallization of the antibody·antigen complexes, WT or Y102A antibody was mixed with ca. 5-fold excess of HEL in PBS, followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight. The antibody-antigen complex was separated from excess HEL by SEC using a HiLoad 16/600 superdex 75 pg column equilibrated in the same buffer. The protein sample was concentrated to 13 mg/mL (WT-HEL complex) or 8.3 mg/mL (Y102A-HEL complex) in an Amicon Ultra-4 unit (molecular weight cutoff 10 kDa). Preliminary crystallization experiments were explored by mixing an equal volume of precipitant solution and protein solution in an Oryx8 instrument (Douglas Instruments) using commercial sparse matrix screens (Hampton Research) at 20 °C. Each complex (WT·HEL or Y102A·HEL) was crystallized in a solution containing 100 mM sodium nitrate and 16% PEG-3350 (pH 8.0). The complex between HEL and the mutant Y102A was independently crystalized in a buffer containing 100 mM lithium chloride and 18% PEG-3350. Crystals of WT D3-L11 (10 mg/mL) in the unbound form were obtained in a solution containing 100 mM Tris-HCl and 2.15 M ammonium sulfate at pH 7.0.
+
+## Data collection and refinement
 
 Data were collected in beamlines BL5A and AR-NW12 at the Photon Factory (Tsukuba, Japan) under cryogenic conditions (100 K). The diffraction images were processed with the program MOSFLM and subsequently merged and scaled with the program SCALA of the CCP4 suite. The structures were determined using the method of molecular replacement with the program PHASER. The coordinates were refined with the program REFMAC5, and manually improved with COOT. Validation was carried out with PROCHECK. No residues were found in the disallowed regions of the Ramachandran plot. Residues were numbered sequentially. Kabat sequence numbering is shown in Supplementary Information Table S5. Data collection and refinement statistics are given in Supplementary Information Table S1.

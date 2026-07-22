@@ -326,9 +326,12 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
 
     titles = []
     paras = []
+    multi = (end - start) > 0
     for sec in siblings[start:end + 1]:
         sub_title = sec_title(sec)
         titles.append(sub_title)
+        if multi:
+            paras.append(f"## {sub_title}")
         paras.extend(tag_hewl_paragraphs(sec_paragraphs(sec)))
     return " / ".join(titles), paras
 
@@ -336,53 +339,33 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
 TABLE_REF = re.compile(r"\bTables?\s+((?:\d+\s*(?:,|and)\s*)*\d+)", re.I)
 
 
-def table_label(tw: ET.Element) -> str:
-    """table-wrap's own <label> (e.g. "Table 1") -- read .text directly,
-    since node_text() deliberately skips label-tagged elements for prose."""
-    label = tw.find("label")
-    return (label.text or "").strip() if label is not None else ""
-
-
-def render_table(tw: ET.Element) -> str:
-    """Render a table-wrap as '[Table N] caption\\nrow | cells\\n...'."""
-    label_txt = table_label(tw)
-    caption = tw.find("caption")
-    caption_txt = node_text(caption).strip() if caption is not None else ""
-    rows = table_grid(tw)
-    grid_txt = "\n".join(" | ".join(cell for cell in row) for row in rows)
-    return f"[{label_txt}] {caption_txt}\n{grid_txt}"
-
-
 def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
     """
     A crystallization paragraph often says "conditions are listed in Table
-    N" instead of restating them -- pull that table's actual content in
-    rather than leaving a dangling reference a human has to go look up by
-    hand (this is exactly how 7BMO's Table 1 got found -- manually).
-    Scoped to [HEWL]-tagged paragraphs when any exist (multi-protein papers
-    reference other proteins' tables too, e.g. Koelmel et al. 2021's Table 6
-    for p62 PH sits right next to Table 1 for HEWL) -- otherwise, scoped to
-    all paragraphs.
+    N" instead of restating them. Rendering the table's actual grid as text
+    turned out unreadable once word-wrapped in a terminal (JATS tables can
+    have merged cells, multi-line cells, etc. -- there's no clean plain-text
+    layout for that). Cheaper and just as useful: flag the exact sentence
+    that references the table in a hash-bordered callout, so it's easy to
+    spot rather than buried mid-paragraph -- the curator still opens the
+    actual PDF/screenshot for the table itself, same as before, but never
+    misses the cue to go do it.
     """
     hewl_tagged = [p for p in paras if p.startswith("[HEWL] ")]
     scope = hewl_tagged or paras
-    numbers: list[str] = []
+    seen: set[str] = set()
+    callouts = []
     for p in scope:
-        for group in TABLE_REF.findall(p):
-            for n in re.split(r"\s*(?:,|and)\s*", group):
-                if n and n not in numbers:
-                    numbers.append(n)
-    if not numbers:
-        return paras
-
-    by_label = {table_label(tw): tw for tw in root.iter("table-wrap") if table_label(tw)}
-
-    extra = []
-    for n in numbers:
-        tw = by_label.get(f"Table {n}")
-        if tw is not None:
-            extra.append(render_table(tw))
-    return paras + extra
+        for sent in SENT_SPLIT.split(p):
+            m = TABLE_REF.search(sent)
+            if not m:
+                continue
+            for n in re.split(r"\s*(?:,|and)\s*", m.group(1)):
+                if not n or n in seen:
+                    continue
+                seen.add(n)
+                callouts.append(f"# --- see Table {n} ---\n{sent.strip()}\n# ---")
+    return paras + callouts
 
 
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:

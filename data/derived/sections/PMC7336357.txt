@@ -8,36 +8,6 @@ The precipitation efficiency of PA200 was investigated by mixing 1 µl of a 6.25
 
 Prior to flash-cooling, the crystals were quickly transferred into a cryoprotectant solution consisting of 12.5%(w/v) PA200, 20%(v/v) ethylene glycol, 0.2 M NaCl, 0.1 M sodium acetate pH 4.5 for the HEL crystals and 12.5%(w/v) PA200, 20%(v/v) ethylene glycol, 0.2 M MgCl2, 0.1 M HEPES–NaOH pH 7.0 for the FaOMT crystals. X-ray diffraction data were collected on beamline 14.2 of BESSY at the Helmholtz-Zentrum Berlin (Mueller et al., 2012) and were reduced using the XDS package (Kabsch, 2010; Table 1 ▸). The crystal structures were solved by molecular replacement with Phaser (McCoy et al., 2007) using previously deposited coordinate sets for HEL (PDB entry 5t3f; Luo, 2016) and FaOMT (PDB entry 6i71; Schiefner et al., in preparation) as search models. Model building and refinement were performed with Coot (Emsley et al., 2010) and REFMAC5 (Murshudov et al., 2011), respectively (Table 1 ▸). The coordinates and structure factors for the crystal structures of HEL and FaOMT determined with the help of the Pro/Ala polymer have been deposited in the PDB with accession codes 6yjw and 6yjx, respectively.
 
-[Table 1] Data-collection and refinement statisticsValues in parentheses are for the highest resolution shell.
- | HEL | FaOMT
-Data collection |  | 
-Space group | P43212 | P212121
-a, b, c (Å) | 79.47, 79.47, 37.85 | 70.93, 89.33, 150.90
-Wavelength (Å) | 0.9184 | 0.9184
-Resolution (Å) | 30.0–1.20 (1.30–1.20) | 35.0–2.10 (2.20–2.10)
-Completeness (%) | 99.8 (99.8) | 99.9 (99.9)
-Unique reflections | 38399 (8070) | 56709 (7296)
-Multiplicity | 8.4 (8.2) | 8.9 (8.6)
-Mean I/σ(I) | 26.0 (2.4) | 18.3 (2.5)
-R meas (%) | 4.0 (97.3) | 10.7 (108.0)
-Wilson B factor (Å2) | 19.7 | 38.4
-Refinement |  | 
-Resolution (Å) | 28.1–1.20 (1.23–1.20) | 34.78–2.10 (2.15–2.10)
-Reflections (working) | 36485 (2661) | 53735 (3942)
-Reflections (test)† | 1914 (129) | 2974 (204)
-R cryst (%) | 14.6 (68.0) | 17.2 (28.1)
-R free (%) | 17.5 (68.3) | 20.0 (28.6)
-Protein molecules per asymmetric unit | 1 | 2
-No. of atoms |  | 
-Protein | 1069 | 5464
-Ligand | — | 52
-Solvent‡ | 169 | 467
-B values of atoms (Å2) |  | 
-Protein | 16.4 | 35.1
-Ligand | — | 27.1
-Solvent | 30.5 | 40.0
-Ramachandran plot§ |  | 
-Favored (%) | 98.4 | 99.6
-Outliers (%) | 0.0 | 0.0
-R.m.s.d., bonds (Å) | 0.01 | 0.01
-R.m.s.d., angles (°) | 1.89 | 1.56
+# --- see Table 1 ---
+Table 1 ▸).
+# ---
