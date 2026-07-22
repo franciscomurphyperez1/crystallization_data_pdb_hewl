@@ -256,13 +256,35 @@ def sec_title(sec: ET.Element) -> str:
 
 def sec_paragraphs(sec: ET.Element,
                    paragraph_filter: re.Pattern | None = None) -> list[str]:
-    """Paragraphs of a section, optionally keeping only those that match."""
+    """
+    Paragraphs of a section, optionally keeping only those that match.
+
+    A paragraph opening with a <bold>Run-in Label:</bold> gets that label
+    split onto its own "## Label" line, the same treatment a genuine nested
+    <sec> title gets (see widen_to_sibling_subsections) -- some journals'
+    "Experimental Section" (e.g. 4PHI's, Wiley/ChemBioChem-style) uses bold
+    run-in labels like "Protein crystallisation:" instead of real XML
+    subsections, and without this they'd render as part of the flowing
+    prose instead of standing out as structure the way 7BMO's genuine
+    subsection headers do.
+    """
     out = []
     for p in sec.iter("p"):
         txt = " ".join(node_text(p).split())
         if not txt:
             continue
         if paragraph_filter and not paragraph_filter.search(txt):
+            continue
+        first = next(iter(p), None)
+        if (not (p.text or "").strip() and first is not None
+                and first.tag == "bold"
+                and (first.text or "").strip().endswith(":")
+                and txt.startswith((first.text or "").strip())):
+            label = (first.text or "").strip().rstrip(":").strip()
+            rest = txt[len((first.text or "").strip()):].strip()
+            out.append(f"## {label}")
+            if rest:
+                out.append(rest)
             continue
         out.append(txt)
     return out
