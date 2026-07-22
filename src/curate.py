@@ -211,6 +211,9 @@ def highlight(span: str, name: str = "") -> str:
     if stem and len(stem) > 2:
         out = re.sub(f"({re.escape(stem)})", lambda m: INVERT(m.group(1)), out, flags=re.I)
     out = re.sub(CONC_HILITE, lambda m: YELLOW(m.group(1)), out)
+    # extract_sections.py tags paragraphs naming HEWL/lysozyme/HEL with a
+    # plain-text "[HEWL] " prefix in multi-protein papers -- make it pop.
+    out = re.sub(r"\[HEWL\]", lambda m: GREEN(BOLD(m.group(0))), out)
     return out
 
 
