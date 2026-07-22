@@ -46,6 +46,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    import termios
+    import tty
+except ImportError:
+    termios = None  # not on a Unix TTY (e.g. Windows, or piped test input)
+
 sys.path.insert(0, str(Path(__file__).parent))
 import chem_identity  # noqa: E402
 
@@ -322,6 +328,50 @@ def show(conn: sqlite3.Connection, entry_id: str, pos: int, total: int) -> None:
 # --------------------------------------------------------------------------
 # prompts
 # --------------------------------------------------------------------------
+
+def read_command(prompt: str) -> str:
+    """Like input(prompt), but the Right/Left arrow keys act as instant
+    n/b shortcuts -- no Enter needed. The whole line is read in one raw-mode
+    session (backspace/Ctrl-C handled by hand) rather than handing off
+    mid-keystroke to input(), which would risk a buffered-byte edge case
+    switching terminal modes partway through a line. Falls back to plain
+    input() when stdin isn't a real TTY (piped/scripted input, non-Unix)."""
+    print(prompt, end="", flush=True)
+    if termios is None or not sys.stdin.isatty():
+        return input().strip()
+
+    fd = sys.stdin.fileno()
+    old = termios.tcgetattr(fd)
+    buf: list[str] = []
+    try:
+        tty.setraw(fd)
+        while True:
+            ch = sys.stdin.read(1)
+            if ch == "\x1b" and not buf:
+                rest = sys.stdin.read(2)
+                if rest == "[C":       # right arrow, only as the first key
+                    print("n\r")
+                    return "n"
+                if rest == "[D":       # left arrow, only as the first key
+                    print("b\r")
+                    return "b"
+                continue                # unrecognized escape sequence -- ignore
+            if ch in ("\r", "\n"):
+                print("\r")
+                return "".join(buf).strip()
+            if ch in ("\x03", "\x04"):  # Ctrl-C / Ctrl-D
+                raise KeyboardInterrupt
+            if ch in ("\x7f", "\x08"):  # backspace
+                if buf:
+                    buf.pop()
+                    print("\b \b", end="", flush=True)
+                continue
+            if ch.isprintable():
+                buf.append(ch)
+                print(ch, end="", flush=True)
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+
 
 def ask(label: str, current: str = "", hint: str = "") -> str:
     suffix = f"  {DIM(hint)}" if hint else ""
@@ -671,7 +721,7 @@ def main() -> None:
         while 0 <= pos < len(queue):
             entry_id = queue[pos]
             show(conn, entry_id, pos, len(queue))
-            cmd = input("> ").strip()
+            cmd = read_command("> ")
 
             if cmd == "q":
                 break
