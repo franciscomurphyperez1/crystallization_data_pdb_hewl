@@ -344,6 +344,29 @@ they disagree.
   paper studying two proteins can have two genuinely-Methods
   "...Crystallization..." subsections, one per protein, and the first match
   isn't necessarily the lysozyme one.
+- **The HEWL-relevant sentence can sit in the *previous* subsection, not the
+  crystallization one.** A multi-protein paper's "Reagents, buffers, and
+  protein preparation" subsection can hold the actual protein-buffer/stock
+  recipe (e.g. Koelmel et al. 2021, PMC8382735: "HEWL was purchased as dry
+  powder... dissolved to reach a concentration of 50 mg/ml... 0.1 M sodium
+  acetate pH 4.5, or 0.25 M CsCl") as its *last sentence*, with everything
+  else in that subsection being another protein's purification detail. The
+  following "Crystallization" subsection never repeats it, just says
+  "protein solution." Not caught by the anchor pass either, since the
+  sentence never names a PDB code. **Fixed**: `extract_sections.py` now
+  widens a crystallization-titled match to its contiguous sibling
+  subsections — backward through any immediately-preceding protein-prep/
+  reagents-titled one(s), forward through any following crystallization- or
+  data-collection-titled one(s) (`widen_to_sibling_subsections`,
+  `SEC_PROTEIN_PREP`, `SEC_DATA_COLLECTION`) — and stops there, since
+  structure-solution/refinement/discussion subsections afterward aren't
+  relevant. Paragraphs naming HEWL/lysozyme/HEL get a plain-text `[HEWL] `
+  prefix so a multi-protein paper's other-protein paragraphs are easy to
+  skim past without deleting them (rule 5). Only fires when the JATS
+  structure actually nests subsections under the crystallization one's
+  parent; a paper whose "Experimental Section" runs flat with bold
+  run-in sub-headings instead of real `<sec>` children (e.g. 4PHI) falls
+  through unchanged to the existing paragraph-filtered Methods fallback.
 - **`gold.db` writes can sit in the WAL file, invisible to `git diff`.**
   `curate.py` sets `PRAGMA journal_mode=WAL`, and that's a property of the
   database file itself, not the connection — any later script that opens

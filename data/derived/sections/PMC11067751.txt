@@ -4,8 +4,44 @@
 
 HEWL (15.0 mg, 1.048 µmol, 1 eq.) was dissolved in water (0.5 ml). fac-[Et4N]2[Re(CO)3(Br)3] (11.8 mg, 0.015 mmol, 14.6 eq.) was dissolved in water (0.5 ml). To the metal compound solution, imidazole was added (3.0 mg, 0.0441 mmol, 42.0 eq.) and dissolved. A buffer solution of 50:50 1.0 M NaCl and 0.05 M sodium acetate buffer at 4.5 pH was prepared. The protein and metal solutions were then combined. The protein–metal mixture was then treated to 1 ml of the buffer solution and gently blended. The protein–metal–buffer solution was transferred to a 96-well sitting-drop plate with buffer in the reservoir and the cells sealed. Crystals containing rhenium complexes were consistently observed 4 days after crystallization was set up. These were left soaking in the mother liquor for the duration of the time series. The first X-ray diffraction data collection was carried out one week (7 days) after the crystallization was set up.
 
-Subsequent crystallization trays were set up under identical conditions to allow for sequential data collections at both laboratory and tuneable synchrotron X-ray diffraction sources. In total, eight crystal structures were collected at the different time intervals of 1 week, 3 weeks, 9 weeks, 11 weeks, 14 weeks, 18 weeks and 38 weeks from the time of crystallization. All crystallization setups were conducted under laboratory climate control at 17°C and the crystal trays were stored under identical conditions. Selected photographic images of the protein crystals used for the data collection are shown in Fig. 1. Table 1 summarizes the diffraction data collection, processing and model-refinement statistics.
+Subsequent crystallization trays were set up under identical conditions to allow for sequential data collections at both laboratory and tuneable synchrotron X-ray diffraction sources. In total, eight crystal structures were collected at the different time intervals of 1 week, 3 weeks, 9 weeks, 11 weeks, 14 weeks, 18 weeks and 38 weeks from the time of crystallization. All crystallization setups were conducted under laboratory climate control at 17°C and the crystal trays were stored under identical conditions. Selected photographic images of the protein crystals used for the data collection are shown in Fig. 1 ▸. Table 1 ▸ summarizes the diffraction data collection, processing and model-refinement statistics.
 
 Examples of the HEWL-Re-Imi crystals grown with co-crystallization of HEWL with fac-[Et4N]2[Re(CO)3(Br)3] and excess imidazole as viewed through a polarizing microscope at 45× magnification in sitting-drop 96-well plates. Both crystal images are from the same crystallization plate, the different external crystal morphologies are typically affected by small changes in the crystallization media and are unlikely to be related to the presence of rhenium (Liu et al., 2010; Pusey & Nadarajah, 2002; Judge et al., 1999).
 
 Statistics for the highest-resolution shell are shown in parentheses. SI indicates supporting information.
+
+[Table 1] X-ray crystallographic data and model-refinement statistics for the time-resolved HEWL-Re-Imi crystal structuresStatistics for the highest-resolution shell are shown in parentheses. SI indicates supporting information.
+ | Week 1 | Week 3 | Week 9 | Week 11 | Week 14 | Week 18 | Week 38 | Week 38
+Data reduction |  |  |  |  |  |  |  | 
+Space group | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 | P43212
+Unit-cell parameters |  |  |  |  |  |  |  | 
+a (Å) | 78.59 (1) | 80.99 (1) | 81.08 (1) | 80.75 (1) | 80.92 (1) | 81.23 (1) | 81.12 (1) | 81.1089 (2)
+b (Å) | 78.59 (1) | 80.99 (1) | 81.08 (1) | 80.75 (1) | 80.92 (1) | 81.23 (1) | 81.12 (1) | 81.1089 (2)
+c (Å) | 36.98 (3) | 37.14 (3) | 37.09 (3) | 37.02 (3) | 37.03 (3) | 37.22 (3) | 37.19 (3) | 37.1986 (2)
+α = β = γ (°) | 90 | 90 | 90 | 90 | 90 | 90 | 90 | 90
+Molecules per asymmetric unit | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+Detector | Photon III C28 | Eiger2 XE 16M | Eiger2 XE 16M | Photon III C28 | Photon III C28 | Eiger2 XE 16M | Eiger2 XE 16M | Eiger2 XE 16M
+Crystal-to-detector distance (mm) | 70.0 | 168.3 | 168.3 | 70.0 | 70.0 | 168.3 | 168.3 | 168.3
+X-ray source | Laboratory Cu Kα | DLS | DLS | Laboratory Cu Kα | Laboratory Cu Kα | DLS | DLS | DLS
+X-ray wavelength (Å) | 1.54 | 0.976 | 0.976 | 1.54 | 1.54 | 0.976 | 0.976 | 1.54
+Observed reflections | 275950 (23373) | 28818 (2634) | 897581 (3426) | 71132 (6058) | 49264 (4607) | 76847 (7362) | 87971 (7685) | 24795 (1841)
+Unique reflections | 12159 (1185) | 14456 (1347) | 66836 (5537) | 35755 (3215) | 24700 (2340) | 38460 (3712) | 44171 (3979) | 12515 (1007)
+Resolution (Å) | 22.21–1.75 (1.813–1.75) | 36.22–1.68 (1.74–1.68) | 40.54–1.23 (1.274–1.23) | 22.61–1.23 (1.274–1.23) | 22.44–1.41 (1.45–1.41) | 27.44–1.21 (1.253–1.21) | 36.28–1.15 (1.191–1.15) | 57.37–1.76 (1.823–1.76)
+Completeness (%) | 99.61 (100.00) | 98.62 (92.23) | 97.06 (77.45) | 90.94 (86.98) | 98.97 (95.88) | 99.78 (98.33) | 98.87 (89.54) | 97.64 (80.69)
+R merge | 0.1982 (1.777) | 0.081 (2.220) | 0.039 (1.911) | 0.251 (3.056) | 0.161 (1.330) | 0.075 (0.424) | 0.090 (2.098) | 0.082 (0.152)
+R p.i.m. | 0.04225 (0.4066) | 0.033 (1.555) | 0.011 (0.982) | 0.045 (1.592) | 0.029 (0.471) | 0.015 (0.162) | 0.018 (0.854) | 0.017 (0.151)
+[I/σ(I)] | 12.97 (1.19) | 16.30 (0.74) | 23.9 (0.1) | 11.60 (0.16) | 15.19 (2.57) | 48.74 (4.34) | 21.34 (0.78) | 32.32 (6.07)
+Multiplicity | 22.7 (19.7) | 19.5 (13.0) | 22.5 (8.2) | 32.4 (3.6) | 25.8 (7.8) | 22.4 (7.9) | 21.0 (6.4) | 18.9 (1.1)
+Mn(I) half-set correlation CC1/2 | 0.998 (0.723) | 0.995 (0.424) | 1.000 (0.330) | 0.99 (0.445) | 0.952 (0.547) | 0.993 (0.927) | 0.994 (0.448) | 0.998 (0.962)
+Cruickshank DPI (Å) | 0.084 | 0.072 | 0.026 | 0.042 | 0.040 | 0.023 | 0.022 | 0.077
+Average B factor (Å2) | 25 | 34 | 21 | 19 | 15 | 20 | 23 | 22
+ |  |  |  |  |  |  |  | 
+Refinement |  |  |  |  |  |  |  | 
+R factor | 0.194 (0.316) | 0.196 (0.3303) | 0.154 (0.2908) | 0.226 (0.6248) | 0.160 (0.2961) | 0.147 (0.1932) | 0.158 (0.3570) | 0.180 (0.2809)
+R free | 0.250 (0.3681) | 0.235 (0.3151) | 0.182 (0.3239) | 0.257 (0.5988) | 0.197 (0.3131) | 0.173 (0.2292) | 0.177 (0.3969) | 0.225 (0.3409)
+R.m.s.d. angles (°) | 1.46 | 1.39 | 1.22 | 1.36 | 1.26 | 1.26 | 1.15 | 1.20
+Ramachandran plot |  |  |  |  |  |  |  | 
+Most favoured (%) | 97.64 | 98.43 | 97.64 | 98.43 | 98.43 | 98.43 | 98.43 | 97.64
+Additional allowed (%) | 2.36 | 1.57 | 2.36 | 1.57 | 1.57 | 1.57 | 1.57 | 2.36
+Disallowed (%) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00
+PDB entry/data access | SI | SI | SI | SI | SI | SI | 8qcu | SI

@@ -1,11 +1,106 @@
 # PMC8382735  doi:10.1038/s41598-021-95186-1  2021
 # entries: 7BMO 7BMP 7BMQ 7BMR 7BMS 7BMT
-# section: Crystallization   [cryst_sec]
+# section: Reagents, buffers, and protein preparation / Crystallization / Data collection and processing   [cryst_sec]
+
+The composition of the purification buffers of the p62 PH domain are the following (IMAC: immobilized metal affinity chromatography, SEC: size exclusion chromatography).
+
+Lysis buffer: 50 mM CHES pH 9.0, 0.3 M NaCl, 5 mM Imidazole.
+
+Elution buffer (IMAC): 50 mM CHES pH 9.0, 0.3 M NaCl, 0.25 M Imidazole.
+
+NaCl-buffer (SEC): 20 mM CHES pH 9.0, 0.25 M NaCl.
+
+CsCl-buffer (SEC): 20 mM CHES pH 9.0, 0.25 M CsCl.
+
+The DNA sequence encoding the p62 PH domain from Chaetomium thermophilum was cloned into a pBADM-11 vector (EMBL) with an N-terminal 6 × His-tag and a TEV cleavage site. P62 PH was expressed in Arctic Express (DE3) RIL cells (Agilent). After cell harvest, the pellet was resuspended and lysed in Lysis buffer, and purified in two steps. First, IMAC was performed using Ni-TED beads (Macherey–Nagel) and bound protein was eluted with Elution buffer. Second, SEC was performed using a HiLoad 16/600 Superdex 200 pg column (Cytiva) with either NaCl-buffer or CsCl-buffer. Peak fractions were pooled and concentrated with centrifugal filter units (Merck Millipore) to 11–13 mg/ml.
+
+[HEWL] HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl. No further purification steps were applied.
 
 Crystallization experiments were performed using the vapor diffusion method. All solutions used for crystallization were filtered through 0.2 µm filters (Sartorius Stedim Biotech) prior to use.
 
-Crystallization of HEWL was pursued via the hanging drop method in 24 well plates (Crystalgen). 3 µl of protein solution at a concentration of 50 mg/ml was mixed with 3 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Crystals appeared within 1 or 2 days with edge lengths mostly between 200 und 500 µm. Crystallization and cryo-protectant conditions are listed in Table .
+[HEWL] Crystallization of HEWL was pursued via the hanging drop method in 24 well plates (Crystalgen). 3 µl of protein solution at a concentration of 50 mg/ml was mixed with 3 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Crystals appeared within 1 or 2 days with edge lengths mostly between 200 und 500 µm. Crystallization and cryo-protectant conditions are listed in Table 1.
 
-Crystallization trays of p62 PH were set up via the hanging drop method in 24 well plates. 1 µl of protein solution at a concentration of 11–13 mg/ml was mixed with 1 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Plate like crystals appeared within 1 or 2 days with edge lengths mostly between 200 and 600 µm, and a thickness of 20–30 µm. Crystallization and cryo-protectant conditions are listed in Table .
+Crystallization trays of p62 PH were set up via the hanging drop method in 24 well plates. 1 µl of protein solution at a concentration of 11–13 mg/ml was mixed with 1 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Plate like crystals appeared within 1 or 2 days with edge lengths mostly between 200 and 600 µm, and a thickness of 20–30 µm. Crystallization and cryo-protectant conditions are listed in Table 6.
 
 Crystals were harvested with cryo-loops (Hampton Research) and flash frozen in liquid nitrogen.
+
+[HEWL] Data were collected via the rotation method and datasets were indexed, integrated, and scaled with XDS. One dataset per crystal was collected comprising a full rotation of 360°, except for crystals #3 and #4 of p62 PH. For these, two datasets (2 full rotations of 360°) from one crystal were collected, combined, and brought to a common scale with XSCALE. Data were merged with Aimless. The HEWL data for the cesium approach were collected to resolutions similar to that of the p62 PH data to obtain more comparable data for the analysis. Data collection and processing statistics are given in Tables 2 and 7 for HEWL and p62 PH, respectively.
+
+[Table 1] Crystallization and cryo-protectant conditions of HEWL crystals.
+# | Protein buffer | Crystallization | Cryo-protectant
+1 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M NaCl15% (v/v) EGa
+2 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.50.25 M CsCl1.46 M NaCl15% (v/v) EG
+3 | H2O | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG
+4 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG
+5 | H2O | 50 mM NaAc pH 4.51.5 M CsCl | 50 mM NaAc pH 4.51.5 M CsCl20% (v/v) EG
+
+[Table 2] Data collection and refinement statistics of HEWL datasets.
+# | 1(7BMO) | 2(7BMP) | 3(7BMQ) | 4(7BMR) | 5(7BMS)
+Beamline | P14 (PETRAIII) | ID29 (ESRF) | P14 (PETRAIII) | P14 (PETRAIII) | ID29 (ESRF)
+Wavelength (Å) | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.71075
+Space group | P 43212 | P 43212 | P 43212 | P 43212 | P 43212
+Unit cell parameters |  |  |  |  | 
+a/b/c (Å) | 78.63/78.63/36.76 | 78.95/78.95/36.87 | 78.75/78.75/36.81 | 78.97/78.97/36.81 | 75.93/75.93/35.71
+α/β/γ (°) | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90
+Resolution range (Å) | 39.31–1.90 (1.94–1.90) | 39.48–1.90 (1.94–1.90) | 39.38–1.79 (1.82–1.79) | 39.48–1.78 (1.82–1.78) | 37.96–1.75 (1.78–1.75)
+Rmerge | 0.061 (1.650) | 0.057 (0.174) | 0.104 (0.452) | 0.152 (0.460) | 0.157 (0.421)
+Rpim | 0.013 (0.454) | 0.012 (0.039) | 0.023 (0.147) | 0.033 (0.155) | 0.033 (0.166)
+Observed reflections | 187,204 (8017) | 214,048 (12,322) | 221,409 (4371) | 222,086 (4158) | 223,578 (4113)
+Unique reflections | 9509 (582) | 9678 (619) | 11,383 (502) | 11,475 (508) | 10,988 (556)
+<I/σI> | 35.8 (1.5) | 43.4 (17.0) | 24.9 (4.5) | 18.1 (4.5) | 18.3 (4.5)
+CC1/2 | 1.0 (0.684) | 1.0 (0.994) | 0.999 (0.881) | 0.996 (0.882) | 0.996 (0.902)
+Completeness (%) | 99.5 (96.1) | 100.0 (100.0) | 98.7 (78.6) | 98.9 (80.4) | 99.6 (95.2)
+Multiplicity | 19.7 (13.8) | 22.1 (19.9) | 19.5 (8.7) | 19.4 (8.2) | 20.3 (7.4)
+Completeness anomalous (%) | 99.2 (96.2) | 99.9 (100) | 98.1 (68.7) | 98.3 (71.2) | 99.5 (92.9)
+RMS correlation ratio anomalous (low/high) | 1.58 (2.44/1.01) | 1.73 (4.25/0.94) | 2.7 (5.98/1.06) | 1.97 (4.55/1.19) | 1.55 (2.9/1–1)
+Multiplicity anomalous | 10.6 (7.3) | 12.2 (10.6) | 10.4 (5.0) | 10.3 (4.7) | 10.9 (3.8)
+Resolution range (Å) | 39.31–1.90 | 39.48–1.90 | 39.38–1.79 | 39.48–1.78 | 37.96–1.75
+Number of reflections | 9017 | 9175 | 10,537 | 10,889 | 10,370
+Number of atoms | 1176 | 1178 | 1171 | 1178 | 1187
+Rwork | 0.208 | 0.155 | 0.209 | 0.177 | 0.175
+Rfree | 0.254 | 0.195 | 0.257 | 0.212 | 0.209
+Mean B-factor (Å2) | 23.441 | 18.865 | 18.518 | 17.969 | 16.969
+RMS deviations |  |  |  |  | 
+Bond lengths (Å) | 0.014 | 0.018 | 0.018 | 0.02 | 0.028
+Bond angles (°) | 1.572 | 1.79 | 1.784 | 2.04 | 2.005
+Ramachandran statistics (%) |  |  |  |  | 
+Favored | 99.21 | 97.64 | 98.43 | 99.21 | 98.43
+Allowed | 0.79 | 2.36 | 1.57 | 0.79 | 1.57
+Outliers | 0 | 0 | 0 | 0 | 0
+
+[Table 7] Data collection and refinement statistics of p62 PH datasets.
+# | 1(7BMZ) | 2(7BMU) | 3(7BMV) | 4(7BMW) | 5(7BMX) | 6(7BMY)
+Data collection and processing |  |  |  |  |  | 
+Beamline | BM14 (ESRF) | P14 (PETRAIII) | ID29 (ESRF) | ID29 (ESRF) | ID29 (ESRF) | ID29 (ESRF)
+Wavelength (Å) | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.77114
+Space group | C 2221 | C 2221 | C 2221 | C 2221 | C 2221 | C 2221
+Unit cell parameters |  |  |  |  |  | 
+a/b/c (Å) | 34.74/106.17/76.21 | 34.46/106.52/75.90 | 39.74/102.30/75.09 | 40.25/101.76/75.10 | 34.27/106.78/75.32 | 34.43/106.79/75.87
+α/β/γ (°) | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90
+Resolution range (Å) | 43.56–2.50 | 75.90–1.90 | 42.27–1.90 | 42.12–1.90 | 43.56–1.90 | 43.67–1.80
+ | (2.60–2.50) | (1.94–1.90) | (1.94–1.90) | (1.94–1.90) | (1.94–1.90) | (1.84–1.80)
+Rmerge | 0.142 (1.176) | 0.080 (0.450) | 0.093 (1.420) | 0.123 (1.392) | 0.071 (0.266) | 0.150 (1.359)
+Rpim | 0.041 (0.473) | 0.017 (0.114) | 0.019 (0.296) | 0.025 (0.283) | 0.021 (0.080) | 0.026 (0.293)
+Observed reflections | 63,946 (3604) | 236,591 (9776) | 287,034 (15,642) | 300,407 (17,430) | 125,536 (7410) | 417,502 (10,544)
+Unique reflections | 5119 (521) | 11,097 (643) | 12,135 (692) | 12,177 (739) | 10,885 (658) | 12,670 (487)
+<I/σI> | 14.4 (1.6) | 28.7 (6.9) | 21.6 (2.1) | 17.4 (2.2) | 25.5 (9.2) | 22.0 (2.7)
+CC1/2 | 0.997 (0.633) | 0.999 (0.965) | 0.999 (0.841) | 0.998 (0.833) | 0.999 (0.983) | 0.999 (0.851)
+Completeness (%) | 99.1 (93.0) | 97.4 (90.0) | 97.8 (92.3) | 97.4 (93.6) | 96.3 (92.5) | 94.9 (65.1)
+Multiplicity | 12.5 (6.9) | 21.3 (15.2) | 23.7 (22.6) | 24.7 (23.6) | 11.5 (11.3) | 33.0 (21.7)
+Completeness anomalous (%) | 99.2 (93.2) | 96.6 (89) | 97.7 (92.1) | 98.1 (95.6) | 95.3 (90.4) | 94.5 (65.5)
+RMS correlation ratio anomalous (low/high) | 0.99 (1.01/1.07 | 1.16 (1.45/1.05) | 1.66 (4.05/0.97) | 1.77 (3.09/0.915) | 1.48 (3.36/0.90) | 1.81 (3.39/1.14)
+Multiplicity anomalous | 6.8 (3.6) | 11.0 (7.7) | 12.5 (11.7) | 13.1 (12.7) | 5.9 (5.8) | 17.0 (10.8)
+Refinement |  |  |  |  |  | 
+Resolution range (Å) | 43.56–2.50 | 53.26–1.90 | 42.27–1.90 | 42.12–1.90 | 43.56–1.90 | 43.67–1.80
+Number of reflections | 4844 | 10,482 | 11,528 | 11,574 | 10,293 | 12,052
+Number of atoms | 970 | 1073 | 944 | 987 | 1042 | 1101
+Rwork | 0.202 | 0.162 | 0.193 | 0.198 | 0.184 | 0.183
+Rfree | 0.266 | 0.224 | 0.223 | 0.221 | 0.216 | 0.215
+Mean B-factor (Å2) | 41.74 | 28.638 | 43.584 | 45.198 | 23.412 | 19.978
+RMS deviations |  |  |  |  |  | 
+Bond lengths (Å) | 0.012 | 0.019 | 0.018 | 0.019 | 0.019 | 0.02
+Bond angles (°) | 1.598 | 2.004 | 1.826 | 1.93 | 1.94 | 2.108
+Ramachandran statistics (%) |  |  |  |  |  | 
+Favored | 98.23 | 100 | 98.06 | 98.15 | 99.12 | 100
+Allowed | 1.77 | 0 | 1.94 | 1.85 | 0.88 | 0
+Outliers | 0 | 0 | 0 | 0 | 0 | 0

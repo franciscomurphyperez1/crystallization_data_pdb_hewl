@@ -54,11 +54,33 @@ SEC_CRYST = re.compile(
 # Optional leading numbering handles "2.1. Materials and Methods".
 SEC_METHODS = re.compile(
     r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
-    r"(materials\s+and\s+methods|methods\s+and\s+materials|"
+    r"(materials\s+(and|&)\s+methods|methods\s+(and|&)\s+materials|"
     r"experimental(\s+(section|procedures?|methods?|details))?|"
     r"methods?|materials)\s*\.?\s*$",
     re.I,
 )
+
+# Subsection categories inside a Methods-like section, used to widen capture
+# beyond just the narrowly crystallization-titled child (see the "protein-prep
+# sentence sits in the previous subsection" mistake in CLAUDE.md). Matched the
+# same way as SEC_METHODS -- anchored against the whole subsection title.
+SEC_PROTEIN_PREP = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
+    r"(reagents,?\s+buffers,?\s+and\s+protein\s+preparation|"
+    r"protein\s+(preparation|expression(\s+and\s+purification)?|production)|"
+    r"(sample|reagents?)\s+preparation|reagents|materials)\s*\.?\s*$",
+    re.I,
+)
+SEC_DATA_COLLECTION = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
+    r"((x-?ray\s+|diffraction\s+)?data\s+collection(\s+and\s+(processing|refinement))?)\s*\.?\s*$",
+    re.I,
+)
+
+# Paragraphs naming the protein directly -- used to highlight (never to drop)
+# the HEWL-relevant sentences inside a subsection shared with other proteins
+# (multi-protein papers like Koelmel et al. 2021's HEWL + p62 PH).
+HEWL_MENTION = re.compile(r"\bHEWL\b|\blysozyme\b|\bHEL\b", re.I)
 
 # A Results/Discussion subsection can be titled "Crystallisation with X at the
 # Y region" or "Structures ... Obtained by Cocrystallization" -- narrative
@@ -107,8 +129,17 @@ DEFERS = re.compile(
 )
 
 # JATS subtrees to drop: LaTeX blocks leak \documentclass{...} into the text,
-# and labels/xrefs are citation noise.
-SKIP_TAGS = {"tex-math", "inline-formula", "disp-formula", "label", "xref"}
+# and <label> is redundant with the containing element's own visible number.
+# <xref> is handled separately (see should_skip_xref) -- a bibliographic
+# citation xref's inner text is just a citation marker, but a table/figure
+# xref's inner text is the actual visible number a reader sees ("Table
+# <xref ref-type="table">1</xref>." must keep the "1", or every "Table N" /
+# "Fig. N" in-text reference in the corpus silently loses its number).
+SKIP_TAGS = {"tex-math", "inline-formula", "disp-formula", "label"}
+
+
+def should_skip_xref(el: ET.Element) -> bool:
+    return el.tag == "xref" and el.get("ref-type") == "bibr"
 
 
 @dataclass
@@ -201,9 +232,10 @@ def fetch_xml(pmcid: str, session: requests.Session, cache: Path) -> str | None:
 # --------------------------------------------------------------------------
 
 def node_text(el: ET.Element) -> str:
-    """Text of an element, skipping SKIP_TAGS subtrees but keeping their tails."""
+    """Text of an element, skipping SKIP_TAGS/bibliographic-xref subtrees but
+    keeping their tails."""
     out = []
-    if el.tag not in SKIP_TAGS:
+    if el.tag not in SKIP_TAGS and not should_skip_xref(el):
         if el.text:
             out.append(el.text)
         for child in el:
@@ -251,13 +283,117 @@ def has_narrative_ancestor(sec: ET.Element, parent_map: dict) -> bool:
     return False
 
 
+def tag_hewl_paragraphs(paras: list[str]) -> list[str]:
+    """Prefix paragraphs naming HEWL/lysozyme/HEL with a plain-text tag, so a
+    multi-protein paper's other-protein paragraphs are easy to skim past
+    without deleting them (rule 5 -- nothing gets silently dropped)."""
+    return [f"[HEWL] {p}" if HEWL_MENTION.search(p) else p for p in paras]
+
+
+def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
+                                  parent_map: dict) -> tuple[str, list[str]]:
+    """
+    A crystallization-titled subsection's own text often isn't self-contained
+    -- the actual protein-buffer recipe can sit as the last sentence of the
+    PRECEDING "Reagents/protein preparation" subsection (multi-protein papers
+    describe every protein's prep in one shared subsection), and cryo/soak
+    timing can sit in the FOLLOWING "Data collection" one. Grab the
+    contiguous run of sibling subsections from the nearest preceding
+    protein-prep-titled one through the last following data-collection-titled
+    one, instead of just the single crystallization-titled subsection.
+    """
+    parent = parent_map.get(cryst_sec)
+    if parent is None or parent.tag != "sec":
+        return title, sec_paragraphs(cryst_sec)
+
+    siblings = [c for c in parent if c.tag == "sec"]
+    if cryst_sec not in siblings:
+        return title, sec_paragraphs(cryst_sec)
+    idx = siblings.index(cryst_sec)
+
+    start = idx
+    while start > 0 and SEC_PROTEIN_PREP.match(sec_title(siblings[start - 1])):
+        start -= 1
+
+    end = idx
+    while (end + 1 < len(siblings)
+           and (SEC_CRYST.search(sec_title(siblings[end + 1]))
+                or SEC_DATA_COLLECTION.match(sec_title(siblings[end + 1])))):
+        end += 1
+
+    if start == idx and end == idx:
+        return title, sec_paragraphs(cryst_sec)  # nothing to widen
+
+    titles = []
+    paras = []
+    for sec in siblings[start:end + 1]:
+        sub_title = sec_title(sec)
+        titles.append(sub_title)
+        paras.extend(tag_hewl_paragraphs(sec_paragraphs(sec)))
+    return " / ".join(titles), paras
+
+
+TABLE_REF = re.compile(r"\bTables?\s+((?:\d+\s*(?:,|and)\s*)*\d+)", re.I)
+
+
+def table_label(tw: ET.Element) -> str:
+    """table-wrap's own <label> (e.g. "Table 1") -- read .text directly,
+    since node_text() deliberately skips label-tagged elements for prose."""
+    label = tw.find("label")
+    return (label.text or "").strip() if label is not None else ""
+
+
+def render_table(tw: ET.Element) -> str:
+    """Render a table-wrap as '[Table N] caption\\nrow | cells\\n...'."""
+    label_txt = table_label(tw)
+    caption = tw.find("caption")
+    caption_txt = node_text(caption).strip() if caption is not None else ""
+    rows = table_grid(tw)
+    grid_txt = "\n".join(" | ".join(cell for cell in row) for row in rows)
+    return f"[{label_txt}] {caption_txt}\n{grid_txt}"
+
+
+def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
+    """
+    A crystallization paragraph often says "conditions are listed in Table
+    N" instead of restating them -- pull that table's actual content in
+    rather than leaving a dangling reference a human has to go look up by
+    hand (this is exactly how 7BMO's Table 1 got found -- manually).
+    Scoped to [HEWL]-tagged paragraphs when any exist (multi-protein papers
+    reference other proteins' tables too, e.g. Koelmel et al. 2021's Table 6
+    for p62 PH sits right next to Table 1 for HEWL) -- otherwise, scoped to
+    all paragraphs.
+    """
+    hewl_tagged = [p for p in paras if p.startswith("[HEWL] ")]
+    scope = hewl_tagged or paras
+    numbers: list[str] = []
+    for p in scope:
+        for group in TABLE_REF.findall(p):
+            for n in re.split(r"\s*(?:,|and)\s*", group):
+                if n and n not in numbers:
+                    numbers.append(n)
+    if not numbers:
+        return paras
+
+    by_label = {table_label(tw): tw for tw in root.iter("table-wrap") if table_label(tw)}
+
+    extra = []
+    for n in numbers:
+        tw = by_label.get(f"Table {n}")
+        if tw is not None:
+            extra.append(render_table(tw))
+    return paras + extra
+
+
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     """
     Return (status, title, paragraphs).
 
-    A named crystallization section is taken whole. The methods fallback is
-    paragraph-filtered, because most of a methods section is about something
-    else entirely.
+    A named crystallization section is taken whole, widened to its
+    immediately-neighboring protein-prep/data-collection sibling subsections
+    when the JATS structure has one (see widen_to_sibling_subsections). The
+    methods fallback is paragraph-filtered, because most of a flat methods
+    section is about something else entirely.
     """
     secs = list(root.iter("sec"))
     parent_map = build_parent_map(root)
@@ -265,13 +401,16 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     for sec in secs:
         title = sec_title(sec)
         if title and SEC_CRYST.search(title) and not has_narrative_ancestor(sec, parent_map):
-            return "cryst_sec", title, sec_paragraphs(sec)
+            wide_title, paras = widen_to_sibling_subsections(sec, title, parent_map)
+            paras = resolve_table_references(paras, root)
+            return "cryst_sec", wide_title, paras
 
     for sec in secs:
         title = sec_title(sec)
         if title and SEC_METHODS.match(title):
             paras = sec_paragraphs(sec, PARA_CRYST)
             if paras:
+                paras = resolve_table_references(paras, root)
                 return "methods_filtered", title, paras
 
     return "no_sections", "", []

@@ -2,11 +2,11 @@
 # entries: 9H3E
 # section: Setting up crystallization assays   [cryst_sec]
 
-Unpack a new chip and check that your P10 pipette tips perfectly fit the sample inlet of the chip to get a good seal.Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. ).Gently inject the protein solution and fill the eight channels.The sample solution must reach the end of each channel up to the funnel of the reservoirs.Gently remove the tip and seal the sample inlet with a piece of tape.Deposit 5 μL of crystallization solution in each chip reservoir. The pipette tip must be placed in the funnel toward the channel to avoid the formation of an air bubble between the crystallization and protein solutions.Seal the eight reservoirs with a piece of tape.Annotate your experiment on the flat surface on the left‐hand site of the chip with a permanent marker.
+Unpack a new chip and check that your P10 pipette tips perfectly fit the sample inlet of the chip to get a good seal.Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. 2).Gently inject the protein solution and fill the eight channels.The sample solution must reach the end of each channel up to the funnel of the reservoirs.Gently remove the tip and seal the sample inlet with a piece of tape.Deposit 5 μL of crystallization solution in each chip reservoir. The pipette tip must be placed in the funnel toward the channel to avoid the formation of an air bubble between the crystallization and protein solutions.Seal the eight reservoirs with a piece of tape.Annotate your experiment on the flat surface on the left‐hand site of the chip with a permanent marker.
 
 Unpack a new chip and check that your P10 pipette tips perfectly fit the sample inlet of the chip to get a good seal.
 
-Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. ).
+Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. 2).
 
 Gently inject the protein solution and fill the eight channels.
 

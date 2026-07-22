@@ -2,8 +2,46 @@
 # entries: 7PNH
 # section: 4.5. Crystallization and X-ray Diffraction Data Collection   [cryst_sec]
 
-RNase A and HEWL crystals were grown through the hanging drop vapor diffusion method at 20 °C. A solution containing 22% PEG 4K and 10 mM sodium citrate buffer at pH 5.1 was used as reservoir for RNase A. HEWL crystals grew in the presence of 20% ethylene glycol, 0.1 M sodium acetate buffer pH 4.5 and 0.6 M sodium nitrate. Crystals of the adducts formed upon reaction of complex Pt2c with the two model proteins were obtained by soaking procedure. The Pt complex dissolved in 100% DMSO was added to a drop containing the crystals up to a final concentration of 5 mM, reaching a protein-to-metal compound molar ratio of 1:3.5 for RNase A and of 1:5 for HEWL. X-ray diffraction data on these crystals were collected on a Pilatus detector at XRD-2 beamline of Elettra Synchrotron, Trieste, Italy, after 12 days of soaking. Data were processed using Autoproc []. The structures of both adducts were solved by molecular replacement method, using the coordinates deposited in the PDB under the accession codes193L [] for HEWL and 1JVT [] for RNase A. Pt binding sites were unambiguously identified by comparing 2Fo–Fc, Fo–Fc, and anomalous difference electron density maps. The structures of the adducts of complex Pt2c with RNase A and HEWL were refined to the R-factor/R-free values of 12.87/16.97 and 19.75/27.43, respectively. The details of crystallographic and refinement parameters are given in . The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 7PNI (adduct with RNase A) and 7PNH (adduct with HEWL).
+RNase A and HEWL crystals were grown through the hanging drop vapor diffusion method at 20 °C. A solution containing 22% PEG 4K and 10 mM sodium citrate buffer at pH 5.1 was used as reservoir for RNase A. HEWL crystals grew in the presence of 20% ethylene glycol, 0.1 M sodium acetate buffer pH 4.5 and 0.6 M sodium nitrate. Crystals of the adducts formed upon reaction of complex Pt2c with the two model proteins were obtained by soaking procedure. The Pt complex dissolved in 100% DMSO was added to a drop containing the crystals up to a final concentration of 5 mM, reaching a protein-to-metal compound molar ratio of 1:3.5 for RNase A and of 1:5 for HEWL. X-ray diffraction data on these crystals were collected on a Pilatus detector at XRD-2 beamline of Elettra Synchrotron, Trieste, Italy, after 12 days of soaking. Data were processed using Autoproc []. The structures of both adducts were solved by molecular replacement method, using the coordinates deposited in the PDB under the accession codes193L [] for HEWL and 1JVT [] for RNase A. Pt binding sites were unambiguously identified by comparing 2Fo–Fc, Fo–Fc, and anomalous difference electron density maps. The structures of the adducts of complex Pt2c with RNase A and HEWL were refined to the R-factor/R-free values of 12.87/16.97 and 19.75/27.43, respectively. The details of crystallographic and refinement parameters are given in Table 1. The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 7PNI (adduct with RNase A) and 7PNH (adduct with HEWL).
 
 Crystallographic parameters for the crystals of HEWL and RNase A adducts complex Pt2c.
 
 †Rmerge= Σ hΣi |I(h,i)-<I(h)>|/ Σ hΣi I(h,i), where I(h,i) is the intensity of the ith measurement of reflection h and <I(h)> is the mean value of the intensity of reflection h.; Criteria used in determination of resolution cut.; Rpim <= 0.6000.; I/σI >= 2.00.; CC(1/2) >= 0.3000.
+
+[Table 1] Crystallographic parameters for the crystals of HEWL and RNase A adducts complex Pt2c.
+ | HEWL | RNase A
+Data collection |  | 
+Soaking time | 12 days | 12 days
+Space group | P43 21 2 | C 2
+a (Å) | 77.20 | 100.14
+b (Å) | 77.20 | 31.79
+c (Å) | 38.53 | 73.74
+α β γ (°) | 90.0-90.0-90.0 | 90.0-90.3-90.0
+Resolution range (Å) | 34.52–1.22 (1.24–1.22) | 28.04–2.13(2.17–2.13)
+Observations | 819,608 (42,148) | 80,993 (3210)
+Unique reflections | 35,283 (1737) | 13,153 (649)
+Completeness (%) | 100.0 (100.0) | 99.0 (97.3)
+Redundancy | 23.2 (24.3) | 6.2 (4.9)
+†Rmerge (%) | 0.056 (1.531) | 0.078 (0.643)
+Rmeas | 0.057 (1.564) | 0.086 (0.721)
+Rpim | 0.012 (0.315) | 0.034 (0.318)
+Average I/σ(I) | 24.5 (2.2) | 14.5 (2.3)
+CC1/2 | 1.000 (0.861) | 0.998 (0.898)
+Anom. completeness (%) | 100.0 (100.0) | 98.1 (94.7)
+Anom. Multiplicity | 12.3 (12.6) | 3.3 (2.6)
+Refinement |  | 
+Resolution range (Å) | 34.55–1.22 | 28.04–2.13
+N. of reflections (working set) | 32,310 | 12,454
+N. of reflections (test set) |  | 
+R-factor/R-free (%) | 12.87/16.97 | 19.75/27.43
+N. of atoms | 1276 | 2074
+Average B-factors (Å2) |  | 
+All atoms | 20.05 | 39.56
+Pt atoms (occupancy) | 0.20–0.25 | 0.20/0.25–0.35–0.50–0.55
+R.m.s. deviations |  | 
+Bond lengths (Å) | 0.019 | 0.013
+Bond angles (°) | 1.674 | 1.675
+Ramachandran statistics (Validation Report) |  | 
+In preferred regions | 113 (98.26%) | 211 (93.36%)
+In allowed regions | 2 (1.74%) | 10 (4.42%)
+OutliersPDB code | 0 (0.00%)7PNH | 5 (2.21%)7PNI

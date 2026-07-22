@@ -1,5 +1,35 @@
 # PMC2722044  doi:10.1038/nsmb.1619  2009
 # entries: 3G3A 3G3B
-# section: Crystallization and data collection   [cryst_sec]
+# section: Protein preparation / Crystallization and data collection   [cryst_sec]
 
-Crystals of unbound VLRB.2D were obtained at room temperature in 70% (w/v) 2-methyl-2,4-pentanediol and 0.1 M Hepes (pH 7.5). The VLRB.2D-HEL complex crystallized in 2.0 M ammonium sulfate and 0.1 M sodium citrate (pH 5.6). Crystals of the VLRB.2DMut13-HEL mutant complex grew in 8% (w/v) polyethylene glycol 8000 and 0.1 M Tris-HCl (pH 8.5). For data collection, VLRB.2D crystals were directly flash cooled in liquid nitrogen. Crystals of VLRB.2D-HEL and VLRB.2DMut13-HEL were cryoprotected in 3.5 M ammonium sulfate and 30% (w/v) glycerol, respectively, prior to flash cooling. X-ray diffraction data were collected at beamline X29 of the Brookhaven National Synchrotron Light Source with an ADSC Quantum-315 CCD detector. All data were indexed, integrated and scaled with the HKL2000 program. Data collection statistics are presented in .
+[HEWL] Lamprey larvae were immunized bi-weekly with HEL in Freund's complete adjuvant. Within eight weeks, the lamprey produced a high-titer anti-HEL plasma VLR response. To isolate monoclonal VLRs specific for HEL, a VLRB library (8 × 106 independent clones) was generated from lymphocyte cDNA of immunized larvae and displayed on the surface of yeast by C-terminal fusion to flocculation protein Flo1p. The library was sorted by flow cytometry for binding to fluorescent-labeled HEL and several unique VLRB clones were isolated, including VLRB.2D. The diversity region of VLRB.2D, from LRRNT to LRRCT (residues 1-168), was cloned into the expression vector pT7-7 (Novagen) and expressed as inclusion bodies in BL21-CodonPlus(DE3)-RIL Escherichia coli cells (Stratagene). Bacteria were grown at 37 °C in LB medium to an absorbance of 0.6-0.8 at 600 nm, and induced with 1 mM isopropyl-β-D-thiogalactoside. After incubation for 3 h, the bacteria were harvested by centrifugation and resuspended in 50 mM Tris-HCl (pH 8.0) containing 0.1 M NaCl and 2 mM EDTA; cells were disrupted by sonication. Inclusion bodies were washed with 50 mM Tris-HCl (pH 8.0), 0.1 M NaCl and 0.5% (v/v) Triton X-100, then solubilized in 8 M urea and 100 mM Tris-HCl (pH 8.5). For in vitro folding, inclusion bodies were diluted to a final concentration of 10 mg/l into 0.8 M arginine, 100 mM Tris-HCl (pH 8.5), 2 mM EDTA, 3 mM reduced glutathione and 0.3 mM oxidized glutathione. After 3 days at 4 °C, the folding mixture was concentrated, dialyzed against 20 mM Tris-HCl (pH 8.5), and applied to a MonoQ column (GE Healthcare). Further purification was carried out using a Superdex 75 HR column.
+
+[HEWL] For affinity maturation, VLRB.2D was subjected to in vitro random mutagenesis. The resulting library (1 × 107 clones) was displayed on surface of yeast by C-terminal fusion to the yeast flocculation protein Flo1p. The library was sorted by flow cytometry using biotinylated HEL to isolate variants with increased reactivity towards HEL (details to be published elsewhere). The affinity-matured VLRB.2DMut13 mutant was produced and purified similarly to the wild-type protein.
+
+[HEWL] Crystals of unbound VLRB.2D were obtained at room temperature in 70% (w/v) 2-methyl-2,4-pentanediol and 0.1 M Hepes (pH 7.5). The VLRB.2D-HEL complex crystallized in 2.0 M ammonium sulfate and 0.1 M sodium citrate (pH 5.6). Crystals of the VLRB.2DMut13-HEL mutant complex grew in 8% (w/v) polyethylene glycol 8000 and 0.1 M Tris-HCl (pH 8.5). For data collection, VLRB.2D crystals were directly flash cooled in liquid nitrogen. Crystals of VLRB.2D-HEL and VLRB.2DMut13-HEL were cryoprotected in 3.5 M ammonium sulfate and 30% (w/v) glycerol, respectively, prior to flash cooling. X-ray diffraction data were collected at beamline X29 of the Brookhaven National Synchrotron Light Source with an ADSC Quantum-315 CCD detector. All data were indexed, integrated and scaled with the HKL2000 program. Data collection statistics are presented in Table 1.
+
+[Table 1] Data collection and refinement statistics
+ | VLRB.2D-HEL | VLRB.2D13-HEL | Unbound VLRB.2D
+Data collection |  |  | 
+Space group | P21 | P212121 | P65
+Cell dimensions |  |  | 
+a,b,c Å | 82.30, 133.65, 90.44 | 62.87, 106.24, 218.54 | 49.54, 49.54, 97.91
+α,β,γ(°) | 90.00, 114.69, 90.00 | 90.00, 90.00, 90.00 | 90.00, 90.00, 120.00
+Resolution Å | 50.0-2.2 (2.25-2.2)* | 30.0-2.4 (2.48-2.4)* | 30.0-1.55 (1.61-1.55)*
+Rsym or Rmerge | 11.7 (25.2) | 9.0 (41.8) | 5.8 (44.6)
+I/σI | 12.6 (3.2) | 29.1 (6.7) | 55.8 (6.9)
+Completeness (%) | 98.4 (96.2) | 99.9 (100) | 98.4 (96.9)
+Redundancy | 4.6 (3.7) | 14.4 (14.0) | 22.2 (20.0)
+Refinement |  |  | 
+Resolution Å | 50.0-2.20 | 30.0-2.40 | 30.0-1.55
+No. reflections | 84142 | 55191 | 18422
+Rwork / Rfree | 22.0/27.1 | 24.2/28.6 | 16.3/19.9
+No. atoms |  |  | 
+Protein | 8959 | 8291 | 1295
+Water | 578 | 180 | 120
+B-factors |  |  | 
+Protein | 25.9 | 44.8 | 18.4
+Water | 28.0 | 37.7 | 30.3
+R.m.s. deviations |  |  | 
+Bond lengths (Å) | 0.019 | 0.016 | 0.018
+Bond angles (°) | 1.755 | 1.615 | 1.790
