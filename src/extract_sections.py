@@ -304,11 +304,11 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     """
     parent = parent_map.get(cryst_sec)
     if parent is None or parent.tag != "sec":
-        return title, sec_paragraphs(cryst_sec)
+        return title, tag_hewl_paragraphs(sec_paragraphs(cryst_sec))
 
     siblings = [c for c in parent if c.tag == "sec"]
     if cryst_sec not in siblings:
-        return title, sec_paragraphs(cryst_sec)
+        return title, tag_hewl_paragraphs(sec_paragraphs(cryst_sec))
     idx = siblings.index(cryst_sec)
 
     start = idx
@@ -322,7 +322,7 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
         end += 1
 
     if start == idx and end == idx:
-        return title, sec_paragraphs(cryst_sec)  # nothing to widen
+        return title, tag_hewl_paragraphs(sec_paragraphs(cryst_sec))  # nothing to widen
 
     titles = []
     paras = []
@@ -393,6 +393,7 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
         if title and SEC_METHODS.match(title):
             paras = sec_paragraphs(sec, PARA_CRYST)
             if paras:
+                paras = tag_hewl_paragraphs(paras)
                 paras = resolve_table_references(paras, root)
                 return "methods_filtered", title, paras
 

@@ -2,10 +2,6 @@
 # entries: 4PHI
 # section: Experimental Section   [methods_filtered]
 
-Protein crystallisation: Crystals were obtained by the hanging drop vapour diffusion method at 293 K in a 15-well EasyXtal plate (Qiagen). HEWL protein solution (1 μL, 130–135 mg mL−1) was mixed with reservoir solution (1 μL) and Na6[TeW6O24]⋅22 H2O (1 μL, 20 mm), equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v)). Crystals appeared between 5 and 30 days. The best crystals grew at 7 % NaCl and in the presence of TEW.
+[HEWL] Protein crystallisation: Crystals were obtained by the hanging drop vapour diffusion method at 293 K in a 15-well EasyXtal plate (Qiagen). HEWL protein solution (1 μL, 130–135 mg mL−1) was mixed with reservoir solution (1 μL) and Na6[TeW6O24]⋅22 H2O (1 μL, 20 mm), equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v)). Crystals appeared between 5 and 30 days. The best crystals grew at 7 % NaCl and in the presence of TEW.
 
 Data collection and processing: Single crystals were flash cooled in liquid nitrogen (cryo-protectant solution contained NaOAc (0.1 m, pH 4.8), NaCl (11.3 %, w/v) and glycerol (15 %)). X-ray diffraction data was collected on Beamline P11 (λ=1.02 Å) at DESY (Hamburg, Germany) using a PILATUS 6M detector. X-ray diffraction data were collected at 1.81 Å resolution (oscillation range 0.1°, exposure time 0.1 s, crystal to detector distance 290 mm). The obtained data were processed with XDS,[] and the structure was solved with programs from the CCP4[] and PHENIX[] suites. Data collection and refinement statistics are summarised in Table 1.
-
-# --- see Table 1 ---
-Data collection and refinement statistics are summarised in Table 1.
-# ---

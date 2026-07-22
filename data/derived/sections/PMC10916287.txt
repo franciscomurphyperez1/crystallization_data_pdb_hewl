@@ -2,7 +2,7 @@
 # entries: 8S2U 8S2V
 # section: Protein expression, purification and crystallization   [cryst_sec]
 
-Lysozyme (chicken egg white, Melford) was batch-crystallized using a ratio of one part 20 mg ml−1 lysozyme in 20 mM sodium acetate, pH 4.6 to four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0; [adapted from previous conditions (Martin-Garcia et al., 2017)]. The mixture was vortexed for 5 s and left to crystallize for 1 h at room temperature.
+[HEWL] Lysozyme (chicken egg white, Melford) was batch-crystallized using a ratio of one part 20 mg ml−1 lysozyme in 20 mM sodium acetate, pH 4.6 to four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0; [adapted from previous conditions (Martin-Garcia et al., 2017)]. The mixture was vortexed for 5 s and left to crystallize for 1 h at room temperature.
 
 Trypsin (bovine pancreas, type I, Merck) needles were crystallized using seeded vapour diffusion conditions as previously described (Heymann et al., 2014). Seed stocks were prepared by pooling crystals from many vapour diffusion drops, dilution in mother liquor [11–14%(w/v) PEG 4000, 15% ethyl­ene glycol, 200 mM SiSO4, 100 mM MES, pH 6.5] and vortexing with a Hampton Seed Bead for 180 s by alternating between 30 s of vortexing and 30 s on ice followed by storage at −20°C. Seeded-batch trypsin crystallization involved one part 65 mg ml−1 trypsin in 3 mM CaCl2 with benzamidine, one part mother liquor and one part seed prepared in mother liquor. The mixture was vortexed for 5 s and incubated at room temperature overnight.
 

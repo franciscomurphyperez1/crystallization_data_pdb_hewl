@@ -2,4 +2,4 @@
 # entries: 7P6M
 # section: Protein crystallization   [cryst_sec]
 
-Triclinic H-HEWLEC crystals were obtained by microseeding triclinic H-HEWL in microbatch under oil at 18°C. The crystallization drop consisted of 2.5 µl 20 mg ml−1 refolded H-HEWLEC, 2.5 µl 0.3 M NaNO3 and 50 mM sodium acetate pH 4.5 in H2O and 0.5 µl H-HEWL seeds. Crystals of approximately 0.1 mm3 appeared within one week.
+[HEWL] Triclinic H-HEWLEC crystals were obtained by microseeding triclinic H-HEWL in microbatch under oil at 18°C. The crystallization drop consisted of 2.5 µl 20 mg ml−1 refolded H-HEWLEC, 2.5 µl 0.3 M NaNO3 and 50 mM sodium acetate pH 4.5 in H2O and 0.5 µl H-HEWL seeds. Crystals of approximately 0.1 mm3 appeared within one week.
