@@ -4,18 +4,15 @@ Build a database of what was actually in the crystallization drop for hen
 egg-white lysozyme structures: precipitant, buffer, pH, cryoprotectant, and any
 additional small molecule. Two sources — the **paper** and the PDB
 **`exptl_crystal_grow.pdbx_details`** field — recorded separately and compared.
-Where they disagree, the disagreement is the result.
 
-Test case is HEWL (UniProt P00698) because it has 1320 X-ray entries spanning six
-decades, a tiny condition space, and enough repetition to make errors visible.
+Test case is HEWL (UniProt P00698).
 
 ## Why (the actual objective)
 
-This database is instrumental, not the end goal. The deliverable is a boxplot
+The deliverable is a boxplot
 of **Bnet** (specific radiation damage, computed by RABDAM from the deposited
 structure's B-factors — see `GarmanGroup/RABDAM`) on the y-axis against
-categorical variables on the x-axis, across all HEWL X-ray entries, for a PhD
-thesis on radiation damage in protein crystallography. Bnet itself needs only
+categorical variables on the x-axis, across all HEWL X-ray entries. Bnet itself needs only
 the PDB coordinate file; the hard part, and the reason this whole
 paper-vs-`pdbx_details` reconciliation pipeline exists, is building reliable
 categorical labels for every entry.
@@ -24,25 +21,9 @@ x-axis categories:
 
 - acidic vs. basic crystallization pH
 - synchrotron vs. home/rotating-anode X-ray source
-- nitrate precipitant/additive vs. other — nitrate is a known electron
-  scavenger (radioprotector) at cryotemperatures: De la Mora et al. 2011
-  (J. Synchrotron Rad. 18, 346-357, HEWL-specific) showed 0.5 M nitrate
-  roughly doubles global dose tolerance and delays disulfide-bond damage
-  >5-fold by intercepting solvated electrons (NO₃⁻ + e⁻_aq → NO₂ + ...).
-  Note this is the electron/reductive-damage pathway; Bnet specifically
-  measures Glu/Asp decarboxylation, the hole/•OH-scavenging pathway that
-  ascorbate (not nitrate) protects best — so nitrate's effect on Bnet may be
-  weaker than its effect on disulfide-based damage metrics.
-- heavy atoms present vs. absent in the crystallization drop — "heavy atom"
-  follows RADDOSE-3D's own cutoff (`SOLVENTHEAVYCONC` docs, section 2.24):
-  **atomic number > 8 (heavier than oxygen)**; "oxygen and lighter elements
-  should not be specified." So H/He/Li/Be/B/C/N/O don't count, and
-  everything from F/Na upward does — S, P (outside nucleotides), Cl, Na, Mg,
-  Ca, transition metals, classic phasing heavy atoms (Hg, Pt, Au, Gd, …), etc.
-  RADDOSE-3D auto-derives protein heavy atoms from a PDB entry's modelled
-  coordinates but *cannot* derive solvent/drop heavy-atom content from the PDB
-  file at all — that value has to come from the paper or `pdbx_details`,
-  which is exactly what this category supplies.
+- nitrate precipitant vs. other precipitant.
+- heavy atoms in the crystallization drop vs. absent 
+  (following RADDOSE-3D's own cutoff atomic number > 8 (heavier than oxygen).
 
 ### Bnet scope — most of the 1320 entries can't be used at all
 
