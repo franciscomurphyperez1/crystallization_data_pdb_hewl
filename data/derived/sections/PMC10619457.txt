@@ -2,11 +2,35 @@
 # entries: 9RV6 9RVI 9RVO
 # section: Methods   [methods_filtered]
 
+## Preparation of silicon masters
+
+The fabrication of MISP chips begins with the preparation of a silicon master from a double-sided polished 4” silicon wafer coated with 100 nm silicon nitride (Si3N4). The wafer is spin coated with a photosensitive resist (Microposit S1813 G2, Micro Resist Technology) at 4000 r min−1 and soft baked for 90 s at 115°C. The design for the MISP chips is created on KLayout software (https://www.klayout.de/) and transferred onto the wafer using laser lithography (Heidelberg Instruments – DWL 66+). The wafer is then placed in a developer bath for 1 min to dissolve away the regions that were exposed to light. The structure is transferred onto the Si3N4 through reactive ion etching (RIE) (Oxford Instruments – PlasmaPro 100: 5 standard cm3 min−1 O2, 40 standard cm3 min−1 CHF3, 2 min). Subsequently, the wafer is etched through with potassium hydroxide (KOH etching at 80°C, 1.5 h). The wafer is then rinsed with water, and the remaining silicon nitride is removed using RIE. In preparation for the following steps, the silicon wafer’s surface is activated in oxygen plasma (Oxford Instruments – PlasmaPro 80: 20 standard cm3 min−1 O2, 150 W, 2 min) and then coated with a fluorosilane anti-sticking layer (Schift et al., 2005).
+
+## Fabrication of working stamps
+
+A glass wafer is prepared by surface activation with oxygen plasma (Oxford Instruments – PlasmaPro 80: 20 standard cm3 min−1 O2, 150 W, 2 min), spin coating with Ormoprime 08 (Micro Resist Technology, 4000 r min−1, 60 s) and then hard baking for 5 min at 150°C. Ormostamp (Micro Resist Technology) is dispensed on the silicon master and covered by the glass wafer, waiting until all cavities are filled. The assembly is then exposed to ultraviolet C (UV-C) radiation (compact UV–LED chamber BSL-01 – Opsytec Dr Gröbel: 210 mW cm2, 2 min) and hard baked on a hotplate for 30 min at 130°C. The samples are then unmoulded, resulting in a glass/Ormostamp working stamp used for membrane production. The surface is activated through oxygen plasma (Oxford Instruments – PlasmaPro 80: 20 standard cm3 min−1 O2, 20 W, 20 s) and finally coated with a fluorosilane anti-sticking layer.
+
+## Transparent COP and black COC
+
+Imprints were performed on transparent 50 µm cyclic olefin polymer (COP) (microfluidic ChipShop) and black cyclic olefin copolymer (COC) film. Black COC films were manufactured in-house by first dispersing 1.7 g of carbon black (Acetylene Carbon Black Li400, UBIQ, Japan) in 100 ml toluene under ultrasound agitation for 1 h. Then, 17.0 g of COC granules (TOPAS 8007X10, TOPAS Advanced Polymers, Oberhausen, Germany) were added and dissolved within 24 h under constant stirring and heating to 60°C. The resulting viscous solution was spread out on glass plates using a ZAA automatic film applicator (Zehntner, Switzerland; barrel applicator with 500 µm gap, 15 mm s−1) and dried at 60°C, yielding films with thicknesses in the range of 52–55 µm.
+
+## Fabrication of fixed targets
+
+Fixed-target membranes were produced by hot embossing the working stamp into a COP or COC film, backed by 50–250 µm of Kapton and 0.1–1.0 mm of Teflon, using a Jenoptic HEX 03 hot press (180°C, 300 N, 15 min). After cooling down, the structured films were released from the stamp and underwent plasma activation (Oxford Instruments – PlasmaPro 80: 20 standard cm3 min−1 O2, 150 W, 2 min) shortly before attachment of the frames. Acrylic frames were designed using the software Fusion 360 (AutoDesk, https://www.autodesk.com/products/fusion-360) and 3D printed on a ProJet MJP 2500 Series 3D Printer. Frames were then glued onto the membrane with epoxy glue and left overnight to harden. Afterwards, they were cut and removed from the excess COC and COP film.
+
 ## Sample preparation
 
 [HEWL] Hen egg-white lysozyme (HEWL) (Sigma–Aldrich) was dissolved to a final concentration of 50 mg ml−1 in 0.1 M sodium acetate, pH 3.0. The protein concentration was measured using a NanoDrop One UV–Vis spectrophotometer (Thermo Scientific) at 280 nm using an extinction coefficient of 37470 M −1 cm−1. Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1 ▸). The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000. To make the micro-crystal slurry, 500 µl of protein and crystallization buffer was mixed in a 1.5 ml centrifuge tube, and immediately vortexed for 10 s. The centrifuge tube was then left stationary overnight (∼16 h) at 20°C. The number of crystals and their sizes were then estimated using a hemocytometer (Hausser Scientific) and a HIROX RH-2000 digital microscope with a MXB-5000REZ zoom lens.
 
 All values are given as final concentrations after 1:1 mixing of protein and crystallization-buffer solutions.
+
+## Sample loading
+
+A loading station was built for sample loading into the MISP chips. It consists of a loading platform, a vacuum pump to extract the excess mother liquor, and a humidity stream to keep the crystals from dehydrating during preparation. Vacuum-pump suction was controlled with a valve, which provided control over the intensity and timing of excess-mother-liquor extraction (see Fig. 9).
+
+The loading platform was designed on Fusion 360 and 3D printed on a ProJet MJP 2500 Series 3D printer [Fig. 9(b)]. This loading platform provides a support for the membrane of the MISP chips whilst under suction, prolonging the lifespan of the MISP chips. The loading surface contains a gasket cut from a polydimethylsiloxane (PDMS) sheet, serving as a vacuum seal.
+
+The samples were loaded by pipetting the crystal slurry onto the top surface of the chip when placed on the holder, and removing the excess mother liquor by applying a vacuum. Loading was performed under a constant humidity stream. The chip was then transferred to a chip holder (designed on Fusion 360 and 3D printed on a ProJet MJP 2500 Series 3D printer) and enclosed with two layers of 6 µm Mylar film [Fig. 9(c)]. Typically, five MISP chips were loaded, one after another, placed in a chamber, and kept at a constant 80% humidity before the entire chamber was transported to a hutch. Previous work indicated that samples could be stored in a humidified environment for up to seven days prior to measurement without apparent loss of diffraction quality (Huang et al., 2022).
 
 ## Data collection
 
@@ -16,6 +40,16 @@ All data were collected in air but with scatter guards upstream and downstream o
 
 The MISP chips were designed with fiducials in known locations to assist aperture alignment. The x/y/z coordinates of these fiducials were recorded with respect to the X-ray beam. The locations of cavity apertures could then be inferred by a coordinate transformation (Sherrell et al., 2015). Due to the slight shrinkage of chips from their design specifications during the hot-embossing process, the intra-aperture distances needed to be scaled. To do this on a per-chip basis, the mean fiducial distance (FiDobs) was determined by averaging the distance between the four recorded motor positions of each fiducial. The ratio between the measured fiducial distance (FiDobs) and the designed fiducial distance (FiDcalc) could then be used as a ‘shrinkage factor’ to be applied to all the other intra-aperture distances:
 
+## Data processing and analysis
+
+[HEWL] CrystFEL (White et al., 2012) version 0.10.0 was used to analyse the data. The algorithms peakfinder8 and XGANDALF (Gevorkov et al., 2019) were used to find spots and index images, respectively, with the following settings: –threshold = 10, –int-radius = 3,4,7, –min-snr = 5.0, –min-peaks = 10 and –min-pix-count = 2. Data from the resulting stream files were then individually extracted for downstream analysis. To calculate CC1/2 values, ∼30 000 integrated patterns for each HEWL crystal size were merged using partialator with –model = unity and –iterations = 1.
+
+[HEWL] Initial phases were calculated using Phaser (McCoy et al., 2007) and the previously solved HEWL structure, PDB ID 6abz (Seraj & Seyedarabi, 2020), as a search model. Refinement was completed using Phenix (Liebschner et al., 2019) and model building was performed using Coot (Emsley & Cowtan, 2004). Final refinement statistics for all structures are shown in Table 3. Figures were made using PyMOL (Schrödinger, LLC, 2015).
+
 # --- see Table 1 ---
 Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1 ▸).
+# ---
+
+# --- see Table 3 ---
+Final refinement statistics for all structures are shown in Table 3.
 # ---

@@ -16,8 +16,16 @@ Two x-ray diffraction data sets were collected to 2.9-Å resolution and 2.7-Å
 
 ## Molecular Replacement Solution.
 
+[HEWL] A search model for molecular replacement was constructed by superposing molecule 2 of uncomplexed HuLys (), the molecule whose CDRs are less affected by crystal packing, upon the murine complexed structure and combining the HuLys and lysozyme structures. Molecular replacement was carried out using the program AMoRe () with the 3.5-Å resolution data set. The space group was determined to be P41212 from the four possibilities P4x212, x = 0, 1, 2, 3, by solution of the translation function. (There were no 00l reflections in the data set.) The unit cell dimensions were a = b = 97.7 Å, and c = 174.9 Å. After refinement of the translation functions for the two molecules in the asymmetric unit, the correlation coefficient was 0.63 and the R value was 0.38 (15–3.5 Å).
+
 ## Crystallographic Refinement.
+
+The 2.7-Å resolution data set was partitioned by X-PLOR () into two sets, one for refinement and calculation of the working R value, and the other for calculation of the free R value (, ). A rigid-body refinement was performed at 3.5-Å resolution using X-PLOR, first with each complex as a rigid body, and then with each chain as a rigid body. The refinement resulted in a drop of both working R and free R from 0.46 to 0.32 (10–3.5 Å). Alternating rounds of positional and individual B value refinement, using both X-PLOR and TNT (), and model building, using QUANTA (Molecular Simulations, Inc., Burlington, MA), were performed (Table 2). No solvent molecules were included in the model. The values for working R and free R dropped from 0.35 to 0.21 and from 0.34 to 0.30, respectively (10–2.7 Å). A PROCHECK analysis () of the structure showed no residues in disallowed regions of a Ramachandran plot except for residue L51 of both molecules. This is also seen in the uncomplexed HuLys and REI and many other Fab structures. The residue is in a γ-turn conformation (). Residue numbering follows the Kabat system (). In this paper we precede each residue number with a chain designator, e.g., L51 for light chain residue 51.
 
 # --- see Table 1 ---
 The two data sets were processed (Table 1) with DENZO and SCALEPACK ().
+# ---
+
+# --- see Table 2 ---
+Alternating rounds of positional and individual B value refinement, using both X-PLOR and TNT (), and model building, using QUANTA (Molecular Simulations, Inc., Burlington, MA), were performed (Table 2).
 # ---

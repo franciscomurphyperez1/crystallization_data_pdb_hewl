@@ -10,6 +10,12 @@
 
 [HEWL] To collect X-ray diffraction data at 37 °C, crystals of the Rh/HEWL adduct formed at body temperature using the soaking experiment were fished with a nylon loop and positioned within a glass capillary containing a small drop of the reservoir solution. The capillary was then closed with wax. Data collection was carried out at the XRD2 beamline of ELETTRA synchrotron, Trieste, Italy. A complete data set can be obtained using a crystal orientation of 180° and an oscillation of 1° with an exposure time of 0.05 s per image, allowing a complete data set to be collected within 36 s. Data were scaled using Autoproc []. Data collection and refinement statistics are reported in Table 1. The resolution was chosen based on the CC1/2 value (cutoff > 0.3). This allowed us to include data at lower signal levels that have been demonstrated to improve protein structure models [].
 
+Molecular replacement was carried out using Phaser [] from the CCP4i 7.0 software suite, using PDB code 193L [] as the search model. Model building was carried out using Coot []; refinements were performed with Refmac5 [].
+
+Geometry and protein statistics were evaluated using the PDB validation server (www.rcsb.org), and structural analysis was carried out using the server VADAR (http://vadar.wishartlab.com/) [] and Coot routines []. To carry out a detailed comparison between the structure of the adduct reported here and that of the same adduct obtained at 100 K, we verified that the radiation damage of the crystal at 37 °C was comparable to that of the low-temperature structure, analyzing the Bdamage parameter according to Garman and coworkers [,].
+
+For a proper comparison of the flexibility of the protein residues, B-relatives were calculated by dividing the B-factor of the carbon alpha atoms of each residue by the average B-factor of the same atoms of the whole protein, as described in reference [].
+
 # --- see Table 1 ---
 Data collection and refinement statistics are reported in Table 1.
 # ---

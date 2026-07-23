@@ -9,3 +9,7 @@
 ## Data collection, processing and refinement
 
 Crystals harvested directly from mother liquor were flash-frozen in a 100 K nitrogen stream with no added cryoprotectant. Diffraction data of the form I crystals were collected using a Bruker MICROSTAR generator with a Bruker Proteum X8 CCD X-ray detector. The crystal-to-detector distance was 60 mm; 180 images (0.5° as oscillation range/image) with a 120 sec exposure time per image were collected; SAINT-Plus/Proteum was used to process the data.
+
+For the form II crystals, a Gemini Ultra R system (4-circle kappa platform, Ultra Enhanced Cu Source, Ruby CCD detector) was used. The crystal-to-detector distance was 50 mm; 180 images with a 90 sec exposure time per image were collected; CrysAlis CCD and CrysAlis RED were used to process the data.
+
+[HEWL] A molecular replacement solution was found using Phaser [] with the molecular model of the native lysozyme (PDB entry 1Z55). Refinement was performed either with the Shelxl97 (Form II) [] or Refmac5 (Form I) program []. Electron density maps were inspected with the graphic program Xtalview (Form II) [] or Coot (Form I) [], and the quality of the model was analyzed with the program Procheck []. The atomic coordinates and structure factors have been deposited in the Protein Data Bank (3B6Land 3B72).

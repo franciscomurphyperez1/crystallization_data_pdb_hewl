@@ -18,7 +18,21 @@ Plasmid encoding wild-type Pdx1.3 (UniProt ID: Q8L940; EC: 4.3.3.6; Rodrigues et
 
 ## Droplet microfluidics
 
+## Device fabrication
+
+Microfluidic devices (Whitesides, 2006) were replicated by soft lithography (Whitesides et al., 2001) using SU-8 on silicon wafers. Fabrication protocols for the different SU-8 heights are described in the SU-8 2000 technical data sheet made available by Kayaku Advanced Materials. Poly(di­methyl­siloxane) (PDMS, Sylgard 184) was cured on the SU-8 wafers at 60°C for 2 h, with the PDMS used to counter-mould polyurethane (Smooth-Cast 310) copies of the SU-8 wafers. Subsequent PDMS devices were cured in the polyurethane moulds for 2 h at 60°C. A range of different droplet microfluidic devices were used for the generation of nanolitre to femtolitre droplets. Droplet generation junction dimensions, flow rates and droplet characteristics for the different protein systems are documented in Tables S1–S3 (see the CAD-file in the supporting information). Tubing ports were introduced using 1 mm-diameter Miltex biopsy punches (Williams Medical Supplies Ltd). Devices were bonded to glass microscope slides using a 30 s oxygen plasma treatment (Femto, Diener Electronic) followed by channel surface functionalization using 1%(v/v) tri­chloro­(1H,1H,2H,2H-perfluoro­octyl) silane (Merck) in HFE-7500 (3M Novec).
+
+## Microfluidic experimental setup
+
+The experimental setup for droplet generation is shown in Fig. S1. The process involved the preparation of syringes containing protein, mother liquor and fluorinated oil (QX200, BioRad) which acts as the carrier phase. Pdx1 and trypsin I droplet preparations required the use of seeds within the mother liquor. Syringes were interfaced with 25 G needles (∼1.7 µl dead volume) for connecting to the microfluidic ports via polythene tubing (ID = 0.38 mm, OD = 1.09 mm, Smiths Medical). Syringe pumps (Fusion 100, Chemyx) were used to deliver reagents for droplet generation. Droplet generation was monitored using a Phantom Miro310 (Ametek Vision Research) high-speed camera mounted on an inverted microscope (CKX41, Olympus). Droplets were collected in microcentrifuge tubes and stored at room temperature for 2–3 days with a mineral oil overlay to prevent coalescence. Droplet dimensions and crystal occupancy were measured using a supervised ImageJ (NIH) process. Lambda (λ) is used to denote the average number of crystals per droplet.
+
+## Crystal retrieval and analysis
+
+Crystals were retrieved from droplets by a procedure called ‘breaking the emulsion’. First, the QX200 oil is removed, then a tenfold volume (relative to emulsion volume) of mother liquor is added. Next, a volume of 1H,1H,2H,2H-perfluoro-1-octanol (PFO, Merck) is added to the emulsion with gentle pipetting used to break the emulsion. The PFO exchanges with the commercial surfactant surrounding the droplets, allowing the aqueous compartments of droplets to contact each other and coalesce. Finally, the single aqueous volume containing the crystals is removed for analysis by mounting on a coverslip for oil immersion imaging with a 60×/1.4NA objective (Olympus). Crystal dimensions were measured using a custom MATLAB script (https://github.com/luiblaes/Crystallography) and manually validated.
+
 ## Serial synchrotron crystallography
+
+[HEWL] Lysozyme and Pdx1 crystals were concentrated by settling and applied to sheet-on-sheet (SOS) chips (Doak et al., 2018). This involved removal of excess liquid and sandwiching 3–5 µl of the crystal slurry between two Mylar films and sealing inside a metal mount. A total of 81 800 images were collected per chip. Serial synchrotron crystallography (SSX) data for lysozyme and Pdx1 crystals grown in batch and within microfluidic droplets were collected on the new ID29 beamline at the European Synchrotron Radiation Facility (ESRF, France) using a 2 × 4 µm (V × H) beam of 11.56 keV X-rays, with a 90 µs pulse and 231.25 Hz repetition rate, and a 20 µm step movement between images. A JUNGFRAU 4M detector (Mozzanica et al., 2018) with a sample-to-detector distance of 175 mm (1.8 Å in the corner) was used to collect diffraction patterns. Full information on data processing, structure determination and refinement are available in the supporting information.
 
 ## Mixing in droplets and image analysis
 

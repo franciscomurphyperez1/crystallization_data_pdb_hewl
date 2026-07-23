@@ -10,6 +10,20 @@ The KR2 protein was crystallized using in meso approach, following the protocol 
 
 ## Serial synchrotron crystallography data collection
 
+Single-crystalline silicon chips provide a suitable scaffold material for fixed target crystallography. Chip fabrication and sample loading processes have been described in detail previously–. The HARE chips hold randomly oriented crystals in precisely defined, bottomless wells. Within a humid environment, 100–200 μL of a suspension of crystals was loaded onto a single chip by applying a vacuum suction of 0.4 mbar for approximately 30 s, as described previously. The loaded chips were then covered with 2.5 μm Mylar foil to prevent evaporation, and data were collected immediately after chip loading. Serial crystallography data were collected at room temperature (24 °C) at EMBL beamline P14.2 at DESY, Hamburg, using a previously described fixed-target setup,. Chips were not rotated during an exposure; still, images were recorded at a wavelength of 0.976 Å (12.699 keV) and an exposure time of 37 ms using an EIGER X 4 M detector (Dectris, Switzerland). The sample-to-detector distance was 120 mm. The synchrotron beam had a Gaussian profile with a flux of 2 × 1012 photon/s and full width at half maximum (FWHM) dimensions of 20 × 7 μm2, with a circular collimation of 10 μm.
+
 ## Serial femtosecond crystallography data collection
 
+[HEWL] Lysozyme crystals in their mother liquor were mixed with the monoolein with a ratio of 70:30 (v/v) and mixed in Hamilton syringes until the sample became homogeneous. Next, the sample was loaded into a high-viscosity injector connected to an HPLC pump. The crystals were extruded into the interaction point through a 100-μm capillary at a flow rate of 3.35 μL/min. The SFX data on lysozyme crystals were collected at the SPB/SFX instrument of European XFEL during the 8376 experiment. The overview of the SPB/SFX instrument and its capabilities is presented here. For this experiment, X-ray pulses with a photon energy of 12.7 keV and a pulse energy of 0.8–1.0 mJ at a repetition rate of 10 Hz were used for the experiment. The beam size was approximately 2.2 μm at the interaction point, measured on the YaG screen. The JUNGFRAU 4 M detector was used with the single memory cell (10 Hz) in the adaptive gain mode.
+
 ## Structure determination and refinement
+
+[HEWL] SX diffraction data were processed using CrystFEL 0.10.2. Diffraction peaks were identified using the peakfinder8 spot-finding algorithm with a pixel value threshold of 20 and minimum peak gradient of 50, and the signal-to-noise ratio cutoff was 5. The xgandalf algorithm was used to index reflections before three-ringed integration with radii of 2, 3, and 5 pixels. The integrated reflections were then merged and scaled with partialator using the unity model. The structures were determined by molecular replacement in Phaser using PDB IDs 3WUN and 6REX as search models for lysozyme and KR2, respectively. Structure refinement was completed using iterative cycles of Phenix.refine and manual model building in COOT. Figures were prepared using PyMOL software (The PyMOL Molecular Graphics System, Version 3.1.3.1. Schrödinger, LLC) All final models contain more than 97% Ramachandran-favored amino acid residues and 0.0% outliers. Full data treatment statistics are presented in Tables 2 and 3.
+
+# --- see Table 2 ---
+Full data treatment statistics are presented in Tables 2 and 3.
+# ---
+
+# --- see Table 3 ---
+Full data treatment statistics are presented in Tables 2 and 3.
+# ---

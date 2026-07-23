@@ -71,29 +71,6 @@ SEC_PROTEIN_PREP = re.compile(
     r"(sample|reagents?)\s+preparation|reagents|materials)\s*\.?\s*$",
     re.I,
 )
-SEC_DATA_COLLECTION = re.compile(
-    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
-    # x-ray and diffraction are each optional and independent -- a title can
-    # have neither, either, or both in sequence ("X-ray diffraction data
-    # collection", PMC6833979, has both; a bare alternation only allowed one).
-    # "and (data )?processing" -- PMC7919407's "Data collection and data
-    # processing" repeats "data" before "processing"; a bare "and processing"
-    # alternative missed it entirely (confirmed: regex returned False).
-    r"((x-?ray\s+)?(diffraction\s+)?data\s+collection(\s+and\s+(data\s+)?(processing|refinement))?)\s*\.?\s*$",
-    re.I,
-)
-# A subsection describing how the crystal is physically mounted for exposure
-# -- its medium (mesh-loop gel, capillary buffer, pin) is often the crystal's
-# actual immediate environment during data collection, directly relevant to
-# rule 5's "last solution" (PMC7919407 / 7CDO's PVA+glycerol mounting gel,
-# found only after this category was added -- keyword filtering alone missed
-# it because "microcrystals were loaded onto a mesh-loop" doesn't match any
-# PARA_CRYST trigger word).
-SEC_SAMPLE_MOUNTING = re.compile(
-    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
-    r"((sample|crystal)\s+mounting|mounting(\s+of\s+(samples?|crystals?))?)\s*\.?\s*$",
-    re.I,
-)
 
 # Paragraphs naming the protein directly -- used to highlight (never to drop)
 # the HEWL-relevant sentences inside a subsection shared with other proteins
@@ -115,25 +92,6 @@ HEWL_MENTION = re.compile(r"\bHEWL\b|\blysozyme\b|\bHEL\b|\bCEWL\b", re.I)
 SEC_NARRATIVE_EXCLUDE = re.compile(
     r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
     r"(results(\s+and\s+discussion)?|discussion|conclusions?|summary)\s*\.?\s*$",
-    re.I,
-)
-
-# --- paragraph filter for the fallback ------------------------------------
-# Keeps only paragraphs that are plausibly about growing/handling crystals.
-# This is the cheap stand-in for embedding-based retrieval.
-PARA_CRYST = re.compile(
-    r"crystalli[sz]|hanging[-\s]drop|sitting[-\s]drop|vapou?r[-\s]diffusion|"
-    r"reservoir|precipitant|microbatch|counter[-\s]?diffusion|seed(ing|ed)|"
-    r"crystals?\s+(were|was)\s+(grown|obtained|prepared|soaked|transferred|"
-    r"harvested|mounted)|cryoprotect|flash[-\s](cool|froz)|"
-    # bare "soak" as its own trigger, not just in the "crystals were soaked"
-    # adjacency above -- PMC11217357/8WZF's heavy-atom soak paragraph reads
-    # "...which was previously washed... and allowed to soak (cyclo-mixture)
-    # for 4-5 days..." (no crystal/soak adjacency, so the stricter clause
-    # above missed the whole paragraph -- the actual Mn-carbonyl soak recipe,
-    # arguably the single most important sentence in the paper for this
-    # project's heavy-atom category).
-    r"\bsoak(ing|ed)?\b",
     re.I,
 )
 
@@ -280,10 +238,11 @@ def sec_title(sec: ET.Element) -> str:
     return " ".join(node_text(t).split()) if t is not None else ""
 
 
-def sec_paragraphs(sec: ET.Element,
-                   paragraph_filter: re.Pattern | None = None) -> list[str]:
+def sec_paragraphs(sec: ET.Element) -> list[str]:
     """
-    Paragraphs of a section, optionally keeping only those that match.
+    Every paragraph of a section, recursively, unfiltered -- see
+    find_section's docstring for why this project stopped trying to guess
+    relevance at extraction time.
 
     A paragraph opening with a <bold>Run-in Label:</bold> gets that label
     split onto its own "## Label" line -- some journals' "Experimental
@@ -293,14 +252,8 @@ def sec_paragraphs(sec: ET.Element,
     standing out as structure.
 
     A genuine nested <sec><title> child gets the same "## Label" treatment,
-    recursively. Without this, a direct sec.iter("p") flattened every
-    descendant paragraph into one unlabeled list regardless of depth, so
-    keep_relevant_blocks had no block boundary to key a whole-block keep on
-    and fell back to per-paragraph keyword filtering across the whole
-    subtree -- silently dropping subsections like "Sample mounting" whose
-    paragraphs don't happen to contain a crystallization-specific trigger
-    word (PMC7919407 / 7CDO's family: its PVA+glycerol mounting-gel
-    paragraph was lost this way).
+    recursively -- a direct sec.iter("p") would otherwise flatten every
+    descendant paragraph into one unlabeled list regardless of depth.
 
     A <p> can also sit inside a non-<sec> container -- a <table-wrap>'s
     <caption>, a <fn-group>, a <boxed-text> -- and still matter (PMC10619457's
@@ -313,8 +266,6 @@ def sec_paragraphs(sec: ET.Element,
             if child.tag == "p":
                 txt = " ".join(node_text(child).split())
                 if not txt:
-                    continue
-                if paragraph_filter and not paragraph_filter.search(txt):
                     continue
                 first = next(iter(child), None)
                 if (not (child.text or "").strip() and first is not None
@@ -383,18 +334,14 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     and a cross-referenced ligand-soak duration both live there, under a
     title no regex could reasonably anticipate).
 
-    Forward widening therefore doesn't stop at the first unrecognized
-    sibling title -- it runs through every remaining sibling up to a
-    narrative boundary (Results/Discussion) or the end of the sibling list.
-    A category-matched sibling (protein-prep/crystallization/data-collection/
-    sample-mounting) is kept whole, same as before. An unrecognized one is
-    kept only where PARA_CRYST matches -- a multi-technique paper's LC-MS,
-    gel electrophoresis or mass-spec protocols don't get pulled in wholesale,
-    but a soak recipe or instrument wavelength buried in an odd-titled
-    subsection isn't silently dropped either. The [HEWL] tag (applied after,
-    in tag_hewl_paragraphs) is the actual noise filter from here on -- the
-    extractor's job is to not lose anything plausibly relevant, not to
-    guess in advance which subsection title deserves trust.
+    Forward widening runs through every remaining sibling up to a narrative
+    boundary (Results/Discussion) or the end of the sibling list, and every
+    included sibling is taken in full -- no keyword filtering of any kind.
+    Deliberate: guessing which subsection title "deserves trust" is the
+    same whack-a-mole this project keeps losing (see find_section's
+    docstring). The [HEWL] tag (tag_hewl_paragraphs, highlighted inline in
+    curate.py) is the actual noise filter -- the extractor's job is to not
+    lose anything plausibly relevant, not to pre-judge relevance itself.
     """
     parent = parent_map.get(cryst_sec)
     if parent is None or parent.tag != "sec":
@@ -420,19 +367,22 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     titles = []
     paras = []
     multi = (end - start) > 0
-    for i, sec in enumerate(siblings[start:end + 1]):
+    for sec in siblings[start:end + 1]:
         sub_title = sec_title(sec)
         titles.append(sub_title)
-        is_anchor = start + i == idx
-        recognized = (SEC_PROTEIN_PREP.match(sub_title) or SEC_CRYST.search(sub_title)
-                      or SEC_DATA_COLLECTION.match(sub_title)
-                      or SEC_SAMPLE_MOUNTING.match(sub_title))
+        sub_paras = tag_hewl_paragraphs(sec_paragraphs(sec))
+        # A sibling that contributed nothing gets
+        # no "## Title" line either -- a dangling empty header is pure noise,
+        # and with forward-widening now running through every sibling up to
+        # the narrative boundary, most siblings in a multi-technique paper
+        # DO end up empty (PMC12337315: MicroED Data Processing, nMS of
+        # On-Grid Material, gel electrophoresis, protein-ligand binding --
+        # none relevant to HEWL crystallization chemistry).
+        if not sub_paras:
+            continue
         if multi:
             paras.append(f"## {sub_title}")
-        if is_anchor or recognized:
-            paras.extend(tag_hewl_paragraphs(sec_paragraphs(sec)))
-        else:
-            paras.extend(tag_hewl_paragraphs(keep_relevant_blocks(sec_paragraphs(sec), PARA_CRYST)))
+        paras.extend(sub_paras)
     return " / ".join(titles), paras
 
 
@@ -472,58 +422,26 @@ def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
                 callouts.append(f"# --- see Table {n} ---\n{sent.strip()}\n# ---")
     return paras + callouts
 
-
-def keep_relevant_blocks(paras: list[str], paragraph_filter: re.Pattern) -> list[str]:
-    """
-    A flat "Experimental Section" (bold run-in labels, not real nested
-    <sec>s -- see sec_paragraphs) needs the same category-based inclusion
-    widen_to_sibling_subsections gives real subsections, not just a per-
-    paragraph keyword filter: 4PHI's "Sample preparation:" block states the
-    protein stock's own buffer/pH ("lyophilised HEWL was reconstituted in
-    NaOAc (0.1 m, pH 4.8)...") but that sentence contains none of
-    PARA_CRYST's crystallization-specific trigger words, so a pure keyword
-    filter silently drops it even though it's exactly the kind of thing
-    this project needs. Group paragraphs by their "## Label" block (from
-    sec_paragraphs' run-in-label splitting) and keep a whole block if its
-    label is protein-prep/crystallization/data-collection-shaped -- only
-    fall back to the per-paragraph keyword filter for paragraphs with no
-    such label to key off (e.g. this journal has no run-in labels at all).
-    """
-    blocks: list[tuple[str | None, list[str]]] = []
-    for p in paras:
-        if p.startswith("## "):
-            blocks.append((p[3:], []))
-        elif blocks:
-            blocks[-1][1].append(p)
-        else:
-            blocks.append((None, [p]))
-
-    out = []
-    for label, block_paras in blocks:
-        relevant_label = label is not None and (
-            SEC_PROTEIN_PREP.match(label) or SEC_CRYST.search(label)
-            or SEC_DATA_COLLECTION.match(label) or SEC_SAMPLE_MOUNTING.match(label)
-        )
-        if relevant_label:
-            out.append(f"## {label}")
-            out.extend(block_paras)
-        else:
-            kept = [p for p in block_paras if paragraph_filter.search(p)]
-            if kept and label is not None:
-                out.append(f"## {label}")
-            out.extend(kept)
-    return out
-
-
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     """
     Return (status, title, paragraphs).
 
-    A named crystallization section is taken whole, widened to its
-    immediately-neighboring protein-prep/data-collection sibling subsections
-    when the JATS structure has one (see widen_to_sibling_subsections). The
-    methods fallback is paragraph-filtered, because most of a flat methods
-    section is about something else entirely.
+    Deliberately not keyword-filtered: a crystallization- or methods-titled
+    section is taken whole, recursively, regardless of what its subsections
+    are titled or whether their content "looks like" chemistry by keyword.
+    Earlier versions tried to guess relevance per-subsection-title
+    (SEC_PROTEIN_PREP/SEC_DATA_COLLECTION/SEC_SAMPLE_MOUNTING, an
+    ever-growing regex whack-a-mole) or per-paragraph (PARA_CRYST keyword
+    matching, which silently drops a relevant sentence that happens not to
+    contain a recognized trigger word -- confirmed repeatedly: 4PHI's
+    protein-stock buffer, PMC7919407/7CDO's PVA mounting gel, PMC12337315/
+    9ORV's Cu Ka wavelength and ligand-soak recipe, both scattered under
+    paper-specific titles no regex could anticipate). Filtering that
+    way means the curator never sees what was dropped and can't correct it.
+    Extracting broadly and tagging every mention of the target protein
+    (tag_hewl_paragraphs / HEWL_MENTION, highlighted inline in curate.py)
+    puts relevance judgment where it belongs -- with the curator looking at
+    a highlighted document, not with a regex guessing blind.
     """
     secs = list(root.iter("sec"))
     parent_map = build_parent_map(root)
@@ -538,7 +456,7 @@ def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
     for sec in secs:
         title = sec_title(sec)
         if title and SEC_METHODS.match(title):
-            paras = keep_relevant_blocks(sec_paragraphs(sec), PARA_CRYST)
+            paras = sec_paragraphs(sec)
             if paras:
                 paras = tag_hewl_paragraphs(paras)
                 paras = resolve_table_references(paras, root)

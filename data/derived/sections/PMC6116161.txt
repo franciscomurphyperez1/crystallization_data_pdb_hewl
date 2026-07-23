@@ -12,7 +12,13 @@ To fit the needs of the high-pressure cooler, crystals were harvested with speci
 
 ## High-pressure cooling
 
+The high-pressure cooler was based on the Leica EM ICE system (Vienna, Austria, see Fig. 3 ▸ a), which was modified to fit the needs of protein crystallography. Sample units were inserted into a cylindrical cartridge in the loading station. When a cooling cycle was started, the sample unit together with the cartridge was transferred to a high-pressure chamber, where the sample was cooled with pressurized liquid nitrogen. At a sensor placed in front of the high-pressure chamber, the maximum pressure of 220 MPa was attained after 18 ms and the minimum temperature of 110.5 K was achieved after 420 ms. The pressure in the high-pressure chamber was released after 315 ms (see Supplementary Fig. S2). After a cooling cycle had been initiated on the modified Leica EM ICE system, it took 4 s to complete the following procedure: the cartridge with the sample unit was picked up, moved to the high-pressure chamber, high-pressure cooled and dropped into the sample-storage dewar, where it was kept in liquid N2. The next cooling cycle could be started after a recovery time of about 60 s, which was necessary to build up the working pressure of the machine.
+
+The major modifications of the newly built prototype with respect to the EM ICE were a customized loading mechanism, modified cartridges and the described sample holders. This equipment currently cannot be used for standard EM sample preparation. A combination of both instrument types is under consideration.
+
 ## Sample transfer
+
+A semi-dry liquid N2 bath was designed to detach the sample unit from the cartridge and simultaneously attach the extensions to it. The complete sample holder was then transferred into a cryovial. The semi-dry liquid N2 bath consists of a container and a cover plate that provide space for all of the materials and tools that are needed (see Fig. 3 ▸ b). The bath was partly filled with liquid N2; the inlet plate was sitting directly above the liquid N2 level. Thus, gaseous nitrogen was formed in the top half of the container, resulting in a two-phase system. In this way, the preparation of samples took place in a cold and dry environment, while the samples were stored in a puck that was sitting inside liquid N2. After all cooled samples had been transferred they could be stored as usual.
 
 ## Cooling tests of crystallization-screen ingredients
 
@@ -24,6 +30,10 @@ Samples for conventional cooling were directly cooled in 150 µm MicroMounts (Mi
 
 ## Data collection and evaluation of cooling tests
 
+[HEWL] Diffraction images of high-pressure cooled lysozyme and concanavalin A crystals were collected on the PXII beamline of the Swiss Light Source at the Paul Scherrer Institut, Villigen, Switzerland.
+
 Diffraction tests of the crystallization-screen ingredients were carried out with an in-house Rigaku FR-E+ SuperBright generator combined with a Saturn 944+ CCD detector (Rigaku Europe, Sevenoaks, England). All diffraction tests were analyzed with respect to the formation of an amorphous state. Examples for diffraction tests with amorphous ice and with crystalline ice rings can be found in Supplementary Fig. S2.
 
 ## Data processing and analysis
+
+The diffraction patterns were indexed, integrated and scaled using XDS (Kabsch, 2010). Molecular replacement was performed using Phaser-MR within the PHENIX package. Manual rebuilding in Coot and refinement in PHENIX were used alternatingly (Adams et al., 2010; Emsley & Cowtan, 2004).

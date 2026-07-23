@@ -18,6 +18,14 @@ The crystals’ diffraction data were collected at the ID23-1 beamlines of ESRF 
 
 ## Structural solution
 
+The highest-resolution data from Earth was utilized to solve the structure with the Phenix package tools of experimental phasing due to higher anomalous strength. The Gd3+ positions were determined using Autosol with a resolution cut recommendation by phenix.xtriage. Following phase calculations, the initial generated map was improved by a density modification prior to phenix.autobuild. In COOT and PHENIX,, suites, different rounds of manual model building and refinements were done to add missing residues, Gd3+-HPDO3A and make changes to fit the residues into the density maps. The Fo-Fo Isomorphous Difference Map utility of Phenix was used to compare the datasets, which showed similarities across all crystal data. Owing to the structural isomorphism, the phase from the Earth model was used to solve the structure for the space datasets utilizing the molecular replacement technique. During the refinement process, Friedel’s pairs were treated independently due to a large anomalous signal (Table 1). This resulted in R-free improvements over merged data of 4% and 5% for the Earth and space models, respectively.
+
+The initial refinement of the Earth model reached a resolution of 0.88 Å. However, during a pairwise refinement process, valuable data were obtained beyond this resolution. As a result, the final structures for both Earth and space models were refined to resolutions of 0.80 Å and 1.09 Å, respectively. The resulting models were validated with phenix.molprobity. The overall statistical output of the structures is presented in Table 2. The visualization figures were created with PyMol (version 2.5.0).
+
 # --- see Table 1 ---
 The datasets were integrated and scaled using XDS Suite (Table 1).
+# ---
+
+# --- see Table 2 ---
+The overall statistical output of the structures is presented in Table 2.
 # ---

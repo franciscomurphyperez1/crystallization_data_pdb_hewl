@@ -23,3 +23,15 @@ Left: schematic of equilibration setup. The crystal (green) sits in a 40 µl pot
 Next, the camera is focused on the desired location in the reservoir (typically the crystal) and the gradient is executed. In the experiments described here we executed a gradient from 0 to 95% or 0 to 98% of the target solution. To ensure the crystal is exactly at the target solution the gradient can be executed again, or the crystal can be briefly transferred into a drop of the target solution. Here we performed the latter.
 
 ## Crystal analysis
+
+Subsequently, the crystal can be mounted for diffraction analysis or stored for later use. The software includes options for a gradient that is linear over time (on average) and for a gradient in which equal volumes of solution are removed/added at each time point.
+
+The solutions used for the experiments described here are shown in Table 1 ▸.
+
+[HEWL] The crystals shown in Fig. 5 ▸ used pH 4.5 and had no lysozyme in the target solution. The crystals used for diffraction analysis used pH 5.2 and included lysozyme in the target solution.
+
+Water for crystal quality assessments and ammonium sulfate for structure determination.
+
+# --- see Table 1 ---
+The solutions used for the experiments described here are shown in Table 1 ▸.
+# ---

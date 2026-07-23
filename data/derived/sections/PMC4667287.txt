@@ -5,3 +5,25 @@
 ## Sample preparation
 
 [HEWL] Lysozyme crystals with a size distribution of between 7 and 10 µm were prepared following previously reported protocols (Sugahara et al., 2015). The crystal number density was maintained at ∼7 × 107 crystals per millilitre. The samples were stored at 4°C. In this study, we used a synthetic grease (Super Lube No. 21030, Synco Chemical Co.) as the crystal carrier matrix, with a lower background scattering compared with conventional mineral oil-based grease. The small crystals were mixed with grease using the procedure reported by Sugahara et al. (2015).
+
+## Single-shot data collection
+
+We carried out the experiments using femtosecond X-ray pulses from the SPring-8 Angstrom Compact Free Electron Laser (SACLA; Ishikawa et al., 2012). The X-ray wavelength was kept at 1.77 Å (7 keV) with a pulse energy of ∼200 µJ. Each X-ray pulse delivers ∼7 × 1010 photons within a 10 fs duration (FWHM) to the samples with grease. Data were collected using X-ray beams of 1.5 × 1.5 µm focused by Kirkpatrick–Baez mirrors (Yumoto et al., 2013). The crystals in the grease matrix were serially loaded using a syringe injector installed in a helium-ambiance diffraction chamber. The experiments were carried out using the Diverse Application Platform for Hard X-ray Diffraction in SACLA (DAPHNIS; Tono et al., 2015) at BL3 (Tono et al., 2013). The microcrystals embedded in grease were kept at a temperature of approximately 20 or 4°C. The sample chamber was kept at a temperature of ∼25°C and a humidity greater than 80%. One data set (data set C in Table 1 ▸) was collected using a new high-viscosity micro-extrusion injector system in air. Diffraction patterns were collected using a custom-built multiport CCD (Kameshima et al., 2014). The grease matrix with randomly oriented crystals was extruded through injector nozzles with inner diameters of 50, 100 and 110 µm.
+
+Values in parentheses are for the outermost shell.
+
+R split = (1/21/2) .
+
+## Structure determination
+
+Diffraction patterns were retrieved through the SACLA API (Joti et al., 2015) and were filtered by Cheetah (Barty et al., 2014). Each pattern with more than 20 spots was accepted as a hit and was indexed and integrated using CrystFEL (White et al., 2012). Diffraction peak positions were determined using the built-in Zaefferer algorithm and passed on to DirAx (Duisenberg, 1992) for indexing. No sigma cutoff or saturation cutoff were applied. Measured diffraction intensities of each shot were scaled by the resolution-independent scale factor k before merging. Monte Carlo integrated intensities from CrystFEL were converted to XDS_ASCII format (Kabsch, 2010). Substructure search, phasing and phase improvement were carried out using SHELXC, SHELXD and SHELXE (Sheldrick, 2010). Prior knowledge of the correct structure was not used for phasing. The final SHELXE model was fed into Buccaneer (Cowtan, 2006) from the CCP4 suite (Winn et al., 2011). Manual model revision and structure refinement were performed using Coot (Emsley & Cowtan, 2004) and PHENIX (Adams et al., 2010), respectively. Details of the data-collection and refinement statistics are summarized in Tables 1 ▸ and 2 ▸.
+
+Values in parentheses are for the outermost shell.
+
+Details are shown in Table 1 ▸.
+
+R split = (1/21/2) .
+
+# --- see Table 1 ---
+One data set (data set C in Table 1 ▸) was collected using a new high-viscosity micro-extrusion injector system in air.
+# ---

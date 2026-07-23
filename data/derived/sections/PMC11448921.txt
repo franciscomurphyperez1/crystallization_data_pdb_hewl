@@ -22,8 +22,24 @@ Maximum resolution was selected with an outer shell CC1/2 > 0.35 or was limited 
 
 ## Anomalous difference Fourier maps
 
+Anomalous difference Fourier maps and anomalous peak heights were calculated with ANODE (Thorn & Sheldrick, 2011) using the molecular-replacement solution from DIMPLE and the DIALS reflection file processed by SHELXC (Sheldrick, 2010). Anomalous peak heights are reported in Table 3 ▸.
+
+Only peaks above the default ANODE threshold (4σ) are shown.
+
 ## f′′ refinement
+
+The protocol was derived from previously reported studies (Karasawa et al., 2023; Liu et al., 2013). Following the completion of the standard structure-refinement process, the Friedel pairs were merged and the B factors of the ions were checked against neighbouring contacting atoms. Large differences in B factors would indicate a problem with the identity or the occupancy of the element. In the examples reported in this paper the sites were fully occupied, so their occupancy was not refined and was fixed at 1. The last step was solely dedicated to refining f′′ (all other parameters such as B factors were kept fixed) using phenix.refine (Liebschner et al., 2019), but this time the Friedel pairs were kept separated. If the site is fully occupied, f′′ can be refined as a parameter; if the site is not fully occupied, f′′ values can be scanned against different occupancy as reported by Karasawa et al. (2023). The results of this refinement were then compared either with experimentally measured f′′ values from an X-ray absorption edge scan measured in fluorescence mode or with theoretical values at the wavelength of data collection (Cromer & Liberman, 1981; Kissel & Pratt, 1990; Table 4 ▸).
+
+Theoretical f′′ values.
 
 # --- see Table 1 ---
 Data-collection and refinement statistics are provided in Tables 1 ▸ and 2 ▸, respectively.
+# ---
+
+# --- see Table 3 ---
+Anomalous peak heights are reported in Table 3 ▸.
+# ---
+
+# --- see Table 4 ---
+Table 4 ▸).
 # ---

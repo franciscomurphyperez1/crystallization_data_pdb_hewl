@@ -8,8 +8,28 @@ Unpack a new chip and check that your P10 pipette tips perfectly fit the sample 
 
 ## Chip storage and transportation
 
+Clip the chips on dedicated holders and incubate them at an appropriate temperature (typically 278 or 293 K).Check the chips daily under the microscope to detect the growth of crystals (Fig. 3).Holders (Fig. 4B) can be safely stacked on top of each other to save space in the incubators or on the shelves.These holders are also very convenient for crystal observation under the microscope or using an imaging system adapted to SBS microplates.To travel with the chips or to send them by express mail to a synchrotron facility, place them with their holder in the insulated container (Fig. 4C). The latter may be additionally packed in a polystyrene box for a better protection against temperature variations.
+
 [HEWL] Examples of crystals grown at 293 K in CrystalChip. (A) HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5. (B) Crystals of carbonic anhydrase II grown with a protein solution at 35 mg·mL−1 and a crystallization solution containing 50 mm Tris/HCl, 1.6 m sodium citrate, pH 7.8. (C) RTL4 crystals grown with a protein solution at 4 mg·mL−1 and a crystallization solution containing 14% (w/v) PEG 3350, 50 mm Bis‐Tris/HCl pH 6.5–7.0. Crystals can grow until they completely fill the channels (section 80 μm × 80 μm).
+
+(A) Chips can be clipped on SBS holders for storage at various temperatures. This type of holder can be gripped by robotic arms for data collection at synchrotron beamlines. (B) Chips can be safely carried or shipped to synchrotron facilities using an insulated container. (C) A light holder is used to attach the chip to standard magnetic goniometers (see also Fig. 5).
 
 ## In situ crystal analysis
 
+Insert the chip in the light holder and attach the latter to the magnetic head of the goniometer (Fig. 5).Orient the chip vertically, that is, perpendicularly to the X‐ray beam and the on‐axis camera view, with its thick layer on the beam side and its thin layer on the detector side. Letters and numbers must be readable with the alignment camera.Translate the chip to center the beam on a crystal in the top channel (Fig. 6A).Attenuate the X‐ray beam to 5–20% transmission to avoid rapid decay due to radiation damage at room temperature (adapt with beamline scientists).Collect a dataset with a rotation from −15° to +15° with respect to the vertical position.Launch automatic data processing to evaluate the diffraction quality (Fig. 6B).Translate the chip along the channel to center on the next crystal in the channel. When reaching the end of a channel, translate the chip to explore the parallel channel.Repeat these operations to characterize all crystals of the chip (serial strategy).In case the goniometer has limited translation possibilities, the chip can be flipped by 180° on the holder to reach its second half.
+
+CrystalChip with its holder on the goniometer of beamline BM07‐FIP2 at ESRF.
+
+Example of ISPyB interface at ESRF [] for on‐the‐fly data processing (A) for a monoclinic crystal of carbonic anhydrase II. This automatic pipeline allows a rapid evaluation and an initial sorting of the partial datasets. (B) Crystal centered in the beam symbolized by the blue rectangle (size 200 × 100 μm at beamline BM07‐FIP2). (C) BLEND dendrogram showing the clustering of carbonic anhydrase II datasets as a function of cell parameter similarity. Closest data can then be merged. The variation of cell parameters is very low at room temperature, as low as ~ 0.28% at max in this example.
+
 ## Data processing and structure determination
+
+Automatic data processing [, ] should be launched during data collection to get a first evaluation of crystal diffraction quality (Fig. 6B).Select best samples based on this first evaluation and reprocess each individual dataset with the xds package [].As small crystals may be misaligned with the beam at the beginning or at the end of the rotation, remove corresponding low‐dose images.Compare the resulting datasets with the program BLEND from the ccp4 suite [, ] and check their isomorphism (i.e., compatibility of their cell parameters).Select clusters of most isomorphous datasets (dendrogram Fig. 6C) and average them with BLEND to obtain a complete dataset in MTZ format (see statistics in Table 1).Alternatively, calculate the average cell parameters of selected datasets with CELLPARM, merge them with xscale and convert the final reflection file in MTZ format using the xds package []. All these operations can be conveniently performed with the XDSGUI interface [].Prepare a molecular replacement model with AlphaFold [] or from a previously determined structure.Search for a MR solution with phaser [].Refine the model (Fig. 7) following usual protocols with phenix_refine [].
+
+Data collection and refinement statistics.
+
+[HEWL] Crystal structures of HEWL (left), carbonic anhydrase II (middle), and RTL4 (right) in electron density maps (contoured at 1.2 sigma) refined at 1.5, 1.8, and 2.8 Å, respectively, from crystals grown in CrystalChips. The figure was prepared with pymol 3.10.14 (Schrödinger, LLC, New York, USA).
+
+# --- see Table 1 ---
+6C) and average them with BLEND to obtain a complete dataset in MTZ format (see statistics in Table 1).Alternatively, calculate the average cell parameters of selected datasets with CELLPARM, merge them with xscale and convert the final reflection file in MTZ format using the xds package [].
+# ---

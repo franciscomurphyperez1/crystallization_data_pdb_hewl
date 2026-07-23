@@ -10,6 +10,8 @@
 
 A crystal from each soaking condition was scooped into a loop using Paratone as a cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶). The XRD data-collection strategy used led to a high completeness of unique data, high anomalous difference completeness and a reasonable level of data redundancy. All XRD data were processed using the PROTEUM2 software package (Bruker AXS, Madison, WI, USA).
 
+[HEWL] The crystal structures were solved using Phaser (McCoy et al., 2007) followed by rigid-body and restrained refinement with REFMAC5 in CCP4 (Murshudov et al., 2011), using the previously reported lysozyme structure with PDB code 2w1y as the molecular search model (Cianci et al., 2008). The use of Phaser was probably not required as 2w1y is relatively isomorphous to these crystals. Model building, adjustment and refinement were carried out using Coot (Emsley & Cowtan, 2004) and REFMAC5 (Murshudov et al., 2011) in CCP4. Ligand-binding occupancies were calculated using SHELXL (Sheldrick, 2008). The crystallographic and molecular model-refinement parameters for K2PtI6 are summarized in Table 1 ▶ and those for K2PtCl6 and K2PtBr6 are given in Supplementary Table S11. All figures were produced using CCP4mg (McNicholas et al., 2011).
+
 # --- see Table 1 ---
 All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶).
 # ---

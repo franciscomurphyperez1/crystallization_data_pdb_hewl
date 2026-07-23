@@ -18,6 +18,8 @@ Data collection and refinement statistics.
 
 ## 2.2. DFT Calculations
 
+The structure of Ti(OH)4 was taken from the present structure and subjected to refinement at the DFT level of theory, with the B3LYP functional [,,,], using Ahlrichs polarized basis set def2-TZVP [,] and Grimme’s dispersion correction D3 [,]. The resolution of identity approximation [,] was employed with auxiliary basis set def2-TZVP/J in order to speed up the calculations. CPCM implicit solvent (water) was used []. All calculations were carried out using the ORCA 4.2.1 quantum chemistry package [,].
+
 # --- see Table 1 ---
 Data processing and refinement statistics are shown in Table 1.
 # ---

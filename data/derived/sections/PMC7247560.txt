@@ -16,4 +16,8 @@ SMX experiments using a WS injection matrix were performed at the 11C beamline, 
 
 ## 4.4. Data Processing and Structure Determination
 
+[HEWL] Images containing the diffraction pattern were filtered using the Cheetah program []. The diffraction pattern of the hit image was processed using CrystFEL []. The phases of GI and lysozyme were obtained by molecular replacement using phase-MR in Phenix [], using the crystal structures of GI (PDB code 5ZYD) [] and lysozyme (PDB code 6IG6) [] as the search models. The model was built using COOT [], individual proteins were refined using Phenix.refinement in PHENIX [], geometry was validated using MolProbity [], and all structural figures were produced with PyMOL (DeLano Scientific LLC, San Carlos, CA, USA). The structure factor and coordinate files have been deposited in the Protein Data Bank (Available online: www.rcsb.org/) under the PDB code 7BVL (glucose isomerase delivered in WS), 7BVM (lysozyme delivered in WS), 7BVN (glucose isomerase delivered in alginate), and 7BVO (lysozyme delivered in alginate). Diffraction images have been deposited to CXIDB under ID 124 (glucose isomerase delivered in WS), 125 (lysozyme delivered in WS), 126 (glucose isomerase delivered in alginate), and 127 (lysozyme delivered in alginate).
+
 ## 4.5. Background Scattering Analysis
+
+WS, PAM, and LCP (60% (w/v) monoolein) media were delivered to the X-ray interaction point through a syringe needle with a 168 μm ID. The photon flux of X-rays was 1.3 × 1012 photons/s, and exposure was for 100 ms. Background scattering of the delivery media was analyzed using ADXV (Available online: https://www.scripps.edu/tainer/arvai/adxv.html).

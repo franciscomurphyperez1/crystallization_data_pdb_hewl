@@ -12,4 +12,18 @@ A2AAR was engineered by replacement of the third intracellular loop with a therm
 
 ## SFX data collection
 
+[HEWL] Data were collected at BL3 of SACLA (Ishikawa et al., 2012; Tono et al., 2013) using 7.0 keV X-rays with a pulse duration of <10 fs and a repetition rate of 30 Hz. The XFEL beam was focused on a beam diameter of 1.5 µm FWHM with two elliptical mirrors in the Kirkpatrick–Baez geometry. The number of X-ray photons at the sample position was ∼2 × 1011 photons per pulse for the A2AAR crystals. For the lysozyme crystals, the beam was attenuated to have ∼6 × 1010 photons per pulse to avoid saturation of the detector. The HVC injector was installed in an He-gas-filled diffraction chamber of the DAPHNIS setup (Tono et al., 2015). The sample was maintained at 293 K using the cooling jacket of the injector, although the chamber temperature was relatively high (299–300 K). The suction device was placed immediately below the injector. The helium gas aspirated by the suction device was returned from the exhaust line of the vacuum pump to the chamber. Diffraction patterns were recorded using a multiport CCD detector with eight sensor modules (Kameshima et al., 2014) at a sample-to-detector distance of 50 mm. A2AAR crystals (20 × 3 × 3 µm) in an LCP matrix were extruded at a flow rate of 0.24 µl min−1 from a nozzle of 75 µm ID. Grease-embedded lysozyme crystals (∼5 µm in size) were ejected at a flow rate of 0.42 µl min−1 from a nozzle with an ID of 100 µm.
+
 ## Data processing and structure determination
+
+[HEWL] Diffraction images were filtered to extract ‘hit’ images using the Cheetah software package (Barty et al., 2014), which was modified for the SFX data processing at SACLA (Nakane, Joti et al., 2016). A hit image was defined as an image containing a minimum of 20 Bragg peaks. The detector geometry was refined by geoptimiser in CrystFEL (version 0.6.3; White et al., 2013, 2016); auto-indexing and integration were performed using CrystFEL and DirAx (Duisenberg, 1992). The resolution cutoffs were assumed to be 2.25 Å for A2AAR and 2.0 Å for the lysozyme from CC1/2 and R split.
+
+[HEWL] The structure determination of A2AAR was performed by molecular replacement with the program MOLREP (Vagin & Teplyakov, 2010), which is a part of the CCP4 software package, using the A2AAR structure (PDB ID 4eiy; Liu et al., 2012) as the search model. The lysozyme structure was solved by rigid-body refinement using 5wrb (Sugahara et al., 2017) with the Phenix suite (Adams et al., 2002). All refinements were performed using phenix.refine (Afonine et al., 2012) followed by the manual examination and rebuilding of the refined coordinates in Coot (Emsley et al., 2010), which results in R work/R free = 18.3/21.8 (A2AAR) and R work/R free = 15.9/20.2 (lysozyme). The data collection and refinement statistics are summarized in Table 1 ▸. Fig. 4 ▸ was created using PyMOL (DeLano Scientific; http://www.pymol.org).
+
+Values in parentheses are those of the highest-resolution shell.
+
+[HEWL] (a) Structure of human A2A adenosine receptor complexed with ZM241385, showing 2F o−F c density (blue, contoured at 1.0σ). The antagonist, ZM241385, is shown as a stick model with yellow carbon atoms. The residues between 41 and 66 are shown as a stick model with cyan carbon atoms. The electron-density map covers the residues and ZM241385. (b) Structure of hen egg-white lysozyme, showing the 2F o−F c density (blue, contoured at 1.0σ) corresponding to the residues between 89 and 101.
+
+# --- see Table 1 ---
+The data collection and refinement statistics are summarized in Table 1 ▸.
+# ---

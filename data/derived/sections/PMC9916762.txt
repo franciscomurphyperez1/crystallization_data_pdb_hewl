@@ -14,14 +14,22 @@
 
 ## 3.9. Structure Solution and Refinement of Structures A and B
 
+[HEWL] The structures of the Pt–HEWL adducts were solved by the molecular replacement method, using the HEWL coordinates deposited in the PDB under the accession code 193L [] as a model. Refinements were carried out with a CCP4 REFMAC5 [], and the model building, adjustments, and inspection of the electron density maps was manually carried out using WinCoot [].
+
+The Pt binding sites were unambiguously identified by comparing 2Fo–Fc, residual Fo–Fc, and anomalous difference electron density maps. The two structures were refined to the R-factor/Rfree values of 0.187/0.219 and 0.184/0.218, respectively. The details of the crystallographic and refinement parameters are given in Table S2. The refined models and structure factors were deposited in the Protein Data Bank under the accession codes 8BOY and 8BOV. The coordinates and structure factors, including anomalous data, were provided to the reviewers and editor for the review process.
+
 ## 3.10. Cell Culture and Cytotoxicity
 
 The immortalized human keratinocytes (HaCaT) were from Innoprot. Human The A431 epidermoid carcinoma, murine BALB/c-3T3, and SVT2 fibroblasts were from ATCC. Cells were cultured in Dulbecco’s modified Eagle’s medium (DMEM) (Sigma-Aldrich, St. Louis, MO, USA), supplemented with 10% foetal bovine serum (HyClone), 2 mM L-glutamine, and antibiotics, all from Sigma-Aldrich, under a 5% CO2-humidified atmosphere at 37 °C. To test the effects of the complexes on cell viability, cells were seeded at a density of 2.5 × 103 cells per well in 96-well plates. After 24 h, cells were incubated with increasing concentrations (from 0.1 to 50 μM) of the four complexes. After 48 h, cell viability was assessed by the MTT assay, as previously reported in []. Cell viability was expressed as the percentage of viable cells in the presence of the Pt complexes compared to the controls, represented by untreated cells and cells supplemented with identical volumes of DMSO. Each sample was tested in three independent analyses, each carried out in triplicate.
 
 ## 3.11. Uptake Experiments
 
+To study the uptake of the complexes, SVT2 and A431 were incubated for 48 h in the presence of 1-Me,Me and 1-Oct,Me, respectively, at their IC50 concentrations. At the end of incubation, Pt determination was performed by inductively coupled plasma mass spectrometry (ICP-MS, Aurora M90; Bruker, Ettlingen/Leipzig, Germany) in the “Normal Sensitivity” mode. Calibration curves for the quantification of Pt ranged from 0.1 to 100 μg/L and were constructed daily by the analysis of the standard solutions prepared immediately before analysis. All standards used for analysis were prepared in HNO3 solution (2%, v/v). The internal standards were 89Y and 115In in both the calibration curve and sample analyses. The linearity was acceptable with an R2 value greater than 0.9996. The treatment of the cells involved a wet digestion: after centrifugation, cell samples were wet digested with 1 mL of ultrapure HNO3 (67–69%, v/v). The mixture was gently boiled over a water bath (90 °C) for 3 h until a clear solution was obtained. After cooling, HNO3 solution (2%, v/v) was added up to a final volume of 10 mL. The obtained solutions were analysed by ICP-MS. Under this condition, the quantification limit for Pt was equal to 0.001 ng Pt/106 cells.
+
 ## 3.12. Western Blot Analysis
 
 The SVT2 were seeded on six-well plates at a density of 2.5 × 105 cells/well, whereas A431 was seeded at a density of 3 × 105 cells/well. After 24 h, cells were treated with 9.8 μM of 1-Me,Me or 2.3 μM 1-Oct,Me. After 48 h of incubation, Western blot analyses were performed by using pro-caspase 9 (Cell Signaling Technology, Danvers, MA, USA) and pro-caspase 3 (Abcam, Cambridge, MA, USA) antibodies, as reported by Del Giudice et al. [] Protein intensity levels were normalized using β-actin (Sigma-Aldrich, St. Louis, MO, USA). The chemiluminescence detection system was purchased from Bio-Rad (Hercules, CA, USA).
 
 ## 3.13. Statistical Analysis
+
+All experiments were performed in triplicate. The results are presented as the mean of the results obtained after three independent experiments and compared by one-way ANOVA according to Bonferroni’s method (post hoc), obtained using GraphPad Prism for Windows, version 6.01.

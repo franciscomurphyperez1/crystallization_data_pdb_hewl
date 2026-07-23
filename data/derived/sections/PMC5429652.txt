@@ -12,6 +12,14 @@
 
 We carried out the experiments using femtosecond X-ray pulses from SACLA. The X-ray wavelength was 0.95, 1.24 or 1.77 Å (13, 10 or 7 keV) with a pulse energy of ~200 μJ. Each X-ray pulse delivers ~7 × 1010 photons within a 10-fs duration (FWHM) at a wavelength of 1.77 Å (7 keV) to the matrices. Data were collected using focused X-ray beams of 1.5 × 1.5 μm2 by Kirkpatrick-Baez mirrors. The crystals in a cellulose or grease matrix were serially loaded using a high viscosity micro-extrusion injector system installed in a helium ambiance, diffraction chamber. The experiments were carried out using a Diverse Application Platform for Hard X-ray Diffraction in SACLA (DAPHNIS) at BL3. The microcrystals embedded in the matrix were kept at a temperature of approximately 20 °C in the micro-extrusion injector. The sample chamber was kept at a temperature of ~26 °C and a humidity greater than 50%. Diffraction images were collected using a custom-built 4M pixel detector with multi-port CCD sensors. The matrix with randomly oriented crystals was extruded through injector nozzles with inner diameters (i.d.) of 50, 100, 110 or 130 μm (Table 1). Data collection was guided by realtime analysis by the SACLA data processing pipeline.
 
+## Background intensity determination
+
+The background intensities from Super Lube synthetic grease, Super Lube nuclear grease and hydroxyethyl cellulose through a 100-μm-i.d. nozzle at 1.77 Å and that from LCP through a 75-μm-i.d. nozzle at 1.61 Å were determined by a procedure similar to that used in Conrad et al. Details of the calculation have been described previously. Diffraction images for LCP were retrieved from CXIDB (http://www.cxidb.org/) #53.
+
+## Structure determination
+
+[HEWL] Diffraction images were filtered and converted by Cheetah adapted for the SACLA data acquisition system. Diffraction peak positions were determined using the built-in Zaefferer algorithm and passed on to DirAx for indexing. No sigma cutoff or saturation cutoff were applied. Measured diffraction intensities were merged by process_hkl in the CrystFEL suite with scaling (–scale option). The structures of lysozyme and thaumatin were determined by difference Fourier synthesis using search models (PDB: 3WUL for lysozyme, and 3X3P for thaumatin). For Pr-derivatized proteinase K, substructure search, phasing and phase improvement were carried out using the SHELX C, D and E programs. The autotraced model from SHELXE was fed into Buccaneer from the CCP4 suite. Manual model revision and structure refinement were performed using Coot and PHENIX , respectively. Details of the data collection and refinement statistics are summarized in Table 1.
+
 # --- see Table 1 ---
 The matrix with randomly oriented crystals was extruded through injector nozzles with inner diameters (i.d.) of 50, 100, 110 or 130 μm (Table 1).
 # ---

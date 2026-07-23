@@ -12,4 +12,8 @@
 
 ## Structure Determination, Model Building and Refinement
 
+[HEWL] Crystal structures of HEWL and CelD in complex with their respective Affitins were solved by molecular replacement using Phaser . Partial molecular replacement solutions using either HEWL (PDB code, 1GWD) or CelD (PDB code, 1CLC) as search models displayed extra electron density readily interpretable as the Affitin chain, which was manually traced. The structures were refined with Buster and alternating rounds of model rebuilding with Coot . All models were subjected to a last round of anisotropic B-factor refinement with Refmac before MolProbity validation. All structural representations were prepared with Pymol . Protein-protein interaction parameters were calculated using the PISA server (www.ebi.ac.uk/msd-srv/prot_int/pistart.html) and LIGPLOT . Shape complementarity analysis was performed with the SC program included in the CCP4 suite using default settings .
+
 ## Accession Numbers
+
+[HEWL] The atomic coordinates and structure factors have been deposited in the Protein Data Bank with the following accession codes: 4CJ0 (CelD-E12), 4CJ1 (CelD-H3) and 4CJ2 (HEWL-H4).

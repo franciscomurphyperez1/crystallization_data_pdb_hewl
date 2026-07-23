@@ -2,8 +2,28 @@
 # entries: 6QQ3
 # section: Methods   [methods_filtered]
 
+The experimental method employed to prepare a suitable crystal containing droplet and present it to the synchrotron beam is described below.
+
 ## Sample preparation
 
 [HEWL] Commercial lysozyme from chicken egg white (CAS Number 12650-88-3, Sigma-Aldrich, UK) was initially resuspended to a concentration of 25 mg · mL−1 in 100 mM Na Acetate pH 3.0. Large lysozyme crystals (100–800 μm longest dimension) were grown using seeding. Micro-crystals were initially grown by mixing the protein solution 1:1 with 28% (w/v) NaCl, 8% (w/v) PEG 6,000, 100 mM Na Acetate pH 3.0 in a centrifuge tube. After 1 hour the resultant highly concentrated microcrystalline slurry (longest dimension <5 μm) was diluted 1 × 107 fold. This seed solution was then mixed with 10% (w/v) NaCl, 25% (w/v) ethylene glycol, 100 mM Na Acetate pH 4.8 and with protein solution (75 mg · mL−1 in 100 mM Na Acetate pH 3.0) in a ratio of 1:2:3 μL (seed:precipitant:protein). The drops were then incubated overnight at 18 C and harvested the following day. The 10–15 μm crystalline slurry was prepared by mixing lysozyme solution (25 mg · mL−1 in 100 mM Na Acetate pH 3.0) with precipitant (16.8% (w/v) NaCl, 4.8% (w/v) PEG 6,000, 60 mM Na Acetate pH 3.0), 1:1 in a centrifuge tube. Crystals appeared after 1 hour and were used the following day.
 
 In order to impart the silicone oil coating described in the levitation section to the droplet, 10 μL pipette tips were coated with a commercial chemical hydrophobising agent (Rain-X, Illinois Tool Works, USA) which was allowed to dry and prevented the adhesion of water based droplets (and thus also the extraction of the aqueous core from the silicone oil layer) to the tip. 2.5 μL of 350 cSt Silicone Oil (Sigma Aldrich, UK) was then pipetted and discarded and a thin layer retained by the tip. Gravimetric analysis suggests that this leaves approximately 0.35 μL of silicone oil coating the internal tip surface. 2.5 μL of the sitting drop or crystalline slurry was then collected using the same tip and the coated droplet transferred to the central acoustic trap which was estimated to consist of 4% silicone oil. The levitating droplet was then aligned with the beam using the beamline’s sample positioning stages on to which the TinyLev device had been attached with a 3D printed adaptor mount.
+
+## Synchrotron data collection
+
+All MX experiments conducted for this work were performed on I24 at Diamond Light Source, Harwell, UK; a tunable microfocus synchrotron beamline. The incident area of the 0.9686 Å X-Ray beam was set to 50 × 50 μm (full-width-half-maximum) focused using a pair of Kirkpatrick-Baez mirrors, a scatterguard 5 (Left, [B]) serves to clean rather than shape the beam profile. Diffraction data were collected using a Pilatus3 6 M detector running at 100 Hz using all 5 × 12 detector modules. Full MX experiment parameters are shown in Table 1. Temperature and relative humidity at the sample position in the beamline hutch were recorded at 21.4 C and 30% respectively, at the start of the experiment and later found to vary with a standard deviation of +/−0.2 C and +/−3% over a 24 hour period.
+
+Initially raster scans were performed over the cross section of droplets to determine the location of crystals and it was found that despite the rotational motion, crystals sedimented under gravity towards the bottom of the droplet. This area was then used as the target for a data collection run on a newly mounted droplet containing an estimated 4–6 crystals. 5,000 diffraction images were collected in 50 seconds with the detector operating in a free-running, shutterless manner. During this time no physical change was observed visually in the droplet, as observed on the integrated on-beam-axis high magnification camera system. The droplets were stable over time at ambient temperature with no requirement for humidity control. The silcone oil coating did not measurably increase background X-ray scatter, the dominant factor being the path length through the droplet.
+
+## Diffraction data processing
+
+The images containing the diffraction data were analysed with the open source Diffraction Integration for Advanced Light Sources (DIALS) software package using dials.stills_process to perform diffraction spot finding, space group and unit cell indexing, determination of the crystal rotation matrix, and reflection integration as proposed by Brewster et al.. Individual integration files were merged and put on a common scale using the program PRIME. Example diffraction can be seen in Fig. 2.
+
+## Structure solution
+
+The crystal structure was solved using molecular replacement with PDB entry 5KXO truncated to polyalanine. Model building was completed using phenix.autobuild and Coot with refinement performed with phenix.refine. Statistics for data collection and refinement are presented in Table 1.
+
+# --- see Table 1 ---
+Full MX experiment parameters are shown in Table 1.
+# ---

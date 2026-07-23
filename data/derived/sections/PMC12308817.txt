@@ -10,4 +10,20 @@
 
 ## Structure solution and refinement
 
+The structures were solved by using the molecular replacement method implemented in the Phaser program from CCP4 suite, and the structure from Protein Data Bank (PDB) with entry 193L as a template. Refinement was carried out using Refmac5. To confirm the presence of vanadium atoms, 2Fo–Fc, Fo–Fc and anomalous difference electron density maps were inspected using Coot. Ligand positions were restrained to facilitate geometry optimization. The final models refine to R-factor and Rfree values in the range of 0.191–0.239 and 0.235–0.312 (Table S1†). Figures were generated using PyMOL (https://www.pymol.org). Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.
+
 ## Docking calculations
+
+[HEWL] Dockings were run with the software GOLD 2024.2.0 of the Cambridge Crystallographic Data Centre (CCDC). Two approaches were adopted, one consisting of docking at one HEWL chain, referred herein as “classic”, and another consisting of docking at the interface between two HEWL symmetry mates in the crystal lattice, referred as “symmetry mate” approach. For the “classic” method, an ensemble docking was performed, using the HEWL structures with PDB codes 2LYZ,8RTJ,8RTK, and the crystallographic structures A and B reported in this work (PDB codes 9RBG and 9RBT). Concerning the “symmetry mate” method, the docking was based on the two protein chains from crystallographic structures with codes 9RBG and 9RBT.
+
+Where vanadium–protein covalent bonds were experimentally observed, covalent dockings were performed. Dummy hydrogen atoms were used to simulate vacant coordinative positions around the vanadium centre, following the method proposed in the literature for the study of covalent adducts with GOLD software.
+
+The models of [VV10O28]6−, [VV10O26]2−, and [VV2O5(mal)]2− were obtained from the crystallographic structures. For the covalent dockings, the dummy hydrogen atoms in [VV10O26]2− took the place of the protein atoms bound to the V centre. V–(dummy hydrogen) distances were set to 0.75 Å.
+
+Crystallographic water molecules, ions and possible small ligands were removed from the structures in the first series of calculations. Protonation states of Asp, Glu and His at pH 4.0 were calculated using H++.
+
+For the ensemble docking of the “classic” approach, the calculations were performed on an evaluation space defined by a 30 Å radius sphere which allows exploring all the protein. For the “symmetry mate” approach, the binding sites were defined close to the observed binding.
+
+All non-covalent dockings were rigid, while the covalent dockings comprehended some degree of flexibility: in the docking of [VV10O26]2− with the “symmetry mate” approach, the side chains of Lys1, Glu7, and Arg14 of both the symmetry mate chains were set free to move; in the docking of [VIVO]2+ free movement of Arg14, His15, Asp18, and Asn19 side chains in the five protein structures of the ensemble was allowed. For [VV2O5(mal)]2−, an additional docking was performed by keeping a [VV2O5(mal)]2− ion in the binding site, two Na+ ions and fourteen crystallographic waters near the binding site.
+
+GoldScore was set as the scoring function, with which the Fitness score parameter (F) – used for ranking the solutions –was calculated. 100 runs of genetic algorithm (GA) were performed for each calculation. The minimum number of operations was set to 100 000. Solutions were analysed through the F score and clustered according to the root mean square deviation (rmsd) of the atomic coordinates. Each cluster, representing a docking pose, contained solutions with rmsd values within 2.5 Å. Figures were generated with UCSF Chimera 1.18.

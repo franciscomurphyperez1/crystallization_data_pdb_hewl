@@ -12,4 +12,8 @@ Data were collected in beamlines BL5A and AR-NW12 at the Photon Factory (Tsukuba
 
 ## R2 dispersion (NMR)
 
+Three-dimensional spectra of HNCO, HN(CA)CO, HNCA, HN(CO)CA, HNCACB, and HN(CO)CACB were measured on an AVANCE DRX600 spectrometer (Bruker BioSpin) for sequential assignments of the backbone 1H, 13C, and 15N chemical shifts of free D3-L11 using the protein dissolved at 0.5 mM in NMR buffer (95% H2O/5% D2O, 20 mM sodium phosphate [pH 7.4], 143 mM NaCl). NMR data were processed and analyzed as previously described. 15N effective R2 relaxation rates were measured at 37 °C on AVANCE DRX600 and AVANCE DMX750 spectrometers (Bruker BioSpin) using the 1H continuous-wave Carr-Purcell-Meiboom-Gill (CPMG) pulse sequence. Effective R2 rates were calculated as described previously. Relaxation dispersion data whose R2 values changed by <1 s−1 over the entire range of τcp were excluded. By using the program GLOVE, the relaxation dispersion curves were fitted to a two-state exchange model.
+
 ## Accession numbers
+
+[HEWL] The coordinates and structure factors of unbound D3-L11 (entry code 6JB9), WT D3-L11 in complex with HEL (entry code 6JB8), and Y102A D3-L11 in complex with HEL (entry codes 6JB2 and 6JB5) have been deposited in the Protein Data Bank.

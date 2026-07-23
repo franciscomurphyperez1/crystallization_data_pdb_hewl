@@ -14,7 +14,15 @@
 
 [HEWL] Prior to conducting the X-ray diffraction experiments, the crystals were flash-cooled in liquid nitrogen after soaking in 30%(v/v) glycerol buffer. The crystals were irradiated with X-rays at a synchrotron facility (BL-5A at Photon Factory, KEK, Japan) under nitrogen gas at 100 K and a full data set was collected. HKL-2000 (Otwinowski & Minor, 1997) or XDS (Kabsch, 2010) were used to reduce the raw data, and Phenix (Liebschner et al., 2019) and Coot (Emsley et al., 2010) were used to analyze the structures. PDB entry 4wld (Yamada et al., 2015) was used as the initial model. The atoms were refined using the weight-optimization function included in phenix.refine, while anisotropic temperature factors were calculated. Figures were created using PyMOL (PyMOL Molecular Graphics System version 2.4; Schrödinger). The experimental conditions, data-reduction statistics and analyses are given in Table 1 ▸. The atomic coordinates and structural factors of the lysozyme complex in H2O, the lysozyme complex in D2O and the lysozyme-only sample have been deposited in the Protein Data Bank as entries 7br5, 7deq and 7der, respectively.
 
+Values in parentheses are for the outermost shell.
+
+[HEWL] With regard to the top difference-map peaks in the three models, we note the following: for the complex in H2O there is evidence of X-ray radiation damage to the Cys6–Cys127 disulfide, i.e. some movement of the S atoms in the disulfide, for the complex in D2O there is disorder at Arg128 that is not easy to model and is not pertinent to the subject of the study, and for lysozyme alone there is disorder in the sodium site environment.
+
 ## Neutron diffraction experiments
+
+[HEWL] Prior to conducting the neutron diffraction experiments, each crystal was placed in a quartz capillary after removing the buffer liquid from the crystal surface. The capillaries were sealed with a small amount of mother liquor to prevent the crystal from drying. The single crystals of the lysozyme–(GlcNAc)3 complex and the lysozyme–(GlcNAc)4 complex are shown in Fig. 1 ▸. The neutron experiments were conducted on BL03 (iBIX; Tanaka et al., 2010) of the Material and Life Science Facility (MLF) of J-PARC (Japan Proton Accelerator Research Complex) at 298 K with 400 kW proton power for 14 h in the case of the (GlcNAc)3 complex and 500 kW proton power for 8 h in the case of the (GlcNAc)4 complex. The beam cross section was 3 mm in diameter with a wavelength range of 2.18–6.18 Å.
+
+[HEWL] Single crystals of the lysozyme–(GlcNAc)3 complex (left; 1.1 × 0.65 × 0.4 mm, 0.29 mm3 volume) and the lysozyme–(GlcNAc)4 complex (right; 0.7 × 0.7 × 0.25 mm, 0.12 mm3 volume) used in neutron diffraction experiments.
 
 # --- see Table 1 ---
 The experimental conditions, data-reduction statistics and analyses are given in Table 1 ▸.

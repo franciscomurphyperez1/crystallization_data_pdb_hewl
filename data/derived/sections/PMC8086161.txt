@@ -14,6 +14,8 @@
 
 ## X-ray structure analysis and comparison
 
+Structural alignment of the entire protein chains was achieved with the CEALIGN plugin (Shindyalov & Bourne, 1998) using the Cα atoms from 128 residues, while alignment of the Lys97–Gly104 region (using all atoms) was performed with the SUPER function of PyMOL (version 2.0; Schrödinger). EDSTATS (Tickle, 2012) from the CCP4 suite (Winn et al., 2011) was employed to evaluate the quality of the models according to the data, allowing the identification of residues that may not have been reliably modelled for further analysis. The combination of cutoffs considered was 90% for the RSCC, 1σ for the sample RSZO and −3σ and +3σ for RSZO− and RSZO+, respectively. Hydrogen-bond analysis was performed using HBPLUS (McDonald & Thornton, 1994). Results that included intra-residue interactions and residues that were not reliably modelled according to the metrics from EDSTATS (Tickle, 2012) were not considered for the comparison between models, with the exception of Thr89 from D-HEWLPP, which participates in an extensive hydrogen-bond network involving His15, Asp87 and Asn93. The graphical representations presented here were made in PyMOL.
+
 # --- see Table 1 ---
 The data collections were performed on beamline I03 at Diamond Light Source (DLS), UK and on BioMAX at MAX IV, Sweden (Table 1 ▸).
 # ---

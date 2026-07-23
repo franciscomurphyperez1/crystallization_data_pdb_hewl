@@ -239,6 +239,14 @@ CONC_HILITE = re.compile(
 # occur). Checked for in the ~20 chars immediately before the match instead.
 DETECTOR_BRAND = re.compile(r"\b(PILATUS|EIGER|DECTRIS|MARMOSAIC|RAYONIX|ADSC|SATURN|EPIX)\b", re.I)
 
+# Mirrors extract_sections.py's HEWL_MENTION -- the "[HEWL] " prefix on a
+# paragraph says the paragraph is relevant, but in a long multi-protein
+# paragraph (a shared MicroED/data-collection subsection covering papain,
+# HEWL, and CTX-M-14 in one block) it doesn't say WHERE. Highlighting each
+# actual mention inline (same green as the prefix) makes the relevant
+# sentence findable without reading the whole paragraph.
+HEWL_HILITE = re.compile(r"\bHEWL\b|\blysozyme\b|\bHEL\b|\bCEWL\b", re.I)
+
 
 def highlight(span: str, name: str = "") -> str:
     if not span:
@@ -258,6 +266,9 @@ def highlight(span: str, name: str = "") -> str:
     # extract_sections.py tags paragraphs naming HEWL/lysozyme/HEL with a
     # plain-text "[HEWL] " prefix in multi-protein papers -- make it pop.
     out = re.sub(r"\[HEWL\]", lambda m: GREEN(BOLD(m.group(0))), out)
+    # Also highlight every actual HEWL/lysozyme/HEL/CEWL mention inline --
+    # the prefix alone doesn't help locate it inside a long paragraph.
+    out = re.sub(HEWL_HILITE, lambda m: GREEN(m.group(0)), out)
     # "## Subsection Title" (widened-section header) and "# --- see Table N
     # ---" (table-reference callout) marker lines -- bold, so they read as
     # structure rather than more prose. wrap() keeps these on their own line.

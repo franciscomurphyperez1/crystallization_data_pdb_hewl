@@ -34,6 +34,12 @@ The B-DNA Dickerson-Drew dodecamer d(CGCGAATTCGCG)2 was purchased from Eurofins 
 
 ## Substructure determination, density modification, model building and structure refinement
 
+[HEWL] SHELXD was used for anomalous substructure determination for all data with 1,000 phase trials except for HPP with the number of trials increased to 10,000. The correlation coefficients between observed and calculated normalized anomalous differences within all data (CCall) and 30% of reflections which were not used during the dual-space refinement (CCweak) with increasing multiplicity are illustrated in Supplementary Fig. 4 and Supplementary Table 2. The substructure refinement, density modification and the initial chain tracing were carried out by SHELXE, which provided high quality density maps clearly showing the side chain groups of the autotraced poly-Ala backbones for lysozyme, thaumatin, trypsin, and CFP. Model building was carried out by ARP/wARP, which built more than 90% of total amino acids for lysozyme, thaumatin, trypsin, and CFP (Supplementary Table 2). Chain tracing and model building of HPP did not yield interpretable density map. After phenix.autosol and phenix.autobuild, 233 residues were built out of total 277 residues of HPP. Nine base-pairs were successfully built for DDD by phenix.autobuild with the calculated phasing and density map from SHELXE. The final models were refined by REFMAC5 with occupancies refined for each SeU molecule. Water molecules were added by COOT. The statistics of structure refinement are also listed in Supplementary Table 1. The overall structures were illustrated by PyMoL.
+
 # --- see Table 1 ---
 The statistics of diffraction data at maximal redundancy are listed in Supplementary Table 1.
+# ---
+
+# --- see Table 2 ---
+4 and Supplementary Table 2.
 # ---

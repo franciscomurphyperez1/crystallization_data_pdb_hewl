@@ -20,8 +20,22 @@ All the crystals used for data collection at 278 K were mounted in cryo-mounts c
 
 ## Data processing
 
+[HEWL] All the data were autoindexed and processed with XDS (Kabsch, 2010). The CCP4 programs POINTLESS and AIMLESS (Winn et al., 2011; Evans, 2006, 2011) were used to verify the symmetry and sort, scale and merge the reflections, both for single-crystal and multiple-crystal datasets. Amplitudes were calculated with TRUNCATE (Winn et al., 2011). The data processing statistics are shown in Table 1 ▸. For each protein, the same initial models were refined independently against each dataset. Initial refinement was carried out with REFMAC (Murshudov et al., 1997). The qFit 1.0 algorithm was used to examine and model alternative interpretations of the X-ray electron density map (van den Bedem et al., 2009; Keedy et al., 2015b ). Atomic position and occupancies of the qFit multiconformer models were further refined with PHENIX (Afonine et al., 2012). For HEWL and thaumatin we used all the reflections available, relying on the refinement software to downweight the contribution of weak reflections; for CypA, however, the refinement results were not satisfactory when including the high-resolution reflections, perhaps because of the lower completeness in the highest resolution shells, and we applied a resolution cutoff at 1.7 Å, still sufficient to model double conformations. In all cases, the resulting models were inspected with the program Coot (Emsley et al., 2010) and manual corrections were made where necessary. The refinement statistics are shown in Table S2.
+
 ## Characterization of conformational redistribution
+
+The number of individual residues with alternative conformations present in the models were counted to evaluate the conformational ensembles as a function of temperature and radiation damage. To determine which conformations represented well differentiated positions of the side chain, as opposed to oscillations around the same rotamer or energy well, the average root-mean-square difference (RMSD) between the non-hydrogen atoms of alternate conformations was calculated with LSQKAB (Kabsch, 1976). An average difference of 1.0 Å was used as the lower cutoff value.
 
 ## Characterization of conformational dynamics
 
+We examined the effects of radiation damage on conformational dynamics using the B-factor-dependent, multi-conformer crystallographic order parameters S 2 proposed by Fenwick et al. (2014). These order parameters include both harmonic contributions, encoded by the temperature factors, and non-harmonic contributions, encoded by occupancies and displacements in coordinates around a given bond vector. The crystallographic order parameters correlate well with NMR-determined order parameters and provide a meaningful quantification of the degree of order in the structure. The analysis was applied to the bond most closely associated with the χ1 side-chain dihedral angle, using Cβ—Xβ (where X = C or O) for most amino acids, Cα—Cβ for Ala, and Cα—Hα for Gly (Keedy et al., 2015a ). Because S 2 is a measure of order, 1 − S 2 was used as a measure of disorder.
+
+The average disorder for all residues in each structure was calculated. In particular, this analysis includes the CypA active-site residues known to be involved in correlated, functional motions in the room-temperature models.
+
 ## Site-specific characterization of radiation damage
+
+To detect the sites most affected by radiation damage, the F o n − F o 1 difference maps were examined using the σ-weighted coefficients from the lowest and highest dose datasets. Peaks in the map were searched and sorted with PEAKMAX (Winn et al., 2011). The maps were visually inspected with Coot.
+
+# --- see Table 1 ---
+The data processing statistics are shown in Table 1 ▸.
+# ---

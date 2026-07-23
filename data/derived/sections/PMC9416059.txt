@@ -9,3 +9,19 @@
 Overview of the workflow implemented at Synchrotron SOLEIL for developing and using the MiDs. (a) Injection sample for loading crystallization and protein solutions in the chip with careful inspection under a digital microscope. (b) Confirmation of the injection protocol using two colored solutions. (c) Appearance of protein crystals inside the channels after 14 h growth at room temperature. (d) Handling of the MiD and its holder at the experimental station of the PROXIMA-1 beamline for collection of in situ serial crystallography diffraction data.
 
 ## 2.4. Data Acquisition, Processing, and Structure Determination
+
+X-ray diffraction data were recorded on the PROXIMA-1 beamline at Synchrotron SOLEIL [], equipped with an Eiger-16M (Dectris GmbH) and a three-rotation-axis SmarGon goniometer (SmarAct GmbH). For collecting diffraction data with reduced background noise, the direct beam stopper and the upstream beam pinhole were brought to ~7 mm from the sample. In this configuration, the rotation angle of the chip around the Omega-axis was limited to ±40° around the mounted position to avoid a potential collision with the hardware (Figure 2d). The nature and design of the MiD present minimum diffusing material to the incoming X-ray beam, resulting in close to noise-free diffraction experiments (Figure 3).
+
+Diffusion background of the COC chip loaded with water (chip-water), empty of any liquid (chip-air), in comparison with classical air scattering (no chip), as recorded at the beamline PROXIMA-1 of Synchrotron SOLEIL. The values of overflows, maximum intensity, and averaged intensity for the water-loaded chip are indicated in the bottom-right inset.
+
+Following the procedure of small-wedged serial crystallography, a total of 21 datasets were collected on independent crystals, with an oscillation of 0.05° and exposure time of 0.01 s per image, at an X-ray energy of 12.67 keV. During collection, the crystals were illuminated with 3.8·1010 photons/sec distributed over 40 × 20 micron2, corresponding to an overall dose of approximately 1.8 kGy per crystal. Calculations for dose deposition were performed by RADDOSE-3D []. Data collection details are summarized in Table 1.
+
+Data and refinement statistics. Values in parentheses correspond to the highest resolution shell.
+
+Data were processed with XDS [] through the autoProc package [], before being converted to MTZ format by POINTLESS [], and scaled and merged by AIMLESS [], as implemented within the autoProc procedure, taking as the resolution cutoff criteria CC1/2 >= 0.85 and I/sig(I) >= 2.5 in the outermost resolution shell. A total of 21 datasets were processed, scaled, and merged with no special attention provided to differentiate which data were better than the others. The crystals belonged to P43212, with unit cell parameters 79.62 Å, 79.62 Å, 37.89 Å, and contained one molecule per asymmetric unit.
+
+Structure factor amplitudes were obtained by TRUNCATE [,]. Rotational and translational functions were calculated and compared by MOLREP [] using the PDB coordinates 1LYZ as a template model. The solved structure was then run through rounds of refinement with BUSTER [] and manual model building using Coot []. The final model contained 129 residues at a resolution of 1.83 Å, with a final R factor and Rfree values of 17% and 20%, respectively (Table 1). The final model was validated by Molprobity [].
+
+# --- see Table 1 ---
+Data collection details are summarized in Table 1.
+# ---

@@ -12,4 +12,8 @@ A triclinic crystal of H-HEWLEC was flash-cooled in liquid nitrogen after soakin
 
 ## Model refinement
 
+PDB entry 7ave (Ramos et al., 2021) was used as the initial model for the refinement of H-HEWLEC in SHELXL (Sheldrick, 2015). Alternate protein residue conformations, water molecules and ions were removed from the initial model and the anisotropic ADPs were converted to isotropic ADPs. After the refinement of residue disorder, H atoms were added in idealized positions and fixed as riding atoms. Default parameters for the geometric restraints of the residues were employed and a few bond-angle outliers were allowed, rather than imposing stricter restraints, during refinement using high-resolution data. Anisotropic ADPs were refined for all non-H atoms, including water molecules and ions. Occupancies were refined for water molecules and ions with B factors larger than 30 Å2. SIMU (0.1) and XPND (0.001) restraints were removed in the last rounds of refinement.
+
 ## Analysis of HEWL structures
+
+[HEWL] The H-HEWL and D-HEWLEC models (PDB entries 7avf and 7ave, respectively; Ramos et al., 2021) were used in comparisons with the H-HEWLEC structure. The structural alignments between the HEWL structures were performed using GESAMT from the CCP4 suite (Winn et al., 2011). The alignments of the Lys97–Gly104 and binding-cleft regions were performed in PyMOL (version 2.0; Schrödinger) using the ALIGN function with zero refinement cycles. All illustrations of protein structures were made using PyMOL.

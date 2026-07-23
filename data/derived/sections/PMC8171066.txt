@@ -51,3 +51,11 @@ For in-chip crystallization of HEX-1 in living insect cells, the chips were coat
 The chips were transferred into a new crystallization tray to avoid spillover of the reservoir solution during centrifugation. They were quickly resealed over ∼500 µl water to maintain hydration. For sensitive crystals, it may be advisable to use mother liquor rather than water. A Concentrator Plus centrifugal evaporator unit (Eppendorf) with an A-2-VC plate rotor was used in centrifuge mode at 1400 min−1 without vacuum and the plates were spun for 1 min and returned to their original tray for storage until data collection.
 
 ## Serial X-ray diffraction experiments
+
+## Serial data collection
+
+All serial X-ray diffraction experiments were conducted at room temperature on EMBL beamline P14-2 (T-REXX) at the PETRA III synchrotron at DESY, Hamburg (https://www.embl-hamburg.de/services/mx/P14_EH2/). The chips were mounted in chip holders inside a humidified chamber to prevent dehydration (Mehrabi et al., 2020). They were sealed with 2.5 µm Mylar foil seals and then connected to the SmarAct translation stages as described previously (Schulz et al., 2018; Sherrell et al., 2015; Mehrabi et al., 2020). These three-axis piezo translation stages precisely control the movement of the chip’s features into the X-ray beam. Diffraction images were recorded on an EIGER 4M or a PILATUS 2M detector. Data collection was performed at room temperature at a photon energy of 12.65 or 12.7 keV, with a single diffraction pattern recorded for each feature. Diffraction images were visualized via the Adxv software (Arvai, 2019).
+
+## Structure determination
+
+[HEWL] Diffraction data were processed using CrystFEL for peak finding, integration (White et al., 2012). Phasing was performed by molecular replacement using Phaser (McCoy et al., 2007). PDB entries 1dpx (Weiss et al., 2000), 6j43 (S. J. Lee & J. Park, unpublished work), 6qni (Mehrabi, Shulz, Agthe et al., 2019), 6fd8 (Thorn et al., 2019) and 1khi (Yuan et al., 2003) were used as search models for lysozyme, proteinase K, xylose isomerase, the γS-crystallin variant and HEX-1, respectively. Phenix was used for refinement and the structures were manually edited in Coot between rounds of refinement (Liebschner et al., 2019; Emsley et al., 2010). Structure images were produced in PyMOL (Schrödinger).

@@ -10,8 +10,18 @@ Data collection was performed on the microbranch of the ESRF “Microfocus Beaml
 
 ## Dose Calculation.
 
+The program RADDOSE-3D (, ) was used to estimate the average dose, corresponding to the average over the region of the crystal where 95% of the energy is deposited by a Gaussian beam (ADG95). For sufficiently small crystals and/or small beams, the probability that photoelectrons will escape the irradiated volume is higher than the probability of being absorbed (), thus reducing the dose. This phenomenon, known as photoelectron escape, is significant for the microbeams used in this study and needs to be considered in dose calculations. The most recent version of RADDOSE-3D () takes photoelectron escape into account as well as the entry into the crystal of photoelectrons from irradiation of surrounding liquid. For the crystals and incident X-ray energy used, the median range of photoelectrons is predicted to be 2 μm. The high-dose rate series, both at RT and at 100 K, were collected at 40.3 MGy/s, while the RT low-dose rate series was collected at 2.4 MGy/s. If photoelectron escape had not been taken into account, apparent average dose rates would have been 76.0 and 5.0 MGy/s, respectively.
+
 ## Data Reduction and Processing and Structure Refinement.
+
+NanoPeakCell () was used for processing of SSRS data. Selected hits were indexed and integrated with CrystFEL 0.6.2 (). Indexing relied on MOSFLM (), XDS (), and Dirax (). Real-space refinement was carried out in Coot () and reciprocal space refinement in Phenix (). Details can be found in SI Appendix.
 
 ## Difference Map Calculation and Integration in Real Space.
 
+Structure factor amplitude Fourier difference maps were calculated for all three series with respect to the lowest-dose dataset of the RT low-dose rate and the cryo- series, i.e., FoRT-LDRn – FoRT-LDR1, FoRT-HDRn – FoRT-LDR1, and FoCRn – FoCR1, with RT-LDRn, RT-HDRn, and CRn being the 80 RT low-dose rate, the 40 RT high-dose rate, and the 90 cryo- datasets, respectively. Because of a high structure factor isomorphism between the two RT series, the lowest-dose dataset of the RT low-dose rate (RT-LDR1; corresponding to a dose of 5 kGy) could be used as the reference dataset for both RT low- and high-dose rate series. Q-weighted difference maps were calculated as described earlier (), using custom-made scripts () implemented in CNS (). Maps were calculated on an absolute scale (e− per cubic angstrom) at a resolution of 2.04 and 1.9 Å for both RT series and the cryo- series, respectively. The resolution cutoff of each series was set to that of the highest-dose dataset in each series.
+
+In order to quantify specific radiation damage, a custom-made Python script was used to integrate electron density in the difference maps around all atoms of the model (). The integration volume was a sphere with a radius r proportional to the square root of the refined B factor of the respective atom of the first dataset in each series used for the calculation of difference maps (LDR1 or cryo1): , as described in ref. . For disulfide bonds, integration was performed over the two sulfur atoms and summed (Fig. 4). For Pro70, it was carried out over all modeled atoms (SI Appendix, Fig. S6). As a control for the RT high-dose rate series (Fig. 4D), we integrated over a sphere with a radius proportional to the square root of the refined B factor of the respective atom of the nth dataset. In the resulting graph, the dose at which the integrated signal in Fourier difference maps was maximum (about 0.5 MGy) remained unchanged.
+
 ## Code Availability.
+
+All Python scripts have been deposited on GitHub and are accessible at https://github.com/coquellen/RADDAM_2019 ().

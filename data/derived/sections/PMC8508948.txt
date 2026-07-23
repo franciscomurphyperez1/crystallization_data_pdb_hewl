@@ -12,6 +12,8 @@
 
 ## 4.6. RNase A Enzymatic Activity Assays
 
+Enzymatic activity of RNase A was measured by monitoring cleavage of yeast RNA via UV–vis spectroscopy, using the Kunitz method []. The protein was incubated for 24 and 72 h and for 12 days in the presence of different concentrations of complex Pt2c to reach final protein–metal ratios of 1:0.5, 1:1, 1:5, and 1:10. After incubation, its activity on yeast RNA was determined at room temperature in 0.050 M sodium acetate pH 5.0, using 0.5 mg mL−1 of RNA and enzyme concentration of 0.1 mg mL−1. The enzymatic activity of native RNase A was also measured and used as reference. Data reported are average of three independent measurements.
+
 # --- see Table 1 ---
 The details of crystallographic and refinement parameters are given in Table 1.
 # ---
