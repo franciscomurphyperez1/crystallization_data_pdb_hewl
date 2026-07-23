@@ -2,4 +2,6 @@
 # entries: 6WEB 6WEC 7TUM
 # section: Methods   [methods_filtered]
 
+## Sample preparation
+
 [HEWL] Microcrystals of hen egg white lysozyme (HEWL) were grown by rapid-mixing batch method as describe in Wiedorn et al. (2018). The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5 and varied in size between 6 × 6 × 6 µm3 and 8 × 8 × 8 µm3 as characterised via an optical microscope.

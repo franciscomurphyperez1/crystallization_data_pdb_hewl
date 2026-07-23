@@ -1,0 +1,7 @@
+# PMC4667287  doi:10.1107/S139900471501857X  2015
+# entries: 4YOP
+# section: Materials and methods   [methods_filtered]
+
+## Sample preparation
+
+[HEWL] Lysozyme crystals with a size distribution of between 7 and 10 µm were prepared following previously reported protocols (Sugahara et al., 2015). The crystal number density was maintained at ∼7 × 107 crystals per millilitre. The samples were stored at 4°C. In this study, we used a synthetic grease (Super Lube No. 21030, Synco Chemical Co.) as the crystal carrier matrix, with a lower background scattering compared with conventional mineral oil-based grease. The small crystals were mixed with grease using the procedure reported by Sugahara et al. (2015).

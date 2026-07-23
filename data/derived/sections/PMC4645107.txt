@@ -1,0 +1,13 @@
+# PMC4645107  doi:10.1107/S2052252515014049  2015
+# entries: 5C6I 5C6J 5C6L
+# section: Materials and methods   [methods_filtered]
+
+## Data collection and processing
+
+[HEWL] SFX diffraction snapshots were collected in November 2013 (LCLS Run 8, proposal No. LA06) in the nanofocus chamber of CXI at 120 Hz using a Cornell–SLAC Pixel Array Detector (Hart et al., 2012), which was placed 11.5 cm from the interaction region. Lysozyme microcrystals were hit stochastically by 8.48 keV X-ray pulses of 40 fs duration. Two different data sets were collected over two 12 h shifts: a first ‘low fluence’ (LF) data set was recorded with the X-ray beam attenuated to 1.73% of its full intensity; a second ‘high fluence’ (HF) data set was then collected with the unattenuated SASE beam. To protect the detector from damage due to the high intensities of some of the diffracted beams, a 240 µm-thick flat Si attenuator was placed behind the interaction region. The average XFEL pulse energy during the experiment was 1.6 mJ. Assuming a beamline transmission (intended here as efficiency of the focusing optics) of 30% and a perfect Gaussian spot of 0.2 µm FWHM, the estimated peak X-ray fluence in the interaction region is 7.8 × 1012 photons µm−2 for the unattenuated beam and 1.3 × 1011 photons µm−2 for the low-fluence data set, resulting in average doses of 1.27 GGy and 22 MGy, respectively. We note that the photoabsorption cross section for neutral Gd at 8.48 keV is 1.04 × 105 barn, and as such the saturation X-ray fluence for Gd (at which every Gd is photoionized once) is 1/(1.04 × 105 barn) = 9.5 × 1010 photons µm−2. That is, every Gd atom could be photoionized once on average during the duration of a low-fluence pulse, but high-fluence pulses were up to 82 times higher than the Gd saturation fluence.
+
+The detector geometry was first calibrated using the virtual powder pattern method, followed by a detector geometry refinement (Yefanov et al., 2014), described in the supporting information. A total of 983 180 crystal diffraction patterns were identified using the Cheetah hit finding software (Barty et al., 2014), with an average hit rate of about 43%. 592 362 of these hits were successfully indexed using the CrystFEL software (White et al., 2012, 2013). The final Monte Carlo integration resulted in two data sets (see the first two columns of Table 1 ▸ for the statistics of the single sets) that were both truncated to a resolution of 2.1 Å.
+
+# --- see Table 1 ---
+The final Monte Carlo integration resulted in two data sets (see the first two columns of Table 1 ▸ for the statistics of the single sets) that were both truncated to a resolution of 2.1 Å.
+# ---

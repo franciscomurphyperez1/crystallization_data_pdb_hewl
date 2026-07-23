@@ -2,4 +2,6 @@
 # entries: 5I4W 5I4X 5I4Y 5I53 5I54
 # section: Materials and Methods   [methods_filtered]
 
+## Sample preparation
+
 [HEWL] Hen egg white lysozyme obtained from M/S Sigma Aldrich Ltd., USA, was 99.9% pure, and was used without further purification. Single crystals were grown at 22° C by the vapour diffusion method in sitting drops of total volume 4 μL, obtained by mixing equal volumes of protein and precipitant solutions. The concentration of the protein was 25 mg/ml. The precipitant solution in the reservoir was 100 mM sodium citrate/HCl buffer of pH 3.5 containing 1.2 M sodium chloride. Tetragonal crystals appeared within a day, and were allowed to grow for a week before use. The hanging drop method was used to carry out the soaking experiments at 22 °C. Soaking solution was similar to the precipitant solution, but additionally contained 9 M urea. Six μL of the soaking solution were placed on a siliconised cover slip, and lysozyme crystals were transferred to this droplet using a cryoloop. This cover slip was then inverted and vacuum sealed over a reservoir containing 1.0 mL of soaking solution. The soaking experiments were carried out separately for soak periods of 2, 4, 7 and 10 hours.

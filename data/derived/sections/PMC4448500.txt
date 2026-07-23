@@ -2,8 +2,16 @@
 # entries: 4X3B
 # section: Methods   [methods_filtered]
 
+## Sample preparation
+
+Based on the Gene Bank sequence DQ192250 the polyhedrin gene for Operophtera brumata CPV18 (OpbuCPV18) was synthesized by GeneArt (Life Technologies). The polyhedrin gene was amplified, inserted into the transfer vector pBacPAK9 (Clontech) and recombinant baculovirus was produced by co-transfection of linearised baculovirus DNA and the transfer vector following a standard procedure. Expression and purification of polyhedra followed the method described by Anduleit. Briefly cells were harvested 96 hours post-infection and lysed by dounce homogenisation in 5 mM Hepes, pH 7.5. Cell components and debris were removed by centrifugation for 5 mins at 1,000 × g. Polyhedra crystals were enriched by successive washing and centrifugation. Seleno-methionine-labeled polyhedra were generated as published previously and the incorporation of Seleno-mehionin was confirmed to be around 80% using mass spectroscopy. Polyhedrin microcrystals were suspended in a 50% ethylene-glycol solution and further diluted before application to the chip.
+
 [HEWL] Hen egg white lysozyme microcrystals were grown by batch crystallization from a 50 mg/ml lysozyme solution in 0.1 M NaAc buffer (pH 4.0) and 8% NaCl as precipitant. The microcrystal suspension was diluted before application to the chip. No cryoprotectants were added before flash-cooling.
 
+## Chip Loading
+
 After removal of the mother liquor the chip with the crystals is immediately flash-frozen by plunging it into liquid nitrogen. The chip can be then protected with a vial for further handling and transportation.
+
+## Data Collection
 
 [HEWL] Diffraction data sets from both lysozyme and polyhedrin crystals were taken at the microfocus beamline I24 at Diamond Light Source. The diffraction images were obtained with a beamsize of 7 × 7 μm2 (h x v) at a photon energy of 12.8 keV. Measurements were performed at 100 K using an open flow cryostat. The silicon chip carrying the crystals was mounted whilst maintaining cryogenic temperatures. Alignment of the chip in the X-ray beam was performed using the on-axis light microscope available at beamline I24.

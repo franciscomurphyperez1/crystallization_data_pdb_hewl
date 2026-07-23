@@ -4,13 +4,23 @@
 
 ## Protein preparation and crystallization
 
+[HEWL] ## Lysozyme
+
 [HEWL] Lysozyme from chicken egg white was purchased from Sigma (catalogue No. L6876). The lyophilized powder was dissolved to 65 mg ml−1 in 50 mM sodium acetate pH 4.7. 5 µl protein solution was mixed with 5 µl precipitant solution (33% PEG 4000, 0.5 M NaCl, 50 mM sodium acetate pH 4.5) prior to deposition on the chip.
+
+## Proteinase K
 
 Proteinase K from Tritirachium album was purchased from Sigma (catalogue No. P6556). The lyophilized powder was dissolved to 60 mg ml−1 in 50 mM HEPES pH 7.0. 5 µl protein solution was mixed with 5 µl precipitant solution (1 M NaNO3, 0.1 M sodium citrate pH 6.5) prior to deposition on the chip.
 
+## Xylose isomerase
+
 Xylose isomerase from Streptomyces rubiginosus was purchased from Hampton Research (catalogue No. HR7-102) and stored for several years. The stock crystals were dissolved in water, washed repeatedly in a concentrator to exchange the storage buffer and concentrated to 80 mg ml−1. 5 µl protein solution was mixed with 5 µl precipitant solution [35%(w/v) PEG 3350, 200 mM lithium sulfate, 10 mM HEPES/NaOH pH 7.5] prior to deposition on the chip.
 
+## Human γS-crystallin variant
+
 The human γS-crystallin variant (N15D/Q121E/N144D/N54D/Q93E/Q64E/Q17E/Q107E/Q71E) was created using site-directed mutagenesis PCR from the wild-type construct with an N-terminal 6×His tag and a Tobacco etch virus (TEV) protease cleavage sequence. Escherichia coli Rosetta (DE3) cells were transformed with a pET-28a(+) vector (Novagen, Darmstadt, Germany) containing the human γS-crystallin variant cDNA. Overexpression was achieved using Studier’s autoinduction protocol (Studier, 2005) for 1 h at 37°C followed by 20–24 h at 25°C. The cells were lysed via sonication and the supernatant of the lysate was loaded onto an Ni–NTA column (Applied Biosystems, Foster City, California, USA). The tagged protein was eluted using imidazole and the tag was cleaved by TEV protease (produced in-house). The protein and tag were separated by reapplication to the Ni–NTA column. A final size-exclusion purification was performed on a HiLoad 16/600 Superdex 75 pg column (GE Healthcare Life Sciences, Piscataway, New Jersey, USA). The protein was lyophilized for storage, resolubilized, buffer-exchanged into 50 mM HEPES pH 7.0, 5 mM DTT, concentrated to 20 mg ml−1 and stored at 4°C for several months. 5 µl protein solution, diluted to 11 mg ml−1 in 50 mM HEPES pH 7.0, was mixed with 5 µl precipitant solution [20%(w/v) PEG 3350, 0.1 M sodium acetate pH 5.45] prior to deposition on the chip.
+
+## HEX-1
 
 Cloning of the HEX-1 gene (GenBank accession No. XM_958614) from the filamentous fungus Neurospora crassa has been described previously (Lahey-Rudolph et al., 2020). In brief, the HEX-1 coding sequence was amplified using the primers 5′-TACTACGACGACGACGXTCACG-3′ (sense) and 5′-GAGGCGGGAACCGTGGACG-3′ (antisense) and blunt end-ligated into the EheI site of a pFastBac1 vector containing the sequence 5′-ATGGGCGCCTAA-3′ between the BamHI and HindIII restriction sites. For baculovirus production, recombinant bacmid DNA was generated in E. coli DH10EmBacY cells (Geneva Biotech) and used for lipofection of Spodoptera frugiperda Sf9 insect cells. The virus titer was calculated using the TCID50 (tissue-culture infectious dose) in a serial dilution assay as described previously (Lahey-Rudolph et al., 2020).
 
@@ -18,14 +28,24 @@ Intracellular crystallization of HEX-1 was achieved by infecting 9 × 105 Tricho
 
 ## In situ protein crystallization
 
+## HARE-chip design
+
 The HARE chips used in these experiments have previously been described in detail (Mehrabi et al., 2020). Briefly, lithographic techniques were used to produce >20 000 tapered bottomless wells, also called features, in single-crystal silicon. These have 6 × 6 or 8 × 8 compartments containing 24 × 24 or 20 × 20 features, respectively, with top openings of 82 × 82 µm that taper to 10 × 10 or 15 × 15 µm (Fig. 1 ▸ a). Chips with larger bottom openings of 25 × 25 µm were used for the experiments with intracellular crystals and in order to visualize the crystals in a stereomicroscope. These previously undescribed chips had 3 × 3 compartments with 53 × 53 features.
 
 Vapor-diffusion micro-crystallization procedure within the HARE chip. (a) Silicon HARE chip with 6 × 6 compartments containing 24 × 24 features per compartment. The cross section shows the dimensions of the features. (b) A blade is used to spread a minimal amount of crystallization mixture evenly over the surface of the chip and into the features. (c) Six chips can be placed in the crystallization tray to conduct canonical vapor-diffusion crystallization experiments. Sample consumption is minimized to 10 µl crystallization solution (using just 5 µl of protein stock solution) per chip.
 
+## In-chip crystallization
+
 10 µl of the premixed solution containing equal amounts of protein and precipitant solutions was deposited via pipette in even droplets across one row of compartments of the freshly glow-discharged chips. A thin, flexible metal blade was used to spread the liquid evenly over the surface and into the features of the chip (Fig. 1 ▸ b). The chip was quickly sealed with transparent tape inside the custom chip crystallization tray over 3 ml precipitant solution. Growth was observed with an Olympus SZX10 microscope and images were captured with an Olympus DP27 camera. The Olympus Stream software was used for size measurements.
+
+## Vapor-diffusion micro-crystallization tray
 
 To streamline vapor-diffusion micro-crystallization with the HARE chips, we designed a custom in-chip crystallization box. Following a conventional vapor-diffusion approach, the crystallization solution can be loaded onto the chip and placed on the crystallization box filled with mother liquor. Sealing of the box with conventional crystallization tape prevents dehydration of the mother liquor and allows in-chip crystallization of the proteins. This box roughly matches the SBS plate format, and several boxes can be stacked for convenient storage (Fig. 1 ▸ c). Information to reproduce the crystallization tray using a 3D printer is available in the supporting information. All 3D-printed parts were printed from Formlabs clear resin FLGPCL04 (Somerville, Massachusetts, USA).
 
+## In cellulo, in-chip crystallization
+
 For in-chip crystallization of HEX-1 in living insect cells, the chips were coated with a 0.1 mg ml−1 aqueous solution of poly-d-lysine for 1 h and washed twice with PBS pH 7.0. The chips were subsequently submerged in ESF921 medium and covered with 9 × 105 High Five cells per chip. After 20 min incubation at 27°C for adhesion of the cells to the surface of the chips, the cells were infected with the HEX-1-encoding rBV at an MOI of 1 and incubated at 27°C until the beamtime at 96 h post-infection (h.p.i). The chips were imaged via the beamline camera using an IR light source. Since the HARE chips are transparent to IR light, the cells can be seen within the feature of the chip as well as on its surface.
+
+## Centrifugation for crystal centering into features
 
 The chips were transferred into a new crystallization tray to avoid spillover of the reservoir solution during centrifugation. They were quickly resealed over ∼500 µl water to maintain hydration. For sensitive crystals, it may be advisable to use mother liquor rather than water. A Concentrator Plus centrifugal evaporator unit (Eppendorf) with an A-2-VC plate rotor was used in centrifuge mode at 1400 min−1 without vacuum and the plates were spun for 1 min and returned to their original tray for storage until data collection.

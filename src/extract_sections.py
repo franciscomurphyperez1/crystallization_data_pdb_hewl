@@ -76,7 +76,22 @@ SEC_DATA_COLLECTION = re.compile(
     # x-ray and diffraction are each optional and independent -- a title can
     # have neither, either, or both in sequence ("X-ray diffraction data
     # collection", PMC6833979, has both; a bare alternation only allowed one).
-    r"((x-?ray\s+)?(diffraction\s+)?data\s+collection(\s+and\s+(processing|refinement))?)\s*\.?\s*$",
+    # "and (data )?processing" -- PMC7919407's "Data collection and data
+    # processing" repeats "data" before "processing"; a bare "and processing"
+    # alternative missed it entirely (confirmed: regex returned False).
+    r"((x-?ray\s+)?(diffraction\s+)?data\s+collection(\s+and\s+(data\s+)?(processing|refinement))?)\s*\.?\s*$",
+    re.I,
+)
+# A subsection describing how the crystal is physically mounted for exposure
+# -- its medium (mesh-loop gel, capillary buffer, pin) is often the crystal's
+# actual immediate environment during data collection, directly relevant to
+# rule 5's "last solution" (PMC7919407 / 7CDO's PVA+glycerol mounting gel,
+# found only after this category was added -- keyword filtering alone missed
+# it because "microcrystals were loaded onto a mesh-loop" doesn't match any
+# PARA_CRYST trigger word).
+SEC_SAMPLE_MOUNTING = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s*)?"
+    r"((sample|crystal)\s+mounting|mounting(\s+of\s+(samples?|crystals?))?)\s*\.?\s*$",
     re.I,
 )
 
@@ -263,33 +278,61 @@ def sec_paragraphs(sec: ET.Element,
     Paragraphs of a section, optionally keeping only those that match.
 
     A paragraph opening with a <bold>Run-in Label:</bold> gets that label
-    split onto its own "## Label" line, the same treatment a genuine nested
-    <sec> title gets (see widen_to_sibling_subsections) -- some journals'
-    "Experimental Section" (e.g. 4PHI's, Wiley/ChemBioChem-style) uses bold
-    run-in labels like "Protein crystallisation:" instead of real XML
-    subsections, and without this they'd render as part of the flowing
-    prose instead of standing out as structure the way 7BMO's genuine
-    subsection headers do.
+    split onto its own "## Label" line -- some journals' "Experimental
+    Section" (e.g. 4PHI's, Wiley/ChemBioChem-style) uses bold run-in labels
+    like "Protein crystallisation:" instead of real XML subsections, and
+    without this they'd render as part of the flowing prose instead of
+    standing out as structure.
+
+    A genuine nested <sec><title> child gets the same "## Label" treatment,
+    recursively. Without this, a direct sec.iter("p") flattened every
+    descendant paragraph into one unlabeled list regardless of depth, so
+    keep_relevant_blocks had no block boundary to key a whole-block keep on
+    and fell back to per-paragraph keyword filtering across the whole
+    subtree -- silently dropping subsections like "Sample mounting" whose
+    paragraphs don't happen to contain a crystallization-specific trigger
+    word (PMC7919407 / 7CDO's family: its PVA+glycerol mounting-gel
+    paragraph was lost this way).
+
+    A <p> can also sit inside a non-<sec> container -- a <table-wrap>'s
+    <caption>, a <fn-group>, a <boxed-text> -- and still matter (PMC10619457's
+    "All values are given as final concentrations after 1:1 mixing..." is a
+    table caption's <p>, not a stray aside). Recurse into those too, just
+    without adding a "## Label" for them.
     """
-    out = []
-    for p in sec.iter("p"):
-        txt = " ".join(node_text(p).split())
-        if not txt:
-            continue
-        if paragraph_filter and not paragraph_filter.search(txt):
-            continue
-        first = next(iter(p), None)
-        if (not (p.text or "").strip() and first is not None
-                and first.tag == "bold"
-                and (first.text or "").strip().endswith(":")
-                and txt.startswith((first.text or "").strip())):
-            label = (first.text or "").strip().rstrip(":").strip()
-            rest = txt[len((first.text or "").strip()):].strip()
-            out.append(f"## {label}")
-            if rest:
-                out.append(rest)
-            continue
-        out.append(txt)
+    def walk(el: ET.Element, out: list[str]) -> None:
+        for child in el:
+            if child.tag == "p":
+                txt = " ".join(node_text(child).split())
+                if not txt:
+                    continue
+                if paragraph_filter and not paragraph_filter.search(txt):
+                    continue
+                first = next(iter(child), None)
+                if (not (child.text or "").strip() and first is not None
+                        and first.tag == "bold"
+                        and (first.text or "").strip().endswith(":")
+                        and txt.startswith((first.text or "").strip())):
+                    label = (first.text or "").strip().rstrip(":").strip()
+                    rest = txt[len((first.text or "").strip()):].strip()
+                    out.append(f"## {label}")
+                    if rest:
+                        out.append(rest)
+                    continue
+                out.append(txt)
+            elif child.tag == "sec":
+                nested: list[str] = []
+                walk(child, nested)
+                if nested:
+                    title = sec_title(child)
+                    if title:
+                        out.append(f"## {title}")
+                    out.extend(nested)
+            else:
+                walk(child, out)
+
+    out: list[str] = []
+    walk(sec, out)
     return out
 
 
@@ -347,7 +390,8 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     end = idx
     while (end + 1 < len(siblings)
            and (SEC_CRYST.search(sec_title(siblings[end + 1]))
-                or SEC_DATA_COLLECTION.match(sec_title(siblings[end + 1])))):
+                or SEC_DATA_COLLECTION.match(sec_title(siblings[end + 1]))
+                or SEC_SAMPLE_MOUNTING.match(sec_title(siblings[end + 1])))):
         end += 1
 
     if start == idx and end == idx:
@@ -431,7 +475,7 @@ def keep_relevant_blocks(paras: list[str], paragraph_filter: re.Pattern) -> list
     for label, block_paras in blocks:
         relevant_label = label is not None and (
             SEC_PROTEIN_PREP.match(label) or SEC_CRYST.search(label)
-            or SEC_DATA_COLLECTION.match(label)
+            or SEC_DATA_COLLECTION.match(label) or SEC_SAMPLE_MOUNTING.match(label)
         )
         if relevant_label:
             out.append(f"## {label}")
