@@ -3,40 +3,36 @@ model. This file is rules and mistakes only.
 
 ## Rules — not negotiable
 
-1. **Blank is data.** If a paper does not state a value, the field stays empty
-   with `source=paper`. That records the paper's silence, which is measurable.
-   Never fill it from another source in the same row.
+1. **Curating means: does the paper say what PDB already told us?** We
+   already have PDB's data (`pdb_ph`, `pdb_details`, `source=pdb` rows). If
+   the paper states the same fact, it becomes a `source=paper` row. If the
+   paper is silent, the field stays blank — that blank *is* the data point,
+   never filled from PDB or anywhere else to hide the gap. A citation ("as
+   described previously") doesn't count as the paper saying it either — 3A3Q:
+   the cited paper says 20 mM sodium acetate, the depositor says 0.1 M,
+   five-fold apart, and the depositor ran *this* experiment (~30% of papers
+   defer like this). `source` never changes after curation, and a
+   `source=pdb` row sits alongside a `source=paper` row for the same
+   component rather than overwriting it — precedence is decided later, at
+   query time. Matching PDB against CURATED (agree / disagree / complement)
+   is the whole point of this database, and that comparison happens later,
+   not during curation.
 
-2. **Never inherit across a citation.** A paper saying "as described previously"
-   does not license copying the cited paper's numbers. 3A3Q is the proof: the
-   cited paper says 20 mM sodium acetate, the depositor says 0.1 M, five-fold
-   apart, and the depositor ran *this* experiment. ~30% of papers defer like
-   this.
-
-3. **PDB values are new rows, never overwrites.** A `source=pdb` row sits
-   alongside the `source=paper` row for the same component. Overwriting destroys
-   both the silence and the disagreement — the two things this database exists
-   to measure.
-
-4. **`source` never changes after curation.** It describes where that row's
-   numbers came from. Precedence (prefer paper, fall back to PDB) is applied at
-   query time, not by mutating the table.
-
-5. **Every value needs an evidence span.** The literal sentence it came from —
+2. **Every value needs an evidence span.** The literal sentence it came from —
    `papers.paragraph_text` (and `entries.anchor_text` for multi-structure
    disambiguation) — always the same text the automatic extractor will read,
    which is what makes the eventual comparison fair.
 
-6. **Store ranges, never midpoints.** "2–10% NaCl" is `conc_low=2,
+3. **Store ranges, never midpoints.** "2–10% NaCl" is `conc_low=2,
    conc_high=10`. The midpoint is a number nobody pipetted, and a range usually
    means a screen.
 
-7. **Identity by resolver, not by dictionary.** InChIKey for the molecule,
+4. **Identity by resolver, not by dictionary.** InChIKey for the molecule,
    `system` for the buffer family, `polymer_mw` for polydisperse polymers (a
    polymer never gets an InChIKey — don't flag it as unresolved). No fuzzy
    string matching, no hand-maintained synonym table.
 
-8. **A crystal remembers its last solution — but only if it had time to get
+5. **A crystal remembers its last solution — but only if it had time to get
    there.** Twelve hours in a 12% NaCl harvesting solution overwrites two days
    of growth in 2–10% (2XJW). Multi-day soaks do too (7A70's 5-day TiBALDH
    soak, 9RBT's 7-day decavanadate soak, 8QCU's 38-week incubation). But growth
@@ -56,12 +52,12 @@ model. This file is rules and mistakes only.
    roughly an hour, flag it for a closer look rather than trusting "last
    solution wins" outright. Trust it at face value only for hours-to-days.
 
-9. **Presence is evidence, absence is not.** A modelled Cl⁻ means NaCl was
+6. **Presence is evidence, absence is not.** A modelled Cl⁻ means NaCl was
    present. No modelled Cl⁻ means nothing — a third of NaCl-grown HEWL entries
    have none, because it depends on resolution and how the solvent was built.
    Positive labels only.
 
-10. **Vapor diffusion equilibrates to the reservoir; batch method does not.**
+7. **Vapor diffusion equilibrates to the reservoir; batch method does not.**
     A hanging/sitting drop starts at roughly half the reservoir concentration
     but exchanges water with the reservoir until the drop matches it — curate
     the stated reservoir/precipitant concentration as-is, not halved. Batch
