@@ -1,6 +1,8 @@
 # PMC8411977  doi:10.1107/S2059798321007324  2021
 # entries: 7AC2
-# section: Protein production and crystallization   [cryst_sec]
+# section: Protein production and crystallization / Deposition on chips / Data collection and data processing   [cryst_sec]
+
+## Protein production and crystallization
 
 [HEWL] ## Preparation of lysozyme microcrystals
 
@@ -29,3 +31,41 @@ Crystals were prepared essentially as described in Tsai et al. (2018), but the c
 ## Preparation of peptide transporter (PepTSt) crystals in sponge phase
 
 PepTSt from Streptococcus thermophilus was produced recombinantly in E. coli and purified as described in Lyons et al. (2014). The in meso crystallization trials were performed by following the established protocol using two 100 µl Hamilton glass syringes and a coupler (Caffrey & Cherezov, 2009). The PepTSt-laden LCP was obtained by mixing 10 mg ml−1 protein solution with 1-(7Z-pentadecen­oyl)-rac-glycerol (7.8 MAG) in a 1:1 volume ratio. 20 µl of the LCP PepTSt–MAG mixture was injected into a 100 µl Hamilton glass syringe containing 70 µl screen solution. The screen solution used for PepTSt was 325 mM NH4H2PO4, 100 mM HEPES pH 7.0, 21–22%(v/v) PEG 400, 10 mM alanine–phenylalanine dipeptide. The crystallization was performed at 20°C and crystals were harvested after seven days. The LCP turned into sponge phase during crystallization.
+
+## Deposition on chips
+
+(a) Chip mounted on a SPINE pin-like steel holder. (b) Close-up view of a chip glued on a holder, with SEM images of the microporous membrane in the inset: a top view showing the hole dimension and spacing (left) and a side view of the flipped and cut-off membrane showing its thickness (right). Both inset images are on the same scale. (c, d, e) Chip-loading principle. (c) A liquid suspension of crystals is deposited on the well side of the chip. (d) The excess liquid is blotted away by applying a flat piece of blotting paper on the flat side. (e) Only a minimal amount of liquid is left. The sample is then immediately preserved from dehydration by flash-cooling in liquid nitrogen or cool nitrogen gas. The schemes are not to scale.
+
+[HEWL] Prior to chip deposition, some of the soluble protein crystals were mixed with a deposition solution (see Table 1 ▸). For the batch-grown crystals (lysozyme and thaumatin), 1 µl of the sedimented crystal pellet was mixed with 50 µl of the deposition solution in a centrifuge tube. For crystals grown in sitting drops (insulin and EcR2a), 0.2 µl of the crystallization drop was mixed with 0.8 µl deposition solution. Once mixed, 2 µl of the crystal-deposition solution mixture was used for chip loading.
+
+Rhodopsin–miniGo crystals were directly deposited from the hanging drop. 1 µl of mixture (or drop for rhodopsin–miniGo) was deposited onto the well side of the chip (Supplementary Fig. S1a ).
+
+For the sponge-phase-grown PepTSt crystals, about 2 µl of biphasic lipid phase–precipitant sample was deposited directly from the syringe.
+
+Chips were blotted on the flat side by applying a stripe of thin chromatography paper (grade 1 CHR, Whatman) flat over the full surface of the membrane. The solution was blotted away by applying gentle pressure with a finger on the back of the paper, to ensure a good contact between the paper and the chip, whilst visually monitoring the surface of the drop receding through the membrane as blotting progressed. This process can be performed either under visual control by eye (Supplementary Figs. S1a and S1c ) or using a microscope (Supplementary Figs. S1d and S1e ). The goal of blotting is to remove as much of the crystallization solution as necessary without over-drying the crystals (see Supplementary Fig. S2). As soon as the liquid had been blotted away, the chips were immediately flash-cooled either in the on-axis beamline cryojet or, alternatively, by plunge-cooling into liquid nitrogen. Liquid removal during blotting is not only essential to reduce the ultimate background but also helps to prevent chip cracking, although this phenomenon was largely mitigated by successive iterations of chip-design improvement (Karpik et al., 2020). When using the plunge-freezing method, a UniPuck containing 16 samples could be filled in about 10 min. All of the samples prepared in this work were blotted under visual control by eye.
+
+## Data collection and data processing
+
+Chips were either mounted automatically with the TELL sample changer (Martiel et al., 2020) or manually mounted by direct flash-cooling in the cryojet. Fig. 2 ▸ shows some images of cryocooled samples taken with a beamline on-axis microscope.
+
+[HEWL] Online microscope views of chips prepared with some of the tested protein crystals at two magnifications: (a, e) hen-egg white lysozyme microcrystals, (b, f) thaumatin microcrystals, (c, g) TD1 crystals and (d, h) rhodopsin–miniGo crystals. Scale bars are 200 µm in the top panels and 50 µm in the bottom panel. (g) shows the grid-scan evaluation results in color, illustrating diffraction from the crystals. (a)–(c) are stitched images of intermediate magnification suitable for the detection of crystals for prelocation purposes.
+
+## Data collection and handling for comparative analyses
+
+[HEWL] Data for each protein and each cryoprotectant in Section 3.1 were collected from ten random crystals on the chip surface on SLS beamline PX1. A 60° wedge (0.1° oscillation, 0.01 s exposure) was collected from each crystal at 12.4 keV. The beam size and attenuation were tailored to the protein crystal: 30 µm and 0.2 transmission for insulin, 10 µm and 0.3 transmission for thaumatin and 25 µm and 0.2 transmission for HEWL. For comparison against similar crystals in loops and micro-meshes (MiTeGen; Section 3.4), data were collected in a similar manner but from single crystals mounted in loops or multiple crystals in micro-meshes, as required. Ten data sets were from each of these could then be compared with the chip-mounted crystals.
+
+All of the data were reduced and scaled using DIALS (Winter et al., 2018). Data were cut at a CC1/2 of 0.3 and the statistics were collected for further analysis. One-way ANOVA followed by Dunnett’s multiple comparisons tests were performed using Prism 9 (GraphPad).
+
+## Data collection and handling for structure solution
+
+[HEWL] Data sets were collected in two different ways: rotations and stills. Rotation-wedge data sets were collected and processed using XDS and XSCALE (Kabsch, 2010) using the automatic serial crystallography pipeline of the macromolecular crystallography (MX) beamlines at the SLS (Basu et al., 2019). Stills data sets were collected using the grid-scan tool (Wojdyla et al., 2016) with a grid covering the whole chip, and were processed with the CrystFEL suite version 0.7 or 0.8 (White et al., 2016; see Table 2 ▸ for the specific data-collection parameters for each data set). All phases were solved by molecular replacement and the structure refinements were carried out using the Phenix suite (Liebschner et al., 2019). The search models used were PDB entry 5ne0 for lysozyme, PDB entry 4axr for thaumatin, PDB entry 5d53 for insulin, PDB entry 5nqu for TD1, PDB entry 1mxr for EcR2a and PDB entry 4xnj for PepTSt. For background studies, single images were recorded with 100 ms exposure and 0.5° rotation at a 130 mm detector distance at 12.397 keV with a 10 × 10 µm beam and full transmission (3.9 × 1011 photons s−1). The collimator was placed 4 mm before the sample and the beamstop was placed 25 mm behind it, which are standard positions for data collection at the SLS. Powder plots were calculated using ALBULA (Dectris, Switzerland). Mean diffraction-weighted dose calculations for the rotation and still data sets were performed using RADDOSE-3D (Bury et al., 2018).
+
+Values in parentheses are for the highest resolution shell. All data were collected from a single chip on the SLS beamlines at 12.4 keV.
+
+# --- see Table 1 ---
+[HEWL] Prior to chip deposition, some of the soluble protein crystals were mixed with a deposition solution (see Table 1 ▸).
+# ---
+
+# --- see Table 2 ---
+Stills data sets were collected using the grid-scan tool (Wojdyla et al., 2016) with a grid covering the whole chip, and were processed with the CrystFEL suite version 0.7 or 0.8 (White et al., 2016; see Table 2 ▸ for the specific data-collection parameters for each data set).
+# ---

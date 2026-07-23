@@ -1,5 +1,17 @@
 # PMC5375977  doi:10.1038/srep05731  2014
 # entries: 3WPJ 3WPK 3WPL 3WU7 3WU8 3WU9 3WUA
-# section: Crystallization   [cryst_sec]
+# section: Crystallization / Microtomography / Crystallography   [cryst_sec]
+
+## Crystallization
 
 [HEWL] Chicken egg-white lysozyme (L6876, Sigma-Aldrich) was crystallized by the batch method. Lysozyme was dissolved in purified water at a concentration of 50 mg/ml and centrifuged at 20,000 × g for 10 min. The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5). Boro-silicate glass capillaries with an approximate diameter of 0.7 mm (W. Müller) were filled with the mixed solution and incubated at 20°C to grow lysozyme crystals on the capillary glass surface. Capillaries bearing crystals were connected to one end of a bulb tee connector (732-8302, Bio-Rad) using brass tubes with outer/inner diameters of 1.2/0.8 mm and cemented using epoxy glue, as shown in Supplementary Fig. S3. Another end of the tee was attached to the goniometer head through a brass rod with a diameter of 1.2 mm. The branch end of the tee was connected to a syringe using silicone rubber tubing. An aqueous solution containing 10 mM K2PtCl6, 0.7 M NaCl, and 50 mM sodium acetate (pH 4.5) was introduced from this syringe upon data collection.
+
+## Microtomography
+
+## Crystallography
+
+Diffraction intensities from crystals undergoing soaking were collected at the BL26B2 beamline of SPring-8. The incident X-ray profile was nearly circular with a full width at half maximum of 120 μm. The photon flux in this incident beam was attenuated to 8 × 109 photons s−1 by using 400-μm-thick aluminum. The X-ray wavelength was calibrated at the Au LIII edge by using gold foil. Prior to the crystallographic data collection, an XAFS spectrum of the Pt LIII edge was acquired using a crystal soaked for 45 min. The X-ray wavelength was set below the edge of this spectrum (1.07345 Å, 11.550 keV) to reduce the absorbed dose. Time series datasets were collected using a tetragonal crystal of 120–130 μm in each dimension. Diffraction patterns of 45 frames were recorded at 300 K using a CCD detector (MarMosaic225, Rayonix) with an oscillation range of 2.0 degree per frame, an exposure time of 1.0 s per frame, and a crystal-to-detector distance of 150 mm. Datasets were obtained before and after introducing the platinum solution into the capillary. It took 165 s to acquire each dataset. Midpoints of the data acquisition were 250, 750, 1080, 1580, and 2510 s from introduction. An additional dataset at 3610 s was collected at the peak (1.07183 Å, 11.568 keV) of the XAFS spectrum with an oscillation range of 1.0 degree per frame, an exposure time of 2.0 s per frame, and a total oscillation range of 150 degree. Diffraction images were processed with the HKL2000 program suite. Statistics of the data collection are summarized in Table 4.
+
+# --- see Table 4 ---
+Statistics of the data collection are summarized in Table 4.
+# ---

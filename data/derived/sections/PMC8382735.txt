@@ -1,6 +1,6 @@
 # PMC8382735  doi:10.1038/s41598-021-95186-1  2021
 # entries: 7BMO 7BMP 7BMQ 7BMR 7BMS 7BMT
-# section: Reagents, buffers, and protein preparation / Crystallization / Data collection and processing   [cryst_sec]
+# section: Reagents, buffers, and protein preparation / Crystallization / Data collection and processing / Structure solution and refinement / Anomalous difference maps and final ion assignment   [cryst_sec]
 
 ## Reagents, buffers, and protein preparation
 
@@ -31,6 +31,10 @@ Crystals were harvested with cryo-loops (Hampton Research) and flash frozen in l
 ## Data collection and processing
 
 [HEWL] Data were collected via the rotation method and datasets were indexed, integrated, and scaled with XDS. One dataset per crystal was collected comprising a full rotation of 360°, except for crystals #3 and #4 of p62 PH. For these, two datasets (2 full rotations of 360°) from one crystal were collected, combined, and brought to a common scale with XSCALE. Data were merged with Aimless. The HEWL data for the cesium approach were collected to resolutions similar to that of the p62 PH data to obtain more comparable data for the analysis. Data collection and processing statistics are given in Tables 2 and 7 for HEWL and p62 PH, respectively.
+
+## Structure solution and refinement
+
+## Anomalous difference maps and final ion assignment
 
 # --- see Table 1 ---
 Crystallization and cryo-protectant conditions are listed in Table 1.

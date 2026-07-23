@@ -1,6 +1,6 @@
 # PMC12167385  doi:10.1038/s41526-025-00477-w  2025
 # entries: 8ZST 8ZSU
-# section: Protein crystallization / Data collection and processing   [cryst_sec]
+# section: Protein crystallization / Data collection and processing / Structural solution   [cryst_sec]
 
 ## Protein crystallization
 
@@ -15,6 +15,8 @@ The bioassembler “Organ.Aut” as designed, consists of six special cuvettes e
 Crystals from one cuvette originating from Earth and one cuvette from space, both corresponding to the protein concentration of 30 mg/ml, were transferred into nylon CryoLoops (Hampton Research) and flash-frozen in liquid nitrogen without additional use of cryoprotectants.
 
 The crystals’ diffraction data were collected at the ID23-1 beamlines of ESRF at 100 K. The data were obtained using a Dectris Eiger2 CdTe 16 M with a single wavelength of 0.6199 Å for the Earth crystals and 0.9677 Å for the space crystals. The datasets were integrated and scaled using XDS Suite (Table 1).
+
+## Structural solution
 
 # --- see Table 1 ---
 The datasets were integrated and scaled using XDS Suite (Table 1).

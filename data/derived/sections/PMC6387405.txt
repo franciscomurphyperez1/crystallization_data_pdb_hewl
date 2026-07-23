@@ -1,9 +1,15 @@
 # PMC6387405  doi:10.3390/ijms20030520  2019
 # entries: 6QEA
-# section: 3.3. Crystallization, X-ray Diffraction Data Collection   [cryst_sec]
+# section: 3.3. Crystallization, X-ray Diffraction Data Collection / 3.4. Structure Solution and Refinement / 3.5. Electrospray Ionization Mass Spectrometry   [cryst_sec]
+
+## 3.3. Crystallization, X-ray Diffraction Data Collection
 
 [HEWL] HEWL and RNase A crystals were prepared by the hanging drop vapor diffusion method at 298 K in a 24 well Linbro plate. HEWL crystals were obtained using 0.5 μL HEWL solution (15 mg mL−1) mixed with 0.5 μL reservoir and equilibrated against 500 μL reservoir solution containing 20% ethylene glycol, 0.6 M NaNO3, and 0.01 M sodium acetate pH 4.4, whereas RNase A crystals were obtained by mixing the protein at 20 mg mL−1 with an equal volume of reservoir containing 20% PEG 4000 and 0.01 M sodium citrate at pH 5.1.
 
 Crystals of the adducts have been obtained by soaking native protein crystals in a solution prepared by adding complex I, freshly dissolved in DMSO, to the same reservoir (final metal complex concentration about 5 mM). The final protein-metallodrug ratio is estimated to be about 1:5, whereas the amount of DMSO in the final solution is 25%.
 
 [HEWL] X-ray diffraction data have been collected at the CNR Institute of Biostructures and Bioimages, Naples, Italy at 100 K using a CCD Saturn 944 detector and a Cu rotating anode. X-ray diffraction data of the HEWL adduct and of the RNase A adduct have been collected at 1.96 Å and 2.03 Å resolution, respectively, using an oscillation range of 1 deg, exposure time of 5 s, and a crystal to detector distance of 45 mm. The crystals have been maintained at 100 K by the Oxford Cryostream system without cryoprotectant, following the procedure already used to collect diffraction data on crystals of other protein–metallodrug adducts []. The obtained data have been processed using the HKL2000 package []. Data collection statistics are reported in Table S1.
+
+## 3.4. Structure Solution and Refinement
+
+## 3.5. Electrospray Ionization Mass Spectrometry

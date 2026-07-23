@@ -1,6 +1,6 @@
 # PMC2722044  doi:10.1038/nsmb.1619  2009
 # entries: 3G3A 3G3B
-# section: Protein preparation / Crystallization and data collection   [cryst_sec]
+# section: Protein preparation / Crystallization and data collection / Structure determination and refinement / Isothermal titration calorimetry / Sequence analysis   [cryst_sec]
 
 ## Protein preparation
 
@@ -11,6 +11,12 @@
 ## Crystallization and data collection
 
 [HEWL] Crystals of unbound VLRB.2D were obtained at room temperature in 70% (w/v) 2-methyl-2,4-pentanediol and 0.1 M Hepes (pH 7.5). The VLRB.2D-HEL complex crystallized in 2.0 M ammonium sulfate and 0.1 M sodium citrate (pH 5.6). Crystals of the VLRB.2DMut13-HEL mutant complex grew in 8% (w/v) polyethylene glycol 8000 and 0.1 M Tris-HCl (pH 8.5). For data collection, VLRB.2D crystals were directly flash cooled in liquid nitrogen. Crystals of VLRB.2D-HEL and VLRB.2DMut13-HEL were cryoprotected in 3.5 M ammonium sulfate and 30% (w/v) glycerol, respectively, prior to flash cooling. X-ray diffraction data were collected at beamline X29 of the Brookhaven National Synchrotron Light Source with an ADSC Quantum-315 CCD detector. All data were indexed, integrated and scaled with the HKL2000 program. Data collection statistics are presented in Table 1.
+
+## Structure determination and refinement
+
+## Isothermal titration calorimetry
+
+## Sequence analysis
 
 # --- see Table 1 ---
 Data collection statistics are presented in Table 1.

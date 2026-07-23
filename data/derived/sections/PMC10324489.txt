@@ -1,6 +1,6 @@
 # PMC10324489  doi:10.1107/S2052252523003810  2023
 # entries: 8A9D
-# section: The crystallization laboratory within the Research Complex at Harwell / Protein preparation and crystallization   [cryst_sec]
+# section: The crystallization laboratory within the Research Complex at Harwell / Protein preparation and crystallization / The process within the VMXi beamline, sample selection, data collection and data processing / Data processing and analysis   [cryst_sec]
 
 ## The crystallization laboratory within the Research Complex at Harwell
 
@@ -15,3 +15,15 @@ Beamline benchmark standard proteins were crystallized using established protoco
 D57-NCOA7 protein sample was screened against multiple crystallization screens (JCSG+, LMB, SG1 and BCS from Molecular Dimensions, and Hampton Index from Hampton Research) at 18°C using 96-well in situ plates (MiTeGen) by mixing 50 nl of protein in 0.02 M HEPES pH 7.4, 0.1 M NaCl and 0.003 M TCEP with 100 nl of reservoir solution. The protein crystallized in three days in several conditions: 0.2 M di-ammonium hydrogen citrate, 20%(w/v) PEG 3350 (condition 1); 0.05 M zinc acetate dihydrate, 20%(w/v) PEG 3350 (condition 2); 0.1 M citrate pH 5, 20%(w/v) PEG 6000 (condition 3); 0.2 M ammonium sulfate, 0.1 M sodium acetate pH 4.6 and 25%(w/v) PEG 4000 (condition 4); 1.5 M lithium sulfate, 0.1 M sodium HEPES pH 7.5 (condition 5); 0.2 M sodium sulfate, 20%(w/v) PEG 3350 (condition 6); and 8%(w/v) PEG 8000, 0.08 M potassium phosphate pH 5.6 (condition 7).
 
 Cytochrome c′ from Hydrogeno­philus thermoluteolus (PHCP) was prepared as described previously (Fujii et al., 2017). PHCP was dissolved in MilliQ water at a concentration of 10 mg ml−1. Equal amounts of protein and a solution of 0.1 M sodium acetate pH 4.5, 0.2 M lithium sulfate, 30%(w/v) PEG 8000 were mixed and equilibrated over a well containing 0.1 M sodium acetate pH 4.5, 0.2 M lithium sulfate, 30%(w/v) PEG 8000. Cytochrome c′ from Thermus thermophilus (TTCP) was prepared as described previously (Yoshimi et al., 2022). TTCP was dissolved in MilliQ water at a concentration of 10 mg ml−1. Equal amounts of protein and a solution of 0.1 M HEPES pH 7.0, 0.2 M NaCl, 20%(w/v) PEG 6000 were mixed and equilibrated over a well containing 0.1 M HEPES pH 7.0, 0.2 M NaCl, 20%(w/v) PEG 6000.
+
+## The process within the VMXi beamline, sample selection, data collection and data processing
+
+If an area within the crystallization drop (region of interest) is marked then data will be collected by raster scanning the sample in a grid/snake fashion covering the area of interest. Standard parameters for most samples when raster scanning are: 10 µm step size and 0.002 s exposure time using 100% transmitted beam (16 keV, 2 × 1013 photons s−1 typically), which corresponds to 0.029 MGy, calculated using RADDOSE-3D (Zeldin et al., 2013). Raster scanning is useful to assess the relative diffracting qualities of the objects within the drops i.e. resolution and relative intensity using the current automated processing pipelines. Individual diffraction images can be manually analysed for finer assessment of the crystal properties i.e. space group, lattice parameters, presence of salts, etc. Analysis is being developed that will determine different crystal orientations and crystal composition (e.g. whether a drop contains protein, salt, detergent or ‘other’), which will provide more powerful feedback to users on the assessment of their crystallization experiments.
+
+## Data processing and analysis
+
+VMXi data processing is triggered automatically upon completion of each measured dataset. Several data-processing pipelines are used to index and merge the diffraction data as used on the other Diamond MX beamlines (Winter et al., 2022; Winter, 2010). Successfully processed individual datasets (with DIALS via xia2) within each crystallization drop trigger a new secondary xia2.multiplex pipeline (Gildea et al., 2022a ) that automatically sorts and merges the individual datasets into a consistent isomorphous dataset suitable for structural solution. Given the data rates and throughput of the beamline, this step is essential in enabling successful data processing and availability of results to users. Here, we demonstrate its potential by applying its use to an example of 39 small wedge thaumatin datasets (Table 2 ▸).
+
+# --- see Table 2 ---
+Here, we demonstrate its potential by applying its use to an example of 39 small wedge thaumatin datasets (Table 2 ▸).
+# ---

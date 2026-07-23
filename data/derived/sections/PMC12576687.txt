@@ -1,6 +1,8 @@
 # PMC12576687  doi:10.1107/S2053230X25008398  2025
 # entries: 9OZ5
-# section: Crystal preparation   [cryst_sec]
+# section: Crystal preparation / Gradient execution / Crystal analysis   [cryst_sec]
+
+## Crystal preparation
 
 Next, the crystal(s) are prepared as follows.
 
@@ -15,3 +17,9 @@ Left: schematic of equilibration setup. The crystal (green) sits in a 40 µl pot
 (iv) The outflow tubing is threaded through the inner hole on the sample holder (Fig. 1 ▸) and then optionally through the inner hole on the pot cover (if using the pot cover; Supplementary Fig. S1). This tube is then positioned in the crystal pot near the bottom and edge of the pot in a place that does not contain crystals.
 
 (v) The inflow tubing is threaded through the outer hole on the sample holder (Fig. 1 ▸) and then optionally through the outer hold on the pot cover (if using the pot cover; Supplementary Fig. S1). This tube is then positioned by slowly lowering the tube until is just touches the liquid surface, which should be apparent by a sudden shift of the meniscus. The end of the inflow tubing should be placed at or just below the surface, further from the crystals, rather than deep in the pot. This will allow the inflow solution to disperse before being encountered by the crystals, reducing the concentration gradients experienced by the crystals. If using the pot cover, it can be lifted above the pot while positioning the inflow tube to allow easy visualization.
+
+## Gradient execution
+
+Next, the camera is focused on the desired location in the reservoir (typically the crystal) and the gradient is executed. In the experiments described here we executed a gradient from 0 to 95% or 0 to 98% of the target solution. To ensure the crystal is exactly at the target solution the gradient can be executed again, or the crystal can be briefly transferred into a drop of the target solution. Here we performed the latter.
+
+## Crystal analysis

@@ -1,6 +1,6 @@
 # PMC5107899  doi:10.1038/srep37123  2016
 # entries: 5T3F
-# section: Protein expression, purification, and crystallization / X-ray diffraction data collection and processing   [cryst_sec]
+# section: Protein expression, purification, and crystallization / X-ray diffraction data collection and processing / Substructure determination, density modification, model building and structure refinement   [cryst_sec]
 
 ## Protein expression, purification, and crystallization
 
@@ -31,6 +31,8 @@ The B-DNA Dickerson-Drew dodecamer d(CGCGAATTCGCG)2 was purchased from Eurofins 
 ## X-ray diffraction data collection and processing
 
 [HEWL] All diffraction data were collected at a wavelength corresponding to slightly higher energy than the as absorption edge of Se, at the SER-CAT 22-ID/BM beamlines of the Advanced Photon Source (Argonne National Laboratory, USA). The diffraction data from lysozyme, thaumatin, trypsin, and CFP crystals were collected with the 180° total rotation range, 1° per image. The diffraction data of HPP were collected with 100° range with half degree per image and DDD diffraction data were acquired with 360° range and 2° per image. All data sets were processed by HKL-2000 and with the “auto-correction” option in scaling. The “no merge original index” option was used to generate alternative, unmerged set of data, intended only to calculate correlation coefficient of anomalous difference for two random half set (CCano) by phenix.anomalous_signal. For lysozyme and thaumatin, the data were scaled separately within 45°, 90°, 180° rotation range to analyse the strength of anomalous signal at different multiplicity. Similarly, the data sets of trypsin and CFP were scaled with 90° and 180° rotation range. The data of HPP were only scaled with 100° rotation range. Regarding DDD, the data were scaled within 90°, 180°, and 360° rotation range. The plots of CCano versus resolution showed strong anomalous signals for data sets of lysozyme, thaumatin, trypsin, CFP, and DDD, even at low multiplicity (Supplementary Fig. 3). The anomalous signal of HPP was relatively weak. The statistics of diffraction data at maximal redundancy are listed in Supplementary Table 1.
+
+## Substructure determination, density modification, model building and structure refinement
 
 # --- see Table 1 ---
 The statistics of diffraction data at maximal redundancy are listed in Supplementary Table 1.

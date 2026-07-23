@@ -1,5 +1,15 @@
 # PMC4157407  doi:10.1107/S2053230X14014009  2014
 # entries: 4OWC 4OWE 4OWH
-# section: Crystallization conditions   [cryst_sec]
+# section: Crystallization conditions / X-ray diffraction data collection, protein structure solution and model refinement   [cryst_sec]
+
+## Crystallization conditions
 
 [HEWL] HEWL crystals were prepared using a batch method as outlined by Blundell & Johnson (1976). 60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution. HEWL crystals were then soaked for 24 h in a 10 mM solution of either K2PtCl6, K2PtBr6 or K2PtI6. Each heavy-atom compound solution was obtained from a pre-made stock solution at 50 mM in acetate buffer.
+
+## X-ray diffraction data collection, protein structure solution and model refinement
+
+A crystal from each soaking condition was scooped into a loop using Paratone as a cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶). The XRD data-collection strategy used led to a high completeness of unique data, high anomalous difference completeness and a reasonable level of data redundancy. All XRD data were processed using the PROTEUM2 software package (Bruker AXS, Madison, WI, USA).
+
+# --- see Table 1 ---
+All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶).
+# ---

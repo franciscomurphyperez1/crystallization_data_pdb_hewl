@@ -1,6 +1,6 @@
 # PMC10230503  doi:10.1021/acs.inorgchem.3c01041  2023
 # entries: 8OM8 8OMS 8OMT
-# section: Crystallization / Data Collection and Refinement   [cryst_sec]
+# section: Crystallization / Data Collection and Refinement / Structure Solution and Refinement   [cryst_sec]
 
 ## Crystallization
 
@@ -9,3 +9,5 @@
 ## Data Collection and Refinement
 
 Soaked crystals were fished after a few minutes’ incubation in a solution of the reservoir with 25% glycerol and flash-cooled in liquid nitrogen. X-ray diffraction data were collected on three different crystals that diffract X-rays at ultrahigh resolution (1.08–1.10 Å). Data collections were carried out on Beamline XRD2 at Elettra synchrotron (Trieste, Italy), using a wavelength of 1.00 Å and a cold nitrogen stream at 100 K. Data processing and scaling were performed using a Global Phasing autoPROC pipeline. Data collection statistics are reported in Table S1.
+
+## Structure Solution and Refinement

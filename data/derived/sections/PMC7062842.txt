@@ -1,6 +1,6 @@
 # PMC7062842  doi:10.1038/s41467-020-14933-6  2020
 # entries: 6O2H
-# section: Crystallization / Data collection   [cryst_sec]
+# section: Crystallization / Data collection / Structure determination from Bragg data / Overview of diffuse data processing / Construction of integration mask / Integration and scaling / Placement of intensities on an absolute scale / Generation of the final diffuse map / All-atom molecular dynamics (MD) simulation / Lattice dynamics simulation / Internal protein dynamics simulation / Diffuse Patterson map calculation   [cryst_sec]
 
 ## Crystallization
 
@@ -9,3 +9,23 @@
 ## Data collection
 
 X-ray data were collected using the macromolecular crystallography beamline F1 at the Cornell High Energy Synchrotron Source (CHESS), which provided a 12.693 keV X-ray beam collimated to 0.1 mm diameter. Room-temperature data collection was performed using the plastic capillary sheathing method. Crystals were harvested using low-scatter kapton loops (MicroLoops, MiTeGen), taking care to minimize the amount of solvent surrounding the crystal, and placed within 2 mm diameter, 25 μm wall poly(ethylene terephthalate) capillaries (MicroRT, MiTeGen) with 10 μL reservoir solution in the tip. During X-ray exposure, images were recorded every 0.1∘ using a pixel-array detector (Pilatus3 6M, Dectris) while rotating the sample at 1∘ s−1. A dose rate of 1.3 kGy s−1 was estimated assuming a flux of 2.5 × 1010 photons s−1 and a mass energy-absorption coefficient of μen ∕ ρ = 2.0 cm2 g−1. After 50 s of exposure (~65 kGy), the sample was refreshed by translating to a new spot or replacing the crystal. A background dataset was collected for each crystal by translating the sample out of the beam along the spindle axis and collecting 1 s exposures while rotating at 1∘ s−1.
+
+## Structure determination from Bragg data
+
+## Overview of diffuse data processing
+
+## Construction of integration mask
+
+## Integration and scaling
+
+## Placement of intensities on an absolute scale
+
+## Generation of the final diffuse map
+
+## All-atom molecular dynamics (MD) simulation
+
+## Lattice dynamics simulation
+
+## Internal protein dynamics simulation
+
+## Diffuse Patterson map calculation

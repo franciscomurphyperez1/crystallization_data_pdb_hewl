@@ -1,6 +1,6 @@
 # PMC6608634  doi:10.1107/S205225251900616X  2019
 # entries: 6QQC 6QQD 6QQE 6QQF
-# section: Protein expression and purification / Protein crystallization / X-ray data collection   [cryst_sec]
+# section: Protein expression and purification / Protein crystallization / X-ray data collection / Data reduction and structure refinement / Online Raman spectroscopy / In crystallo UV–visible absorption spectroscopy of LOV2   [cryst_sec]
 
 ## Protein expression and purification
 
@@ -15,6 +15,14 @@
 The crystals were cryoprotected by transfer into a solution consisting of the reservoir solution diluted with 20%(v/v) glycerol (99.5% grade). X-ray data sets were recorded either at 100 K using an Oxford Cryostream 700 cryogenic system (Oxford Cryosystems, Oxford, England) or at room temperature using an HC1 humidity controller with a humidity level calculated from the composition of the mother liquor (Sanchez-Weatherby et al., 2009). Crystal sizes and data-collection parameters are summarized in Table 1 ▸. X-ray data collections were carried out on beamlines ID29 (De Sanctis et al., 2012), ID30B (McCarthy et al., 2018) and ID30A-3 (Theveneau et al., 2013) at the ESRF, which all have a Gaussian beam profile with an ellipsoid or circular shape. Data-collection statistics are reported in Tables 2 ▸, 3 ▸ and 4 ▸.
 
 In order to perform the RT diffraction experiment on the unstable (in time, and potentially in dose) photoadduct of AtPhot2LOV2, we mounted a single crystal on the goniometer of beamline ID30A-3 at the ESRF under the air flux of an HC1 humidity controller and then illuminated it with a 470 nm blue LED for 10 min in order to populate the crystal with the covalent intermediate. Upon starting data collection (Table 4 ▸) the LED was turned off (a process triggered by the trigger of the beamline’s EIGER 4M detector) and 1650° of oscillation data (corresponding to four complete data sets) were collected in a contiguous manner in a total of 10 s. Diffraction images corresponding to each of the four data sets were then processed as described below.
+
+## Data reduction and structure refinement
+
+## Online Raman spectroscopy
+
+## In crystallo UV–visible absorption spectroscopy of LOV2
+
+Online UV–Vis absorption spectra were recorded on beamline ID30A-3 at the ESRF using a dedicated microspectrophotometer (McGeehan et al., 2009) and were recorded using the same spectrophotometer and lamp from an AtPhot2LOV2 crystal illuminated for 5 min with a 470 nm LED at 0.7 W cm−2 before flash-cooling at 100 K and subsequent X-ray irradiation. Spectra were recorded at 5 Hz (200 ms acquisition time) from a ∼50 µm thick crystal maintained in a fixed position. Each spectrum recorded under X-ray irradiation corresponded to an absorbed dose of 14 kGy.
 
 # --- see Table 1 ---
 Crystal sizes and data-collection parameters are summarized in Table 1 ▸.

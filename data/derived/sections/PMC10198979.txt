@@ -1,5 +1,17 @@
 # PMC10198979  doi:10.1038/s41598-023-33989-0  2023
 # entries: 8H3W
-# section: Protein sample preparation and crystallization   [cryst_sec]
+# section: Protein sample preparation and crystallization / Sample delivery and XtalCheck-S setup for data collection / Data processing / Structure determination   [cryst_sec]
+
+## Protein sample preparation and crystallization
 
 [HEWL] Chicken egg lysozyme (Calzyme Laboratories, Inc, USA) was dissolved in nanopure water to a final concentration of 30 mg/mL. The lysozyme protein solution was filtered by a 0.22 µm hydrophilic polyethersulfone (PES) membrane filter (Cat#SLGP033NS, Merck Millipore, USA). The filtered sample was stored in 1.0 mL aliquots at − 45 °C until crystallization experiments were performed. Sitting drop vapor diffusion microbatch under oil technique was used for crystallization with approximately 3000 commercial sparse matrix and grid screen crystallization conditions. Equal volumes of crystallization conditions were mixed with 0.83 μL of 30 mg/mL lysozyme solution (1:1 v/v) in a 72-well Terasaki plate (Cat#654,180, Greiner Bio-One, Austria). Then, each well was covered with 16.6 µL of paraffin oil (Cat#ZS.100510.5000, ZAG Kimya, Türkiye) and incubated at 4 °C. Lysozyme crystallized in most crystallization conditions within 24 h. A compound light microscope was used to observe crystal formation in wells of Terasaki plates.
+
+## Sample delivery and XtalCheck-S setup for data collection
+
+Rigaku’s XtaLAB Synergy Flow XRD system controlled by CrysAlisPro 1.171.42.59a software (Rigaku Oxford Diffraction, 2022) was used for data collection as described in Atalay et al. (2022). As opposed to the initial published work, the airflow temperature of Oxford Cryosystems’s Cryostream 800 Plus was adjusted to 300 K (26.85 °C) and kept constant for data collection at ambient temperature. Instead of the intelligent goniometer head (IGH), the 72-well Terasaki plate was placed on the modified adapter of XtalCheck-S plate reader attachment (Fig. 1a) mounted on the goniometer omega stage. Two dozen of crystals were used for initial screening to rank diffraction quality. Omega and theta angles and then X, Y, and Z coordinates were adjusted in order to center crystals at the eucentric height of the X-ray focusing region. After centering, diffraction data was collected for each crystal (Fig. 1b). Well-diffracting crystals were selected for further use in data collection and the exposure time was optimized to minimize radiation damage. The best diffracting crystals were grown in buffer containing 0.09 M HEPES–NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122)).
+
+Workflow of structure determination with XtalCheck-S in CrysAlisPro. (a) After placing the crystallization plate to the goniometer and clicking the START/STOP button, camera starts to show the plate. (b) Out of 72, the desired well is selected through the well diagram button, and crystals are screened to collect diffraction data. Crystals are centered by changing the parameters from goniometer and XtalCheck control panels, and data collection is started by the Record/Scan button. (c) Diffraction data are obtained, and suitable data are added to the new list for data processing. (d) Data from each crystal are processed with the “proffitbatch” script. Then, the obtained data of different crystals are merged, and density map statistics are listed.
+
+## Data processing
+
+## Structure determination

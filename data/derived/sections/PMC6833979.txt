@@ -1,6 +1,6 @@
 # PMC6833979  doi:10.1107/S2053273319011446  2019
 # entries: 6SIJ 6SIK 6SIL 6SIM
-# section: Protein purification and crystallization / X-ray diffraction data collection   [cryst_sec]
+# section: Protein purification and crystallization / X-ray diffraction data collection / Univariate treatment of reflection intensities / Pairing of anomalous reflections and multivariate Bayesian machine learning / Bayesian machine learning of structure-factor amplitudes and their anomalous difference / Phasing, model building and refinement of the structures / Correlation between the paired reflections   [cryst_sec]
 
 ## Protein purification and crystallization
 
@@ -19,3 +19,13 @@ Comparison of CR and IBG collection approaches. The crystal is represented in ye
 [HEWL] The X-ray wavelengths were adjusted according to the different scattering elements in the survivin and lysozyme crystals, Zn [λ = 1.273 Å (9.66 keV)] and S, Na and Cl [λ = 1.550 Å (8.00 keV)], respectively. The beam size was always the same, 50 µm (horizontal) × 30 µm (vertical), and the estimated flux after attenuation is listed in Table S1. The X-ray beam in all cases intersected the spindle axis.
 
 [HEWL] X-ray diffraction data were collected from four survivin crystals (two CR and two IBG collections) and nine lysozyme crystals (four CR and five IBG collections).
+
+## Univariate treatment of reflection intensities
+
+## Pairing of anomalous reflections and multivariate Bayesian machine learning
+
+## Bayesian machine learning of structure-factor amplitudes and their anomalous difference
+
+## Phasing, model building and refinement of the structures
+
+## Correlation between the paired reflections

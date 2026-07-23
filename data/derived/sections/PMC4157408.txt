@@ -1,6 +1,8 @@
 # PMC4157408  doi:10.1107/S2053230X14016161  2014
 # entries: 4LT0 4LT3 4NSG 4NSH 4NSI 4NSJ
-# section: Crystallization conditions   [cryst_sec]
+# section: Crystallization conditions / X-ray diffraction data collection, protein structure solution and model refinement   [cryst_sec]
+
+## Crystallization conditions
 
 ## NaBr
 
@@ -17,3 +19,11 @@ In addition to those described in §2.1.2, crystals also grew in the following c
 [HEWL] ## Elemental analysis of the HEWL lyophilized powder from Sigma
 
 [HEWL] Elemental analysis scrutinizing the chloride content of the lyophilized HEWL powder purchased from Sigma showed that there was 2.6% chlorine present. For crystallization, 20 mg HEWL was dissolved in 1 ml water and 2 µl aliquots of this solution were used to set up the hanging-drop crystallizations. Thus, from the starting 2.6% chlorine, the percentage of chlorine in each of our crystallization droplet conditions was around 0.005%. This is therefore much lower than the 10% (1.4 M) NaCl solution used in our previous crystallization conditions (Tanley, Schreurs, Kroon-Batenburg & Helliwell, 2012; Tanley, Schreurs, Kroon-Batenburg, Meredith et al., 2012; Helliwell & Tanley, 2013), indicating that there would be no significant conversion to cisplatin.
+
+## X-ray diffraction data collection, protein structure solution and model refinement
+
+Crystals were each scooped into a loop using silicone oil as a cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å, except for one of the NaBr-grown crystals, from which XRD data were collected on beamline I04 at Diamond Light Source (DLS) with an X-ray wavelength of 0.9163 Å; namely, the short-wavelength side of the Br K edge. The XRD data collections were carried out at fixed temperatures between 100 and 127 K (Table 1 ▶). For the home laboratory runs the XRD data from each crystal were processed using the Bruker software package SAINT (Bruker AXS, Madison, WI, USA), with the exception of the crystal from the 65% MPD with 0.1 M citric acid buffer at pH 4.0 crystallization mixture, for which one data set was processed with EVAL (Schreurs et al., 2010) and the other with XDS (Kabsch, 2010). The data for the NaBr-grown crystal XRD data set collected on beamline I04 at DLS were processed with MOSFLM (Leslie, 1999).
+
+# --- see Table 1 ---
+The XRD data collections were carried out at fixed temperatures between 100 and 127 K (Table 1 ▶).
+# ---

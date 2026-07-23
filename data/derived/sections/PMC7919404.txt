@@ -1,9 +1,21 @@
 # PMC7919404  doi:10.1107/S2059798321000346  2021
 # entries: 7BR5 7DEQ 7DER
-# section: Sample crystallization for X-ray and neutron diffraction   [cryst_sec]
+# section: Sample crystallization for X-ray and neutron diffraction / X-ray diffraction experiments and analysis / Neutron diffraction experiments   [cryst_sec]
+
+## Sample crystallization for X-ray and neutron diffraction
 
 [HEWL] HEW lysozyme was purchased from Sigma–Aldrich, St Louis, Missouri, USA (catalog No. L6876). (GlcNAc)3 and (GlcNAc)4 were purchased from Dextra Laboratories, Reading, England (catalog Nos. C8003 and C8004, respectively). (GlcNAc)4 was also purchased from Megazyme, Bray, Ireland (catalog No. O-CHI4). The proteins and carbo­hydrates were used without further purification for X-ray structural analysis. Protein solutions were filtered using a 0.22 µm filter to remove any impurities.
 
 [HEWL] For X-ray diffraction, three types of crystals were used. A lysozyme–carbohydrate complex crystal was obtained in H2O from 6 µl of a solution consisting of 40 mg ml−1 lysozyme, 2.1 mg ml−1 (GlcNAc)4 and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 buffer using the micro-batch method at 293 K. A lysozyme–carbohydrate complex crystal was obtained in D2O from a mixture of 5 µl 40 mg ml−1 lysozyme containing 2.1 mg ml−1 (GlcNAc)4 and 5 µl 0.7 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the hanging-drop method at 293 K. The reservoir used was 0.7 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5. A crystal of lysozyme without carbohydrate was obtained in H2O from 6 µl of a solution consisting of 15 mg ml−1 lysozyme and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 using the micro-batch method at 293 K.
 
 [HEWL] For neutron diffraction, two complexes were prepared. A lysozyme–(GlcNAc)4 complex crystal was obtained from 20 µl of a solution consisting of 15 mg ml−1 lysozyme, 1.0 mg ml−1 (GlcNAc)4, 0.25 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the sitting-drop method using 1 ml reservoir solution consisting of 0.5 M NaCl in the same buffer at 293 K. A lysozyme–(GlcNAc)3 complex crystal was obtained from 10 µl of a solution consisting of 17.5 mg ml−1 lysozyme, 0.77 mg ml−1 (GlcNAc)3, 0.6 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the sitting-drop method with 0.5 ml reservoir solution consisting of 1.2 M NaCl in the same buffer at 293 K.
+
+## X-ray diffraction experiments and analysis
+
+[HEWL] Prior to conducting the X-ray diffraction experiments, the crystals were flash-cooled in liquid nitrogen after soaking in 30%(v/v) glycerol buffer. The crystals were irradiated with X-rays at a synchrotron facility (BL-5A at Photon Factory, KEK, Japan) under nitrogen gas at 100 K and a full data set was collected. HKL-2000 (Otwinowski & Minor, 1997) or XDS (Kabsch, 2010) were used to reduce the raw data, and Phenix (Liebschner et al., 2019) and Coot (Emsley et al., 2010) were used to analyze the structures. PDB entry 4wld (Yamada et al., 2015) was used as the initial model. The atoms were refined using the weight-optimization function included in phenix.refine, while anisotropic temperature factors were calculated. Figures were created using PyMOL (PyMOL Molecular Graphics System version 2.4; Schrödinger). The experimental conditions, data-reduction statistics and analyses are given in Table 1 ▸. The atomic coordinates and structural factors of the lysozyme complex in H2O, the lysozyme complex in D2O and the lysozyme-only sample have been deposited in the Protein Data Bank as entries 7br5, 7deq and 7der, respectively.
+
+## Neutron diffraction experiments
+
+# --- see Table 1 ---
+The experimental conditions, data-reduction statistics and analyses are given in Table 1 ▸.
+# ---

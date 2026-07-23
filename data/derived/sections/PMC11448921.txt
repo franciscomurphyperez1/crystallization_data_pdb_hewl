@@ -1,6 +1,8 @@
 # PMC11448921  doi:10.1107/S2059798324008659  2024
 # entries: 9GCV
-# section: Protein crystallization and structure determination   [cryst_sec]
+# section: Protein crystallization and structure determination / Anomalous difference Fourier maps / f′′ refinement   [cryst_sec]
+
+## Protein crystallization and structure determination
 
 LMO4, a human transcription factor containing four zinc fingers, was expressed as a construct consisting of the tandem LIM domains of LMO4 (residues 16–152, including C52S/C64S mutations) fused to LDB1LID (residues 336–375) (Deane et al., 2003). The pET-47b(+) vector was transformed into Escherichia coli Rosetta (DE3) pLysS cells, protein expression was induced by the addition of 0.5 mM isopropyl β-d-1-thiogalactopyranoside (IPTG) and growth was continued for 18 h at 303 K. The cells were harvested by centrifugation and resuspended in 50 mM phosphate buffer pH 7.4, 500 mM NaCl, 10 mM imidazole, 0.5 mM TCEP. The cells were then disrupted by sonication on ice and the lysate was clarified by centrifugation. The supernatant was applied onto an Ni2+-charged chelating column equilibrated with lysis buffer. The protein was eluted with a gradient of imidazole. Fractions containing LMO4 were pooled for additional purification using a Superdex 75 gel-filtration column (GE Healthcare) with 300 mM NaCl, 50 mM Tris pH 7.4, 0.5 mM TCEP. Fractions containing LMO4 were pooled and concentrated to 17 mg ml−1 using a 10 kDa filter. The best diffracting crystals grew within two days of setup in 0.25 M sodium malonate pH 7, 20%(v/w) PEG 3350. Crystals were cryoprotected with 25%(v/v) glycerol.
 
@@ -17,6 +19,10 @@ The expression, purification, crystallization and structure determination of NaK
 Values in parentheses are for the outer shell.
 
 Maximum resolution was selected with an outer shell CC1/2 > 0.35 or was limited by the detector.
+
+## Anomalous difference Fourier maps
+
+## f′′ refinement
 
 # --- see Table 1 ---
 Data-collection and refinement statistics are provided in Tables 1 ▸ and 2 ▸, respectively.

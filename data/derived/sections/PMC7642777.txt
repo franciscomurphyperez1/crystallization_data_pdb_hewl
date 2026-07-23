@@ -1,9 +1,19 @@
 # PMC7642777  doi:10.1107/S2052252520013238  2020
 # entries: 6YOB 6YOC 6YOD 6YOE
-# section: Protein production, crystallization and sample preparation   [cryst_sec]
+# section: Protein production, crystallization and sample preparation / X-ray phase-contrast full-field imaging / Image analysis / Automatic serial crystallographic data collection / MX data processing and structure solution   [cryst_sec]
+
+## Protein production, crystallization and sample preparation
 
 [HEWL] Lysozyme from chicken egg white and the peptide transporter, PepTSt, from Streptococcus thermophilus were used in this study. Lysozyme was sourced from Sigma (St. Louis, MO, USA), and PepTSt was produced recombinantly in Escherichia coli and purified from biomass following published protocols (Lyons et al., 2014). The LCP crystallization trials were performed by following the established protocol using two 100 µl Hamilton glass syringes and a coupler (Caffrey & Cherezov, 2009). Lysozyme-laden LCP was produced by mixing the 50 mg ml−1 lysozyme with mono­acyl­glycerol (9.9 MAG) in a volume ratio of 2 to 3. The PepTSt-laden LCP was obtained by mixing the 10 mg ml−1 protein solution with 7.8 MAG in a volume ratio of 1:1.
 
 [HEWL] For the IMISX plates setup (Huang et al., 2015), cyclic olefin copolymer (COC) film with 25 µm thickness or silicon nitride windows with 1 µm thickness (Silson Ltd, Warwickshire, England) and double-stick spacer with 141 µm thickness were used. The 200 nl protein-laden LCP was dispensed manually into an in situ plate, covered with 1000 nl precipitant solution and then sealed. The precipitant solutions consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) polyethyl­ene glycol (PEG) 400 for lysozyme and 250–325 mM NH4H2PO4, 100 mM 4-(2-hy­droxy­ethyl)-1-piperazine­ethane­sulfonic acid (HEPES) pH 7.0, 21– 22%(v/v) PEG 400 for the PepTSt crystallization trial. Steel beads (Cospheric, Santa Barbara, USA, SSMMS-7.8 1–22 µm stainless steel metal microspheres, 7.8 g cm−3) were included in some of the samples, typically 10–20 beads around each LCP sample, by including them in the precipitant. A bath-sonicated suspension of 3 µg beads in 60 µl of the precipitants mentioned above was prepared and 1000 nl were deposited on the 200 nl protein-laden LCP. In situ crystallization was performed at 20°C.
 
 [HEWL] The lysozyme crystals with 30 µm in their largest dimension grew within 30 min, and the IMISX wells were retrieved, excess precipitant was aspirated and the samples were mounted on a Y support (Huang et al., 2018). The PepTSt crystals of 15–20 µm in size were observed after 24 h and the samples were mounted on a Y support using the same method as for lysozyme.
+
+## X-ray phase-contrast full-field imaging
+
+## Image analysis
+
+## Automatic serial crystallographic data collection
+
+## MX data processing and structure solution

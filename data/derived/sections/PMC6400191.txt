@@ -1,5 +1,27 @@
 # PMC6400191  doi:10.1107/S2052252518017657  2019
 # entries: 6HT2
-# section: Protein crystallization   [cryst_sec]
+# section: Protein crystallization / Electron crystallography / Powder X-ray diffraction / Single-crystal microfocus X-ray diffraction   [cryst_sec]
+
+## Protein crystallization
 
 [HEWL] Lyophilized lysozyme from chicken egg white (Sigma–Aldrich) was dissolved in filtered water to a final concentration of 20 mg ml−1. Crystals were grown using the hanging-drop vapor-diffusion method from an unbuffered 1:1 mixture of sample solution and reservoir solution consisting of 1.5 M NaCl, starting from the reported crystallization conditions (Berthou et al., 1983; Vaney et al., 2001). After a few hours of incubation at room temperature, aggregates of needle-shaped crystals appeared, together with tetragonal HEWL crystals (Fig. 1 ▸ a). Hedgehog-like aggregates of micro-acicular crystals were disassembled by gently pipetting up and down in a clean drop of the same reservoir solution as used for crystallization.
+
+## Electron crystallography
+
+## Sample preparation
+
+[HEWL] Crystals were deposited on copper grids coated with Quantifoil R 2/1 holey films (EMS) with regular circular holes of 2 µm in diameter. Before deposition, the grids were treated with an oxygen plasma cleaner for 30 s at 20 W and they were used within 1 h to maintain a stable hydrophilicity. The grids were incubated horizontally with 5 µl of the suspension containing the HEWL crystals for 5 min at room temperature and then mounted on a Leica EM GP cryo-plunging apparatus. The environmental chamber was set to 4°C and 60% relative humidity. The grids were blotted for 1.5 s and plunge-frozen into liquid ethane at a temperature of 98 ± 3 K. Plunged grids collected in grid boxes were finally stored in liquid nitrogen and quickly moved to the transfer station for loading into the cryo-holder. Typical sample images are shown in Supplementary Fig. S1.
+
+## Data collection
+
+Electron diffraction experiments were performed on a Zeiss Libra 120 TEM operating at 120 kV and equipped with an LaB6 thermionic source and an in-column omega filter. The data were obtained in stepwise mode, as reported by Kolb et al. (2007) and Mugnaioli et al. (2009) for small-molecule compounds. Diffraction patterns were collected in Köhler parallel illumination with a beam of ∼150 nm obtained using a 5 µm condenser aperture. The electron beam was precessed around a semi-angle of 0.85° by a NanoMEGAS DigiSTAR P1000 device (Vincent & Midgley, 1994; Midgley & Eggeman, 2015). All of the patterns were energy-filtered on the zero-loss peak with a slit width of ∼20 eV. Sequential diffraction patterns were recorded in tilt steps of 1° inside a full tilt range of 91°. After each tilt step, the crystal position was tracked in dark-field STEM imaging mode, keeping the same parallel beam as used for diffraction. Such a defocused beam produced blurred images, but these were sufficient to detect the crystal areas of interest and re-center them into the beam. This approach allowed us to only illuminate the crystal during acquisition of the diffraction pattern (∼2 s) and the STEM image (fractions of a second). Diffraction data were recorded using an ASI Timepix detector (Llopart et al., 2007) that was able to record the arrival of single electrons and deliver virtually background-free patterns (Nederlof et al., 2013; van Genderen et al., 2016).
+
+## Powder X-ray diffraction
+
+## Single-crystal microfocus X-ray diffraction
+
+[HEWL] Measurements of single-crystal X-ray diffraction were performed on the microfocus Gemini beamline ID23-2 at the European Synchrotron Radiation Facility (ESRF), Grenoble, France (Flot et al., 2010) using a crystal of HEWL of just sufficient size (Supplementary Fig. S4), which grew after several weeks in the crystallization drop from which the nanocrystals for 3D ED experiments had been obtained. The measurements were carried out with a beam of 4 × 10 µm in size and wavelength 0.873 Å and were recorded using a Dectris PILATUS3 X 2M detector. The data were integrated using XDS and were processed using the CCP4 package as for the 3D ED data. Molecular replacement was performed with Phaser (McCoy et al., 2007) using the coordinates of a polyalanine model (PDB entry 1b2k). Manual model building was performed using Coot (Emsley et al., 2010) and software included in the CCP4 package (Winn et al., 2011). Despite the significant multiplicity and 〈I/σ(I)〉 of the diffraction data set (Table 1 ▸), the small diffracting volume of the crystal (30 × 5 × ≤1 µm) exposed to the microfocused X-ray radiation (Supplementary Fig. S4) limited the overall data-collection completeness to ∼75% (∼79% in the highest resolution shell) and the resolution to 2.6 Å. Cycles of automatic and manual building were performed using Coot coupled with refinement cycles using REFMAC5 in CCP4. The final refined model included 20 chloride ions that occupied previously reported common anion sites in HEWL (Vaney et al., 2001). Table 1 ▸ reports the final crystallographic analysis and refinement statistics.
+
+# --- see Table 1 ---
+Despite the significant multiplicity and 〈I/σ(I)〉 of the diffraction data set (Table 1 ▸), the small diffracting volume of the crystal (30 × 5 × ≤1 µm) exposed to the microfocused X-ray radiation (Supplementary Fig.
+# ---

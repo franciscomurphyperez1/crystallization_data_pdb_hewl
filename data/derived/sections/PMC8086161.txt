@@ -1,7 +1,19 @@
 # PMC8086161  doi:10.1107/S2052252521001299  2021
 # entries: 7AVE 7AVF 7AVG
-# section: Protein crystallization   [cryst_sec]
+# section: Protein crystallization / X-ray data collection, processing and model refinement / X-ray structure analysis and comparison   [cryst_sec]
+
+## Protein crystallization
 
 [HEWL] H-HEWL (catalogue No. L6876; Sigma–Aldrich) was crystallized in the triclinic form in batch-like conditions using a precipitation step as described by Vidal et al. (1999). 5 µl drops were prepared consisting of 2.5 µl H-HEWL at 20 mg ml−1 dissolved in deionized water and 2.5 µl 0.4 M NaNO3, 50 mM sodium acetate pH 4.5. Under these conditions, monoclinic crystals readily formed at room temperature. To obtain the triclinic crystal form, the crystallization plate was stored at 4°C overnight and then subsequently kept at 18°C. During the cold storage, crystals of both the triclinic and monoclinic forms nucleate. When the temperature is raised, the less stable monoclinic form dissolves, leaving almost exclusively nuclei of the triclinic form (Legrand et al., 2002). Triclinic crystals appeared after three days.
 
 [HEWL] Triclinic crystals of D-HEWL were obtained by initial microseeding using triclinic H-HEWL seeds from a crystal in 100% D2O buffer. The seed solution was made by crushing the crystal in 0.3 M NaNO3, 50 mM sodium acetate pD 4.5. Subsequently, the solution was transferred to an Eppendorf tube containing a zirconium silicate ceramic seed bead (Hampton Research) and vortexed to produce microseeds. Seed stocks of 1:100 and 1:1000 dilutions were used in the crystallization experiments. Sitting drops of 5.5 µl were prepared by microbatch under oil and stored at 18°C. The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution. Triclinic crystals of D-HEWL of up to 0.1 mm3 were obtained within one week.
+
+## X-ray data collection, processing and model refinement
+
+[HEWL] Synchrotron X-ray diffraction data were collected at 100 K from crystals of H-HEWL, D-HEWLEC and D-HEWLPP. The data collections were performed on beamline I03 at Diamond Light Source (DLS), UK and on BioMAX at MAX IV, Sweden (Table 1 ▸). Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms. Due to the low triclinic crystal symmetry, the data sets were measured in two different κ orientations to improve the completeness of the data. The data were reduced, merged and scaled using XDS (Kabsch, 2010). Initial phases were estimated by molecular replacement in Phenix (Liebschner et al., 2019), using the structure deposited in the Protein Data Bank (PDB; Berman et al., 2000) as entry 4yeo (Shabalin et al., 2015), stripped of ligands and water molecules, as a starting model. Model refinement was performed using Phenix (Liebschner et al., 2019), with the same set of reflections flagged for the R free calculation. Model building was achieved using Coot (Emsley et al., 2010). The D-HEWLEC model from a late stage of refinement was used for the initial refinement of D-HEWLPP and H-HEWL to maintain the labelling of residue disorder as well as of water molecules and ions. H/D atoms were added to the models as riding atoms in ideal positions. The occupancy of water molecules and ions was refined for atoms with B factors above 20 Å2 and was otherwise fixed to 1. Water molecules which displayed a density lower than 1.5 σ in the 2F o − F c electron-density map were removed from the models.
+
+## X-ray structure analysis and comparison
+
+# --- see Table 1 ---
+The data collections were performed on beamline I03 at Diamond Light Source (DLS), UK and on BioMAX at MAX IV, Sweden (Table 1 ▸).
+# ---

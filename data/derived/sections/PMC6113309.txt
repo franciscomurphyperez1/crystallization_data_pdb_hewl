@@ -1,5 +1,25 @@
 # PMC6113309  doi:10.1038/s41467-018-05953-4  2018
 # entries: 6H0K 6H0L
-# section: Crystallization   [cryst_sec]
+# section: Crystallization / Injection / Imaging the jet / Jet speed determination / Data collection / Data processing and structure solution / Code availability / Data availability   [cryst_sec]
+
+## Crystallization
 
 [HEWL] Jack bean meal was obtained as a fine powder from Sigma (J0125). Proteins were extracted following published procedures,. To this end, 50 g of jack bean powder were suspended in 200 ml of phosphate buffer (100 mM, pH 8.0) and stirred for 1 h at 4 °C. After centrifugation, acetone was added to the supernatant to yield 28% and incubated over night at 4 °C. After centrifugation the acetone concentration was increased to 31.6% and stirred for 1 h at RT. Upon further centrifugation the acetone concentration was increased to 50% and stirred 1 h at RT. After a final round of centrifugation the pellet was dissolved in 50 ml 50 mM Tris pH 8.0. This solution was dialyzed for 48 h against water at 4 °C. Rod- and rugby-ball-shaped crystals appeared overnight. After 2 weeks of storage at 4 °C, needle-shaped crystals appeared. Lysozyme microcrystals were grown by rapidly mixing 2.5 ml of protein solution (hen egg white lysoyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0) and 7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0). The mixture was left over night on a slowly rotating wheel shaker. After gravity-induced settling, the crystalline pellet was washed several times in crystal storage solution (10% NaCl, 0.1 M sodium acetate buffer, pH 4.0). The microcrystal size depends on protein concentration and temperature: ~1 µm crystals were obtained using a protein concentration of 32 mg ml−1 at 4 °C22; the microcrystals were slightly larger (~2 × 2 × 3 µm) when using a protein concentration of 50 mg ml−1 at room temperature.
+
+## Injection
+
+[HEWL] A suspension of microcrystals in their mother liquor was injected into the X-ray interaction region via a liquid microjet produced by a gas dynamic virtual nozzle (GDVN) using helium as the focusing gas. The sample flow rate was 30–40 µl min−1, and gas pressure 400–500 psi at the inlet of the GDVN’s gas supply line, corresponding to a flow rate of 140–250 ml min−1. All samples were 20 µm filtered prior to injection, and the suspension was adjusted to contain 10–15% (v/v) settled crystalline material. During injection the sample was kept in a rotating temperature-controlled reservoir (20 °C for lysozyme microcrystals, 4 °C for jack bean protein microcrystals) to prevent crystal settling.
+
+## Imaging the jet
+
+## Jet speed determination
+
+## Data collection
+
+[HEWL] The experiment was performed at the SPB/SFX instrument of the EuXFEL,. Ten pulse trains per second consisting of 50 pulses at 1.128 MHz intra-train repetition rate (886 ns spacing between pulses as measured during the experiment) were used for data collection. We note that during our experiment, the EuXFEL could deliver up to 60 pulses per train to SPB/SFX and that the accelerator was indeed running in 60-pulse mode, with the first 10 pulses used for electron orbit feedback and then being sent to the pre-undulator dump, without lasing. While an increase in the electron orbit stability has been observed in the accelerator with this procedure, possible increases in positional or intensity stability of X-rays at the SPB/SFX instrument have not yet been determined. We chose to discard the first 10 pulses before the sample, due to the possibility that the first pulses in a full train currently may have lower intensities due to the feedback loop requiring the first pulses in a train to optimize beam properties over the remainder of a given train. Thus, using the first several pulses in a maximum-size train could have led to an underestimate of sample damage. The photon energy was tuned to 7.47 and 9.22 keV for the lysozyme control data sets and to 7.48 keV for the jack bean protein microcrystals data set. For the lysozyme control data, the crystal size was chosen so as to have the diffraction limit fall within the boundary of the detector, to be able to see any damage effects on the diffraction resolution (1 × 1 × 1 μm for the 7.47 keV data, 2 × 2 × 3 μm for the 9.22 keV data). At the beginning of each shift the X-ray focus size was minimized by adjusting the photon energy, and then measured, by imaging the size of the fluorescent spot produced by single focused XFEL pulses on a YAG screen (Ce:YAG, 20 µm thickness, Crytur) placed at the interaction region. The X-ray focus was ~15 µm for the 7.47 keV lysozyme and the 7.48 keV jack bean protein data and ~28 µm for the 9.22 keV lysozyme data. For each individual X-ray pulse, the pulse energy was recorded by an X-ray gas monitor detector (XGMD) upstream of the experimental hutch. Microcrystals were injected into the X-ray interaction region using a GDVN as described above.
+
+## Data processing and structure solution
+
+## Code availability
+
+## Data availability

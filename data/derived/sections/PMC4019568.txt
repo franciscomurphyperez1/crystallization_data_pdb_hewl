@@ -1,6 +1,6 @@
 # PMC4019568  doi:10.1371/JOURNAL.PONE.0097438  2014
 # entries: 4CJ2
-# section: Crystallization of Complexes / Diffraction Data Collection   [cryst_sec]
+# section: Crystallization of Complexes / Diffraction Data Collection / Structure Determination, Model Building and Refinement / Accession Numbers   [cryst_sec]
 
 ## Crystallization of Complexes
 
@@ -9,3 +9,7 @@
 ## Diffraction Data Collection
 
 [HEWL] X-ray diffraction data for HEWL and CelD complexes were collected at the European Synchrotron Radiation Facility (ESRF) beamlines ID14–4 and ID23–2, respectively. Data reduction and scaling were performed with XDS and Aimless , respectively.
+
+## Structure Determination, Model Building and Refinement
+
+## Accession Numbers

@@ -1,6 +1,8 @@
 # PMC10916287  doi:10.1107/S2052252524001799  2024
 # entries: 8S2U 8S2V
-# section: Protein expression, purification and crystallization   [cryst_sec]
+# section: Protein expression, purification and crystallization / Droplet microfluidics / Serial synchrotron crystallography / Mixing in droplets and image analysis   [cryst_sec]
+
+## Protein expression, purification and crystallization
 
 [HEWL] ## Lysozyme
 
@@ -13,3 +15,11 @@ Trypsin (bovine pancreas, type I, Merck) needles were crystallized using seeded 
 ## Pdx1
 
 Plasmid encoding wild-type Pdx1.3 (UniProt ID: Q8L940; EC: 4.3.3.6; Rodrigues et al., 2017) was transformed into BL21 (DE3) competent E. coli cells, and grown to OD600 0.6 at 37°C. After induction with 25%(w/v) lactose and growth for a further 16 h at 30°C, cells were harvested by centrifugation. Cells were resuspended in lysis buffer [50 mM Tris pH 7.5, 500 mM sodium chloride, 10 mM imidazole, 2%(v/v) glycerol] and sonicated on ice. The lysate was ultracentrifuged at 140 000g at 4°C for 1 h, filtered and immobilized on a metal ion affinity chromatography HisTrap HP column (GE Healthcare). Pdx1 was washed and eluted with lysis buffer, containing 50 mM and 500 mM imidazole, respectively, as well as 5%(v/v) glycerol. The eluted protein was buffer-exchanged into gel filtration buffer (20 mM Tris pH 8.0, 200 mM KCl), before centrifugal concentration with a 30 kDa cut-off (Vivaspin 20, Sartorius). Crystals for preparing seeds were produced by combining (1:1) ∼12 mg ml−1 Pdx1 with mother liquor (600 mM sodium citrate, 100 mM HEPES pH 7) as 10 µl vapour diffusion drops in 24-well XRL plates (Molecular Dimensions). Crystals for seed stocks grew overnight and varied in size from 10 to 50 µm in length. Vortexing with a Hampton Seed Bead was carried out for a total of 180 s by alternating between 30 s of vortexing and 30 s on ice followed by storage at −20°C. Batch crystallization involved a 1:1:1 mixture of 12 mg ml−1 Pdx1, seed (105–107 ml−1) and mother liquor. In droplets a 2:1 mixture of seeds (107 ml−1) diluted in mother liquor with 12 mg ml−1 Pdx1 was used.
+
+## Droplet microfluidics
+
+## Serial synchrotron crystallography
+
+## Mixing in droplets and image analysis
+
+[HEWL] Mixing of lysozyme crystals (7 × 2 µm; grown by batch crystallization) with 25 mM sulfanilic acid azochromotrop (SAA, Merck, λmax = 505–510 nm), a highly absorbing red dye, was investigated using 30 × 40 µm droplet-generation junctions with an oil:aqueous flow ratio of 2:1. The crystal:dye flow ratio was modulated along with total flow rates ranging from 7.5 to 45 µl min−1. To retain crystals in suspension for ensuring continuous crystal delivery to the microfluidic device, we used automated syringe rotation (Lane et al., 2019). In an alternative setup, a droplet generator producing SAA droplets was positioned upstream of an inlet for the introduction of pre-formed ∼70 µm-diameter droplets containing lysozyme crystals. The lysozyme and SAA droplets were synchronized for one-to-one interception, followed by surfactant exchange with PFO for droplet fusion and ensuing circulation-driven micromixing. This experiment involved 12.5 µl min−1 10%(v/v) QX200 in HFE7500, 4 µl min−1 lysozyme, 5 µl min−1 SAA dye and 4 µl min−1 PFO flow rates. For both strategies, diffusive-convective mixing of the SAA dye was captured by high-speed imaging (Phantom Miro310, Ametek Vision Research). Droplets were individually analysed to understand mixing with and without crystals. The coefficient of variation (CV) of the intensity of pixels defining each droplet was used as the mixing measure. CV approaches zero as the dye is homogenized throughout the droplet. The time from stream combination to a 5% pixel intensity CV value was used to define the mixing time. Mixing analysis was automated using a MATLAB script with 15 single droplet kymographs used to derive mixing time statistics.

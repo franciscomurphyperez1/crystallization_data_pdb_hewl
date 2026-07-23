@@ -1,12 +1,38 @@
 # PMC9984388  doi:10.1038/s41467-023-36734-3  2023
 # entries: 8DYZ 8DZ7
-# section: Crystallization, X-ray data collection, and structure refinement   [cryst_sec]
+# section: Crystallization, X-ray data collection, and structure refinement / Reconstruction of diffuse scattering maps from diffraction images / GOODVIBES model / GOODVIBES diffuse scattering simulation / GOODVIBES model parameterization and refinement / Derivation of the 3D-ΔPDF peak function used by DISCOBALL / DISCOBALL deconvolution method / DISCOBALL analysis of experimental datasets / DISCOBALL validation of GOODVIBES models / MD simulations / Procedure to create target diffuse maps for comparison with MD / Reporting summary   [cryst_sec]
+
+## Crystallization, X-ray data collection, and structure refinement
 
 [HEWL] Lyophilized hen egg white lysozyme from Gallus gallus (Sigma) was dissolved in 20 mM sodium acetate (NaOAc) pH 4.6 at a concentration of 100 mg/mL, passed through a 0.2 µm filter and subsequently diluted using the same buffer to the working concentrations (specified below). The tetragonal form was grown by hanging drop vapor diffusion (24-well VDX plate, Hampton Research). Drops containing 2 µL each of 40 mg/mL protein and reservoir solution were equilibrated over a reservoir of 1.2 mL at ambient temperature. Crystals were harvested from a well containing 1.1 M NaCl and 0.1 M NaOAc pH 4.8. The orthorhombic form was grown by sitting drop vapor diffusion (Cryschem plate, Hampton Research). Drops consisted of 10 µL of 90–100 mg/mL protein and 20 µL reservoir solution. The sealed trays were incubated at 45 °C until crystals appeared, and then returned to ambient temperature. Crystals were harvested from drops equilibrated against a reservoir of 1.0–1.1 M NaCl and 0.1 M NaOAc pH 4.6.
 
 Diffraction data were collected at the CHESS F1 beamline at ambient temperature. Crystals were held in Kapton loops (MiTeGen Micro-RT) and surrounded by a PET capillary containing 10 µL of well solution in the tip to maintain hydration. The X-ray beam incident on the sample had a circular cross-section of 100 µm diameter, wavelength of 0.9768 Å, bandwidth , and flux of photons per second. Diffraction images were recorded continuously using a pixel array detector (Pilatus3 6M, Dectris) at 10 frames per second while rotating the crystal about the phi axis at 1 degree per second (0.1 degree per frame). To avoid excessive radiation damage, the total exposure for each spot was limited to 50 seconds (50 degrees of oscillation over 500 frames). The tetragonal dataset consisted of 4000 frames acquired from 8 separate locations on a single large crystal. The orthorhombic dataset consisted of 4000 frames from 8 separate locations from two large crystals (4 locations on each). Background images were also collected for each crystal by translating the crystal out of the X-ray beam along the spindle axis, and acquiring images through the capillary at 1 frame per second while rotating at 1 degree per second (1 degree per frame).
 
 Bragg peaks were indexed and integrated using XDS and imported into ccp4i2 for further processing and structure refinement using the ccp4 suite of programs. Scaling and merging were performed using Aimless, and amplitudes were estimated using ctruncate. Initial phases were obtained by Phaser using molecular replacement with search models from PDB IDs 193L (tetragonal) and 1WTM, and the structures were iteratively built and refined in Coot and refmac. Water, ions, and alternative conformers were added where supported by the electron density. Anisotropic ADPs were added in final rounds of refinement. Stereochemical quality was assessed using MolProbity (Supplementary Table 2).
+
+## Reconstruction of diffuse scattering maps from diffraction images
+
+## GOODVIBES model
+
+## GOODVIBES diffuse scattering simulation
+
+## GOODVIBES model parameterization and refinement
+
+## Derivation of the 3D-ΔPDF peak function used by DISCOBALL
+
+## DISCOBALL deconvolution method
+
+## DISCOBALL analysis of experimental datasets
+
+## DISCOBALL validation of GOODVIBES models
+
+## MD simulations
+
+[HEWL] A simulation of a single unit cell (8 protein chains) of tetragonal lysozyme was performed, in a manner similar to the triclinic lysozyme simulations described previously,. We used Amber18, with the ff14SB force field for the protein, and the OPC model for water. The starting structure was taken from PDB entry 5L9J, using the A alternate conformer. We added 32 chloride ions to neutralize the charge, and 2540 additional water molecules to fill in space. The number of water molecules was manually adjusted in order to achieve ~1 atm pressure at 295 K, resulting in 3288 total waters (411 per protein chain). The resulting density was 1.23 g/cm3, which is the same as a measured density for crystals grown from an NaCl soak density of 1.05 g/cm3.
+
+## Procedure to create target diffuse maps for comparison with MD
+
+## Reporting summary
 
 # --- see Table 2 ---
 Stereochemical quality was assessed using MolProbity (Supplementary Table 2).

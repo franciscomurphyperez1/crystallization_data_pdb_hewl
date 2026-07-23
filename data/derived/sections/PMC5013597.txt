@@ -1,5 +1,31 @@
 # PMC5013597  doi:10.1107/S2059798316012304  2016
 # entries: 5LIN 5LIO
-# section: Protein and crystallization   [cryst_sec]
+# section: Protein and crystallization / EIGER detector characteristics and frame-summation method / Data collection / Data processing and analysis   [cryst_sec]
+
+## Protein and crystallization
 
 [HEWL] Insulin was dissolved in 50 mM Na2HPO4, 10 mM EDTA pH 10.8 and crystallized in a cryoprotective condition consisting of 25–32% ethylene glycol. Chicken egg-white lysozyme was crystallized in 5% PEG MME 5000, 2 M NaCl, 50 mM sodium acetate pH 4.5, 25% ethylene glycol. Crystals of TmrAB (Thermus thermophilus multidrug-resistance protein A and B) were grown, cryoprotected and snap-cooled in liquid nitrogen (the TmrAB work will be published separately). The TmrAB crystals belong to space group P6522 and feature a long c axis in the unit cell (a = b = 93.4, c = 1044.0 Å).
+
+## EIGER detector characteristics and frame-summation method
+
+## Data collection
+
+[HEWL] EIGER 1M data were collected with a dead time of 20 µs and a frame rate of up to 800 Hz on beamline X10SA at the Swiss Light Source (SLS). EIGER 4M(16M) data were obtained by reading out one quadrant (the region of interest) of the EIGER 16M with 3.8 µs dead time on SLS beamline X06SA. The threshold energy of both detectors was set to half of the X-ray energy in all experiments to achieve a point-spread function of a single pixel (Broennimann et al., 2006). All data were collected at 100 K using a cold nitrogen stream. Except for the native SAD phasing experiment, data from lysozyme and insulin crystals were collected with an X-ray beam size of 50 × 30 µm at 12.0 keV (1.0332 Å).
+
+[HEWL] A summary of the most important data-collection and processing statistics for all data sets can be found in Tables 1 ▸ and 2 ▸. The lysozyme data were collected from a crystal of approximately 200 × 100 × 50 µm with a detector distance of 50 mm. At the same crystal position and using the same starting angle, 180° of data were collected in two ways: one fine φ-sliced data set (named lys_1, consisting of 0.05°/0.05 s per frame) and one ultrafine φ-sliced data set (lys_2, 0.00125°/0.00125 s per frame). For the lys_1 data set, the internal summation of the EIGER detector was inactivated in order to obtain single frames of 0.05°. This reduces the available bit depth of the counter. To avoid overloading of the 12-bit counter the beam transmission was set to 0.2%, which corresponds to a flux of 7.2 × 109 photon s−1. The accumulated X-ray dose of each data set was estimated at about 0.20 MGy and the mosaicity, as estimated by XDS, was 0.23°. Another spot on the same lysozyme crystal was used for data collection at high angular speed (Table 2 ▸). In this case, a series of 180° data sets were collected with an exposure time per frame of 0.00125 s (800 Hz) and with rotations ranging between 0.00125 and 0.9°, i.e. corresponding to speeds ranging from 1 to 720° s−1 (data sets lys_3 to lys_10). Each data set received the same total dose of 0.1 MGy, which was insufficient to cause significant radiation damage (data not shown).
+
+The insulin data set ins_1 was collected from a crystal of approximately 150 × 100 × 50 µm. 90° of data were collected with a beam attenuated to 0.5% (1.8 × 1010 photon s−1), with the detector distance set to 60 mm and with a 0.00125°/ 0.00125 s strategy (data set ins_1). The accumulated dose was 0.25 MGy.
+
+For the experiment on TrmAB crystals, the X-ray beam was focused to 50 × 10 µm at the sensor of the EIGER detector to minimize the diffraction spot size for maximum spot separation, and beam-defining slits were used to make a 100 × 100 µm sized beam matching the size of the TrmAB crystals. Diffraction patterns were collected at a detector distance of 300 mm.
+
+The insulin native SAD experiment (data set ins_2 in Table 1 ▸) was performed on a crystal measuring 200 × 200 × 100 µm with a 80 × 30 µm X-ray beam at 8.0 keV (1.5498 Å), which was selected as a compromise between anomalous signal strength and recordable diffraction resolution. At a distance of 130 mm, we obtained a resolution of 2.8 Å at the edges of the EIGER 4M(16M) detector. A data set of 64° was collected at a frame rate of 160 Hz with a rotation range of 0.4° (i.e. 0.00625 s exposure time per image). The total exposure time was 1 s. With an 80 × 30 µm sized beam and a flux of 1 × 1012 photon s−1, the accumulated dose was estimated to be 0.5 MGy.
+
+## Data processing and analysis
+
+# --- see Table 1 ---
+[HEWL] A summary of the most important data-collection and processing statistics for all data sets can be found in Tables 1 ▸ and 2 ▸.
+# ---
+
+# --- see Table 2 ---
+Another spot on the same lysozyme crystal was used for data collection at high angular speed (Table 2 ▸).
+# ---

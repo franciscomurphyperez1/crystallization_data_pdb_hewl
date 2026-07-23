@@ -1,6 +1,8 @@
 # PMC9916762  doi:10.3390/ijms24032369  2023
 # entries: 8BOV 8BOY
-# section: 3.8. Crystallization of the Adducts Formed by the Reaction of 1-Me,Me with HEWL   [cryst_sec]
+# section: 3.8. Crystallization of the Adducts Formed by the Reaction of 1-Me,Me with HEWL / 3.9. Structure Solution and Refinement of Structures A and B / 3.10. Cell Culture and Cytotoxicity / 3.11. Uptake Experiments / 3.12. Western Blot Analysis / 3.13. Statistical Analysis   [cryst_sec]
+
+## 3.8. Crystallization of the Adducts Formed by the Reaction of 1-Me,Me with HEWL
 
 [HEWL] HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs:
 
@@ -9,3 +11,17 @@
 2.0 M sodium formate and 0.1 M HEPES at pH 7.5.
 
 [HEWL] The crystals of the protein adduct with 1-Me,Me were obtained by the soaking procedure. The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me.
+
+## 3.9. Structure Solution and Refinement of Structures A and B
+
+## 3.10. Cell Culture and Cytotoxicity
+
+The immortalized human keratinocytes (HaCaT) were from Innoprot. Human The A431 epidermoid carcinoma, murine BALB/c-3T3, and SVT2 fibroblasts were from ATCC. Cells were cultured in Dulbecco’s modified Eagle’s medium (DMEM) (Sigma-Aldrich, St. Louis, MO, USA), supplemented with 10% foetal bovine serum (HyClone), 2 mM L-glutamine, and antibiotics, all from Sigma-Aldrich, under a 5% CO2-humidified atmosphere at 37 °C. To test the effects of the complexes on cell viability, cells were seeded at a density of 2.5 × 103 cells per well in 96-well plates. After 24 h, cells were incubated with increasing concentrations (from 0.1 to 50 μM) of the four complexes. After 48 h, cell viability was assessed by the MTT assay, as previously reported in []. Cell viability was expressed as the percentage of viable cells in the presence of the Pt complexes compared to the controls, represented by untreated cells and cells supplemented with identical volumes of DMSO. Each sample was tested in three independent analyses, each carried out in triplicate.
+
+## 3.11. Uptake Experiments
+
+## 3.12. Western Blot Analysis
+
+The SVT2 were seeded on six-well plates at a density of 2.5 × 105 cells/well, whereas A431 was seeded at a density of 3 × 105 cells/well. After 24 h, cells were treated with 9.8 μM of 1-Me,Me or 2.3 μM 1-Oct,Me. After 48 h of incubation, Western blot analyses were performed by using pro-caspase 9 (Cell Signaling Technology, Danvers, MA, USA) and pro-caspase 3 (Abcam, Cambridge, MA, USA) antibodies, as reported by Del Giudice et al. [] Protein intensity levels were normalized using β-actin (Sigma-Aldrich, St. Louis, MO, USA). The chemiluminescence detection system was purchased from Bio-Rad (Hercules, CA, USA).
+
+## 3.13. Statistical Analysis

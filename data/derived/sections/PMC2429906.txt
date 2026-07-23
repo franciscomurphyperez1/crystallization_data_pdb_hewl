@@ -1,5 +1,11 @@
 # PMC2429906  doi:10.1186/1472-6807-8-29  2008
 # entries: 3B6L 3B72
-# section: Crystallization   [cryst_sec]
+# section: Crystallization / Data collection, processing and refinement   [cryst_sec]
+
+## Crystallization
 
 [HEWL] Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein). Crystals were grown at room temperature by the hanging drop vapor diffusion method using two different conditions. First 4 μl of the protein solution was mixed with 4 μl of a MPD-free reservoir solution containing 100 mM sodium acetate buffer pH 4.6 and 2 M sodium formate (condition I), and equilibrated with 1 mL of reservoir solution. In the second condition, the reservoir solution consists of 50 mM Tris pH8, 70% (~4.6 M) MPD (racemic form) and 6 mM SDS (condition II).
+
+## Data collection, processing and refinement
+
+Crystals harvested directly from mother liquor were flash-frozen in a 100 K nitrogen stream with no added cryoprotectant. Diffraction data of the form I crystals were collected using a Bruker MICROSTAR generator with a Bruker Proteum X8 CCD X-ray detector. The crystal-to-detector distance was 60 mm; 180 images (0.5° as oscillation range/image) with a 120 sec exposure time per image were collected; SAINT-Plus/Proteum was used to process the data.

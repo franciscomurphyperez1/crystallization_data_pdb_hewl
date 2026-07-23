@@ -1,10 +1,14 @@
 # PMC10461459  doi:10.1002/pro.4745  2023
 # entries: 8GQ1
-# section: Crystallization and X‐ray crystallography data collection/refinement   [cryst_sec]
+# section: Crystallization and X‐ray crystallography data collection/refinement / MD simulation   [cryst_sec]
+
+## Crystallization and X‐ray crystallography data collection/refinement
 
 [HEWL] The Fabs were dialyzed against 10 mM Tris–HCl (pH 8.0), 150 mM NaCl together with lysozyme and further purified by size exclusion chromatography using a HiLoad 26/600 Superdex 75‐pg column (Cytiva) equilibrated with 10 mM Tris–HCl (pH 8.0), 150 mM NaCl. The crystallization screening was carried out using an Oryx8 protein crystallization robot (Douglas Instruments). Small‐sized crystals were obtained in 0.2 M sodium citrate tribasic dihydrate, 0.1 M Tris hydrochloride (pH 8.5), 30% polyethylene glycol 400. The obtained crystals were harvested with conventional cryoloops and cryocooled in liquid nitrogen. Diffraction data were collected using the automated data collection system, ZOO (Hirata et al., ), at the beamline BL32XU of SPring‐8 in Japan. The diffraction data from 21 crystals were merged, and finally obtained the data with a resolution of 3.13 Å. Molecular replacement was performed using CCP4 PHASER (McCoy et al., ) using the obtained structure factor and a model with a similar structure (PDB ID: 3D9A). After the molecular replacement, 100 cycles of jelly body refinement was performed using CCP4 REFMAC5 (Murshudov et al., ). Several iterations of manual model building using Coot (Emsley et al., ) and 30 cycles of jelly‐body refinement were carried out followed by the restrained refinement using phenix.refine (Liebschner et al., ) to obtain the final structure. The R work/R free factors of the final model were 0.231 and 0.269, respectively. Data collection and refinement statistics are summarized in Table 5 and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.
 
 Data collection and refinement statistics.
+
+## MD simulation
 
 # --- see Table 5 ---
 Data collection and refinement statistics are summarized in Table 5 and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.

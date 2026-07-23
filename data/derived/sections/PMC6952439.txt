@@ -1,5 +1,23 @@
 # PMC6952439  doi:10.1038/s41598-019-56135-1  2020
 # entries: 6KCB 6KCD
-# section: Crystallization   [cryst_sec]
+# section: Crystallization / Characterization of shortening / Crystal embedding in shortening / Data collection / Data processing and structure determination / Background scattering analysis / Accession codes   [cryst_sec]
+
+## Crystallization
 
 [HEWL] Glucose isomerase from Streptomyces rubiginosus and lysozyme from chicken egg whites were purchased from Hampton Research (HR7-098) and Sigma-Aldrich (L6876), respectively. Glucose isomerase was supplied as a crystal suspension, and it was used directly for SMX experiments, as previously reported. The lysozyme was crystallized using a previously reported procedure. The crystal sizes of glucose isomerase and lysozyme were less than 60 × 60 × 40 μm3 and 40 × 40 × 40 μm3, respectively. The number density of glucose isomerase and lysozyme were approximately 6.0 × 105 and 5.2 × 105 crystals/μl, respectively.
+
+## Characterization of shortening
+
+## Crystal embedding in shortening
+
+Solid shortening in glass vials was dissolved by soaking in hot water (>100 °C) for 20 seconds. The shortening solution (50 μl) was transferred to a 100 μl syringe and stored at room temperature until it reached a solid state. The crystal suspension (20 μl) was transferred to a 100 μl syringe. This syringe was vertically orientated for 10 min. When crystals settled on the bottom, the supernatant was removed using a pipette. The syringes containing the shortening and crystals were connected using a syringe coupler and mixed with the plunger gently moving back and forth more than 30 times. The mixture sample was transferred to a syringe and the emptied partner syringe with the coupler was removed. The syringe containing the crystals embedded shortening was connected with a syringe needle of 168 μm ID for SMX experiments.
+
+## Data collection
+
+SMX experiments using a shortening injection matrix were performed at the 11 C beamline at Pohang Accelerator Laboratory (Republic of Korea). The temperature and humidity were 20 °C and 20%, respectively. The X-ray beam size focused by a Kirkpatrick-Baez mirror was approximately 4 (vertical) × 8 (horizontal) μm2 (FWHM) at the sample position. The photon flux at the sample position was 1.3 × 1012 photons/s, and the X-ray energy was 12.657 keV. The shortening containing crystals was delivered by a syringe pump-based sample delivery system through a syringe needle of 168 μm ID at a flow rate of 200–300 nl/min. Crystals were X-ray exposed for 100 ms. Diffraction images were recorded on a Pilatus 6 M with 10 Hz readout.
+
+## Data processing and structure determination
+
+## Background scattering analysis
+
+## Accession codes

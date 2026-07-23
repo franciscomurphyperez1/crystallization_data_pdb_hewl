@@ -1,6 +1,6 @@
 # PMC8171066  doi:10.1107/S2059798321003855  2021
 # entries: 7NJF 7NKF
-# section: Protein preparation and crystallization / In situ protein crystallization   [cryst_sec]
+# section: Protein preparation and crystallization / In situ protein crystallization / Serial X-ray diffraction experiments   [cryst_sec]
 
 ## Protein preparation and crystallization
 
@@ -49,3 +49,5 @@ For in-chip crystallization of HEX-1 in living insect cells, the chips were coat
 ## Centrifugation for crystal centering into features
 
 The chips were transferred into a new crystallization tray to avoid spillover of the reservoir solution during centrifugation. They were quickly resealed over ∼500 µl water to maintain hydration. For sensitive crystals, it may be advisable to use mother liquor rather than water. A Concentrator Plus centrifugal evaporator unit (Eppendorf) with an A-2-VC plate rotor was used in centrifuge mode at 1400 min−1 without vacuum and the plates were spun for 1 min and returned to their original tray for storage until data collection.
+
+## Serial X-ray diffraction experiments

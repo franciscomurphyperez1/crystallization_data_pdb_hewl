@@ -1,6 +1,6 @@
 # PMC4772699  doi:10.1038/srep22475  2016
 # entries: 4D9Z 4DC4 4EOF 4II8 4R0F
-# section: Setting up Protein Crystallization / X-ray Diffraction Data Collection   [cryst_sec]
+# section: Setting up Protein Crystallization / X-ray Diffraction Data Collection / Structure Refinement / Transmission Electron Microscopy (TEM) / Fourier Transformation Infrared Spectroscopy / Staining   [cryst_sec]
 
 ## Setting up Protein Crystallization
 
@@ -9,3 +9,13 @@
 ## X-ray Diffraction Data Collection
 
 [HEWL] Diffraction data of HEWL crystals were collected on an in-house MAR 345dtb image plate detector mounted on a RIGAKU MicroMax-007HF rotating-anode X-ray generator (λ = 1.5418) operated at 40 kV and 30 mA. Crystals were soaked in cryo-protectant solution containing 10–20% glycerol added to the corresponding mother liquid before diffraction. Intensity data from all crystals were collected at 100 K using OXFORD cryostream.sample to detector distance was 140 mm for normal crystals grown at 45 °C, while this distance for needle-like crystals was 175 and 200 mm. Each frame was recorded for 20 seconds in case of normal crystals, while exposure time was 15 minutes for needle-like crystals with 1° oscillation during recording of each image in each case. Diffraction data processing including intensity integration and scaling was done using HKL2000 suit of programs. All the crystals belonged to orthorhombic space group.
+
+## Structure Refinement
+
+## Transmission Electron Microscopy (TEM)
+
+Thin noncrystalline spikes emerging out of core of spherulites (formed in the crystallization drops at 45 °C) were abstracted. These spikes were transferred to droplets of mother liquid (placed on coverslips) for washing and 40 μl solution from these droplets was placed on 200-mesh carbon coated copper grids (purchased from EMS, Hatfiled, USA) for 20 minutes to allow the spikes settle on the grid mesh. Grids were dried and soaked in double distilled water for dissolving salt crystals if formed on the grids and then dried again. Prior to TEM studies samples on the grids were negatively stained with filtered 1% (w/v) uranyl acetate solution as described by Brenner and Horne. After 20–30 seconds, excess of stain was withdrawn with Kimwipe filter paper and the grids were left for drying. Dried grids were then analyzed under Jeol Jam-2100 transmission electron.
+
+## Fourier Transformation Infrared Spectroscopy
+
+## Staining

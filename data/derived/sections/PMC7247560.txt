@@ -1,5 +1,19 @@
 # PMC7247560  doi:10.3390/ijms21093332  2020
 # entries: 7BVM 7BVO
-# section: 4.1. Protein Crystal Preparation   [cryst_sec]
+# section: 4.1. Protein Crystal Preparation / 4.2. Preparation of Starch and Aginate Injection Matrix / 4.3. Data Collection / 4.4. Data Processing and Structure Determination / 4.5. Background Scattering Analysis   [cryst_sec]
+
+## 4.1. Protein Crystal Preparation
 
 [HEWL] GI from Streptomyces rubiginosus was purchased from Hampton Research (HR7-098, Aliso Viejo, CA, USA), and was supplied in crystalline form and directly used for the SX experiment without post-crystallization, as previously reported []. The size and density of GI were < 60 × 60 × 40 μm3 and 3 × 107 crystals/mL, respectively. Lysozyme from chicken egg white was purchased from Sigma-Aldrich (L6876, St. Louis, MO, USA) and crystallized as previously reported []. The size and density of lysozyme were < 60 × 60 × 40 μm3 and 3 × 107 crystals/mL, respectively.
+
+## 4.2. Preparation of Starch and Aginate Injection Matrix
+
+Unmodified wheat starch (WS, S5127) and alginate (A2033) were purchased from Sigma-Aldrich (St. Louis, MO, USA). WS (14 mg) or alginate powder (14 mg) was added to a 250 μL syringe (Hamilton, 81065, Reno, NV, USA) and connected via coupler with another 100 μL syringe (Hamilton, 81065) containing crystallization solution (70 μL). The syringe plungers were moved gently back and forth more than 50 times. After removing the 250 μL syringe, the 100 μL syringe containing the protein crystal suspension (30 μL) was connected via a coupler to a 100 μL syringe containing the delivery medium. The syringe plungers were moved gently back and forth more than 20 times, and the crystals were embedded in delivery medium. After moving the mixture to one syringe, the coupler and empty syringe were removed, and the syringe needle was connected. The syringe containing the crystals embedded in WS or alginate was installed into a Fusion Touch 100 syringe pump (CHEMYX, Stafford, TX, USA), and the plunger was pushed through the motor drive to deliver the sample [].
+
+## 4.3. Data Collection
+
+SMX experiments using a WS injection matrix were performed at the 11C beamline, PLS-II, Pohang, Korea []. The X-ray beam size at the sample position was approximately 4 (vertical) × 8 (horizontal) μm2 (FWHM). The photon flux was 1.3 × 1012 photons/s, and the wavelength was 0.9795. Crystals embedded in WS or alginate were delivered via a syringe pump in horizontal direction to avoid beamline interference []. The inner diameter of the syringe needle was 168 μm, and the sample was delivered at a flow rate of 200–300 nL/min. Crystals were X-ray exposed for 100 ms. Diffraction images were corrected on a Pilatus 6M with 10 Hz readout at room temperature.
+
+## 4.4. Data Processing and Structure Determination
+
+## 4.5. Background Scattering Analysis

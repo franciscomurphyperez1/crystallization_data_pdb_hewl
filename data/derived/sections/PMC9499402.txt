@@ -1,9 +1,23 @@
 # PMC9499402  doi:10.3390/ijms231810399  2022
 # entries: 7YNU 7YNV
-# section: 3.3. Expression, Purification, and Crystallization of the oNBTyr-tRNA Synthetase   [cryst_sec]
+# section: 3.3. Expression, Purification, and Crystallization of the oNBTyr-tRNA Synthetase / 3.4. Data Collection, Structure Determination, and Refinement of the oNBTyr-tRNA Synthetase / 3.5. Preparation of E. coli S30 Extract and Construction of Cell-Free Protein Synthesis System for Site-Specific Incorporation of Nonnatural Amino Acids / 3.6. A Site-Specific Introduction of oNBTyr to HEWL by a Cell-Free System and Its Purification / 3.7. Crystallization, Data Collection, Structure Determination, and Refinement of HEWL_Y20oNBTyr   [cryst_sec]
+
+## 3.3. Expression, Purification, and Crystallization of the oNBTyr-tRNA Synthetase
 
 E. coli Rosetta2 (DE3) cells transformed with the plasmid pET21a-oNBTyrRS-TEV-His6 were grown at 37 °C in a 2 L Luria–Bertani (LB) medium. When the optical density at 600 nm (OD600) reached 0.7–0.8, IPTG was added at the final concentration of 0.3 mM and the cells were cultivated at 20 °C for an additional 24 h. Cells were harvested at 8000× g for 10 min at 4 °C.
 
 The cell pellet was suspended in lysis buffer A [20 mM Tris-HCl (pH 8.0), 1 M NaCl, 20 mM imidazole, and 20% glycerol] at 10 mL per gram and lysed by sonication on ice. The lysate was centrifuged at 16,000× g at 4 °C for 30 min. The supernatant was applied to HisTrap HP column (Cytiva, Tokyo, Japan), washed with a 10-column volume of buffer A, and eluted with a linear gradient of imidazole (20–500 mM imidazole). The eluate was dialyzed against sterile buffer A. After cleavage of the His-tag by TEV protease (0.08 mg/mL) for 16 h at 4 °C, the cleaved tag and His-tagged TEV protease were removed via passage through the HisTrap column. The flow-through fractions were pooled and applied onto a HiPrep 26/10 Desalting (Sephadex G25) column (Cytiva, Tokyo, Japan), equilibrated in 20 mM Tris-HCl (pH 8.0) buffer containing 0.1 M NaCl, 10% glycerol, and 1 mM DTT. Further purification was performed by a HiTrap Q column (Cytiva, Tokyo, Japan) with a linear gradient of 0–0.3 M NaCl. Finally, the pooled oNBTyrRS was dialyzed against a storage buffer [20 mM Tris-HCl (pH 7.5), 1 mM MgCl2, 1 mM DTT, 200 mM KCl, and 25% glycerol] for 16 h at 4 °C. The purified oNBTyrRS was concentrated to approximately 15 mg/mL using an Amicon Ultra-centrifuge device 10-kDa MWCO (Millipore, Burlington, MA, USA).
 
 Co-crystallization of oNBTyrRS with the oNBTyr was performed by vapor diffusion using sitting drops of the crystallization solution at 20 °C. A 2 µL droplet of 10 mg/mL protein solution containing 1.4 mg/mL of oNBTyr mixed with the same amount of reservoir solution was equilibrated against 0.5 mL reservoir solution [20% PEG300, 3% PEG8000, 10% glycerol, and 100 mM Tris-HCl (pH 8.0)].
+
+## 3.4. Data Collection, Structure Determination, and Refinement of the oNBTyr-tRNA Synthetase
+
+## 3.5. Preparation of E. coli S30 Extract and Construction of Cell-Free Protein Synthesis System for Site-Specific Incorporation of Nonnatural Amino Acids
+
+## 3.6. A Site-Specific Introduction of oNBTyr to HEWL by a Cell-Free System and Its Purification
+
+## 3.7. Crystallization, Data Collection, Structure Determination, and Refinement of HEWL_Y20oNBTyr
+
+HEWL_Y20oNBTyr was crystallized using the sitting drop vapor diffusion method. Next, 2 μL of the protein solution (13.5 mg/mL) was mixed with an equal volume of the precipitant solution, composed of 100 mM Na acetate (pH 3.6), 8% PEG6000, and 28% NaCl. The crystallization plates were incubated at 20 °C in the dark.
+
+[HEWL] Data collection, processing, and refinement are the same as in Section 3.4. The structure of wild-type lysozyme (PDB ID: 4YM8) was used as the search model. Before data collection of “decaged” HEWL_Y20oNBTyr, the crystal was illuminated by a LED lamp (OptoCode LED-EXTA, 365 nm) for five minutes at 20 °C. Data collection and refinement statistics are presented in Supplemental Table S1.

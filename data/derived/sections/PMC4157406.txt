@@ -1,5 +1,15 @@
 # PMC4157406  doi:10.1107/S2053230X14013995  2014
 # entries: 4OWA 4OWB
-# section: Crystallization conditions ┬а   [cryst_sec]
+# section: Crystallization conditions ┬а / X-ray diffraction data collection, structure solution and model refinement ┬а   [cryst_sec]
+
+## Crystallization conditions ┬а
 
 [HEWL] Co-crystallization of HEWL with cisplatin in NaI solution was carried out under similar conditions as published in Alderton & Fevold (1946) and Steinrauf (1959, 1998) but with 20тАЕmg HEWL co-crystallized with 1.2тАЕmg cisplatin in 75тАЕ┬╡l DMSO, 462.5тАЕ┬╡l 0.1тАЕM sodium acetate, 462.5тАЕ┬╡l 1тАЕM NaI solution. The conditions were identical for carboplatin but used 1.4тАЕmg carboplatin.
+
+## X-ray diffraction data collection, structure solution and model refinement ┬а
+
+[HEWL] A crystal of HEWL with cisplatin or carboplatin was scooped into a loop with silicone oil used as the cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418тАЕ├Е at a fixed temperature of 100тАЕK (Table 1 тЦ╢), using an XRD data-collection strategy to obtain generally good data sets, i.e. high completeness of unique data, high anomalous difference completeness and good data redundancy. XRD data from both crystals were processed using the SAINT software package (v.2; Bruker AXS Inc., Madison, WI, USA).
+
+# --- see Table 1 ---
+All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418тАЕ├Е at a fixed temperature of 100тАЕK (Table 1 тЦ╢), using an XRD data-collection strategy to obtain generally good data sets, i.e. high completeness of unique data, high anomalous difference completeness and good data redundancy.
+# ---

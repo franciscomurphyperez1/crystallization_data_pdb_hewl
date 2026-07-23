@@ -1,6 +1,6 @@
 # PMC3489106  doi:10.1107/S0907444912024420  2012
 # entries: 4DT3
-# section: Protein preparation and crystallization / Data collection   [cryst_sec]
+# section: Protein preparation and crystallization / Data collection / Data processing and phasing   [cryst_sec]
 
 ## Protein preparation and crystallization
 
@@ -17,6 +17,8 @@ A 2.1 Å resolution MAD data set for CMY-10 was collected at wavelengths of 1.28
 A 2.3 Å resolution SAD data set for TON_0340 was collected at the zinc absorption peak using an ADSC Quantum 315 CCD on beamline 4A of Pohang Light Source, Republic of Korea (Table 1 ▶). In order to avoid spot overlaps arising from the long c axis of the unit cell, we used a 90°-bent metal pin to align the c axis along the spindle axis and collected 200 images of 1° oscillation with the crystal-to-detector distance set to 300 mm (covering 200° of oscillation) that are free of interference from the metal pin (Table 1 ▶).
 
 [HEWL] A 1.8 Å resolution SAD data set for hen egg-white lysozyme was collected at a wavelength of 1.2829 Å using an ADSC Quantum 270 CCD on the microfocus beamline PF-17A at the Photon Factory, Japan. A total of 180 frames of 1° oscillation were collected with the crystal-to-detector distance set to 176 mm (Table 1 ▶).
+
+## Data processing and phasing
 
 # --- see Table 1 ---
 For each data set, 180 diffraction images with a 1° oscillation width were collected with the crystal-to-detector distance set to 180 mm (Table 1 ▶).

@@ -1,5 +1,21 @@
 # PMC11696833  doi:10.1021/acs.analchem.4c03484  2024
 # entries: 9FA5
-# section: Protein Crystallization   [cryst_sec]
+# section: Protein Crystallization / Device Filling / Bead Velocity Determination / Vacuum Compatibility Experiments / X-ray Scattering and Diffraction / Data Processing and Structure Determination   [cryst_sec]
+
+## Protein Crystallization
 
 [HEWL] Lysozyme crystals were prepared in two size ranges. A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared. Small cuboid crystals (∼15 μm × 10 μm × 10 μm) were grown overnight at room temperature using the batch method, by mixing 1 mL of the precipitant with 175 μL of the protein solution (Figure S1). For larger crystals, both solutions were diluted by half, producing needle-like crystals (∼60 μm × 6 μm × 6 μm). Only the cuboid microcrystals were used in the serial diffraction experiments.
+
+## Device Filling
+
+Polystyrene beads of 45 μm diameter were used to demonstrate the capture ability of crystals inside the traps of the fixed-target devices. Devices were filled by pipetting 10 μL of IPA to the inlet reservoirs filling the channels by capillary action. A negative pressure of 50 mbar was then applied to the outlet reservoir through a pump (MFCS-EZ, Fluigent, France) to replace the IPA with an aqueous solution containing F108 to avoid bead clogging. The pump was connected to the outlet reservoir by Tygon tubing. Once the liquid meniscus decreased below the level of the inlet reservoir, 5 μL of bead suspension was added to the inlet. During the filling procedure, the fluid in the inlet reservoir was continuously agitated with a pipet tip in order to prevent inlet clogging. Pressure was applied to the outlet until bead trapping was observed in the last row of the device section which took about 60 s. Following trapping, the channel was washed with 5 μL water to remove any beads that were not trapped. The entire filling process was observed under a stereomicroscope (Olympus SZ61, Japan) while the stage was illuminated by a Schott ACE1 gooseneck lamp. Moreover, each trap of the devices was inspected under the microscope to find the bead occupancy. The trapping efficiency (TE) of the device was calculated using the method described in the Supporting Information. In order to redistribute the polystyrene beads throughout the channels, 50 mbar negative pressure was applied to the inlet for 2 s and subsequently to the outlet for 10 s. This procedure was repeated 10 times before determining TE again. The redistribution sequence was also performed with polystyrene beads at 10 mbar pressure.
+
+[HEWL] Similarly, for lysozyme crystals, the channels were first filled with IPA and then 5 μL of crystallization buffer was added to the inlets once the meniscus of IPA decreased below the top surface of the inlet reservoirs. Then, 4 μL of small lysozyme crystal slurry were added to the inlet and 50 mbar negative pressure was applied to the outlet the same way as described above for the beads. Once the liquid meniscus decreased below the level of the inlet reservoir, 4 μL crystallization buffer was pipetted into the inlet reservoir to prevent it from drying out. Also, the inlet reservoir was continuously agitated with a pipet tip to prevent the crystals from accumulating and clogging the inlet. The Tygon tubing was removed from the outlet reservoir to stop applying the negative pressure once crystals occupied the last row of traps of the device. For needle-shaped lysozyme crystals, 5 μL crystal slurry was added after filling the device with buffer as above. The same pressure was applied to the outlet while adding another 5 μL of crystal suspension. The channels were washed with a total of 30 μL buffer solution after the second round of crystal slurry addition. The traps were checked under the stereomicroscope to find the number of traps occupied with crystals following the same procedure as outlined above. In order to evenly distribute the crystals throughout the channels, negative pressure was applied to the inlet for 2 s and subsequently to the outlet for 10 s. This cycle was repeated 10 times and trap occupancy was determined by microscopy inspection to determine the TE.
+
+## Bead Velocity Determination
+
+## Vacuum Compatibility Experiments
+
+## X-ray Scattering and Diffraction
+
+## Data Processing and Structure Determination

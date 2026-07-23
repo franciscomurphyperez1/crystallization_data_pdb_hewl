@@ -1,5 +1,15 @@
 # PMC11961392  doi:10.1002/2211-5463.13932  2025
 # entries: 9H3E
-# section: Setting up crystallization assays   [cryst_sec]
+# section: Setting up crystallization assays / Chip storage and transportation / In situ crystal analysis / Data processing and structure determination   [cryst_sec]
+
+## Setting up crystallization assays
 
 Unpack a new chip and check that your P10 pipette tips perfectly fit the sample inlet of the chip to get a good seal.Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. 2).Gently inject the protein solution and fill the eight channels.The sample solution must reach the end of each channel up to the funnel of the reservoirs.Gently remove the tip and seal the sample inlet with a piece of tape.Deposit 5 μL of crystallization solution in each chip reservoir. The pipette tip must be placed in the funnel toward the channel to avoid the formation of an air bubble between the crystallization and protein solutions.Seal the eight reservoirs with a piece of tape.Annotate your experiment on the flat surface on the left‐hand site of the chip with a permanent marker.
+
+## Chip storage and transportation
+
+[HEWL] Examples of crystals grown at 293 K in CrystalChip. (A) HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5. (B) Crystals of carbonic anhydrase II grown with a protein solution at 35 mg·mL−1 and a crystallization solution containing 50 mm Tris/HCl, 1.6 m sodium citrate, pH 7.8. (C) RTL4 crystals grown with a protein solution at 4 mg·mL−1 and a crystallization solution containing 14% (w/v) PEG 3350, 50 mm Bis‐Tris/HCl pH 6.5–7.0. Crystals can grow until they completely fill the channels (section 80 μm × 80 μm).
+
+## In situ crystal analysis
+
+## Data processing and structure determination

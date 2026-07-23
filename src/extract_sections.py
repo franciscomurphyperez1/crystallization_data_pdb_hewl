@@ -377,10 +377,24 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     -- the actual protein-buffer recipe can sit as the last sentence of the
     PRECEDING "Reagents/protein preparation" subsection (multi-protein papers
     describe every protein's prep in one shared subsection), and cryo/soak
-    timing can sit in the FOLLOWING "Data collection" one. Grab the
-    contiguous run of sibling subsections from the nearest preceding
-    protein-prep-titled one through the last following data-collection-titled
-    one, instead of just the single crystallization-titled subsection.
+    timing can sit in a FOLLOWING subsection with a paper-specific title
+    that doesn't match any recognized category ("Single Crystal XRD and NMS
+    of Macroscopic Crystals", PMC12337315/9ORV's family -- the X-ray source
+    and a cross-referenced ligand-soak duration both live there, under a
+    title no regex could reasonably anticipate).
+
+    Forward widening therefore doesn't stop at the first unrecognized
+    sibling title -- it runs through every remaining sibling up to a
+    narrative boundary (Results/Discussion) or the end of the sibling list.
+    A category-matched sibling (protein-prep/crystallization/data-collection/
+    sample-mounting) is kept whole, same as before. An unrecognized one is
+    kept only where PARA_CRYST matches -- a multi-technique paper's LC-MS,
+    gel electrophoresis or mass-spec protocols don't get pulled in wholesale,
+    but a soak recipe or instrument wavelength buried in an odd-titled
+    subsection isn't silently dropped either. The [HEWL] tag (applied after,
+    in tag_hewl_paragraphs) is the actual noise filter from here on -- the
+    extractor's job is to not lose anything plausibly relevant, not to
+    guess in advance which subsection title deserves trust.
     """
     parent = parent_map.get(cryst_sec)
     if parent is None or parent.tag != "sec":
@@ -397,9 +411,7 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
 
     end = idx
     while (end + 1 < len(siblings)
-           and (SEC_CRYST.search(sec_title(siblings[end + 1]))
-                or SEC_DATA_COLLECTION.match(sec_title(siblings[end + 1]))
-                or SEC_SAMPLE_MOUNTING.match(sec_title(siblings[end + 1])))):
+           and not SEC_NARRATIVE_EXCLUDE.match(sec_title(siblings[end + 1]))):
         end += 1
 
     if start == idx and end == idx:
@@ -408,12 +420,19 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
     titles = []
     paras = []
     multi = (end - start) > 0
-    for sec in siblings[start:end + 1]:
+    for i, sec in enumerate(siblings[start:end + 1]):
         sub_title = sec_title(sec)
         titles.append(sub_title)
+        is_anchor = start + i == idx
+        recognized = (SEC_PROTEIN_PREP.match(sub_title) or SEC_CRYST.search(sub_title)
+                      or SEC_DATA_COLLECTION.match(sub_title)
+                      or SEC_SAMPLE_MOUNTING.match(sub_title))
         if multi:
             paras.append(f"## {sub_title}")
-        paras.extend(tag_hewl_paragraphs(sec_paragraphs(sec)))
+        if is_anchor or recognized:
+            paras.extend(tag_hewl_paragraphs(sec_paragraphs(sec)))
+        else:
+            paras.extend(tag_hewl_paragraphs(keep_relevant_blocks(sec_paragraphs(sec), PARA_CRYST)))
     return " / ".join(titles), paras
 
 

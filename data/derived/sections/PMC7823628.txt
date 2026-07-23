@@ -1,6 +1,8 @@
 # PMC7823628  doi:10.3390/biom11010043  2020
 # entries: 7A70
-# section: 2.1. Crystallization, Data Collection, and Structure Solution   [cryst_sec]
+# section: 2.1. Crystallization, Data Collection, and Structure Solution / 2.2. DFT Calculations   [cryst_sec]
+
+## 2.1. Crystallization, Data Collection, and Structure Solution
 
 [HEWL] Hen-Egg White Lysozyme (HEWL) has been purchased from Sigma-Aldrich (Milan, Italy) and used without any further purification.
 
@@ -13,6 +15,8 @@ where Ii(hkl) is the mean intensity of the i-th observation of symmetry-related 
 where Fcalc is the calculated protein structure factor from the atomic model (Rfree was calculated with a randomly selected 5% of the reflections).
 
 Data collection and refinement statistics.
+
+## 2.2. DFT Calculations
 
 # --- see Table 1 ---
 Data processing and refinement statistics are shown in Table 1.

@@ -1,6 +1,8 @@
 # PMC11067751  doi:10.1107/S2052252524002598  2024
 # entries: 8QCU
-# section: Crystallization conditions   [cryst_sec]
+# section: Crystallization conditions / Data collection, integration, scaling and refinement / Infrared spectroscopic analysis   [cryst_sec]
+
+## Crystallization conditions
 
 [HEWL] HEWL (15.0 mg, 1.048 µmol, 1 eq.) was dissolved in water (0.5 ml). fac-[Et4N]2[Re(CO)3(Br)3] (11.8 mg, 0.015 mmol, 14.6 eq.) was dissolved in water (0.5 ml). To the metal compound solution, imidazole was added (3.0 mg, 0.0441 mmol, 42.0 eq.) and dissolved. A buffer solution of 50:50 1.0 M NaCl and 0.05 M sodium acetate buffer at 4.5 pH was prepared. The protein and metal solutions were then combined. The protein–metal mixture was then treated to 1 ml of the buffer solution and gently blended. The protein–metal–buffer solution was transferred to a 96-well sitting-drop plate with buffer in the reservoir and the cells sealed. Crystals containing rhenium complexes were consistently observed 4 days after crystallization was set up. These were left soaking in the mother liquor for the duration of the time series. The first X-ray diffraction data collection was carried out one week (7 days) after the crystallization was set up.
 
@@ -9,6 +11,20 @@ Subsequent crystallization trays were set up under identical conditions to allow
 [HEWL] Examples of the HEWL-Re-Imi crystals grown with co-crystallization of HEWL with fac-[Et4N]2[Re(CO)3(Br)3] and excess imidazole as viewed through a polarizing microscope at 45× magnification in sitting-drop 96-well plates. Both crystal images are from the same crystallization plate, the different external crystal morphologies are typically affected by small changes in the crystallization media and are unlikely to be related to the presence of rhenium (Liu et al., 2010; Pusey & Nadarajah, 2002; Judge et al., 1999).
 
 Statistics for the highest-resolution shell are shown in parentheses. SI indicates supporting information.
+
+## Data collection, integration, scaling and refinement
+
+## Laboratory X-ray diffraction (Cu Kα) data
+
+Laboratory datasets were measured at weeks 1, 11 and 14 with a Bruker D8 Venture 4K Kappa Photon III C28 diffractometer utilizing a Cu Kα X-ray generator with λ = 1.5418 Å. Data collections were conducted at 100 K without cryoprotectant and detector distances of 70 mm. Diffraction data processing was achieved using the Bruker PROTEUM4 software suite, space group determination with POINTLESS (Evans, 2011) and the scaling of the data with AIMLESS (Evans & Murshudov, 2013). The diffraction resolution cut-off of the data was that suggested by POINTLESS and AIMLESS. The resolution was confirmed by running the refined crystallographic models through the PDB_REDO server (Joosten et al., 2014) and checked to ensure sufficient completeness in the high-resolution shells. Molecular replacement in Phaser (McCoy, 2007) and the PDB entry 2w1y (Cianci et al., 2008) were used. Refinement of the molecular models was done using Phenix (Liebschner et al., 2019). Viewing and further optimization was conducted in Coot (Emsley et al., 2010). Alternating between the Phenix-refined structure and the PDB_REDO model led to a converged final molecular model.
+
+## Diamond Light Source (synchrotron) data
+
+Datasets from weeks 3, 18 and 38 were collected on the I04 beamline at Diamond Light Source (DLS). All were collected with an X-ray wavelength of 0.9760 Å to increase the rhenium f′′ anomalous signal of the Re L 1 absorption edge to a value of approximately 12.1 electrons versus the 5.9 electrons for Cu Kα sources, implying a 2.1 increase in an anomalous difference density map peak. Diffraction data collections were performed at 100 K with Paratone-N as cryoprotectant. The crystal-to-detector distances for the data collections were set at 168.3 mm. The data reduction, space group determination and scaling were carried out using fast_dp (Winter & McAuley, 2011), xia23dii (Winter et al., 2013) and xia2dials (Winter et al., 2018) on the DLS autoprocessing and downstream-processing service. Refinement of the molecular models against the crystal diffraction datasets was achieved using Phenix and Coot. The mtz and pdb files for each of the time points are available as supporting information. The raw diffraction images for each time point are archived at DLS and will be publicly released. These total nearly 150 GB and Zenodo allows up to 50 GB. We have nevertheless placed the 38 weeks worth of DLS raw diffraction images totalling 24 GB at Zenodo (Jacobs et al., 2024) for immediate access alongside the PDB deposition files.
+
+## Infrared spectroscopic analysis
+
+Infrared spectroscopic measurements were made on individual single crystals obtained from the 96-well plate crystallization trays. A single crystal was sacrificed per spectrum. A Bruker Tensor 27 ATR Standard System infrared spectrophotometer equipped with a 4000–370 cm−1 laser range was used. All spectra were collected at room temperature.
 
 # --- see Table 1 ---
 Table 1 ▸ summarizes the diffraction data collection, processing and model-refinement statistics.
