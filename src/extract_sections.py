@@ -125,7 +125,15 @@ PARA_CRYST = re.compile(
     r"crystalli[sz]|hanging[-\s]drop|sitting[-\s]drop|vapou?r[-\s]diffusion|"
     r"reservoir|precipitant|microbatch|counter[-\s]?diffusion|seed(ing|ed)|"
     r"crystals?\s+(were|was)\s+(grown|obtained|prepared|soaked|transferred|"
-    r"harvested|mounted)|cryoprotect|flash[-\s](cool|froz)",
+    r"harvested|mounted)|cryoprotect|flash[-\s](cool|froz)|"
+    # bare "soak" as its own trigger, not just in the "crystals were soaked"
+    # adjacency above -- PMC11217357/8WZF's heavy-atom soak paragraph reads
+    # "...which was previously washed... and allowed to soak (cyclo-mixture)
+    # for 4-5 days..." (no crystal/soak adjacency, so the stricter clause
+    # above missed the whole paragraph -- the actual Mn-carbonyl soak recipe,
+    # arguably the single most important sentence in the paper for this
+    # project's heavy-atom category).
+    r"\bsoak(ing|ed)?\b",
     re.I,
 )
 

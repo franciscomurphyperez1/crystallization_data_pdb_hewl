@@ -10,6 +10,8 @@ Based on the Gene Bank sequence DQ192250 the polyhedrin gene for Operophtera bru
 
 ## Chip Loading
 
+A photograph of the setup for sample loading of the chip is shown in Supplementary Fig. S2 online. The silicon chip itself is glued onto a plastic pin which is attached to a standard magnetic cap (as shown in Fig. 1b). The magnetic cap carrying the empty chip is attached to a magnet on translation stages which allow well defined positioning of the chip in the controlled humidity stream of the HC1 device. Once the correct humidity is adjusted 1–3 μl of crystal suspension is pipetted onto the chip. By attaching a wedge of filter paper at the lower side of the chip (as described in Fig. 2) the mother liquor is soaked off through the micropores. Depending on the viscosity of the solution this process can take up to several seconds.
+
 After removal of the mother liquor the chip with the crystals is immediately flash-frozen by plunging it into liquid nitrogen. The chip can be then protected with a vial for further handling and transportation.
 
 ## Data Collection

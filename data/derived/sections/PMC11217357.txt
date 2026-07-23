@@ -6,6 +6,14 @@
 
 [HEWL] HEWL microcrystals were prepared by following previous reports with minor modifications. Briefly, 20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm). The crystals appeared within 5 min and centrifuged the tube to replace the buffer with precipitant. The process was repeated thrice to remove uncrystallized protein. The microcrystallization was found to be very sensitive to temperature. The microcrystals were stored in the refrigerator.
 
+[HEWL] ## Immobilization of [Mn(CO)3(wat)3]+ into HEWL microcrystals
+
+[HEWL] The Mn-carbonyl precursor complex, [Mn(CO)3(acetone)3](CF3SO3) was prepared by following a similar procedure as reported before. 150 mg of Mn(CO)5Br in 7 ml acetone was mixed with 1 equivalent of AgCF3SO3 and allowed to reflux overnight at 70 °C under argon atmosphere. The reaction was carried out with minimum exposure of light. Then, the mixture was filtered and the supernatant was evaporated to obtain a brown oil. 25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex. The mixture was then, syringe filtered (0.43 µm) to obtain a clear brown-yellow solution which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT followed by XFEL diffraction. [Mn(CO)3(wat)3]+ is known to form in situ by aquation of [Mn(CO)3(acetone)3](CF3SO3) and can react with HEWL,.
+
+## Absorption and ATR-IR spectral measurement
+
+[HEWL] The metal soaked HEWL microcrystals were washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl to remove unbounded metals. Then, the suspended microcrystals in 0.1 M acetate buffer, pH5.0 containing 6% NaCl was used for absorption spectral measurement. Similarly, the metal-bounded HEWL crystals was placed on the IR probe for ATR-IR measurement.
+
 ## XFEL measurement
 
 Preparation of grease-dispersed microcrystals, SFX data collection and data processing was done according to the previous reports. Briefly, a 200 µl of microcrystal containing the metal soaking solution (~108 crystals/ml) was centrifuged (tabletop centrifuge) followed by removal of 170 µl of supernatant. The remaining microcrystals were mixed with 200 µl of super Lube nuclear grade grease (No. 42150, Synco Chemical Co.) on a plastic plate. Then, the grease-dispersed Lys-MnCO3 microcrystals were transferred into a 200 µl sample cartridge of a high-viscosity cartridge-type injector. To keep the temperature maintained at 293 K, a cooling jacket of the injector was used. However, the temperature at a nozzle part of the injector was not controlled. Therefore, the sample temperature was presumed to have elevated to 299–300 K during measurement.
