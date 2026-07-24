@@ -1,0 +1,346 @@
+entry_id,role,bucket,name_raw,conc_low,conc_unit,heavy_element,heavy_z,heavy_elements_all,status,pdb_evidence
+3WPJ,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WPJ,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WPK,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WPK,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WPK,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+3WPL,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WPL,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WPL,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+3WU7,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WU7,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WU7,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+3WU8,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WU8,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WU8,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+3WU9,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WU9,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WU9,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+3WUA,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05M
+3WUA,precipitant,precipitant,NaCl,0.7,M,Na,11,"Na,Cl",match,0.7M
+3WUA,ligand,ligand/other,potassium hexachloroplatinate(IV),10.0,mM,K,19,K,pdb_silent,
+4H8X,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H8X,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H8X,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H8Y,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H8Y,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H8Y,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H8Z,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H8Z,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H8Z,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H90,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H90,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H90,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H91,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H91,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H91,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H92,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H92,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H92,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H93,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H93,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H93,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H94,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H94,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H94,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9A,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9A,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9A,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9B,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9B,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9B,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9C,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9C,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9C,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9E,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9E,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9E,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9F,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9F,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9F,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9H,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9H,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9H,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4H9I,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,100 mM
+4H9I,precipitant,precipitant,sodium chloride,7.5,%(w/v),Na,11,"Na,Cl",match,7.5%
+4H9I,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+4PHI,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+4PHI,precipitant,precipitant,sodium chloride,7.0,%(w/v),Na,11,"Na,Cl",name_match_conc_unclear,1.2 M
+4PHI,ligand,ligand/other,Na6[TeW6O24].22H2O (TEW),20.0,mM,,,,pdb_silent,
+4PHI,precipitant,precipitant,sodium chloride,11.3,%(w/v),Na,11,"Na,Cl",name_match_conc_unclear,1.2 M
+4PHI,cryoprotectant,cryoprotectant,glycerol,15.0,%,,,,pdb_silent,
+4PHI,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+4PHI,precipitant,precipitant,sodium chloride,5.0,%(w/v),Na,11,"Na,Cl",name_match_conc_unclear,1.2 M
+5APC,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50MM
+5APC,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
+5APC,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+5APD,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50MM
+5APD,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
+5APD,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+5APE,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+5APE,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
+5APE,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+5APF,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+5APF,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
+5APF,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
+5KXK,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXK,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXK,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,pdb_silent,
+5KXL,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXL,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXL,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,pdb_silent,
+5KXM,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXM,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXM,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,pdb_silent,
+5KXN,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXN,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXN,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,pdb_silent,
+5KXO,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXO,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXP,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXP,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXR,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXR,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXS,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXS,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXT,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXT,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXW,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXW,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXX,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXX,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXY,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXY,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KXZ,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KXZ,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+5KY1,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
+5KY1,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+6Q88,buffer,buffer,ammonium acetate,150.0,mM,,,,match,150 mM
+6Q88,buffer,buffer,ammonium acetate,150.0,mM,,,,match,150 mM
+6Q88,precipitant,precipitant,sodium chloride,3.5,M,Na,11,"Na,Cl",name_match_conc_unclear,20 %
+6Q88,precipitant,precipitant,PEG 6000,6.0,%(w/v),,,,match,6 %
+6Q8T,buffer,buffer,ammonium acetate,150.0,mM,,,,match,150 mM
+6Q8T,buffer,buffer,ammonium acetate,150.0,mM,,,,match,150 mM
+6Q8T,precipitant,precipitant,sodium chloride,3.5,M,Na,11,"Na,Cl",name_match_conc_unclear,20 %
+6Q8T,precipitant,precipitant,PEG 6000,6.0,%(w/v),,,,match,6 %
+6QEA,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,name_match_conc_differs,0.1 M
+6QEA,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,match,0.6 M
+6QEA,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+6QEA,ligand,ligand/other,pentacoordinate Pt(II) complex (complex I),5.0,mM,,,,pdb_silent,
+6QEA,ligand_solvent,ligand/other,DMSO,25.0,%(v/v),,,,pdb_silent,
+6W7P,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+6W7P,precipitant,precipitant,sodium chloride,,mM,Na,11,"Na,Cl",pdb_silent,
+6W7P,precipitant,precipitant,PEG 6000,,mM,,,,pdb_silent,
+6W8E,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+6W8E,precipitant,precipitant,sodium chloride,,mM,Na,11,"Na,Cl",pdb_silent,
+6W8E,precipitant,precipitant,PEG 6000,,mM,,,,pdb_silent,
+6WEB,buffer,buffer,acetate buffer,50.0,mM,,,,pdb_silent,
+6WEB,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",pdb_silent,
+6WEB,cryoprotectant,cryoprotectant,ethylene glycol,40.0,%(v/v),,,,pdb_silent,
+6WEB,precipitant,precipitant,PEG 4000,15.0,%(w/v),,,,pdb_silent,
+6WEC,buffer,buffer,acetate buffer,50.0,mM,,,,pdb_silent,
+6WEC,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",pdb_silent,
+6WEC,cryoprotectant,cryoprotectant,ethylene glycol,40.0,%(v/v),,,,pdb_silent,
+6WEC,precipitant,precipitant,PEG 4000,15.0,%(w/v),,,,pdb_silent,
+6YOB,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,100 mM
+6YOB,precipitant,precipitant,sodium bromide,0.5,M,Na,11,"Na,Br",pdb_silent,
+6YOB,precipitant,precipitant,PEG 400,15.0,%(v/v),,,,match,30 %(v/v)
+6YOC,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,100 mM
+6YOC,precipitant,precipitant,sodium bromide,0.5,M,Na,11,"Na,Br",pdb_silent,
+6YOC,precipitant,precipitant,PEG 400,15.0,%(v/v),,,,match,30 %(v/v)
+6YOD,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,100 mM
+6YOD,precipitant,precipitant,sodium bromide,0.5,M,Na,11,"Na,Br",pdb_silent,
+6YOD,precipitant,precipitant,PEG 400,15.0,%(v/v),,,,match,30 %(v/v)
+6YOE,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,100 mM
+6YOE,precipitant,precipitant,sodium bromide,0.5,M,Na,11,"Na,Br",pdb_silent,
+6YOE,precipitant,precipitant,PEG 400,15.0,%(v/v),,,,match,30 %(v/v)
+7A70,buffer,buffer,Tris-HCl,500.0,mM,,,,match,0.5 M
+7A70,precipitant,precipitant,sodium chloride,700.0,mM,Na,11,"Na,Cl",match,0.7 M
+7A70,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,pdb_silent,
+7A70,ligand,ligand/other,titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH),1.69,M,,,,pdb_silent,
+7BDZ,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+7BDZ,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,match,0.6 M
+7BDZ,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+7BDZ,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,name_match_conc_unclear,0.1M
+7BE0,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+7BE0,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,match,0.6 M
+7BE0,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+7BE0,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,name_match_conc_unclear,0.1 M
+7BE1,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+7BE1,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,match,0.6 M
+7BE1,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+7BE1,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,name_match_conc_unclear,0.1 M
+7BE1,cryoprotectant,cryoprotectant,glycerol,30.0,%(v/v),,,,pdb_silent,
+7BE2,buffer,buffer,HEPES,10.0,mM,,,,match,0.01 M
+7BE2,precipitant,precipitant,sodium formate,2.0,M,Na,11,Na,match,2.00 M
+7BE2,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,pdb_silent,
+7BE2,cryoprotectant,cryoprotectant,glycerol,30.0,%(v/v),,,,pdb_silent,
+7BEB,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+7BEB,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,match,0.6 M
+7BEB,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+7BEB,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,name_match_conc_unclear,0.1 M
+7BEB,cryoprotectant,cryoprotectant,glycerol,30.0,%(v/v),,,,pdb_silent,
+7BEC,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+7BEC,precipitant,precipitant,sodium nitrate,0.6,M,Na,11,Na,name_match_conc_differs,0.1 M
+7BEC,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,match,20%
+7BEC,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),,mM,,,,name_match_conc_unclear,0.1 M
+7BEC,cryoprotectant,cryoprotectant,glycerol,30.0,%(v/v),,,,pdb_silent,
+7BHK,buffer,buffer,sodium acetate,20.0,mM,Na,11,Na,pdb_silent,
+7BHK,buffer,buffer,citric acid,1.0,M,,,,match,1 M
+7BHK,precipitant,precipitant,sodium chloride,20.0,%(w/v),Na,11,"Na,Cl",match,20% (w/v)
+7BHK,precipitant,precipitant,PEG 6000,5.0,%(w/v),,,,match,5% (w/v)
+7BHL,buffer,buffer,sodium acetate,20.0,mM,Na,11,Na,pdb_silent,
+7BHL,buffer,buffer,citric acid,1.0,M,,,,match,1 M
+7BHL,precipitant,precipitant,sodium chloride,20.0,%(w/v),Na,11,"Na,Cl",match,20% (w/v)
+7BHL,precipitant,precipitant,PEG 6000,5.0,%(w/v),,,,match,5% (w/v)
+7BHL,ligand,ligand/other,N-acetyl-D-glucosamine,31.2,mM,,,,pdb_silent,
+7BHM,buffer,buffer,sodium acetate,20.0,mM,Na,11,Na,pdb_silent,
+7BHM,buffer,buffer,citric acid,1.0,M,,,,match,1 M
+7BHM,precipitant,precipitant,sodium chloride,20.0,%(w/v),Na,11,"Na,Cl",match,20% (w/v)
+7BHM,precipitant,precipitant,PEG 6000,5.0,%(w/v),,,,match,5% (w/v)
+7BHM,ligand,ligand/other,N-acetyl-D-glucosamine,16.7,mM,,,,pdb_silent,
+7BHN,buffer,buffer,sodium acetate,20.0,mM,Na,11,Na,pdb_silent,
+7BHN,buffer,buffer,citric acid,1.0,M,,,,match,1 M
+7BHN,precipitant,precipitant,sodium chloride,20.0,%(w/v),Na,11,"Na,Cl",match,20% (w/v)
+7BHN,precipitant,precipitant,PEG 6000,5.0,%(w/v),,,,match,5% (w/v)
+7BHN,ligand,ligand/other,N-acetyl-D-glucosamine,43.7,mM,,,,pdb_silent,
+7BMO,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMO,precipitant,precipitant,cesium chloride,0.25,M,Cl,17,"Cl,Cs",name_match_conc_differs,1.71 M
+7BMO,precipitant,precipitant,sodium chloride,1.71,M,Na,11,"Na,Cl",match,1.71 M
+7BMO,cryoprotectant,cryoprotectant,ethylene glycol,15.0,%(v/v),,,,pdb_silent,
+7BMO,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMO,precipitant,precipitant,sodium chloride,1.71,M,Na,11,"Na,Cl",match,1.71 M
+7BMP,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMP,precipitant,precipitant,cesium chloride,0.25,M,Cl,17,"Cl,Cs",name_match_conc_differs,1.71 M
+7BMP,precipitant,precipitant,cesium chloride,0.25,M,Cl,17,"Cl,Cs",name_match_conc_differs,1.71 M
+7BMP,precipitant,precipitant,sodium chloride,1.71,M,Na,11,"Na,Cl",match,1.71 M
+7BMP,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMP,precipitant,precipitant,sodium chloride,1.46,M,Na,11,"Na,Cl",name_match_conc_differs,1.71 M
+7BMP,cryoprotectant,cryoprotectant,ethylene glycol,15.0,%(v/v),,,,pdb_silent,
+7BMQ,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMQ,precipitant,precipitant,cesium chloride,1.71,M,Cl,17,"Cl,Cs",match,1.71 M
+7BMQ,precipitant,precipitant,sodium chloride,1.71,M,Na,11,"Na,Cl",match,1.71 M
+7BMQ,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMQ,cryoprotectant,cryoprotectant,ethylene glycol,15.0,%(v/v),,,,pdb_silent,
+7BMR,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMR,precipitant,precipitant,cesium chloride,0.25,M,Cl,17,"Cl,Cs",name_match_conc_differs,1.71 M
+7BMR,precipitant,precipitant,cesium chloride,1.71,M,Cl,17,"Cl,Cs",match,1.71 M
+7BMR,precipitant,precipitant,sodium chloride,1.71,M,Na,11,"Na,Cl",match,1.71 M
+7BMR,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMR,cryoprotectant,cryoprotectant,ethylene glycol,15.0,%(v/v),,,,pdb_silent,
+7BMS,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMS,precipitant,precipitant,cesium chloride,1.5,M,Cl,17,"Cl,Cs",match,1.5 M
+7BMS,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 mM
+7BMS,precipitant,precipitant,cesium chloride,1.5,M,Cl,17,"Cl,Cs",match,1.5 M
+7BMS,cryoprotectant,cryoprotectant,ethylene glycol,20.0,%(v/v),,,,pdb_silent,
+7CDK,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDK,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDK,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDK,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDM,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDM,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDM,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDM,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDN,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDN,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDN,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDN,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDO,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDO,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDO,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDO,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDP,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDP,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDP,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDP,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDQ,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDQ,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDQ,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDQ,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDR,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDR,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDR,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDR,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDS,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDS,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDS,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDS,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDT,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDT,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDT,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDT,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7CDU,buffer,buffer,sodium acetate,10.0,mM,Na,11,Na,match,10 mM
+7CDU,precipitant,precipitant,sodium malonate,2.4,M,Na,11,Na,match,2.4 M
+7CDU,precipitant,precipitant,sodium malonate,2.0,M,Na,11,Na,name_match_conc_differs,4 M
+7CDU,precipitant,precipitant,PEG 6000,3.0,%(w/v),,,,name_match_conc_differs,6%
+7TUM,buffer,buffer,acetate buffer,50.0,mM,,,,pdb_silent,
+7TUM,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",pdb_silent,
+7TUM,cryoprotectant,cryoprotectant,ethylene glycol,40.0,%(v/v),,,,pdb_silent,
+7TUM,precipitant,precipitant,PEG 4000,15.0,%(w/v),,,,pdb_silent,
+8QCU,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,0.05 M
+8QCU,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1.0 M
+8QCU,ligand,ligand/other,fac-[Et4N]2[Re(CO)3(Br)3],7.5,mM,Re,75,Re,pdb_silent,
+8QCU,additive,ligand/other,imidazole,22.05,mM,,,,pdb_silent,
+8QCU,cryoprotectant,cryoprotectant,Paratone-N,100.0,%(neat),,,,pdb_silent,
+8WZF,buffer,buffer,acetate buffer,100.0,mM,,,,match,0.1M
+8WZF,precipitant,precipitant,sodium chloride,28.0,%(w/v),Na,11,"Na,Cl",match,28%
+8WZF,precipitant,precipitant,PEG 6000,8.0,%(w/v),,,,pdb_silent,
+8WZF,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+8WZF,additive,ligand/other,sodium chloride,6.0,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,28%
+8WZF,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),,mM,Mn,25,Mn,pdb_silent,
+8WZG,buffer,buffer,acetate buffer,100.0,mM,,,,match,0.1M
+8WZG,precipitant,precipitant,sodium chloride,28.0,%(w/v),Na,11,"Na,Cl",match,28%
+8WZG,precipitant,precipitant,PEG 6000,8.0,%(w/v),,,,match,8%
+8WZG,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+8WZG,additive,ligand/other,sodium chloride,6.0,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,28%
+8WZG,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),,mM,Mn,25,Mn,pdb_silent,
+8WZR,buffer,buffer,acetate buffer,100.0,mM,,,,match,0.1M
+8WZR,precipitant,precipitant,sodium chloride,28.0,%(w/v),Na,11,"Na,Cl",match,28%
+8WZR,precipitant,precipitant,PEG 6000,8.0,%(w/v),,,,match,8%
+8WZR,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+8WZR,additive,ligand/other,sodium chloride,6.0,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,28%
+8WZR,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),,mM,Mn,25,Mn,pdb_silent,
+8WZT,buffer,buffer,acetate buffer,100.0,mM,,,,match,0.1M
+8WZT,precipitant,precipitant,sodium chloride,28.0,%(w/v),Na,11,"Na,Cl",match,28%
+8WZT,precipitant,precipitant,PEG 6000,8.0,%(w/v),,,,match,8%
+8WZT,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+8WZT,additive,ligand/other,sodium chloride,6.0,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,28%
+8WZT,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),,mM,Mn,25,Mn,pdb_silent,
+8WZV,buffer,buffer,acetate buffer,100.0,mM,,,,match,0.1M
+8WZV,precipitant,precipitant,sodium chloride,28.0,%(w/v),Na,11,"Na,Cl",match,28%
+8WZV,precipitant,precipitant,PEG 6000,8.0,%(w/v),,,,match,8%
+8WZV,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1M
+8WZV,additive,ligand/other,sodium chloride,6.0,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,28%
+8WZV,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),,mM,Mn,25,Mn,pdb_silent,
+9ORV,buffer,buffer,sodium acetate,80.0,mM,Na,11,Na,match,80 mM
+9ORV,precipitant,precipitant,sodium chloride,800.0,mM,Na,11,"Na,Cl",match,800 mM
+9ORV,ligand,ligand/other,"N,N',N''-triacetylchitotriose",10.0,mM,,,,pdb_silent,
+9ORW,buffer,buffer,sodium acetate,80.0,mM,Na,11,Na,match,80 mM
+9ORW,precipitant,precipitant,sodium chloride,800.0,mM,Na,11,"Na,Cl",match,800 mM
+9ORX,buffer,buffer,sodium acetate,80.0,mM,Na,11,Na,match,80 mM
+9ORX,precipitant,precipitant,sodium chloride,800.0,mM,Na,11,"Na,Cl",match,800 mM
+9ORX,ligand,ligand/other,"N,N',N''-triacetylchitotriose",2.5,mM,,,,pdb_silent,
+9ORX,additive,ligand/other,protease inhibitor cocktail (Sigma),,mM,,,,pdb_silent,
+9ORY,buffer,buffer,sodium acetate,80.0,mM,Na,11,Na,match,80 mM
+9ORY,precipitant,precipitant,sodium chloride,800.0,mM,Na,11,"Na,Cl",match,800 mM
+9ORY,ligand,ligand/other,"N,N',N''-triacetylchitotriose",2.5,mM,,,,pdb_silent,
+9RBG,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+9RBG,precipitant,precipitant,sodium chloride,1.1,M,Na,11,"Na,Cl",match,1.1 M
+9RBG,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,,M,Cs,55,"Cs,V",pdb_silent,
+9RBG,cryoprotectant,cryoprotectant,glycerol,25.0,%(v/v),,,,pdb_silent,
+9RBT,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+9RBT,precipitant,precipitant,sodium chloride,1.1,M,Na,11,"Na,Cl",match,1.1 M
+9RBT,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,,M,Cs,55,"Cs,V",pdb_silent,
+9RBT,cryoprotectant,cryoprotectant,glycerol,25.0,%(v/v),,,,pdb_silent,
+9RBV,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
+9RBV,precipitant,precipitant,sodium chloride,1.1,M,Na,11,"Na,Cl",match,1.1 M
+9RBV,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,,mM,Cs,55,"Cs,V",pdb_silent,
+9RV6,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RV6,precipitant,precipitant,sodium chloride,11.2,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,22.4% (w/v)
+9RV6,precipitant,precipitant,PEG 6000,3.2,%(w/v),,,,name_match_conc_differs,6.4% (w/v)
+9RVI,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RVI,precipitant,precipitant,sodium chloride,9.8,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,19.6% (w/v)
+9RVI,precipitant,precipitant,PEG 6000,2.8,%(w/v),,,,name_match_conc_differs,5.6% (w/v)
+9RVO,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RVO,precipitant,precipitant,sodium chloride,11.2,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,22.4% (w/v)
+9RVO,precipitant,precipitant,PEG 6000,3.2,%(w/v),,,,name_match_conc_differs,6.4% (w/v)
