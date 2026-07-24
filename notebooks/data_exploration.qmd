@@ -1,6 +1,6 @@
 ---
 title: "HEWL crystallization conditions"
-subtitle: "Stages 0–4: PDB metadata, paper availability, crystallization text, paper-vs-PDB comparison"
+subtitle: "Stages 0–4 (categorical labels) + Bnet from PDB-REDO (the y-axis)"
 format:
   html:
     toc: true
@@ -712,6 +712,180 @@ than from presence/absence alone.
 
 ---
 
+# Bnet — the first hard filter for the actual y-axis
+
+Everything above builds the x-axis (categorical crystallization-condition
+labels). The y-axis is Bnet, specific radiation damage computed from
+deposited B-factors — see `GarmanGroup/RABDAM`. RABDAM itself isn't run
+here; [PDB-REDO](https://pdb-redo.eu) independently reprocesses every X-ray
+PDB entry with deposited structure factors and already publishes `BNET` and
+`PBNET` (Bnet-percentile) per entry, so that's the fastest route to a first
+filter.
+
+```bash
+uv run src/fetch_pdbredo.py --email x@y.mx
+```
+
+```{python}
+#| label: pdbredo-load
+pdbredo = list(csv.DictReader(open("../data/derived/pdbredo_bnet.csv")))
+n = len(pdbredo)
+status_counts = collections.Counter(r["status"] for r in pdbredo)
+for s in ("ok", "not_found", "parse_error", "fetch_error"):
+    c = status_counts.get(s, 0)
+    print(f"  {s:<14} {c:5d}  ({100*c/n:5.1f}%)")
+```
+
+```{python}
+#| label: pdbredo-notfound
+not_found = [r["entry_id"] for r in pdbredo if r["status"] == "not_found"]
+print(f"{len(not_found)} entries not in PDB-REDO at all\n")
+print(", ".join(not_found[:60]))
+```
+
+PDB-REDO only reprocesses X-ray entries with deposited structure factors —
+confirmed the mechanism, not just assumed it: a genuinely-absent entry
+(e.g. 132L, 1A2Y — both very old classic HEWL depositions) returns HTTP 500
+with body `{"error":"Not Found"}`, distinct from a real fetch failure.
+The 51 missing entries are almost entirely the classic pre-1990s
+depositions — the whole `1LYZ`–`9LYZ` numbered series plus a handful of
+early antibody–lysozyme complexes (`1FDL`, `1MLC`, `1VFB`) — exactly the
+era before structure-factor deposition was routine.
+
+```{python}
+#| label: pdbredo-no-bnet
+found_no_bnet = [r for r in pdbredo if r["status"] == "ok" and r["BNET"] in (None, "")]
+print(f"{len(found_no_bnet)} entries found by PDB-REDO but with no BNET value:\n")
+for r in found_no_bnet:
+    print(f"  {r['entry_id']}  resolution={r['RESOLUTION']}  rfree={r['RFREE'] or '(none)'}")
+```
+
+A different, rarer failure mode than "not in PDB-REDO at all" — these have
+other stats (resolution, sometimes Rfree) but no `BNET` specifically. Not
+investigated further here.
+
+## Does PDB-REDO respect RABDAM's own filter criteria?
+
+RABDAM's official `filter=True` requires 80K–120K collection temperature,
+resolution ≤3.5 Å, and Rfree <0.4 before trusting a Bnet value (README's own
+"Bnet scope" section). Checked directly, not assumed: does PDB-REDO's `BNET`
+only exist for entries that would pass those bounds, or does it compute Bnet
+regardless?
+
+```{python}
+#| label: pdbredo-vs-rabdam
+recs_by_id = {r["identifier"]: r["data"] for r in recs}
+ok_rows = [r for r in pdbredo if r["status"] == "ok" and r["BNET"] not in (None, "")]
+
+def diffrn_temp(entry_id):
+    d = recs_by_id.get(entry_id, {})
+    for rec in (d.get("diffrn") or []):
+        if rec.get("ambient_temp") is not None:
+            return rec["ambient_temp"]
+    return None
+
+outside_temp = [r for r in ok_rows if (t := diffrn_temp(r["entry_id"])) is not None
+                and not (80 <= t <= 120)]
+outside_res = [r for r in ok_rows if r["RESOLUTION"] not in (None, "")
+               and float(r["RESOLUTION"]) > 3.5]
+outside_rfree = [r for r in ok_rows if r["RFREE"] not in (None, "")
+                  and float(r["RFREE"]) >= 0.4]
+
+print(f"of {len(ok_rows)} entries with a BNET value:")
+print(f"  outside RABDAM's 80-120K window   {len(outside_temp):5d}  "
+      f"({100*len(outside_temp)/len(ok_rows):5.1f}%)")
+print(f"  outside RABDAM's resolution<=3.5  {len(outside_res):5d}  "
+      f"({100*len(outside_res)/len(ok_rows):5.1f}%)")
+print(f"  outside RABDAM's Rfree<0.4        {len(outside_rfree):5d}  "
+      f"({100*len(outside_rfree)/len(ok_rows):5.1f}%)")
+```
+
+**43.8% (549/1252) are outside RABDAM's 80–120K window and still have a
+`BNET` value** — confirms what the 3 hand-checked entries (6WEB, 7BHM, 9ORV,
+all room-temperature/XFEL) already suggested: PDB-REDO does not gate `BNET`
+on collection temperature. But 0% are outside resolution ≤3.5 Å or
+Rfree <0.4 — for *this* corpus, not necessarily a general PDB-REDO rule; it
+may just be that no HEWL entry with deposited structure factors happens to
+have a resolution/Rfree that bad, not that PDB-REDO enforces those two
+bounds the way it clearly doesn't enforce temperature. Practical
+consequence either way: a downstream join against this CSV cannot use "has
+a `BNET` value" as a stand-in for "passes RABDAM's own scope requirements"
+— temperature in particular has to be filtered explicitly, using
+`hewl_entries.json`'s own fields, same as `bnet_scope_exclusions.csv`
+already does.
+
+## Control plot: Bnet by collection-temperature category
+
+A sanity check before trusting any condition-vs-Bnet comparison: does Bnet
+itself separate cleanly by collection temperature, the one variable RABDAM's
+own validated scope already says matters? `diffrn.ambient_temp` is the
+*collection* (diffraction) temperature, not growth temperature — confirmed
+only 15/1320 entries even have more than one `diffrn` record, and none of
+those 15 disagree with themselves on temperature, so taking the first
+non-null value loses nothing.
+
+```{python}
+#| label: pdbredo-temp-join
+import csv as _csv
+with open("../data/derived/pdbredo_bnet_temp.csv", "w", newline="") as f:
+    w = _csv.DictWriter(f, fieldnames=["entry_id", "BNET", "PBNET", "RESOLUTION", "RFREE", "diffrn_temp"])
+    w.writeheader()
+    for r in ok_rows:
+        w.writerow({
+            "entry_id": r["entry_id"], "BNET": r["BNET"], "PBNET": r["PBNET"],
+            "RESOLUTION": r["RESOLUTION"], "RFREE": r["RFREE"],
+            "diffrn_temp": diffrn_temp(r["entry_id"]),
+        })
+print("wrote pdbredo_bnet_temp.csv for the R plot below")
+```
+
+```{r pdbredo-temp-plot}
+library(dplyr)
+bt <- read.csv("../data/derived/pdbredo_bnet_temp.csv") |>
+  filter(!is.na(diffrn_temp), !is.na(BNET)) |>
+  mutate(temp_category = case_when(
+    abs(diffrn_temp - 100) <= 20 ~ "cryo (100 K ± 20)",
+    abs(diffrn_temp - 273) <= 20 ~ "RT (273 K ± 20)",
+    TRUE ~ "other"
+  ))
+
+cat(sprintf("cryo: %d | RT: %d | other: %d\n",
+            sum(bt$temp_category == "cryo (100 K ± 20)"),
+            sum(bt$temp_category == "RT (273 K ± 20)"),
+            sum(bt$temp_category == "other")))
+
+p_bnet_temp <- bt |>
+  filter(temp_category != "other") |>
+  ggplot(aes(x = temp_category, y = BNET, fill = temp_category)) +
+  geom_boxplot(outlier.alpha = 0.4, width = 0.5) +
+  geom_jitter(width = 0.1, alpha = 0.15, size = 0.7) +
+  scale_fill_manual(values = c("cryo (100 K ± 20)" = "#1f77b4",
+                                "RT (273 K ± 20)" = "#d62728"), guide = "none") +
+  labs(x = NULL, y = "Bnet (PDB-REDO)",
+       title = "Control: Bnet by collection-temperature category",
+       subtitle = "all PDB-REDO entries with a BNET value, unfiltered by RABDAM's own scope criteria") +
+  hewl_theme
+
+p_bnet_temp
+save_variants(p_bnet_temp, "bnet_by_temperature_control")
+```
+
+656 cryo, 216 RT, 380 outside both windows entirely (unfiltered — includes
+everything from liquid-helium to well above room temperature). Medians land
+close together (~1.5 either way), but cryo carries a visibly longer high
+tail (values up to ~10.5) than RT (tops out ~5) — a hint that the
+temperature axis alone won't cleanly separate Bnet, and whatever else is
+driving the high-Bnet cryo outliers (dose, crystal form, heavy-atom soaks)
+is exactly what the categorical labels built in stages 0–4 are for.
+
+This plot includes entries RABDAM itself wouldn't validate (off-window
+resolution/Rfree) — deliberate, since the point here is only "does Bnet
+separate by temperature at all," not a scope-correct analysis. The
+scope-correct version (RABDAM's own three criteria applied, per
+`bnet_scope_exclusions.csv`) is the actual thesis boxplot, not this control.
+
+---
+
 ## Where this leaves us
 
 | | |
@@ -723,6 +897,8 @@ than from presence/absence alone.
 | Entry anchors | 545, resolving 275 of 326 multi-structure entries |
 | Gold set | 100 entries (23 random + 77 HEWL-only sisters), **100% user-reviewed** |
 | Paper vs. `pdbx_details` | strict 64.9% match / soft 94.3% match — the actual result |
+| Bnet (PDB-REDO) | 1252/1320 entries (94.8%), 51 not_found (pre-1990s, no deposited SF) |
+| Bnet vs. RABDAM scope | 43.8% of BNET values are outside RABDAM's own 80–120K window — not pre-filtered |
 
 Next:
 
@@ -732,8 +908,9 @@ Next:
    the gold set (`compare_paper_pdb_strict.py`/`_soft.py`'s logic, or an
    LLM-based one modelled on Chen *et al.*'s protein-purification paper)
 3. the PDF route: 315 entries reachable via Unpaywall, untouched
-4. Bnet from PDB-REDO for all 1320 entries, joined against `diffrn.ambient_temp`
-   as the first hard filter for the actual thesis boxplot
+4. the scope-correct Bnet boxplot: join `pdbredo_bnet.csv` against
+   `bnet_scope_exclusions.csv` (RABDAM's temperature/resolution/multi-crystal
+   criteria) and the categorical labels from stages 0–4
 
 The gold set (stages 0–4) was the hard part — a reliable, human-verified
 answer to "does the paper agree with the PDB" for a real random sample.
