@@ -1,0 +1,300 @@
+entry_id,role,bucket,name_raw,status,matched_in
+3WPJ,buffer,buffer,sodium acetate,match,pdbx_details
+3WPJ,precipitant,precipitant,NaCl,match,pdbx_details
+3WPK,buffer,buffer,sodium acetate,match,pdbx_details
+3WPK,precipitant,precipitant,NaCl,match,pdbx_details
+3WPK,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+3WPL,buffer,buffer,sodium acetate,match,pdbx_details
+3WPL,precipitant,precipitant,NaCl,match,pdbx_details
+3WPL,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+3WU7,buffer,buffer,sodium acetate,match,pdbx_details
+3WU7,precipitant,precipitant,NaCl,match,pdbx_details
+3WU7,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+3WU8,buffer,buffer,sodium acetate,match,pdbx_details
+3WU8,precipitant,precipitant,NaCl,match,pdbx_details
+3WU8,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+3WU9,buffer,buffer,sodium acetate,match,pdbx_details
+3WU9,precipitant,precipitant,NaCl,match,pdbx_details
+3WU9,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+3WUA,buffer,buffer,sodium acetate,match,pdbx_details
+3WUA,precipitant,precipitant,NaCl,match,pdbx_details
+3WUA,ligand,ligand/other,potassium hexachloroplatinate(IV),pdb_silent,
+4H8X,buffer,buffer,sodium acetate,match,pdbx_details
+4H8X,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H8Y,buffer,buffer,sodium acetate,match,pdbx_details
+4H8Y,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H8Z,buffer,buffer,sodium acetate,match,pdbx_details
+4H8Z,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H90,buffer,buffer,sodium acetate,match,pdbx_details
+4H90,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H91,buffer,buffer,sodium acetate,match,pdbx_details
+4H91,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H92,buffer,buffer,sodium acetate,match,pdbx_details
+4H92,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H93,buffer,buffer,sodium acetate,match,pdbx_details
+4H93,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H94,buffer,buffer,sodium acetate,match,pdbx_details
+4H94,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9A,buffer,buffer,sodium acetate,match,pdbx_details
+4H9A,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9B,buffer,buffer,sodium acetate,match,pdbx_details
+4H9B,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9C,buffer,buffer,sodium acetate,match,pdbx_details
+4H9C,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9E,buffer,buffer,sodium acetate,match,pdbx_details
+4H9E,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9F,buffer,buffer,sodium acetate,match,pdbx_details
+4H9F,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9H,buffer,buffer,sodium acetate,match,pdbx_details
+4H9H,precipitant,precipitant,sodium chloride,match,pdbx_details
+4H9I,buffer,buffer,sodium acetate,match,pdbx_details
+4H9I,precipitant,precipitant,sodium chloride,match,pdbx_details
+4PHI,buffer,buffer,sodium acetate,match,pdbx_details
+4PHI,precipitant,precipitant,sodium chloride,match,pdbx_details
+4PHI,ligand,ligand/other,Na6[TeW6O24].22H2O (TEW),pdb_silent,
+4PHI,precipitant,precipitant,sodium chloride,match,pdbx_details
+4PHI,buffer,buffer,sodium acetate,match,pdbx_details
+4PHI,precipitant,precipitant,sodium chloride,match,pdbx_details
+5APC,buffer,buffer,sodium acetate,match,pdbx_details
+5APC,precipitant,precipitant,sodium chloride,match,pdbx_details
+5APD,buffer,buffer,sodium acetate,match,pdbx_details
+5APD,precipitant,precipitant,sodium chloride,match,pdbx_details
+5APE,buffer,buffer,sodium acetate,match,pdbx_details
+5APE,precipitant,precipitant,sodium chloride,match,pdbx_details
+5APF,buffer,buffer,sodium acetate,match,pdbx_details
+5APF,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXK,buffer,buffer,sodium acetate,match,pdbx_details
+5KXK,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXL,buffer,buffer,sodium acetate,match,pdbx_details
+5KXL,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXM,buffer,buffer,sodium acetate,match,pdbx_details
+5KXM,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXN,buffer,buffer,sodium acetate,match,pdbx_details
+5KXN,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXO,buffer,buffer,sodium acetate,match,pdbx_details
+5KXO,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXP,buffer,buffer,sodium acetate,match,pdbx_details
+5KXP,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXR,buffer,buffer,sodium acetate,match,pdbx_details
+5KXR,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXS,buffer,buffer,sodium acetate,match,pdbx_details
+5KXS,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXT,buffer,buffer,sodium acetate,match,pdbx_details
+5KXT,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXW,buffer,buffer,sodium acetate,match,pdbx_details
+5KXW,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXX,buffer,buffer,sodium acetate,match,pdbx_details
+5KXX,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXY,buffer,buffer,sodium acetate,match,pdbx_details
+5KXY,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KXZ,buffer,buffer,sodium acetate,match,pdbx_details
+5KXZ,precipitant,precipitant,sodium chloride,match,pdbx_details
+5KY1,buffer,buffer,sodium acetate,match,pdbx_details
+5KY1,precipitant,precipitant,sodium chloride,match,pdbx_details
+6Q88,buffer,buffer,ammonium acetate,match,pdbx_details
+6Q88,buffer,buffer,ammonium acetate,match,pdbx_details
+6Q88,precipitant,precipitant,sodium chloride,match,pdbx_details
+6Q88,precipitant,precipitant,PEG 6000,match,pdbx_details
+6Q8T,buffer,buffer,ammonium acetate,match,pdbx_details
+6Q8T,buffer,buffer,ammonium acetate,match,pdbx_details
+6Q8T,precipitant,precipitant,sodium chloride,match,pdbx_details
+6Q8T,precipitant,precipitant,PEG 6000,match,pdbx_details
+6QEA,buffer,buffer,sodium acetate,match,pdbx_details
+6QEA,precipitant,precipitant,sodium nitrate,match,pdbx_details
+6QEA,ligand,ligand/other,pentacoordinate Pt(II) complex (complex I),match,title
+6QEA,ligand_solvent,ligand/other,DMSO,match,pdb_ligands
+6W7P,buffer,buffer,sodium acetate,match,pdbx_details
+6W7P,precipitant,precipitant,sodium chloride,match,pdbx_details
+6W7P,precipitant,precipitant,PEG 6000,match,pdbx_details
+6W8E,buffer,buffer,sodium acetate,match,pdbx_details
+6W8E,precipitant,precipitant,sodium chloride,match,pdbx_details
+6W8E,precipitant,precipitant,PEG 6000,match,pdbx_details
+6WEB,buffer,buffer,acetate buffer,match,pdbx_details
+6WEB,precipitant,precipitant,sodium chloride,match,pdbx_details
+6WEB,precipitant,precipitant,PEG 4000,match,pdbx_details
+6WEC,buffer,buffer,acetate buffer,match,pdbx_details
+6WEC,precipitant,precipitant,sodium chloride,match,pdbx_details
+6WEC,precipitant,precipitant,PEG 4000,match,pdbx_details
+6YOB,buffer,buffer,sodium acetate,match,pdbx_details
+6YOB,precipitant,precipitant,sodium bromide,match,pdb_ligands
+6YOB,precipitant,precipitant,PEG 400,match,pdbx_details
+6YOC,buffer,buffer,sodium acetate,match,pdbx_details
+6YOC,precipitant,precipitant,sodium bromide,match,pdb_ligands
+6YOC,precipitant,precipitant,PEG 400,match,pdbx_details
+6YOD,buffer,buffer,sodium acetate,match,pdbx_details
+6YOD,precipitant,precipitant,sodium bromide,match,pdb_ligands
+6YOD,precipitant,precipitant,PEG 400,match,pdbx_details
+6YOE,buffer,buffer,sodium acetate,match,pdbx_details
+6YOE,precipitant,precipitant,sodium bromide,match,pdb_ligands
+6YOE,precipitant,precipitant,PEG 400,match,pdbx_details
+7A70,buffer,buffer,Tris-HCl,match,pdbx_details
+7A70,precipitant,precipitant,sodium chloride,match,pdbx_details
+7A70,ligand,ligand/other,titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH),match,pdb_ligands
+7BDZ,buffer,buffer,sodium acetate,match,pdbx_details
+7BDZ,precipitant,precipitant,sodium nitrate,match,pdbx_details
+7BDZ,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,pdbx_details
+7BE0,buffer,buffer,sodium acetate,match,pdbx_details
+7BE0,precipitant,precipitant,sodium nitrate,match,pdbx_details
+7BE0,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,pdbx_details
+7BE1,buffer,buffer,sodium acetate,match,pdbx_details
+7BE1,precipitant,precipitant,sodium nitrate,match,pdbx_details
+7BE1,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,pdbx_details
+7BE2,buffer,buffer,HEPES,match,pdbx_details
+7BE2,precipitant,precipitant,sodium formate,match,pdbx_details
+7BE2,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,title
+7BEB,buffer,buffer,sodium acetate,match,pdbx_details
+7BEB,precipitant,precipitant,sodium nitrate,match,pdbx_details
+7BEB,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,pdbx_details
+7BEC,buffer,buffer,sodium acetate,match,pdbx_details
+7BEC,precipitant,precipitant,sodium nitrate,match,pdbx_details
+7BEC,ligand,ligand/other,dirhodium tetraacetate ([Rh2(mu-O2CCH3)4]),match,pdbx_details
+7BHK,buffer,buffer,sodium acetate,pdb_silent,
+7BHK,buffer,buffer,citric acid,match,pdbx_details
+7BHK,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BHK,precipitant,precipitant,PEG 6000,match,pdbx_details
+7BHL,buffer,buffer,sodium acetate,pdb_silent,
+7BHL,buffer,buffer,citric acid,match,pdbx_details
+7BHL,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BHL,precipitant,precipitant,PEG 6000,match,pdbx_details
+7BHL,ligand,ligand/other,N-acetyl-D-glucosamine,match,title
+7BHM,buffer,buffer,sodium acetate,pdb_silent,
+7BHM,buffer,buffer,citric acid,match,pdbx_details
+7BHM,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BHM,precipitant,precipitant,PEG 6000,match,pdbx_details
+7BHM,ligand,ligand/other,N-acetyl-D-glucosamine,match,title
+7BHN,buffer,buffer,sodium acetate,pdb_silent,
+7BHN,buffer,buffer,citric acid,match,pdbx_details
+7BHN,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BHN,precipitant,precipitant,PEG 6000,match,pdbx_details
+7BHN,ligand,ligand/other,N-acetyl-D-glucosamine,match,title
+7BMO,buffer,buffer,sodium acetate,match,pdbx_details
+7BMO,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMO,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMO,buffer,buffer,sodium acetate,match,pdbx_details
+7BMO,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMP,buffer,buffer,sodium acetate,match,pdbx_details
+7BMP,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMP,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMP,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMP,buffer,buffer,sodium acetate,match,pdbx_details
+7BMP,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMQ,buffer,buffer,sodium acetate,match,pdbx_details
+7BMQ,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMQ,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMQ,buffer,buffer,sodium acetate,match,pdbx_details
+7BMR,buffer,buffer,sodium acetate,match,pdbx_details
+7BMR,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMR,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMR,precipitant,precipitant,sodium chloride,match,pdbx_details
+7BMR,buffer,buffer,sodium acetate,match,pdbx_details
+7BMS,buffer,buffer,sodium acetate,match,pdbx_details
+7BMS,precipitant,precipitant,cesium chloride,match,pdbx_details
+7BMS,buffer,buffer,sodium acetate,match,pdbx_details
+7BMS,precipitant,precipitant,cesium chloride,match,pdbx_details
+7CDK,buffer,buffer,sodium acetate,match,pdbx_details
+7CDK,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDK,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDK,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDM,buffer,buffer,sodium acetate,match,pdbx_details
+7CDM,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDM,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDM,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDN,buffer,buffer,sodium acetate,match,pdbx_details
+7CDN,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDN,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDN,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDO,buffer,buffer,sodium acetate,match,pdbx_details
+7CDO,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDO,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDO,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDP,buffer,buffer,sodium acetate,match,pdbx_details
+7CDP,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDP,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDP,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDQ,buffer,buffer,sodium acetate,match,pdbx_details
+7CDQ,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDQ,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDQ,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDR,buffer,buffer,sodium acetate,match,pdbx_details
+7CDR,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDR,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDR,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDS,buffer,buffer,sodium acetate,match,pdbx_details
+7CDS,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDS,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDS,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDT,buffer,buffer,sodium acetate,match,pdbx_details
+7CDT,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDT,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDT,precipitant,precipitant,PEG 6000,match,pdbx_details
+7CDU,buffer,buffer,sodium acetate,match,pdbx_details
+7CDU,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDU,precipitant,precipitant,sodium malonate,match,pdbx_details
+7CDU,precipitant,precipitant,PEG 6000,match,pdbx_details
+7TUM,buffer,buffer,acetate buffer,match,pdbx_details
+7TUM,precipitant,precipitant,sodium chloride,match,pdbx_details
+7TUM,precipitant,precipitant,PEG 4000,match,pdbx_details
+8QCU,buffer,buffer,sodium acetate,match,pdbx_details
+8QCU,precipitant,precipitant,sodium chloride,match,pdbx_details
+8QCU,ligand,ligand/other,fac-[Et4N]2[Re(CO)3(Br)3],pdb_silent,
+8QCU,additive,ligand/other,imidazole,match,pdbx_details
+8WZF,buffer,buffer,acetate buffer,match,pdbx_details
+8WZF,precipitant,precipitant,sodium chloride,match,pdbx_details
+8WZF,precipitant,precipitant,PEG 6000,match,title
+8WZF,buffer,buffer,sodium acetate,match,pdbx_details
+8WZF,additive,ligand/other,sodium chloride,match,pdbx_details
+8WZF,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),pdb_silent,
+8WZG,buffer,buffer,acetate buffer,match,pdbx_details
+8WZG,precipitant,precipitant,sodium chloride,match,pdbx_details
+8WZG,precipitant,precipitant,PEG 6000,match,pdbx_details
+8WZG,buffer,buffer,sodium acetate,match,pdbx_details
+8WZG,additive,ligand/other,sodium chloride,match,pdbx_details
+8WZG,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),pdb_silent,
+8WZR,buffer,buffer,acetate buffer,match,pdbx_details
+8WZR,precipitant,precipitant,sodium chloride,match,pdbx_details
+8WZR,precipitant,precipitant,PEG 6000,match,pdbx_details
+8WZR,buffer,buffer,sodium acetate,match,pdbx_details
+8WZR,additive,ligand/other,sodium chloride,match,pdbx_details
+8WZR,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),pdb_silent,
+8WZT,buffer,buffer,acetate buffer,match,pdbx_details
+8WZT,precipitant,precipitant,sodium chloride,match,pdbx_details
+8WZT,precipitant,precipitant,PEG 6000,match,pdbx_details
+8WZT,buffer,buffer,sodium acetate,match,pdbx_details
+8WZT,additive,ligand/other,sodium chloride,match,pdbx_details
+8WZT,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),pdb_silent,
+8WZV,buffer,buffer,acetate buffer,match,pdbx_details
+8WZV,precipitant,precipitant,sodium chloride,match,pdbx_details
+8WZV,precipitant,precipitant,PEG 6000,match,pdbx_details
+8WZV,buffer,buffer,sodium acetate,match,pdbx_details
+8WZV,additive,ligand/other,sodium chloride,match,pdbx_details
+8WZV,ligand,ligand/other,[Mn(CO)3(acetone)3](CF3SO3),pdb_silent,
+9ORV,buffer,buffer,sodium acetate,match,pdbx_details
+9ORV,precipitant,precipitant,sodium chloride,match,pdbx_details
+9ORV,ligand,ligand/other,"N,N',N''-triacetylchitotriose",match,title
+9ORW,buffer,buffer,sodium acetate,match,pdbx_details
+9ORW,precipitant,precipitant,sodium chloride,match,pdbx_details
+9ORX,buffer,buffer,sodium acetate,match,pdbx_details
+9ORX,precipitant,precipitant,sodium chloride,match,pdbx_details
+9ORX,ligand,ligand/other,"N,N',N''-triacetylchitotriose",match,title
+9ORX,additive,ligand/other,protease inhibitor cocktail (Sigma),match,title
+9ORY,buffer,buffer,sodium acetate,match,pdbx_details
+9ORY,precipitant,precipitant,sodium chloride,match,pdbx_details
+9ORY,ligand,ligand/other,"N,N',N''-triacetylchitotriose",match,title
+9RBG,buffer,buffer,sodium acetate,match,pdbx_details
+9RBG,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RBG,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,match,title
+9RBT,buffer,buffer,sodium acetate,match,pdbx_details
+9RBT,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RBT,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,match,title
+9RBV,buffer,buffer,sodium acetate,match,pdbx_details
+9RBV,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RBV,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,match,title
+9RV6,buffer,buffer,sodium acetate,match,pdbx_details
+9RV6,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RV6,precipitant,precipitant,PEG 6000,match,pdbx_details
+9RVI,buffer,buffer,sodium acetate,match,pdbx_details
+9RVI,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RVI,precipitant,precipitant,PEG 6000,match,pdbx_details
+9RVO,buffer,buffer,sodium acetate,match,pdbx_details
+9RVO,precipitant,precipitant,sodium chloride,match,pdbx_details
+9RVO,precipitant,precipitant,PEG 6000,match,pdbx_details

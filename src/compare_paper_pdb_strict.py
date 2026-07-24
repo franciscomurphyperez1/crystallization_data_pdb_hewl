@@ -124,7 +124,7 @@ def detect_heavy(name: str) -> tuple[str, int] | tuple[None, None]:
 # handful of universal salt abbreviations is a much smaller, closed set,
 # same spirit as MANUAL_INCHIKEY in chem_identity.py).
 NAME_SYNONYMS = {
-    "sodium acetate": ["naoac", "na-acetate", "na acetate"],
+    "sodium acetate": ["naoac", "naac", "na-acetate", "na acetate", "na-ac"],
     "sodium chloride": ["nacl"],
     "potassium chloride": ["kcl"],
     "potassium acetate": ["koac", "k-acetate"],

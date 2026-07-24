@@ -77,10 +77,10 @@ entry_id,role,bucket,name_raw,conc_low,conc_unit,heavy_element,heavy_z,heavy_ele
 5APD,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50MM
 5APD,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
 5APD,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
-5APE,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+5APE,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50MM
 5APE,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
 5APE,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
-5APF,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,pdb_silent,
+5APF,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50MM
 5APF,precipitant,precipitant,sodium chloride,1.0,M,Na,11,"Na,Cl",match,1M
 5APF,cryoprotectant,cryoprotectant,ethylene glycol,25.0,%(v/v),,,,match,25%
 5KXK,buffer,buffer,sodium acetate,50.0,mM,Na,11,Na,match,50 MM
@@ -335,12 +335,12 @@ entry_id,role,bucket,name_raw,conc_low,conc_unit,heavy_element,heavy_z,heavy_ele
 9RBV,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
 9RBV,precipitant,precipitant,sodium chloride,1.1,M,Na,11,"Na,Cl",match,1.1 M
 9RBV,ligand,ligand/other,Cs2[V2O4(mal)2].2H2O,,mM,Cs,55,"Cs,V",pdb_silent,
-9RV6,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RV6,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
 9RV6,precipitant,precipitant,sodium chloride,11.2,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,22.4% (w/v)
 9RV6,precipitant,precipitant,PEG 6000,3.2,%(w/v),,,,name_match_conc_differs,6.4% (w/v)
-9RVI,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RVI,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
 9RVI,precipitant,precipitant,sodium chloride,9.8,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,19.6% (w/v)
 9RVI,precipitant,precipitant,PEG 6000,2.8,%(w/v),,,,name_match_conc_differs,5.6% (w/v)
-9RVO,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,pdb_silent,
+9RVO,buffer,buffer,sodium acetate,100.0,mM,Na,11,Na,match,0.1 M
 9RVO,precipitant,precipitant,sodium chloride,11.2,%(w/v),Na,11,"Na,Cl",name_match_conc_differs,22.4% (w/v)
 9RVO,precipitant,precipitant,PEG 6000,3.2,%(w/v),,,,name_match_conc_differs,6.4% (w/v)
