@@ -69,9 +69,24 @@ model. This file is rules and mistakes only.
     ambiguous about pre- vs. post-mix, check whether `pdbx_details`
     corroborates the raw or the halved value — it varies paper to paper
     (6Q88/7BHM/8WZV instead match the raw, un-halved recipe).
+8. Most important rule of all. Answer if questions were asked. Before any actions taken, explain them.
 
 ## Conventions
 
+- Stage 4 (PDB-side extractor) and stage 5 (automatic paper extractor) are
+  one comparison, not two separate pipelines — the goal is always "does
+  gold.db's paper-curated data match `pdbx_details`," across the same 4
+  buckets (buffer, precipitant, cryoprotectant, ligand/drug/complex),
+  each checked for heavy-atom presence. Build the comparison against
+  `pdbx_details` first, using data already in `gold.db` (no new extractor
+  needed — `pdbx_details` is one short sentence, a rules-based parser is
+  enough, not an LLM) to get real agree/disagree numbers before investing
+  in an LLM-based extractor for the full 1320-entry corpus.
+- PDB carries more than `pdbx_details`: entry title, structural-model
+  ligands (HETATM), resolution, pH, growth/collection temperature, and
+  `exptl_crystal_grow.method` — a categorical (not free-text) field for
+  vapor-diffusion/batch/counter-diffusion/etc., directly relevant to rule
+  7 without having to infer method from prose.
 - Cache every network response; re-runs must be free.
 - Flag rather than guess. Anything left blank or uncertain gets a specific
   row in `flags` — a parameterized sentence naming the actual entry/role/
