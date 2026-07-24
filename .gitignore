@@ -17,3 +17,10 @@ data/derived/gold.bak
 data/derived/gold.db-wal
 data/derived/gold.db-shm
 data/derived/gold_smoke.db*
+
+# Quarto/R render artifacts -- regenerable, PNGs (the actual deliverable
+# figures) are tracked, the HTML/knit output is not
+notebooks/*.html
+notebooks/*.knit.md
+notebooks/data_exploration_files/
+notebooks/.Rhistory
