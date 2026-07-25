@@ -1,5 +1,4 @@
-# PMC7919407  doi:10.1107/S2059798321001686  2021
-# entries: 7CDK 7CDM 7CDN 7CDO 7CDP 7CDQ 7CDR 7CDS 7CDT 7CDU
+# PMC7919407  doi:10.1107/s2059798321001686  2021
 # section: Experimental   [methods_filtered]
 
 ## Preparation of microcrystals
@@ -24,8 +23,25 @@ The resolution of each data set was estimated by a CC1/2 versus resolution plot 
 
 The root-mean-square difference (r.m.s.d.) between the two structures was calculated by LSQKAB (Kabsch, 1976) in the CCP4 package. The Wilson B factor (B Wilson) was calculated by phenix.xtriage (Zwart et al., 2005). The average B factors were calculated by MOLEMAN (Kleywegt et al., 2001). The molecular-graphics figures were prepared using PyMOL (version 2.3; Schrödinger).
 
-# --- see Table 1 ---
-A total of 14 data sets were collected using seven different dose conditions, 21, 42, 83, 210, 420, 830 and 1700 kGy, to inspect the influence of radiation damage (Table 1 ▸).
+# --- reference: A total of 14 data sets were collected using seven different dose conditions, 21, 42, 83, 210, 420, 830 and 1700 kGy, to inspect the influence of radiation damage (Table 1 ▸). ---
+# --- Table 1 title="Table 1: Data-collection conditions, hit rates and index rates" ---
+# caption: Measurements were made twice for each condition. A total of 22 200 images were collected for each data set.
+| Dose (kGy) | Dose rate (MGy s−1) | Data-set name | Transmission of filter (%) | Detector frame rate (Hz) | No. of hits | No. indexed | Hit rate (%) | Index rate (%) |
+|---|---|---|---|---|---|---|---|---|
+| 21 | 2.1 | L21k-1 | 9.49 | 100 | 8977 | 6715 | 40.4 | 74.8 |
+| L21k-2 | 9581 | 7371 | 43.2 | 76.9 |  |  |  |  |
+| 42 | 4.2 | L42k-1 | 19.4 | 100 | 9617 | 7696 | 43.3 | 80.0 |
+| L42k-2 | 13657 | 9548 | 61.5 | 69.9 |  |  |  |  |
+| 83 | 8.3 | L83k-1 | 40.1 | 100 | 12783 | 9240 | 57.6 | 72.3 |
+| L83k-2 | 7987 | 6557 | 36.0 | 82.1 |  |  |  |  |
+| 210 | 21 | L210k-1 | 94.2 | 100 | 9803 | 5677 | 44.2 | 57.9 |
+| L210k-2 | 5099 | 4003 | 23.0 | 78.5 |  |  |  |  |
+| 420 | 23 | L420k-1 | 100 | 54 | 12583 | 7615 | 56.7 | 60.5 |
+| L420k-2 | 6404 | 4591 | 28.8 | 71.7 |  |  |  |  |
+| 830 | 23 | L830k-1 | 100 | 27 | 5081 | 3320 | 22.9 | 65.3 |
+| L830k-2 | 15322 | 6886 | 69.0 | 44.9 |  |  |  |  |
+| 1700 | 23 | L1700-1 | 100 | 13 | 9856 | 5167 | 44.4 | 52.4 |
+| L1700-2 | 3471 | 2691 | 15.6 | 77.5 |  |  |  |  |
 # ---
 
 # --- see Table 2 ---

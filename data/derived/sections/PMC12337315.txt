@@ -1,5 +1,4 @@
 # PMC12337315  doi:10.1073/pnas.2503780122  2025
-# entries: 9ORV 9ORW 9ORX 9ORY
 # section: Protein Crystallization. / MicroED Sample Preparation. / MicroED Data Acquisition. / MicroED Data Processing and Structure Determination. / nMS of On-Grid Material. / Verification of On-Grid Protein Integrity within Crystals by Gel Electrophoresis. / nMS of Protein–Ligand Binding in Solution. / Single Crystal XRD and NMS of Macroscopic Crystals. / Fixed-Target Serial Synchrotron X-Ray Crystallography Data Collection and Processing. / LC-MS of E-64 and Natural Product Analogs. / Intact Protein LC–MS. / Papain–Inhibitor Activity Inhibition Assay. / Synthesis of Crude E-64 and E-64 Analogs. / ArrayED Ligand Printing and On-Grid Soaking.   [cryst_sec]
 
 ## Protein Crystallization.

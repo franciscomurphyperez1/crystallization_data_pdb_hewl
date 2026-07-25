@@ -1,5 +1,4 @@
 # PMC6387405  doi:10.3390/ijms20030520  2019
-# entries: 6QEA
 # section: 3.3. Crystallization, X-ray Diffraction Data Collection / 3.4. Structure Solution and Refinement / 3.5. Electrospray Ionization Mass Spectrometry   [cryst_sec]
 
 ## 3.3. Crystallization, X-ray Diffraction Data Collection

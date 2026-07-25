@@ -1,5 +1,4 @@
-# PMC5182021  doi:10.1107/S1600577516017343  2017
-# entries: 5KXK 5KXL 5KXM 5KXN 5KXO 5KXP 5KXR 5KXS 5KXT 5KXW 5KXX 5KXY 5KXZ 5KY1
+# PMC5182021  doi:10.1107/s1600577516017343  2017
 # section: Crystal preparation / Data collection / Data processing / Characterization of conformational redistribution / Characterization of conformational dynamics / Site-specific characterization of radiation damage   [cryst_sec]
 
 ## Crystal preparation

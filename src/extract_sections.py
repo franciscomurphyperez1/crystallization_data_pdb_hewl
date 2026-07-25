@@ -389,17 +389,38 @@ def widen_to_sibling_subsections(cryst_sec: ET.Element, title: str,
 TABLE_REF = re.compile(r"\bTables?\s+((?:\d+\s*(?:,|and)\s*)*\d+)", re.I)
 
 
+TABLE_LABEL_NUM = re.compile(r"(\d+)")
+
+
+def _tables_by_number(root: ET.Element) -> dict[str, ET.Element]:
+    out: dict[str, ET.Element] = {}
+    for tw in root.iter("table-wrap"):
+        lbl = tw.find("label")
+        if lbl is None:
+            continue
+        m = TABLE_LABEL_NUM.search("".join(lbl.itertext()))
+        if m:
+            out.setdefault(m.group(1), tw)
+    return out
+
+
 def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
     """
     A crystallization paragraph often says "conditions are listed in Table
-    N" instead of restating them. Rendering the table's actual grid as text
-    turned out unreadable once word-wrapped in a terminal (JATS tables can
-    have merged cells, multi-line cells, etc. -- there's no clean plain-text
-    layout for that). Cheaper and just as useful: flag the exact sentence
-    that references the table in a hash-bordered callout, so it's easy to
-    spot rather than buried mid-paragraph -- the curator still opens the
-    actual PDF/screenshot for the table itself, same as before, but never
-    misses the cue to go do it.
+    N" instead of restating them. Inline the actual table -- caption plus
+    full grid, rendered as markdown via table_as_text() -- right after the
+    referencing sentence, not just a "see Table N" pointer. An earlier
+    version stopped at the pointer because a rendered grid looked
+    unreadable word-wrapped in curate.py's terminal UI, but that concern
+    doesn't apply to LLM input, and PMC10619457's Table 1 is the case that
+    proves the pointer alone actively misleads: its caption claims "final
+    concentrations after 1:1 mixing," but the grid shows the
+    crystallization buffer used at 40%/35%(v/v) depending on the row --
+    an extractor with only the caption sentence has no way to know the
+    28%/8% recipe stated in prose is an undiluted stock, not the entry's
+    own final concentration. Falls back to the old pointer-only callout if
+    the referenced table can't be found by label (rare, but a missing
+    table shouldn't crash the whole paper's extraction).
 
     Not scoped to [HEWL]-tagged paragraphs: tried that first, but a sentence
     can reference a table without repeating the protein name in that exact
@@ -408,6 +429,7 @@ def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
     a real reference). A multi-protein paper occasionally pulling in an
     unrelated table too (7BMO's Table 7) is a smaller cost than that.
     """
+    tables_by_num = _tables_by_number(root)
     seen: set[str] = set()
     callouts = []
     for p in paras:
@@ -419,7 +441,12 @@ def resolve_table_references(paras: list[str], root: ET.Element) -> list[str]:
                 if not n or n in seen:
                     continue
                 seen.add(n)
-                callouts.append(f"# --- see Table {n} ---\n{sent.strip()}\n# ---")
+                tw = tables_by_num.get(n)
+                rendered = table_as_text(tw) if tw is not None else ""
+                if rendered:
+                    callouts.append(f"# --- reference: {sent.strip()} ---\n{rendered}")
+                else:
+                    callouts.append(f"# --- see Table {n} ---\n{sent.strip()}\n# ---")
     return paras + callouts
 
 def find_section(root: ET.Element) -> tuple[str, str, list[str]]:
@@ -505,6 +532,50 @@ def table_grid(tw: ET.Element) -> list[list[str]]:
         if row:
             grid.append(row)
     return grid
+
+
+def table_as_text(tw: ET.Element) -> str:
+    """
+    Render a <table-wrap>'s caption and full grid as a markdown pipe table.
+
+    resolve_table_references() used to stop at a "see Table N" pointer
+    sentence because a rendered grid looked unreadable word-wrapped in
+    curate.py's terminal UI. That reasoning doesn't hold for LLM input --
+    an automatic extractor can't "go open the PDF" the way a human curator
+    can, and PMC10619457's Table 1 is exactly the case that motivates this:
+    its caption claims "final concentrations after 1:1 mixing," but the
+    grid itself shows the crystallization buffer used at 40%/35%(v/v), not
+    a flat 1:1 -- the caption alone is misleading without the numbers next
+    to it.
+    """
+    grid = table_grid(tw)
+    if not grid:
+        return ""
+    lbl = tw.find("label")
+    label = " ".join("".join(lbl.itertext()).split()) if lbl is not None else ""
+    cap = tw.find("caption")
+    cap_title = ""
+    cap_text = ""
+    if cap is not None:
+        t = cap.find("title")
+        if t is not None:
+            cap_title = " ".join(node_text(t).split())
+        cap_paras = [" ".join(node_text(p).split()) for p in cap.findall("p")]
+        cap_text = " ".join(p for p in cap_paras if p)
+
+    width = max(len(row) for row in grid)
+    lines = []
+    header = " title=" + f'"{label}: {cap_title}"' if (label or cap_title) else ""
+    lines.append(f"# --- {label or 'Table'}{header} ---")
+    if cap_text:
+        lines.append(f"# caption: {cap_text}")
+    for r, row in enumerate(grid):
+        padded = row + [""] * (width - len(row))
+        lines.append("| " + " | ".join(padded) + " |")
+        if r == 0:
+            lines.append("|" + "|".join(["---"] * width) + "|")
+    lines.append("# ---")
+    return "\n".join(lines)
 
 
 def anchors_from_tables(root: ET.Element, entry_id: str) -> list[tuple[str, str]]:

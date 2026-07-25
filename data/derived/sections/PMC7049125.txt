@@ -1,5 +1,4 @@
 # PMC7049125  doi:10.1073/pnas.1821522117  2020
-# entries: 6Q88 6Q8T
 # section: Crystallization and Data Collection. / Dose Calculation. / Data Reduction and Processing and Structure Refinement. / Difference Map Calculation and Integration in Real Space. / Code Availability.   [cryst_sec]
 
 ## Crystallization and Data Collection.

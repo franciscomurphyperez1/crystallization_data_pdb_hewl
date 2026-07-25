@@ -1,5 +1,4 @@
-# PMC6833979  doi:10.1107/S2053273319011446  2019
-# entries: 6SIJ 6SIK 6SIL 6SIM
+# PMC6833979  doi:10.1107/s2053273319011446  2019
 # section: Protein purification and crystallization / X-ray diffraction data collection / Univariate treatment of reflection intensities / Pairing of anomalous reflections and multivariate Bayesian machine learning / Bayesian machine learning of structure-factor amplitudes and their anomalous difference / Phasing, model building and refinement of the structures / Correlation between the paired reflections   [cryst_sec]
 
 ## Protein purification and crystallization

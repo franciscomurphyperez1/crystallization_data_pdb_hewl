@@ -1,5 +1,4 @@
 # PMC7823628  doi:10.3390/biom11010043  2020
-# entries: 7A70
 # section: 2.1. Crystallization, Data Collection, and Structure Solution / 2.2. DFT Calculations   [cryst_sec]
 
 ## 2.1. Crystallization, Data Collection, and Structure Solution
@@ -20,6 +19,33 @@ Data collection and refinement statistics.
 
 The structure of Ti(OH)4 was taken from the present structure and subjected to refinement at the DFT level of theory, with the B3LYP functional [,,,], using Ahlrichs polarized basis set def2-TZVP [,] and Grimme’s dispersion correction D3 [,]. The resolution of identity approximation [,] was employed with auxiliary basis set def2-TZVP/J in order to speed up the calculations. CPCM implicit solvent (water) was used []. All calculations were carried out using the ORCA 4.2.1 quantum chemistry package [,].
 
-# --- see Table 1 ---
-Data processing and refinement statistics are shown in Table 1.
+# --- reference: Data processing and refinement statistics are shown in Table 1. ---
+# --- Table 1 title="Table 1: " ---
+# caption: Data collection and refinement statistics.
+| Diffraction Source | BRUKER D8 Venture |
+|---|---|
+| Wavelength (Å) | 1.541 |
+| Temperature (K) | 100 |
+| Detector | PHOTON II |
+| Crystal-detector distance (mm) | 50 |
+| Oscillation range (°) | 0.5 |
+| Total rotation range (°) | 360 |
+| Exposure time/image (s) | 30 |
+| Space group | P43212 |
+| a, b, c (Å) | 78.1, 78.1, 37.3 |
+| Mosaicity (°) | 0.3 |
+| Resolution range (Å) | 50.00–1.80 (1.91–1.80) |
+| Total reflections | 274,135 (24,437) |
+| Unique reflections | 20,052 (2909) |
+| Completeness (%) | 97.8 (89) |
+| CC1/2 | 99.9 (45.1) |
+| I/(σI) | 16.1 (1.7) |
+| Rmerge † | 0.12 (0.91) |
+| Wilson B factor (Å2) | 29.9 |
+| Rcryst/Rfree ‡ (%) | 19.6/25.6 |
+| Protein atoms | 1001 |
+| Water molecules | 82 |
+| Ligand atoms | 13 |
+| RMSD bond lengths (Å) | 0.010 |
+| RMSD bond angles (º) | 1.950 |
 # ---

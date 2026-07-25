@@ -1,5 +1,4 @@
 # PMC12308817  doi:10.1039/d5qi01384d  2025
-# entries: 9RBG 9RBT 9RBV
 # section: Crystallization and data collection / Structure solution and refinement / Docking calculations   [cryst_sec]
 
 ## Crystallization and data collection

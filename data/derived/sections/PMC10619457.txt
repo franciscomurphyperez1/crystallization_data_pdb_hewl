@@ -1,5 +1,4 @@
-# PMC10619457  doi:10.1107/S2052252523007595  2023
-# entries: 9RV6 9RVI 9RVO
+# PMC10619457  doi:10.1107/s2052252523007595  2023
 # section: Methods   [methods_filtered]
 
 ## Preparation of silicon masters
@@ -46,10 +45,43 @@ The MISP chips were designed with fiducials in known locations to assist apertur
 
 [HEWL] Initial phases were calculated using Phaser (McCoy et al., 2007) and the previously solved HEWL structure, PDB ID 6abz (Seraj & Seyedarabi, 2020), as a search model. Refinement was completed using Phenix (Liebschner et al., 2019) and model building was performed using Coot (Emsley & Cowtan, 2004). Final refinement statistics for all structures are shown in Table 3. Figures were made using PyMOL (Schrödinger, LLC, 2015).
 
-# --- see Table 1 ---
-Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1 ▸).
+# --- reference: Different-sized HEWL micro-crystals were obtained by varying the protein and crystallization-buffer concentrations (Table 1 ▸). ---
+# --- Table 1 title="Table 1: Crystal sizes and concentrations grown from different HEWL solutions and crystallization-buffer concentrations" ---
+# caption: All values are given as final concentrations after 1:1 mixing of protein and crystallization-buffer solutions.
+| HEWL (mg ml−1) | Crystallization buffer [%(v/v)] | Crystal (crystals ml−1) | Longest dimension (µm) |
+|---|---|---|---|
+| 25.0 | 40 | 3.2 × 108 | 5 ± 1 |
+| 25.0 | 35 | 1.0 × 108 | 10 ± 2 |
+| 12.5 | 40 | 6.9 × 106 | 25 ± 7 |
 # ---
 
-# --- see Table 3 ---
-Final refinement statistics for all structures are shown in Table 3.
+# --- reference: Final refinement statistics for all structures are shown in Table 3. ---
+# --- Table 3 title="Table 3: Data-collection and refinement statistics for the three HEWL structures" ---
+| Dataset | 5 µm | 10 µm | 25 µm |
+|---|---|---|---|
+|  |  |  |  |
+| Data collection |  |  |  |
+| Space group | P43212 | P43212 | P43212 |
+| Unit-cell parameters |  |  |  |
+| a, b, c (Å) | 79.2, 79.2, 38.2 | 79.2, 79.2, 38.2 | 79.2, 79.2, 38.2 |
+| α, β, γ (°) | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 |
+| Indexed patterns | 31659 | 29436 | 69420 |
+| Indexing rate (%) | 5.1 | 5.01 | 66.98 |
+| Resolution range (Å) | 25.05–1.54 | 39.60–1.40 | 25.05–1.40 |
+| Completeness (%) | 100 (100) | 100 (100) | 100 (100) |
+| Multiplicity | 354 (229) | 375 (231) | 405 (218) |
+| R split | 0.021 (0.700) | 0.025 (0.777) | 0.027 (1.2) |
+| CC1/2 | 0.943 (0.319) | 0.977 (0.274) | 0.982 (0.284) |
+| 〈I/σ(I)〉 | 5.67 (0.390) | 6.25 (0.550) | 7.34 (0.290) |
+| R work | 17.11 | 14.41 | 15.3 |
+| R free | 20.15 | 17.86 | 19.66 |
+| Protein atoms | 1100 | 1101 | 1084 |
+| Solvent atoms | 112 | 91 | 107 |
+| RMS (bonds) | 0.007 | 0.005 | 0.005 |
+| RMS (angles) | 0.885 | 0.8 | 0.828 |
+| Ramachandran favoured (%) | 99.21 | 99.21 | 98.43 |
+| Ramachandran outliers (%) | 0 | 0 | 0 |
+| Mean B factor | 26.01 | 28.43 | 28.56 |
+| Clashscore | 2.77 | 1.84 | 2.34 |
+| PDB code | 8pyo | 8pyq | 8pyp |
 # ---

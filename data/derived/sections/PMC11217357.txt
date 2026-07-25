@@ -1,5 +1,4 @@
 # PMC11217357  doi:10.1038/s41467-024-49814-9  2024
-# entries: 8WZF 8WZG 8WZR 8WZT 8WZV
 # section: Methods   [methods_filtered]
 
 ## Materials and general methods

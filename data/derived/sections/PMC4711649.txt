@@ -1,5 +1,4 @@
 # PMC4711649  doi:10.1063/1.4931825  2015
-# entries: 5APC 5APD 5APE 5APF
 # section: Crystallization and X-ray data collection / X-ray crystallographic data analysis / Estimation of temperature change in the crystal / Estimation of the absorbed power / Normal mode analysis / Simulated difference Fourier maps   [cryst_sec]
 
 ## Crystallization and X-ray data collection

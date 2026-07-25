@@ -1,5 +1,4 @@
 # PMC8298390  doi:10.1038/s41467-021-24757-7  2021
-# entries: 7BHK 7BHL 7BHM 7BHN
 # section: Crystal preparation / Sample injection and mixing / Fluorescence measurements of calcium-sensitive dyes / Diffusion simulation / Enzyme assays / Diffraction data collection / Data processing / Reporting summary   [cryst_sec]
 
 ## Crystal preparation

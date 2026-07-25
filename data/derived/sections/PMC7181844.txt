@@ -1,5 +1,4 @@
 # PMC7181844  doi:10.1038/s41526-020-0102-3  2020
-# entries: 6W7P 6W8E
 # section: Crystallization reagents and apparatus / Design of the crystallization cell and gimbal system / Crystal handling, data collection, and structure determination   [cryst_sec]
 
 ## Crystallization reagents and apparatus
@@ -16,6 +15,45 @@ We developed our own microfluidic precipitant deployment system, including a syr
 
 [HEWL] The 1 g lysozyme unit cell vectors fall well within the range found among tetragonal lysozyme crystal structures available from the Protein Data Bank (average value over 622 structures, SD in parentheses): a = b = 78.59 (0.84) Å, c = 37.54 (0.62) Å; range a = b = 75.89–81.41 Å, c = 35.36–39.96 Å whereas the μg lysozyme lattice vectors are the shortest.
 
-# --- see Table 1 ---
-Crystallographic data, refinement statistics and validation reports are presented in Table 1.
+# --- reference: Crystallographic data, refinement statistics and validation reports are presented in Table 1. ---
+# --- Table 1 title="Table 1: " ---
+# caption: Data collection and refinement statistics.
+|  | μg Lysozyme | 1 g Lysozyme |
+|---|---|---|
+| Data collection |  |  |
+| Beamline | SSRL BL12–2 | SSRL BL14-1 |
+| Wavelength (Å) | 0.97946 | 1.19499 |
+| Space group | P43 21 2 | P43 21 2 |
+| Cell dimensions |  |  |
+| a, b, c (Å) | 75.97, 75.97, 34.87 | 78.87, 78.87, 37.15 |
+| α, β, γ (°) | 90.00, 90.00, 90.00 | 90.00, 90.00, 90.00 |
+| Unit cell/asymmetric unit vol (Å3) | 201,250/25,156 | 231,098/28,886 |
+| Mosaicity (°)a | 0.29 | 0.15 |
+| Wilson B-factorb | 59.6 | 20.7 |
+| Matthews coefficient (Å3/Da)c | 1.73 | 1.99 |
+| Solvent content (%)c | 29.1 | 38.3 |
+| Resolution (Å)d | 53.72 (2.67) | 39.43 (1.60) |
+| Rmergee | 0.085 (0.777) | 0.045 (0.619) |
+| I/σI ratiof | 11.7 (2.3) | 10.9 (1.7) |
+| Completeness (%)g | 99.6 (99.7) | 96.2 (99.6) |
+| Redundancyh | 6.1 (6.7) | 3.2 (3.0) |
+| Refinement |  |  |
+| Resolution (Å) | 30.0–2.67 | 30.0–1.60 |
+| No. reflections/test set | 2912/209 | 14,505/782 |
+| Rwork/Rfreei | 24.4/30.6 | 17.0/22.0 |
+| Fobs − Fcalc correlationj | 0.93 | 0.97 |
+| No. atoms |  |  |
+| Protein | 874 | 1014 |
+| Ligand/ion | 1 (chlorine) | 5 (1 sodium, 4 chlorine) |
+| Water | 6 | 140 |
+| B-factors |  |  |
+| Protein | 76.5 | 24.8 |
+| Ligand/ion | 65.6 | 30.1 |
+| Water | 52.9 | 38.8 |
+| R.m.s. deviations |  |  |
+| Bond lengths (Å) | 0.011 | 0.020 |
+| Bond angles (°) | 1.44 | 1.94 |
+| Ramachandran statisticsk |  |  |
+| Most favored regions (%) | 100 | 100 |
+| Disallowed regions (%) | 0 | 0 |
 # ---

@@ -1,5 +1,4 @@
-# PMC7642777  doi:10.1107/S2052252520013238  2020
-# entries: 6YOB 6YOC 6YOD 6YOE
+# PMC7642777  doi:10.1107/s2052252520013238  2020
 # section: Protein production, crystallization and sample preparation / X-ray phase-contrast full-field imaging / Image analysis / Automatic serial crystallographic data collection / MX data processing and structure solution   [cryst_sec]
 
 ## Protein production, crystallization and sample preparation
@@ -26,6 +25,46 @@ The image-processing workflow is schematically presented in Fig. 1 ▸(b). Image
 
 [HEWL] Still series were processed with the CrystFEL suite (White et al., 2012, 2016) version 0.6, with the unity model in partialator (Table 1 ▸). Rotation wedges were processed with XDS and XSCALE (Kabsch, 2010) using an automatic serial crystallography pipeline (Basu et al., 2019). A resolution cutoff in CC1/2 of ∼0.3 was manually applied to all datasets. Structures were phased by molecular replacement using Phaser (McCoy et al., 2007) with PDB entries 5d5f and 5d58 (Huang et al., 2016) as search templates for lysozyme and PepTSt, respectively. Phenix.refine (Afonine et al., 2012) was used to refine all structures. Data-collection parameters and refinement statistics are reported in Table 1 ▸. Dose values were calculated using the program RADDOSE-3D (Zeldin et al., 2013).
 
-# --- see Table 1 ---
-The number of positions is given in Table 1 ▸.
+# --- reference: The number of positions is given in Table 1 ▸. ---
+# --- Table 1 title="Table 1: Data-collection parameters and refinement statistics" ---
+# caption: Values in parentheses are for the highest-resolution shell, unless indicated otherwise.
+|  | Lysozyme |  |  |  | PepTSt |  |
+|---|---|---|---|---|---|---|
+| Support | COC IMISX |  | Silicon nitride sandwich |  | Silicon nitride sandwich |  |
+| PDB code | 6yob | 6yoc | 6yod | 6yoe | 6yof | 6yog |
+| Data-collection mode | Rotation wedges | Still series with tilt | Rotation wedges | Still series with tilt | Rotation wedges | Still series with tilt |
+| No. of samples used | 1 | 1 | 1 | 1 | 1 | 2 |
+| No. of positions collected | 357 | 357 × 7 | 137 | 233 × 7 | 474 | 922 × 7 |
+| Indexing success rate† | 263/357 = 73.7% | 1511/2499 = 60.5% | 114/137 = 75% | 1051/1631 = 64.4% | 322/474 = 68.0% | 3384/6454 = 52.7% |
+| No. of merged images | 8250 images from 110 wedges | 1511 still images | 4500 images from 60 wedges | 1051 still images | 7350 images from 147 wedges | 3384 still images |
+| Space group | P43212 | P43212 | P43212 | P43212 | C2221 | C2221 |
+| Unit-cell parameters |  |  |  |  |  |  |
+| a, b, c (Å) | 79.17, 79.17, 38.24 | 78.70, 78.70, 37.79 | 78.99, 78.99, 38.19 | 78.50, 78.50, 40.46 | 102.45, 110.7, 111.18 | 102.43, 110.7, 111.28 |
+| α, β, γ (°) | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 |
+| Resolution (Å) | 39.60–1.85 (1.89–1.85) | 55.65–1.85 (1.89–1.85) | 39.49–1.60 (1.64–1.60) | 55.51–1.85 (1.89–1.85) | 46.52–2.45 (2.51–2.45) | 75.18–2.30 (2.39–2.3) |
+| R meas or R split ‡ | 0.25 (7.79) | 0.24 (0.95) | 0.21 (12.17) | 0.26 (1.20) | 0.47 (70.4) | 0.17 (2.15) |
+| 〈I/σ(I)〉 | 7.89 (0.52) | 3.59 (1.32) | 13.58 (0.86) | 2.30 (0.85) | 13.01 (1.34) | 3.73 (0.93) |
+| Completeness (%) | 99.4 (94.4) | 100 (100) | 99.7 (96.9) | 100 (96.4) | 100 (100) | 100 (99.95) |
+| Multiplicity | 17.44 (15.4) | 31.10 (16.7) | 40.98 (36.73) | 11.29 (5.6) | 52.17 (46.73) | 51.90 (32.6) |
+| CC1/2 | 0.99 (0.27) | 0.70 (0.34) | 0.99 (0.26) | 0.90 (0.22) | 0.99 (0.56) | 0.92 (0.33) |
+| Refinement |  |  |  |  |  |  |
+| Resolution (Å) | 39.58–1.85 | 55.98–1.85 | 39.49–1.60 | 55.51–1.85 | 49.55–2.45 | 55.64–2.30 |
+| No. of unique reflections | 10828 | 10612 | 16419 | 11268 | 23579 | 28440 |
+| R work/R free | 0.21/0.24 | 0.22/0.24 | 0.19/0.21 | 0.26/0.28 | 0.22/0.27 | 0.24/0.27 |
+| No. of atoms |  |  |  |  |  |  |
+| Protein | 1000 | 1000 | 1000 | 1000 | 3546 | 3475 |
+| Ligand/ions | 19 | 19 | 29 | 21 | 463 | 463 |
+| Water | 75 | 53 | 99 | 55 | 73 | 77 |
+| B factors (Å2) |  |  |  |  |  |  |
+| Protein | 33.75 | 33.33 | 31.66 | 46.82 | 68.55 | 57.31 |
+| Ligand/ions | 41.47 | 41.5 | 46.16 | 59.91 | 83.20 | 69.03 |
+| Water | 36.45 | 35.85 | 39.14 | 48.15 | 59.97 | 48.79 |
+| R.m.s. deviations |  |  |  |  |  |  |
+| Bond lengths (Å) | 0.008 | 0.005 | 0.016 | 0.003 | 00002 | 0.002 |
+| Bond angles (°) | 0.90 | 0.68 | 1.38 | 0.46 | 0.55 | 0.55 |
+| Ramachandran plot |  |  |  |  |  |  |
+| Favored (%) | 97.64 | 98.43 | 99.21 | 97.64 | 98.68 | 97.74 |
+| Allowed (%) | 2.35 | 1.57 | 0.79 | 2.36 | 1.32 | 2.26 |
+| Outliers (%) | 0 | 0 | 0 | 0 | 0 | 0 |
+| MolProbity clashscore | 4.03 | 1.51 | 2.98 | 3.51 | 6.36 | 5.86 |
 # ---

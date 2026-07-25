@@ -1,5 +1,4 @@
-# PMC3852651  doi:10.1107/S0907444913022117  2013
-# entries: 4H8X 4H8Y 4H8Z 4H90 4H91 4H92 4H93 4H94 4H9A 4H9B 4H9C 4H9E 4H9F 4H9H 4H9I
+# PMC3852651  doi:10.1107/s0907444913022117  2013
 # section: Crystal preparation / UV–visible microspectrophotometry / Irradiations and EPR / X-ray crystallography   [cryst_sec]
 
 ## Crystal preparation
@@ -34,6 +33,11 @@ For crystallographic studies, crystals were harvested using nylon loops (Hampton
 
 [HEWL] The data were integrated with HKL-2000 (Otwinowski & Minor, 1997) and reduced with SCALA (Evans, 2006). An initial model was obtained by molecular replacement using MOLREP (Vagin & Teplyakov, 2010) with the structure of lysozyme (PDB entry 6lyz; Diamond, 1974) as the search target. The resulting model was refined against the data using an iterative process combining PHENIX (Adams et al., 2010) with manual model building using Coot (Emsley et al., 2010). The process continued until there were no unexplained positive or negative peaks in the electron density above 5σ. Isomorphous difference Fourier maps, F o,n − F o,1 (Rould & Carter, 2003) were calculated with PHENIX (Adams et al., 2010) using the observed amplitudes from each data set and the phases derived from the model fitted to the first data set. This technique is a sensitive way to visualize specific damage (Weik et al., 2000; Carpentier et al., 2010). The maps were viewed in CCP4mg (McNicholas et al., 2011). The solvent accessibility of the cysteine residues involved in the disulfide bonds was calculated using AREAIMOL, part of the CCP4 package (Winn et al., 2011).
 
-# --- see Table 1 ---
-A total of three lysozyme crystals were studied; their dimensions, approximate volumes and the dose points at which spectra were recorded are given in Table 1 ▶.
+# --- reference: A total of three lysozyme crystals were studied; their dimensions, approximate volumes and the dose points at which spectra were recorded are given in Table 1 ▶. ---
+# --- Table 1 title="Table 1: Crystal dimensions and dose points used for the EPR measurements" ---
+|  | Dimensions (mm) | Volume† (mm3) | Mass(g) | Dose points for EPR measurements (kGy) |
+|---|---|---|---|---|
+| Crystal 1 | 0.60 0.50 0.40 | 0.12 | 208 | 5, 10, 20, 40, 60, 100, 150 |
+| Crystal 2 | 0.50 0.50 0.25 | 0.06 | 135‡ | 10, 20, 40, 60, 100 |
+| Crystal 3 | 0.50 0.50 0.40 | 0.10 | 185‡ | 20, 40, 100, 200, 300, 400, 500 |
 # ---
