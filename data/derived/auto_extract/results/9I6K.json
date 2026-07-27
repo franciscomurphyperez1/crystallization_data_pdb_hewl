@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6K",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    }
+  ],
+  "note": "Anchor text confirms 9I6K (85% RH) is one of four lysozyme structures (9I6J/K/L/M) solved 'in its mother liquor' from this same batch/prep -- relative humidity is a data-collection variable, not a distinct crystallization chemistry, so the single HEWL crystallization paragraph applies. After the crystal-storage wash, crystals were embedded in LCP with monoolein lipid; monoolein is the mesophase host matrix and doesn't fit any of the defined component roles (buffer/precipitant/cryoprotectant/ligand/additive/scavenger/ligand_solvent), so it was omitted rather than force-fit. ph=4.0 reflects the crystal-storage (harvesting) solution, the last stage before LCP embedding, per the 'last stage wins' rule; the growth-stage pH was 3.0."
+}

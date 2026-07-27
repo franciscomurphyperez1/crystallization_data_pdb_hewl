@@ -1,0 +1,39 @@
+{
+  "entry_id": "7AVE",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol or d8-glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    }
+  ],
+  "note": "Entry 7AVE = D-HEWLEC per anchor text. pH values in this paper are reported as pD (deuterium isotope of pH, since D-HEWL is crystallized in D2O); reported here as ph=4.5 at face value, consistent between drop and cryo-soak stages. The cryo sentence's 'glycerol or d8-glycerol ... in H2O for H-HEWL or D2O for both D-HEWL forms' does not unambiguously state whether protonated glycerol or d8-glycerol was used specifically for D-HEWLEC, so both are named as stated rather than guessed. The H-HEWL seed solution (also containing NaNO3/sodium acetate) used to nucleate D-HEWL crystals is not included as a separate component since it describes seed preparation, not a solution the D-HEWLEC crystal itself occupied."
+}

@@ -1,0 +1,26 @@
+{
+  "entry_id": "4H92",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystals were grown using the hanging-drop vapor-diffusion method with a protein concentration ranging from 50 to 75 mg ml−1 in 0.1 M sodium acetate buffer pH 4.8."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    }
+  ],
+  "note": "4H92 is one of the X-ray crystallography radiation-damage series (4h8x-4h9i per the anchor text/PDB title '0.42 MGy'), which the paper states were prepared identically to the EPR crystals (grown with ethylene glycol present, not soaked). The alternate glycerol-soak cryoprotection method described afterward applies only to the separate UV-vis/microspectrophotometry crystals, not to this entry, so glycerol was excluded. Harvesting for X-ray studies is described only as 'harvested using nylon loops and flash-cooled in liquid nitrogen' with no separate soak solution stated."
+}

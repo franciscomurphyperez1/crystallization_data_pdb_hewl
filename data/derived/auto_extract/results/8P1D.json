@@ -1,0 +1,34 @@
+{
+  "entry_id": "8P1D",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (Sigma–Aldrich) was dissolved in 100 mM sodium acetate, pH 3.0, to a final concentration of 25 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    }
+  ],
+  "note": "The paper describes two proteins; only the [HEWL]-tagged paragraphs concern this entry. Crystals were mixed batch-style (protein solution + precipitant solution, 1:1, incubated overnight) rather than vapor diffusion, so components are reported as 'mother_liquor' for the combined growth solution. Crystals were harvested by centrifugation and embedded in a 2-hydroxyethyl-cellulose matrix for serial data collection; this matrix is a sample-delivery medium, not a chemical role covered by the allowed role list, so it was not included as a component."
+}

@@ -1,0 +1,38 @@
+{
+  "entry_id": "8QCU",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "fac-[Et4N]2[Re(CO)3(Br)3]",
+      "reported_as": "mother_liquor",
+      "evidence": "fac-[Et4N]2[Re(CO)3(Br)3] (11.8 mg, 0.015 mmol, 14.6 eq.) was dissolved in water (0.5 ml). ... The protein and metal solutions were then combined. The protein–metal mixture was then treated to 1 ml of the buffer solution and gently blended. ... These were left soaking in the mother liquor for the duration of the time series."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "imidazole",
+      "reported_as": "mother_liquor",
+      "evidence": "To the metal compound solution, imidazole was added (3.0 mg, 0.0441 mmol, 42.0 eq.) and dissolved. ... These were left soaking in the mother liquor for the duration of the time series."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "A buffer solution of 50:50 1.0 M NaCl and 0.05 M sodium acetate buffer at 4.5 pH was prepared. ... These were left soaking in the mother liquor for the duration of the time series."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "A buffer solution of 50:50 1.0 M NaCl and 0.05 M sodium acetate buffer at 4.5 pH was prepared. ... These were left soaking in the mother liquor for the duration of the time series."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paratone-N",
+      "reported_as": "cryo_soak",
+      "evidence": "Datasets from weeks 3, 18 and 38 were collected on the I04 beamline at Diamond Light Source (DLS). ... Diffraction data collections were performed at 100 K with Paratone-N as cryoprotectant."
+    }
+  ],
+  "note": "8QCU corresponds to the 38-week timepoint (PDB title: 'incubated for 38 weeks'; anchor text confirms 8qcu = HEWL-[Re(CO)3-Im]). Week-38 data were collected in the DLS batch (weeks 3, 18, 38), which used Paratone-N as cryoprotectant, as opposed to the laboratory batch (weeks 1, 11, 14) which used no cryoprotectant -- so Paratone-N is attributed here. All in-drop components (metal complex, imidazole, NaCl, sodium acetate) are tagged mother_liquor rather than drop because this entry specifically represents the crystal after the full incubation period, and the paper states the crystal remained in the same unexchanged solution ('left soaking in the mother liquor') for the entire time series, per curation rule 5 (last-solution/longest-meaningful-time-preferred)."
+}

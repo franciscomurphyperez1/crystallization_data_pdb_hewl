@@ -1,0 +1,60 @@
+{
+  "entry_id": "9TBL",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "chicken egg white lysozyme (Sigma, CAS-12650–88-3) was dissolved at a concentration of 50 mg mL−1 in 0.1 M Na acetate (pH 3.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "A 500 µL portion of this solution of was mixed with 500 µL of precipitant consisting of 17% NaCl, 5% PEG 8000 and 0.06 M Na acetate (pH 3.0) in an Eppendorf tube and incubated overnight at 20 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "mother_liquor",
+      "evidence": "A 500 µL portion of this solution of was mixed with 500 µL of precipitant consisting of 17% NaCl, 5% PEG 8000 and 0.06 M Na acetate (pH 3.0) in an Eppendorf tube and incubated overnight at 20 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "A 500 µL portion of this solution of was mixed with 500 µL of precipitant consisting of 17% NaCl, 5% PEG 8000 and 0.06 M Na acetate (pH 3.0) in an Eppendorf tube and incubated overnight at 20 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "The resulting crystal pellet (10 µL) was diluted with 20 µL of the precipitant buffer, with subsequent addition of 3 µL of 50% glycerol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "harvesting",
+      "evidence": "The resulting crystal pellet (10 µL) was diluted with 20 µL of the precipitant buffer, with subsequent addition of 3 µL of 50% glycerol."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "The resulting crystal pellet (10 µL) was diluted with 20 µL of the precipitant buffer, with subsequent addition of 3 µL of 50% glycerol."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "The resulting crystal pellet (10 µL) was diluted with 20 µL of the precipitant buffer, with subsequent addition of 3 µL of 50% glycerol."
+    }
+  ],
+  "note": "This paper describes two HEWL crystal forms: a room-temperature structure and a cryogenic structure. PDB title 'SSX Lysozyme at 100K' and the later statement 'The lysozyme data at cryogenic temperature were collected at BioMAX...Lysozyme crystal slurry...frozen directly in the cryo-stream' identify 9TBL as the cryogenic-structure crystal (batch method, chicken egg white lysozyme), not the room-temperature one (which used a different source, buffer pH, and vapor-diffusion/reservoir setup). Components from the room-temperature paragraph were excluded accordingly."
+}

@@ -1,0 +1,21 @@
+{
+  "entry_id": "6P4A",
+  "ph": 7.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "BisTrisPropane",
+      "system": "BisTrisPropane",
+      "reported_as": "drop",
+      "evidence": "Crystals of RigidR101D-Hy10 were grown in a vapor-diffusion hanging-drop format by combining equal volumes (2 μL) of protein complex (5.5 mg/mL) with well solution (100 mM BisTrisPropane [pH 7.0], 22% [wt/vol] PEG3350)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "Crystals of RigidR101D-Hy10 were grown in a vapor-diffusion hanging-drop format by combining equal volumes (2 μL) of protein complex (5.5 mg/mL) with well solution (100 mM BisTrisPropane [pH 7.0], 22% [wt/vol] PEG3350)."
+    }
+  ],
+  "note": "Anchor text identifies 6p4A as the RigidR101D-Hy10 complex (PDB title: HEL carrying R21Q and R73E complexed with HyHEL10/Hy10), so only that crystal's well solution was extracted, not the HEL3X or FlexR101D-Hy104X conditions described elsewhere in the same paragraph. No cryoprotectant is reported for this crystal: the paper explicitly states 'Apart from the HEL3X crystal, no explicit cryoprotection protocol was employed, and crystals were directly flash frozen in liquid nitrogen.'"
+}

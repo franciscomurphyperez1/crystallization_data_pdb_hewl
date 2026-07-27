@@ -1,0 +1,186 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6WEC
+PDB title: Multi-Hit SFX using MHz XFEL sources
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] A comparison of the Difference Electron Density (DED) maps from the first (PDB code 7TUM) and second (PDB code 6WEC) hit structure is presented in Fig.
+[paragraph] The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.
+[paragraph] Three structures were solved, single hit structure (PDB accession code 6WEB), first hit structure (PDB accession code 7TUM) and second hit structure (PDB accession code 6WEC) which have been deposited into the PDB.
+[paragraph] To compare the first (7TUM) and second hit (6WEC) structures, difference electron density maps (DED),,,, were generated in CCP4i2.
+[paragraph] The structures have been deposited in the Protein Data Bank (PDB), accession codes 6WEB (single hit structure), 7TUM (first hit structure) and 6WEC (second hit structure).
+[caption] Lysozyme structural maps showing the active site pocket.The electron density map with the omit map displayed for the active site region of lysozyme in a the first hit structure (7TUM) and b the second hit structure (6WEC). c Shows the first (red) and second (green) hit structures superimposed and overlaid with the difference electron density (DED) map for the active site and d shows the DED maps for a representative di-sulphide bond Cys115-Cys30.
+
+=== PAPER TEXT (paragraph_text, section: 'Methods' [methods_filtered]) ===
+[HEWL] Microcrystals of hen egg white lysozyme (HEWL) were grown by rapid-mixing batch method as describe in Wiedorn et al. (2018). The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5 and varied in size between 6 × 6 × 6 µm3 and 8 × 8 × 8 µm3 as characterised via an optical microscope.
+
+
+[HEWL] Experiments were performed at the SPB/SFX instrument at the European XFEL in September 2017 as part of European XFEL experiment p2012 as describe in Wiedorn et al. (2018). The SPB/SFX beam was focused using Compound Refractive Lenses (CRLs). Lysozyme (HEWL) crystals were delivered to a 1.125 MHz XFEL beam using a 3D printed GDVN,, nozzle with 60 µm gas and 50 µm liquid orifices. Design and fabrication details can be found in Knoska, J. et al. Various sample delivery jet speeds ranging between 40-102 m/s, were tested during the experiment. Data was measured using an AGIPD 1 M located 0.12 m downstream of the sample interaction region. All the data generate from these speeds were merged to generate the first and second hit data sets. The majority of the data was generated from three speeds, 42 m/s, 78 m/s and 102 m/s, and these were used to generate statistics for the beam profile. The two slowest jet speeds were checked experimentally in lab by dual-pulse imaging,, whilst the fastest jet speed (102 m/s) was theoretically determined (see Supplementary Information). A summary of the liquid and gas flow rates and their equivalent jet speeds are shown in Table 1, alongside the theoretically calculated 102 m/s jet speed.
+
+
+Experiment progress was monitored online using OnDA or serial crystallography reading data in real time from the European XFEL control system Karabo using the Karabo bridge, as outline in Wiedorn et al. (2018). SFX data processing was done as previously outlined in Wiedorn et al. (2018) using CrystFEL v.0.6.3 on peaks found by Cheetah using the indexing packages MOSFLM, DirAx and asdf. The SNR value was optimised for each dataset to allow optimal peak detection.
+
+
+The CrystFEL stream files with the indexed crystal data were used to identify the crystals classified as multi-hits for the different injector speeds. The stream files were analysed for multi-hits using the Whirligig script from the CrystFEL crystallography suite, which defines crystals hit twice as those that had similar crystallographic orientations (<5° change in angle between each pair of basis vectors) in consecutive frames. Based on this analysis we confirmed that a proportion of single crystals were hit twice, classifying them as multi-hit crystals. In addition, the lengths of the basis vectors had to be within 10% agreement to qualify as a multi-hit. Filtering using the Whirligig program based on these criteria alone does not account for the pulse train format of the European XFEL. Therefore, python code was developed to filter out any adjacent frames that were not from the same pulse train. This data was further sorted into three separate categories: data from crystals hit just once, data from the first hit of crystals hit twice (designated first hit), and data from the second hit of crystals hit twice (designated second hit). These three stream files were then used as the input files for further analysis in Python, using multiple parameters (integrated intensity, a*, b*, c*, h, k, l) within the stream files to calculate 1/d verses normalised integrated intensity plots.
+
+Python code was also used to analyse the CrystFEL stream files, where the change in orientation between all consecutive images was calculated in an identical manner to the Whirligig program. The output was plotted as a histogram, showing the change in angle (degrees) for consecutive images, to confirm those consecutive hits that were selected as the double hit data set were truly from the same crystal.
+
+
+Merging and scaling of the Bragg peaks were performed using Partialator in the CrystFEL suite version 8,. Figures of merit were calculated using compare_hkl (Rsplit, CC1/2, CC*) and check_hkl (SNR, multiplicity, completeness), that are also part of the CrystFEL suite,. To generate a complete dataset to compare the first hit with the second hit on the same crystal, data collected from all jet speeds (40-102 m/s) were merged to form the multi-hit structural data sets. Data from a single speed (42 m/s) was used to analyse and solve the single hit structure. The statistics for the single hits, first hits and second hit data sets are presented in Tables 2, 3 and the Wilson plots for all the data sets are shown in the Supplementary Information (Supplementary Fig. 4).
+
+
+[HEWL] Structure refinement was performed in Collaborative Computational Project 4 interactive version 2 (CCP4i2) using the MTZ output from CrystFEL. A solvent free version of lysozyme (PDB accession code 6FTR) was used as the initial starting model for molecular replacement in Phaser and the Rfree flags were generated (utilizing 10% of the data) followed by iterative cycles of Refmac5 refinement and rebuilding of the model in Coot. The MolProbity and Xtriage (Phenix) tools were used to validate the model. Three structures were solved, single hit structure (PDB accession code 6WEB), first hit structure (PDB accession code 7TUM) and second hit structure (PDB accession code 6WEC) which have been deposited into the PDB. To compare the first (7TUM) and second hit (6WEC) structures, difference electron density maps (DED),,,, were generated in CCP4i2. The two data sets were scaled, and the difference amplitudes determined by subtracting the observed structure factor amplitudes of the first hit data set from those of the second hit data set. The DED maps were then calculated by using the difference amplitudes and phases from the first hit data. The DED maps generated positive electron density (green, indicating the presence of increased density in the second hit data compared to the first hit data) and negative electron density (red, indicating decreased density in the second hit data compared to the first hit data) areas scaled to ±3σ contour levels. Figure 5a, c highlights the quality of the electron density maps surrounding the active site and a di-sulphide bond in lysozyme (which typically are more sensitive to the effects of radiation damage).
+
+
+The nominal energy for the SFX data collection was 9.232 keV. The beam size and beam profile were estimated based on 6773 individual YAG images collected using the in-line microscope positioned within in the chamber. The optical images were generated from single shots using a 15 µm thick Ce:YAG screen (see Supplementary Fig. 3 and “Methods”). The Point Spread Function (PSF) of the YAG was determined, based on published estimates (see Supplementary Fig. 3), to be 2 µm. Using an Edmund optics standard, the optical microscope resolution was determined to be 8 µm. A Lorentzian distribution was fitted to the optical images using Python code. The actual beam size was determined via a convolution, taking into account both the PSF for the YAG and optical microscope. A FWHM (FWHM = 2ɣ) for each image was determined from a Lorentzian fit to the beam profile using a 3 × 3 median filter and a 7.5% noise threshold applied to the data. A FW value of 82.38% (FW = 7.04ɣ) was also determined for each image, and the overall mean, minimum and maximum FW calculated for the complete data set. The mean, minimum, and maximum FWHMs and FW were calculated. Note that the experimentally determined beam size based on analysis of the occurrence of multi-hits as a function of jet speed (Fig. 1) was consistent with the X-ray beam size determined optically.
+
+
+[HEWL] The distance travelled by the crystal through the X-ray beam can be calculated based on the jet speed (see Table 1) and beam size. Using the upper limit on the measured size of the lysozyme crystals (i.e., 8 × 8 × 8 µm3) and the lowest possible jet speed (accounting for a 5% uncertainty—see Table 1) gives the minimum distance a single crystal could travel whilst still interacting with two consecutive X-ray pulses, spaced 886 ns apart. Assuming that at least 1 µm of the crystal needs to interact with the X-ray beam to generate a diffraction pattern, the minimum distance travelled by a single crystal hit twice by the XFEL beam was calculated. For the fastest jets, multi-hits were only possible in the presence of the maximum FW of the beam.
+
+
+To determine the dose the crystal receives during its interaction with the X-ray pulse two independent methods were used. The first method is based on Monte-Carlo modelling of the primary photoelectron trajectories, taking in account any photoelectron escape from the crystal that might occur subsequent to the crystal interacting with the X-ray pulse. This approach to determining the dose absorbed by the crystal was adapted from a discrete simulation of radiation damage model based on Marman et al.. The X-ray beam was modelled as a symmetric 2-dimensional Lorentzian distribution with a full width of 65.5 µm (accounting for 99% of the X-ray flux). The total X-ray interaction area accounted for in the model was 100 µm in diameter allowing the crystal to be simulated prior to entering and thus only partially exposed to the X-ray beam. The spatial resolution of the model was 0.1 µm. This was sufficient to allow us to determine the dose received by the crystal at different points within the beam (i.e., within the tail region or within the central portion of the beam) as it travels through the X-ray interaction region. The Lorentzian flux distribution and the appropriate X-ray cross-sections for photoionisation, elastic scattering, and Compton scattering at this X-ray energy were used to calculate the relevant interaction rates at any given point within the beam. The crystal was modelled as a square (8 µm × 8 µm); and was assumed to pass through the centre of the beam travelling perpendicular to the y-axis. The absorbed dose was calculated at 33 independent positions along the x-axis. These positions corresponded to the crystal moving from the edge of the beam to its centre in 1 μm steps; therefore 7 of the 33 positions corresponded to a partial hit, where part of the crystal remained unexposed and the remaining 26 positions corresponded to full exposure at varying incident flux densities. At each position, the dose absorbed by the exposed portion of the crystal was calculated. A summary of this approach to calculating the radiation damage is presented in Supplementary Fig. 5. We note that in the tail regions of the beam the dose received by the crystal can reduce by as much as two orders of magnitude. As an independent confirmation of the first approach, a second method, based on RADDOSE-3D version 4, using the XFEL option, assuming a Gaussian distribution for the beam (no collimation) and maximum full width of beam was used and the crystal was placed central to the beam. In summary, using these two independent methods, the dose absorbed by the crystal during both the first and second hits was calculated.
+
+| Target jet speed | 50 m/s | 75 m/s | 110 m/s* |
+|---|---|---|---|
+| Liquid flow (µl/min) | 15 | 13 | 13 |
+| Gas flow (mg/min) | 23 | 50 | 85 |
+| Experimental jet speed (m/s) | 42 ± 2.1 | 78 ± 3.9 | – |
+| Theoretical jet speed (m/s) | – | – | 102 ± 5.1 |
+| Total no. frames | 440,000 | 60,000 | 240,000 |
+| No. of hits | 10,726 (2.4%) | 1,638 (2.7%) | 3,733 (1.6%) |
+| No. of indexed frames | 9,970 (93%) | 1,509 (92.1%) | 3,474 (93.1%) |
+| No. double hits | 1190 | 28 | 20 |
+| No. single hits | 8780 | 1481 | 3454 |
+
+| Data Set | Single hit | First hit | Second hit |
+|---|---|---|---|
+| Diffraction source | European XFEL | European XFEL | European XFEL |
+| Photon Energy (mean value, eV) | 9232 | 9232 | 9232 |
+| Pulse energy at sample (assuming 50% beamline transmission, µJ) | 290 | 290 | 290 |
+| Wavelength (Å) | 1.3 | 1.3 | 1.3 |
+| Temperature (K) | 293 | 293 | 293 |
+| Detector | 1-megapixelAGIPD | 1-megapixelAGIPD | 1-megapixelAGIPD |
+| Pulse length (fs) | 50 | 50 | 50 |
+| Space group | P43212 | P43212 | P43212 |
+| a, b, c (Å) | 79.30, 79.30, 37.73 | 79.30, 79.30, 37.73 | 79.30, 79.30, 37.73 |
+| α, β, γ (°) | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 |
+| Resolution range (Å) | 21.66-2.10(2.15-2.10) | 35.49-3.20(3.28-3.20) | 21.66-2.10(2.15-2.10) |
+| Indexed | 10,106 | 962 | 962 |
+| No. of unique reflections | 7,418 (535) | 2072 (403) | 7,263 (494) |
+| Completeness (%) | 99.84 (100) | 93.6 (90.79) | 97.75 (92.34) |
+| Redundancy | 47.24 (28.34) | 4.55 (3.8) | 6.66 (3.98) |
+| 〈 I/σ(I)〉 | 5.1 (4.2) | 4.36 (8.3) | 2.9 (3.1) |
+| CC1/2 | 0.906 (0.796) | 0.412 (0.638) | 0.615 (0.413) |
+| CC* | 0.975 (0.942) | 0.764 (0.882) | 0.873 (0.764) |
+| Overall B factor from Wilson plot (Å2) | 19.58 | 32.8 | 20.4 |
+
+| Data Set | Single Hit | First Hit | Second Hit |
+|---|---|---|---|
+| Resolution range (Å) | 21.66–2.10(2.15–2.10) | 35.489–3.20(3.28–3.20) | 21.66–2.10(2.15–2.10) |
+| Completeness (%) | 99.84 (100) | 93.6 (90.79) | 97.75 (92.34) |
+| No. of reflections, working set | 6681 (737) | 1850 (129) | 6547 (716) |
+| No. of reflections, test set | 479 (56) | 207 (9) | 445 (49) |
+| Final Rcryst | 0.152 (0.114) | 0.314 (0.323) | 0.249 (0.244) |
+| Final Rfree | 0.216 (0.183) | 0.426 (0.406) | 0.299 (0.355) |
+| R.M.S. deviations |  |  |  |
+| Bonds (Å) | 0.0007 | 0.005 | 0.004 |
+| Angles (°) | 1.453 | 1.447 | 1.254 |
+| Average B factors (Å2) | 19.58 | 32.8 | 20.4 |
+| Protein | 20.61 | 11.44 | 21.44 |
+| Ligands | 37.73 | 27.46 | 37.24 |
+| Ions | 22.99 | 33.37 | 40.32 |
+| Waters | 29.96 | 28.35 | 28.01 |
+| Ramachandran plot |  |  |  |
+| Most favoured (%) | 98.43 | 88.98 | 96.85 |
+| Allowed (%) | 1.57 | 11.02 | 3.15 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

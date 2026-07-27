@@ -1,0 +1,53 @@
+{
+  "entry_id": "6IG6",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "The protein powder was dissolved into a buffer containing 10 mM Tris-HCl, pH 8.0 and 200 mM NaCl."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "The protein powder was dissolved into a buffer containing 10 mM Tris-HCl, pH 8.0 and 200 mM NaCl."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The lysozyme solution (200 μl; 50 mg/ml) was mixed with the crystallisation solution (200 μl) containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 10% (w/v) mM NaCl in 1.5 ml microcentrifuge tube, and subsequently mixed using a vortex machine at 3,000 rpm for 10 s."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "The lysozyme solution (200 μl; 50 mg/ml) was mixed with the crystallisation solution (200 μl) containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 10% (w/v) mM NaCl in 1.5 ml microcentrifuge tube, and subsequently mixed using a vortex machine at 3,000 rpm for 10 s."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The lysozyme solution (200 μl; 50 mg/ml) was mixed with the crystallisation solution (200 μl) containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 10% (w/v) mM NaCl in 1.5 ml microcentrifuge tube, and subsequently mixed using a vortex machine at 3,000 rpm for 10 s."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "Further, the crystal samples were stored in a solution containing 0.1 M sodium acetate, pH 4.0 and 0.2 M NaCl."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "Further, the crystal samples were stored in a solution containing 0.1 M sodium acetate, pH 4.0 and 0.2 M NaCl."
+    }
+  ],
+  "note": "Crystals grown by batch mixing (not vapor diffusion) in a microcentrifuge tube; the drop-stage NaCl wording in the paper is oddly phrased ('10% (w/v) mM NaCl'), likely a typo, but presence of NaCl at this stage is stated regardless of the concentration units. After growth the crystals were transferred to a separate storage/harvesting solution (0.1 M sodium acetate pH 4.0, 0.2 M NaCl) before being embedded in polyacrylamide for XFEL delivery; no distinct cryo-soak step is described (sample delivered at room temperature, not cryocooled)."
+}

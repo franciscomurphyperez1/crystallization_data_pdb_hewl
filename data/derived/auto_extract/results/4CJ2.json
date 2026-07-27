@@ -1,0 +1,66 @@
+{
+  "entry_id": "4CJ2",
+  "ph": 10.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Anti-CelD Affitins and CelD were mixed in a 2:1 molar ratio to obtain a final concentration of 20 mg/ml for CelD in 25 mM Tris-HCl pH 8.0 and 100 mM NaCl. Affitin H4 and HEWL were mixed in a 1:1 molar ratio and the complex was purified by gel filtration chromatography with a Superdex75 16/60 column, equilibrated with the same buffer."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "Anti-CelD Affitins and CelD were mixed in a 2:1 molar ratio to obtain a final concentration of 20 mg/ml for CelD in 25 mM Tris-HCl pH 8.0 and 100 mM NaCl. Affitin H4 and HEWL were mixed in a 1:1 molar ratio and the complex was purified by gel filtration chromatography with a Superdex75 16/60 column, equilibrated with the same buffer."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer for the HEWL-H4 complex was 20% PEG 8000 (w/v), 100 mM CAPS pH 10.5 and 200 mM NaCl."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "CAPS",
+      "system": "CAPS",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer for the HEWL-H4 complex was 20% PEG 8000 (w/v), 100 mM CAPS pH 10.5 and 200 mM NaCl."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer for the HEWL-H4 complex was 20% PEG 8000 (w/v), 100 mM CAPS pH 10.5 and 200 mM NaCl."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were frozen in 20% glycerol diluted with the crystallization buffer."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were frozen in 20% glycerol diluted with the crystallization buffer."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "CAPS",
+      "system": "CAPS",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were frozen in 20% glycerol diluted with the crystallization buffer."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were frozen in 20% glycerol diluted with the crystallization buffer."
+    }
+  ],
+  "note": "The freezing solution is explicitly described as the crystallization buffer diluted with glycerol, so the crystallization-buffer components (PEG 8000, CAPS, NaCl) are also recorded as present at the cryo_soak stage, alongside the growth-stage (drop) rows. pH 10.5 (growth/last-meaningful stage) is reported at top level per rule 7; the protein-stock buffer's pH 8.0 is not reported at top level since it precedes crystal growth."
+}

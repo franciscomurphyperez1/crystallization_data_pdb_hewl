@@ -1,0 +1,26 @@
+{
+  "entry_id": "7DER",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "A crystal of lysozyme without carbohydrate was obtained in H2O from 6 µl of a solution consisting of 15 mg ml−1 lysozyme and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 using the micro-batch method at 293 K."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "A crystal of lysozyme without carbohydrate was obtained in H2O from 6 µl of a solution consisting of 15 mg ml−1 lysozyme and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 using the micro-batch method at 293 K."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Prior to conducting the X-ray diffraction experiments, the crystals were flash-cooled in liquid nitrogen after soaking in 30%(v/v) glycerol buffer."
+    }
+  ],
+  "note": "7DER is the 'lysozyme-only sample' (PDB title 'Lysozyme alone in H2O'), identified via anchor text as the carbohydrate-free H2O crystal grown by micro-batch method; reported_as set to mother_liquor rather than drop since micro-batch has no reservoir/vapor-diffusion equilibration. The shared cryo-soak sentence applies to all X-ray diffraction crystals in this paper, including this one."
+}

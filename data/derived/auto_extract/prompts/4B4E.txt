@@ -1,0 +1,129 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4B4E
+PDB title: 1.00 A Structure of Lysozyme Crystallized with (R)-2-methyl-2,4- pentanediol
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The initial coordinates for (R)- and (S)-MPD were taken from PDB entries 4b4e and 4b4i, respectively, with H atoms added using the pdb2gmx utility of GROMACS.
+[paragraph] PDB reference: crystallized with (R)-2-methyl-2,4-pentanediol, 4b4e
+[paragraph] Atom OXT (residue Leu129) was omitted during the refinement for structures 4b4e and 4b4j.
+
+=== PAPER TEXT (paragraph_text, section: 'Materials / Protein crystallization / Data collection, refinement and structural analysis / Quantum-chemical calculations and molecular-dynamics simulations / Database analysis' [cryst_sec]) ===
+[HEWL] Lysozyme (catalog No. 2933, lot No. 36P9210) was purchased from Worthington Biochemical Corporation, Lakewood, New Jersey, USA. (R)-MPD and (S)-MPD were synthesized by Reuter Chemische Apparatebau KG, Freiburg, Germany. (RS)-MPD (catalog No. 68340, lot No. 1345630) was purchased from Sigma–Aldrich, St Louis, Missouri, USA. Tris base (catalog No. BP512-500), sodium azide (catalog No. S227I-500) and hydrochloric acid (catalog No. A144S-500) were purchased from Fisher Scientific, Pittsburgh, Pennsylvania, USA. All materials were used without further purification. The purity of the protein and the chemical and enantiomeric purity of (R)-, (S)- and (RS)-MPD were determined as described in the Supporting Information. Deionized water was obtained from an Integral 3 deionization system (Millipore, Billerica, Massachusetts, USA). Solutions were filtered through a Nalgene disposable 0.22 µm filter unit (Nalge Nunc International, Rochester, New York, USA) prior to use.
+
+[HEWL] Concentration measurements were carried out by UV–Vis extinction spectroscopy on a Beckman–Coulter DU800 spectrophotometer. The extinction coefficient of lysozyme at 280 nm was taken to be ∊0.1% = 2.64 mg ml−1 cm−1 (Aune & Tanford, 1969). Conductivity and pH measurements were performed using an Orion 4-Star conductivity and pH meter with a DuraProbe conductivity cell and a ROSS Sure-Flow pH electrode (Thermo Fisher Scientific, Waltham, Massachusetts, USA).
+
+
+[HEWL] Lysozyme was dissolved in 200 mM Tris (titrated to pH 8.0 with HCl; σ = 9.90 mS cm−1), washed three times in the same buffer in an Amicon Ultra-4 centrifugal filter device with a 3 kDa molecular-weight cutoff (Millipore, Billerica, Massachusetts, USA) and then concentrated to approximately 35 mg ml−1. Crystals were grown using the hanging-drop vapor-diffusion method in the EasyXtal 15-Well Tool (catalog No. 132006; Qiagen, Valencia, California, USA). Drops were made by mixing 10 µl protein solution with 10 µl reservoir solution. This mixture was vortexed briefly and three 5 µl drops were then dispensed onto the crystallization supports. The reservoir solutions (300 µl) were 60%(v/v) (R)-, (S)- or (RS)-MPD in water. A control experiment with only water in the reservoir was also carried out. The crystallization trays were left at 4.0 ± 0.5°C and inspected periodically by bright-field microscopy with an AxioImager A1m microscope (Carl Zeiss, Göttingen, Germany). Crystals of roughly 200 µm in size grew in about 5 d with MPD (Supplementary Fig. S1); crystals of similar size took about two weeks to grow in the control. The crystals were harvested with mounted cryoloops (Hampton Research, Aliso Viejo, California, USA). No cryoprotectant was used, except for the crystals grown in the control, which were dipped into Paratone N (Hampton Research, Aliso Viejo, California, USA) immediately before the diffraction measurements.
+
+
+[HEWL] All X-ray diffraction data were recorded on beamline X6A at the National Synchrotron Light Source, Brookhaven National Laboratory, Upton, New York, USA between 13.5 and 15.1 keV. All data were recorded at 100 K using an ADSC Q270 CCD detector (ADCS, Poway, California, USA). Data were indexed, integrated and scaled in HKL-2000 (Otwinowski & Minor, 1997). Lysozyme crystal structures were solved by molecular replacement using MOLREP (Vagin & Teplyakov, 2010) and the model from PDB entry 1iee (Sauter et al., 2001). Each model was refined by restrained maximum-likelihood refinement with REFMAC (Murshudov et al., 2011; Winn et al., 2011) with individual anisotropic temperature factors and manual building performed in Coot (Emsley et al., 2010). After the final refinement, the stereochemistry of the structures was assessed with PROCHECK (Laskowski et al., 1993). All figures were prepared with PyMOL (http://www.pymol.org).
+
+
+Ab initio electronic structure calculations for the nine (R)-MPD conformers 1–3 (see Fig. 2) were performed with Gaussian09 (Frisch et al., 2009). Stationary points were located on the local potential surfaces for these nine conformers at a modest level of quantum-chemical theory, using the second-order Møller–Plesset perturbation (MP2) method (Møller & Plesset, 1934) and the 6-311++G(d,p) medium-sized basis (Clark et al., 1983) set for C, H and O atoms. The program package defaults, including criteria for wavefunction convergence and locations of stationary points on potential surfaces, were used. The nine initial input structures were the result of a qualitative conformational analysis of the all-staggered conformational possibilities for (R)-MPD. Conformer 1a was assumed to be intramolecularly hydrogen-bonded; we were able to focus on a single conformer because the geometry-optimized energies of different intramolecularly hydrogen-bonded rotamers about C—O bonds differed by less than 1 kJ mol−1. As expected, inversion of configuration at C4 to give (S)-MPD gave identical computational results.
+
+We examined the effect of water solvation on the relative conformer energies at the same level of quantum-chemical theory, incorporating the default integral equation formalism variant (IEF) within the polarizable continuum model (PCM) for placing a solute in a cavity within the solvent reaction field (SCRF; Tomasi et al., 2005).
+
+Molecular-dynamics simulations of both (R)-MPD and (S)-MPD were performed using GROMACS v.4.0.5 (Hess et al., 2008). The initial coordinates for (R)- and (S)-MPD were taken from PDB entries 4b4e and 4b4i, respectively, with H atoms added using the pdb2gmx utility of GROMACS. Simulations were run in vacuo with one molecule of either (R)- or (S)-MPD placed in a cubic box of length 3.0 nm with periodic boundary conditions. Since MPD has no net charge, no counterions were added. The topology files were constructed using parameters for OPLS-AA atom types (Jorgensen et al., 1996; Jorgensen & Tirado-Rives, 1988). The properties of the atoms used in the topology file for both enantiomers are shown in Supplementary Table S1.
+
+The OPLS-AA all-atom force field was used in running simulations. Each simulation box was subjected to energy minimization using the steepest-descent method. Simulations were run using the NVT ensemble, and the temperature was held constant at 300 or 370 K using the V-rescale thermostat (Bussi et al., 2009) with a coupling constant of 0.1. Electrostatic interactions were treated using the particle mesh Ewald algorithm (Essmann et al., 1995) using electrostatic, van der Waals and neighbor-list cutoffs of 0.9 nm. The SHAKE constraint algorithm (Ryckaert et al., 1977) was used to constrain all bonds with a tolerance of 0.0002. Simulations were run for 100 ns, using 1 fs time steps and saving coordinates and energies every 1 ps. The first 10 ns of each simulation were considered to be equilibration time and were not used in subsequent analysis.
+
+Annealing simulations were run with (R)-MPD in vacuo. The systems were prepared as above. In each of 100 simulations, the initial velocities were independently randomly generated. The initial temperature was 370 K and the simulation was run for 200 ps. Over every subsequent 200 ps, the temperature was decreased linearly with time by 5 K. Thus, 14.6 ns after the beginning the simulations the temperature reached 5 K. During the next 200 ps, the temperature was decreased linearly with time to 0.1 K. The simulation continued at this temperature until it had run for a total of 20 ns.
+
+Trajectory analysis was performed with the GROMACS utilities package. For clarity, we report torsion angles in the range 0 to 360° instead of the customary −180 to 180° (torsion angles greater than 180° can be converted to the usual negative torsion angles by subtracting 360°).
+
+
+MPD conformations were extracted from the RCSB Protein Data Bank (PDB; http://www.pdb.org; Berman et al., 2000) and the Cambridge Structural Database (CSD; Allen, 2002). The PDB was searched using the chemical IDs for either (R)-MPD (MRD) or (S)-MPD (MPD) together with two additional requirements: X-ray resolution between 0 and 1.5 Å and sequence homology of less than 90% to other macromolecules. This search yielded 49 protein structure hits for MRD and 89 protein structure hits for MPD. Some of these hits contained both enantiomers, yielding 117 unique protein structures with (R)- or (S)-MPD. [We note that numerous protein structures had more than one (R)- or (S)-MPD molecule associated with them.] These molecules were inspected using Coot (Emsley et al., 2010) with the structure and electron-density maps (2F o − F c and F o − F c) downloaded through the Uppsala Electron Density Server (Kleywegt et al., 2004). Hits that had no density or no structure factors were discarded. The quality of the electron-density map, the local hydrogen bonding and the atomic B factors of the molecules were used to check whether the assigned model (R)- or (S)-MPD structure was acceptable as is, i.e. whether the enantiomer and conformer selected were supported by the data. Acceptable structures were kept, while unacceptable structures were either discarded (because the torsion angles of the molecule could not be determined unambiguously) or reassigned to achieve a better agreement between the model and the electron density. The torsion angles of the acceptable and reassigned structures were measured using the built-in function of Coot. A total of 221 molecules were retained: 109 were (R)-MPD and 112 were (S)-MPD.
+
+The CSD was searched with ConQuest (Bruno et al., 2002) using the chemical formula of MPD (C6H14O2). The resulting 28 hits were inspected and only the seven hits that corresponded to 2-methyl-2,4-pentanediol were retained (reference codes BACXIM10, FALDUS, KOFPAW, NIRQIO, NOSVOG, PIVYEZ and TECYIJ). The hits, some of which contained multiple molecules of both enantiomers, were examined using Mercury (Bruno et al., 2002). Since no structure-factor information was available, the assigned model (R)-MPD or (S)-MPD structures were accepted as is, unless the local hydrogen bonding suggested that the structure be reassigned. The torsion angles of the acceptable and reassigned structures were measured using the built-in function of Mercury. A total of ten molecules were retained: three were (R)-MPD and seven were (S)-MPD.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

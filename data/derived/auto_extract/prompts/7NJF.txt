@@ -1,0 +1,143 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7NJF
+PDB title: Hen egg white lysozyme (HEWL) grown inside HARE serial crystallography chip
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] 2 ▸ d) for chip 3 (not centrifuged) and chip 4 (centrifuged) data sets from in-chip-grown crystals (Table 1 ▸) and the refined structures have been deposited in the Protein Data Bank (PDB entries 7nkf and 7njf, respectively).
+[paragraph] PDB reference: in-chip-crystallized lysozyme, with centrifugation, 7njf
+
+=== PAPER TEXT (paragraph_text, section: 'Protein preparation and crystallization / In situ protein crystallization / Serial X-ray diffraction experiments' [cryst_sec]) ===
+[HEWL] ## Lysozyme
+
+[HEWL] Lysozyme from chicken egg white was purchased from Sigma (catalogue No. L6876). The lyophilized powder was dissolved to 65 mg ml−1 in 50 mM sodium acetate pH 4.7. 5 µl protein solution was mixed with 5 µl precipitant solution (33% PEG 4000, 0.5 M NaCl, 50 mM sodium acetate pH 4.5) prior to deposition on the chip.
+
+
+Proteinase K from Tritirachium album was purchased from Sigma (catalogue No. P6556). The lyophilized powder was dissolved to 60 mg ml−1 in 50 mM HEPES pH 7.0. 5 µl protein solution was mixed with 5 µl precipitant solution (1 M NaNO3, 0.1 M sodium citrate pH 6.5) prior to deposition on the chip.
+
+
+Xylose isomerase from Streptomyces rubiginosus was purchased from Hampton Research (catalogue No. HR7-102) and stored for several years. The stock crystals were dissolved in water, washed repeatedly in a concentrator to exchange the storage buffer and concentrated to 80 mg ml−1. 5 µl protein solution was mixed with 5 µl precipitant solution [35%(w/v) PEG 3350, 200 mM lithium sulfate, 10 mM HEPES/NaOH pH 7.5] prior to deposition on the chip.
+
+
+The human γS-crystallin variant (N15D/Q121E/N144D/N54D/Q93E/Q64E/Q17E/Q107E/Q71E) was created using site-directed mutagenesis PCR from the wild-type construct with an N-terminal 6×His tag and a Tobacco etch virus (TEV) protease cleavage sequence. Escherichia coli Rosetta (DE3) cells were transformed with a pET-28a(+) vector (Novagen, Darmstadt, Germany) containing the human γS-crystallin variant cDNA. Overexpression was achieved using Studier’s autoinduction protocol (Studier, 2005) for 1 h at 37°C followed by 20–24 h at 25°C. The cells were lysed via sonication and the supernatant of the lysate was loaded onto an Ni–NTA column (Applied Biosystems, Foster City, California, USA). The tagged protein was eluted using imidazole and the tag was cleaved by TEV protease (produced in-house). The protein and tag were separated by reapplication to the Ni–NTA column. A final size-exclusion purification was performed on a HiLoad 16/600 Superdex 75 pg column (GE Healthcare Life Sciences, Piscataway, New Jersey, USA). The protein was lyophilized for storage, resolubilized, buffer-exchanged into 50 mM HEPES pH 7.0, 5 mM DTT, concentrated to 20 mg ml−1 and stored at 4°C for several months. 5 µl protein solution, diluted to 11 mg ml−1 in 50 mM HEPES pH 7.0, was mixed with 5 µl precipitant solution [20%(w/v) PEG 3350, 0.1 M sodium acetate pH 5.45] prior to deposition on the chip.
+
+
+Cloning of the HEX-1 gene (GenBank accession No. XM_958614) from the filamentous fungus Neurospora crassa has been described previously (Lahey-Rudolph et al., 2020). In brief, the HEX-1 coding sequence was amplified using the primers 5′-TACTACGACGACGACGXTCACG-3′ (sense) and 5′-GAGGCGGGAACCGTGGACG-3′ (antisense) and blunt end-ligated into the EheI site of a pFastBac1 vector containing the sequence 5′-ATGGGCGCCTAA-3′ between the BamHI and HindIII restriction sites. For baculovirus production, recombinant bacmid DNA was generated in E. coli DH10EmBacY cells (Geneva Biotech) and used for lipofection of Spodoptera frugiperda Sf9 insect cells. The virus titer was calculated using the TCID50 (tissue-culture infectious dose) in a serial dilution assay as described previously (Lahey-Rudolph et al., 2020).
+
+Intracellular crystallization of HEX-1 was achieved by infecting 9 × 105 Trichoplusia ni High Five insect cells with the Hex-1-encoding recombinant baculovirus (rBV) in a well of a six-well cell-culture plate in 2 ml serum-free ESF921 medium (Expression Systems) with a multiplicity of infection (MOI) of 1. The cells were incubated at 27°C for 96 h. In cellulo crystal formation was verified by light microscopy using a Nikon Ts2R-FL microscope employing differential interference contrast. For chip loading, the cells were resuspended in cell-culture medium in the well and transferred into a 1.5 ml tube. After centrifugation for 1 min at 200g, the cell pellet was resuspended in 200 µl ESF921 medium and the cell suspension was pipetted onto the chip. Excess medium was removed using a custom-made vacuum system (Mehrabi et al., 2020).
+
+
+
+The HARE chips used in these experiments have previously been described in detail (Mehrabi et al., 2020). Briefly, lithographic techniques were used to produce >20 000 tapered bottomless wells, also called features, in single-crystal silicon. These have 6 × 6 or 8 × 8 compartments containing 24 × 24 or 20 × 20 features, respectively, with top openings of 82 × 82 µm that taper to 10 × 10 or 15 × 15 µm (Fig. 1 ▸ a). Chips with larger bottom openings of 25 × 25 µm were used for the experiments with intracellular crystals and in order to visualize the crystals in a stereomicroscope. These previously undescribed chips had 3 × 3 compartments with 53 × 53 features.
+
+Vapor-diffusion micro-crystallization procedure within the HARE chip. (a) Silicon HARE chip with 6 × 6 compartments containing 24 × 24 features per compartment. The cross section shows the dimensions of the features. (b) A blade is used to spread a minimal amount of crystallization mixture evenly over the surface of the chip and into the features. (c) Six chips can be placed in the crystallization tray to conduct canonical vapor-diffusion crystallization experiments. Sample consumption is minimized to 10 µl crystallization solution (using just 5 µl of protein stock solution) per chip.
+
+
+10 µl of the premixed solution containing equal amounts of protein and precipitant solutions was deposited via pipette in even droplets across one row of compartments of the freshly glow-discharged chips. A thin, flexible metal blade was used to spread the liquid evenly over the surface and into the features of the chip (Fig. 1 ▸ b). The chip was quickly sealed with transparent tape inside the custom chip crystallization tray over 3 ml precipitant solution. Growth was observed with an Olympus SZX10 microscope and images were captured with an Olympus DP27 camera. The Olympus Stream software was used for size measurements.
+
+
+To streamline vapor-diffusion micro-crystallization with the HARE chips, we designed a custom in-chip crystallization box. Following a conventional vapor-diffusion approach, the crystallization solution can be loaded onto the chip and placed on the crystallization box filled with mother liquor. Sealing of the box with conventional crystallization tape prevents dehydration of the mother liquor and allows in-chip crystallization of the proteins. This box roughly matches the SBS plate format, and several boxes can be stacked for convenient storage (Fig. 1 ▸ c). Information to reproduce the crystallization tray using a 3D printer is available in the supporting information. All 3D-printed parts were printed from Formlabs clear resin FLGPCL04 (Somerville, Massachusetts, USA).
+
+
+For in-chip crystallization of HEX-1 in living insect cells, the chips were coated with a 0.1 mg ml−1 aqueous solution of poly-d-lysine for 1 h and washed twice with PBS pH 7.0. The chips were subsequently submerged in ESF921 medium and covered with 9 × 105 High Five cells per chip. After 20 min incubation at 27°C for adhesion of the cells to the surface of the chips, the cells were infected with the HEX-1-encoding rBV at an MOI of 1 and incubated at 27°C until the beamtime at 96 h post-infection (h.p.i). The chips were imaged via the beamline camera using an IR light source. Since the HARE chips are transparent to IR light, the cells can be seen within the feature of the chip as well as on its surface.
+
+
+The chips were transferred into a new crystallization tray to avoid spillover of the reservoir solution during centrifugation. They were quickly resealed over ∼500 µl water to maintain hydration. For sensitive crystals, it may be advisable to use mother liquor rather than water. A Concentrator Plus centrifugal evaporator unit (Eppendorf) with an A-2-VC plate rotor was used in centrifuge mode at 1400 min−1 without vacuum and the plates were spun for 1 min and returned to their original tray for storage until data collection.
+
+
+
+All serial X-ray diffraction experiments were conducted at room temperature on EMBL beamline P14-2 (T-REXX) at the PETRA III synchrotron at DESY, Hamburg (https://www.embl-hamburg.de/services/mx/P14_EH2/). The chips were mounted in chip holders inside a humidified chamber to prevent dehydration (Mehrabi et al., 2020). They were sealed with 2.5 µm Mylar foil seals and then connected to the SmarAct translation stages as described previously (Schulz et al., 2018; Sherrell et al., 2015; Mehrabi et al., 2020). These three-axis piezo translation stages precisely control the movement of the chip’s features into the X-ray beam. Diffraction images were recorded on an EIGER 4M or a PILATUS 2M detector. Data collection was performed at room temperature at a photon energy of 12.65 or 12.7 keV, with a single diffraction pattern recorded for each feature. Diffraction images were visualized via the Adxv software (Arvai, 2019).
+
+
+[HEWL] Diffraction data were processed using CrystFEL for peak finding, integration (White et al., 2012). Phasing was performed by molecular replacement using Phaser (McCoy et al., 2007). PDB entries 1dpx (Weiss et al., 2000), 6j43 (S. J. Lee & J. Park, unpublished work), 6qni (Mehrabi, Shulz, Agthe et al., 2019), 6fd8 (Thorn et al., 2019) and 1khi (Yuan et al., 2003) were used as search models for lysozyme, proteinase K, xylose isomerase, the γS-crystallin variant and HEX-1, respectively. Phenix was used for refinement and the structures were manually edited in Coot between rounds of refinement (Liebschner et al., 2019; Emsley et al., 2010). Structure images were produced in PyMOL (Schrödinger).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

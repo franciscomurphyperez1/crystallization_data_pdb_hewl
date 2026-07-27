@@ -1,0 +1,108 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4OWH
+PDB title: PtBr6 binding to HEWL
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: 4owh
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization conditions / X-ray diffraction data collection, protein structure solution and model refinement' [cryst_sec]) ===
+[HEWL] HEWL crystals were prepared using a batch method as outlined by Blundell & Johnson (1976). 60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution. HEWL crystals were then soaked for 24 h in a 10 mM solution of either K2PtCl6, K2PtBr6 or K2PtI6. Each heavy-atom compound solution was obtained from a pre-made stock solution at 50 mM in acetate buffer.
+
+
+A crystal from each soaking condition was scooped into a loop using Paratone as a cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶). The XRD data-collection strategy used led to a high completeness of unique data, high anomalous difference completeness and a reasonable level of data redundancy. All XRD data were processed using the PROTEUM2 software package (Bruker AXS, Madison, WI, USA).
+
+[HEWL] The crystal structures were solved using Phaser (McCoy et al., 2007) followed by rigid-body and restrained refinement with REFMAC5 in CCP4 (Murshudov et al., 2011), using the previously reported lysozyme structure with PDB code 2w1y as the molecular search model (Cianci et al., 2008). The use of Phaser was probably not required as 2w1y is relatively isomorphous to these crystals. Model building, adjustment and refinement were carried out using Coot (Emsley & Cowtan, 2004) and REFMAC5 (Murshudov et al., 2011) in CCP4. Ligand-binding occupancies were calculated using SHELXL (Sheldrick, 2008). The crystallographic and molecular model-refinement parameters for K2PtI6 are summarized in Table 1 ▶ and those for K2PtCl6 and K2PtBr6 are given in Supplementary Table S11. All figures were produced using CCP4mg (McNicholas et al., 2011).
+
+All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å and a fixed temperature of 100 K (Table 1 ▶).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

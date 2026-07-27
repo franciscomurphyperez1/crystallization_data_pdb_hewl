@@ -1,0 +1,135 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9B7C
+PDB title: high-resolution ambient temperature structure of lysozyme soaked with sodium iodide
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The monochromatic sodium iodide–soaked lysozyme structure presented here has been deposited in the PDB () with ID 9B7C.
+
+=== PAPER TEXT (paragraph_text, section: 'MATERIALS AND METHODS' [methods_filtered]) ===
+The multivariate Wilson distribution we present here is implemented as a prior distribution in the Careless software package. Careless uses gradient-based optimization to maximize a Bayesian objective function (, ), which is the sum of the expected log likelihood of the observed data plus the Kullback-Leibler divergence between the structure factors and the prior distribution. The likelihood of the data describes the probability of the observed diffraction intensities, Ih,i, conditional on scale Σh,i, and structure factor amplitudes Fh. The likelihood also accounts for the estimated errors in the observed intensities. The objective function is computed as described in equations 21 and 22 of Dalton et al. () using reparametrized samples () from a truncated normal surrogate posterior (variational distribution). For clarity, we reproduce this objective function
+
+The evidence lower bound () depends on the parameters of the surrogate posterior distributions, qF and qΣ. qΣ is parameterized by a neural network with parameters θ, whose architecture is described in previous work () qF is parameterized by independent truncated normal distributions for each reflection with location and scale parameters supported on [0,∞) for centric reflections and (0,∞) for acentrics. Ih,i refers to the intensity of a particular observation i for reflection h. s indexes reparameterized samples from the surrogate posteriors
+
+Reparameterization is implemented in the TensorFlow Probability library (). The prior distribution enters the objective function through the ultimate term, logp(Fh,s). Previously (), we exclusively used a univariate Wilson distribution as a prior for this term
+
+where εh is the multiplicity of the reflection h, an integer value determined by the crystal’s symmetry. Note that because the scale function Σh is parametrized separately within Careless, it does not appear in expressions for p(Fh,s).
+
+One of the features of variational inference is its flexibility. In this work, we leverage the inherent flexibility of reparameterization-based variational inference to extend the Careless package with a multivariate prior distribution. To do so, the Careless command line interface requires users to supply separate unmerged datasets for each node they wish to model (as in Fig. 7A and fig. S14). Careless asks the user to specify the parent of each node and the expected double-Wilson parameter . Internally, this changes how the prior is calculated as follows
+
+where Pa(h) denotes the parent reflection of h. Where a particular reflection has no parent because it is the root node, the prior defaults to the univariate Wilson model. When the parent observation is systematically absent (0) because of crystal symmetry but the child observation is not constrained to be 0, we use the above expression with FPa(h),s = 0. The folded normal distribution’s probability density function is
+
+while that of the Rice distribution is
+
+where I0 denotes the modified Bessel function of the first kind with order zero. For numerical stability, both probability densities are computed directly in log space.
+
+
+Collection of the Laue diffraction data for PYP was described previously (). We performed indexing, geometry refinement, wavelength assignment, and integration using Precognition version 5.2.2 (Renz Research Inc.). Precognition-integrated intensities were written to mtz files and then scaled and merged with Careless version 0.4.1, with use of a bivariate prior on the dark and 2-ms time point mtz files. Fifteen different double-Wilson r values were used, with r varied for each Careless run as 1 to 0.5run number. Epinorm (Renz Research Inc., as bundled with Precognition) was also used for scaling and merging these data. Correlation coefficients were computed using careless.cchalf, careless.ccpred, and custom scripts based on GEMMI version 0.6.2 () and reciprocalspaceship version 1.0.1 (). Isomorphous difference maps were first phased with a dark model refined in PHENIX version 1.20.1 () from Protein Data Bank (PDB) ID 2PHY () and then weighted using reciprocalspaceship according to
+
+for structure factor amplitude differences ΔF (short for ΔFhkl) and their errors σΔF, with angled brackets indicating averages over Miller indices. Using the same refinement procedure, dark and 2-ms models were refined for Fig. 2. Local scaling was performed using a custom script available in the Zenodo deposition and SCALEIT (CCP4 software suite version 7.1) was run from rs-booster version 0.1.2 (https://github.com/rs-station/rs-booster) as rs.scaleit (see Supplementary text S7).
+
+Difference maps were visualized in PyMOL version 2.5.2 (). Data processing scripts can be found in the Zenodo deposition.
+
+[HEWL] ## Lysozyme data collection
+
+[HEWL] NaI-soaked lysozyme crystals were prepared as described previously (). Monochromatic data were collected on the Northeastern Collaborative Access Team (NE-CAT) beamline 24-ID-C (Advanced Photon Source, Argonne National Laboratory) on 12 August 2020. Diffraction data were collected at ambient temperature (about 295 K). Three 1440-image passes (720°) were collected from a single crystal of lysozyme with an exposure time of 0.1 s and an oscillation angle of 0.5°. The incident x-ray intensity, at an energy of 11.95 keV, was attenuated to 0.5% transmission, which corresponds to an estimated flux of 2.4 × 1010 photons s−1. Data were collected using helical acquisition, so that dose was evenly distributed along the crystal. The PILATUS 6M-F detector (Dectris) was positioned at the minimal distance of 150 mm.
+
+Laue data were collected on the same day at BioCARS (Advanced Photon Source, Argonne National Laboratory), similar to data collection described in previous work (), except that Laue stills were collected in 1° steps. Data were collected at ambient temperature (about 295 K).
+
+[HEWL] ## Thermolysin and lysozyme
+
+[HEWL] Careless 0.4.1 was run with a bivariate prior, sweeping over 15 double-Wilson r values on two datasets, one of thermolysin containing 3160 images collected from a serial XFEL experiment, CXIDB 81 () and one of lysozyme containing the first 720 images from the above data collection. Lysozyme data were indexed and integrated using Precognition (Renz Research Inc.) and Laue-DIALS version 0.4 () (https://github.com/rs-station/laue-dials). Thermolysin unmerged intensities (in DIALS .pickle format) were obtained from CXIDB 81 (www.cxidb.org/id-81.html). Both datasets were split according to Friedel symmetry and scaled and merged in Careless, applying the bivariate prior to relate anomalous half datasets. In the case of thermolysin, direct optimization of r was done in Careless 0.5.3. Next, the anomalous half datasets were combined into single datasets of merged structure factor amplitudes. Correlation coefficients on these datasets were computed using careless.cchalf, careless.ccpred, and careless.ccanom (). For lysozyme, we used Epinorm (Renz Research Inc.) as a benchmark for scaling and merging. The scaling benchmark for thermolysin (using cctbx.xfel version 2021.11.dev3 + 4.g05389c3054) was described previously (). Phenix version 1.20.1 () was used to phase the resultant structure factor amplitudes by isomorphous replacement with PDB ID 2TLI in the case of thermolysin and with a high-resolution monochromatic model in the case of lysozyme (table S1). In addition, an anomalous omit map was phased. The phases and omit map were then used for visualization of anomalous omit peaks with PyMOL and measurement of peak heights with reciprocalspaceship. Data processing scripts can be found in the Zenodo deposition.
+
+
+Data collection and analysis of a crystallographic drug fragment screen of SARS-CoV-2 Nsp3 Mac1 have been previously described (). For the work described here, 1 unmerged apo. dataset and 16 unmerged holo HKL files (previously processed using XDS (X-ray Detector Software) version 31 January 2020) were converted to mtz files and then processed with Careless version 0.4.1, with use of a univariate or multivariate prior to relate the apo. and 16 holo datasets. The Bayesian network was trained following fig. S14, with dependencies drawn between the apo. dataset and each of the 16 holo datasets (see Supplementary Text). In addition, we introduced a control apo. dataset, a duplicate of the reference that also depended on the reference apo. dataset, and difference maps were computed by subtracting each holo dataset from the control apo. dataset. To compensate for the duplication of the reference apo. dataset, we multiply the errors of the intensities by . The double-Wilson r was set to a uniform value for all 16 apo-holo dependencies and was varied between Careless runs as 1 to 0.5run number. Metadata keys included observed Miller indices, detector position and positional encoding, image number, the azimuthal angle PSI (), diffracted beam direction parameters ALF1 and BET1 (), and dataset one-hot encoding. The PSI angle, ALF1, and BET1 metadata keys are from integration in XDS. To perform one-hot encoding of dataset IDs, one metadata key is created for every dataset. Each reflection receives the value 1 in the corresponding dataset column and elsewhere 0. One-hot encoding was implemented using a reciprocalspaceship script. Correlation coefficients were computed using careless.ccpred. Apo. phases were obtained by refinement of a model against the apo. amplitudes scaled using a univariate prior. Refinement was performed using PHENIX version 1.20.1. The apo. phases were then used for creating isomorphous difference maps of each holo minus apo. dataset. We created difference maps and calculated peak heights and real-space correlation coefficients using rs-booster version 0.1.1 (https://github.com/rs-station/rs-booster). To compute an Fc − Fc map, we used phenix.fmodel to compute Fc values from PDB ID 7KQO as the apo. model and PanDDA models as the holo models. We then scaled the Fc,holo to the Fc,apo. PanDDA models, 1-BDC values, and Z maps were taken from an analysis that included all previously reported datasets (, ). Data processing scripts can be found in the Zenodo deposition.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

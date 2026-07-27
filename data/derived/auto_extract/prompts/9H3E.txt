@@ -1,0 +1,121 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9H3E
+PDB title: Hen egg white lysozyme crystallization and structure determination at room temperature in the CrystalChip
+
+=== PAPER TEXT (paragraph_text, section: 'Setting up crystallization assays / Chip storage and transportation / In situ crystal analysis / Data processing and structure determination' [cryst_sec]) ===
+Unpack a new chip and check that your P10 pipette tips perfectly fit the sample inlet of the chip to get a good seal.Pipette 5–6 μL of protein solution and insert the pipette tip in the sample inlet perpendicularly to the chip surface (Fig. 2).Gently inject the protein solution and fill the eight channels.The sample solution must reach the end of each channel up to the funnel of the reservoirs.Gently remove the tip and seal the sample inlet with a piece of tape.Deposit 5 μL of crystallization solution in each chip reservoir. The pipette tip must be placed in the funnel toward the channel to avoid the formation of an air bubble between the crystallization and protein solutions.Seal the eight reservoirs with a piece of tape.Annotate your experiment on the flat surface on the left‐hand site of the chip with a permanent marker.
+
+
+Clip the chips on dedicated holders and incubate them at an appropriate temperature (typically 278 or 293 K).Check the chips daily under the microscope to detect the growth of crystals (Fig. 3).Holders (Fig. 4B) can be safely stacked on top of each other to save space in the incubators or on the shelves.These holders are also very convenient for crystal observation under the microscope or using an imaging system adapted to SBS microplates.To travel with the chips or to send them by express mail to a synchrotron facility, place them with their holder in the insulated container (Fig. 4C). The latter may be additionally packed in a polystyrene box for a better protection against temperature variations.
+
+[HEWL] Examples of crystals grown at 293 K in CrystalChip. (A) HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5. (B) Crystals of carbonic anhydrase II grown with a protein solution at 35 mg·mL−1 and a crystallization solution containing 50 mm Tris/HCl, 1.6 m sodium citrate, pH 7.8. (C) RTL4 crystals grown with a protein solution at 4 mg·mL−1 and a crystallization solution containing 14% (w/v) PEG 3350, 50 mm Bis‐Tris/HCl pH 6.5–7.0. Crystals can grow until they completely fill the channels (section 80 μm × 80 μm).
+
+(A) Chips can be clipped on SBS holders for storage at various temperatures. This type of holder can be gripped by robotic arms for data collection at synchrotron beamlines. (B) Chips can be safely carried or shipped to synchrotron facilities using an insulated container. (C) A light holder is used to attach the chip to standard magnetic goniometers (see also Fig. 5).
+
+
+Insert the chip in the light holder and attach the latter to the magnetic head of the goniometer (Fig. 5).Orient the chip vertically, that is, perpendicularly to the X‐ray beam and the on‐axis camera view, with its thick layer on the beam side and its thin layer on the detector side. Letters and numbers must be readable with the alignment camera.Translate the chip to center the beam on a crystal in the top channel (Fig. 6A).Attenuate the X‐ray beam to 5–20% transmission to avoid rapid decay due to radiation damage at room temperature (adapt with beamline scientists).Collect a dataset with a rotation from −15° to +15° with respect to the vertical position.Launch automatic data processing to evaluate the diffraction quality (Fig. 6B).Translate the chip along the channel to center on the next crystal in the channel. When reaching the end of a channel, translate the chip to explore the parallel channel.Repeat these operations to characterize all crystals of the chip (serial strategy).In case the goniometer has limited translation possibilities, the chip can be flipped by 180° on the holder to reach its second half.
+
+CrystalChip with its holder on the goniometer of beamline BM07‐FIP2 at ESRF.
+
+Example of ISPyB interface at ESRF [] for on‐the‐fly data processing (A) for a monoclinic crystal of carbonic anhydrase II. This automatic pipeline allows a rapid evaluation and an initial sorting of the partial datasets. (B) Crystal centered in the beam symbolized by the blue rectangle (size 200 × 100 μm at beamline BM07‐FIP2). (C) BLEND dendrogram showing the clustering of carbonic anhydrase II datasets as a function of cell parameter similarity. Closest data can then be merged. The variation of cell parameters is very low at room temperature, as low as ~ 0.28% at max in this example.
+
+
+Automatic data processing [, ] should be launched during data collection to get a first evaluation of crystal diffraction quality (Fig. 6B).Select best samples based on this first evaluation and reprocess each individual dataset with the xds package [].As small crystals may be misaligned with the beam at the beginning or at the end of the rotation, remove corresponding low‐dose images.Compare the resulting datasets with the program BLEND from the ccp4 suite [, ] and check their isomorphism (i.e., compatibility of their cell parameters).Select clusters of most isomorphous datasets (dendrogram Fig. 6C) and average them with BLEND to obtain a complete dataset in MTZ format (see statistics in Table 1).Alternatively, calculate the average cell parameters of selected datasets with CELLPARM, merge them with xscale and convert the final reflection file in MTZ format using the xds package []. All these operations can be conveniently performed with the XDSGUI interface [].Prepare a molecular replacement model with AlphaFold [] or from a previously determined structure.Search for a MR solution with phaser [].Refine the model (Fig. 7) following usual protocols with phenix_refine [].
+
+Data collection and refinement statistics.
+
+[HEWL] Crystal structures of HEWL (left), carbonic anhydrase II (middle), and RTL4 (right) in electron density maps (contoured at 1.2 sigma) refined at 1.5, 1.8, and 2.8 Å, respectively, from crystals grown in CrystalChips. The figure was prepared with pymol 3.10.14 (Schrödinger, LLC, New York, USA).
+
+6C) and average them with BLEND to obtain a complete dataset in MTZ format (see statistics in Table 1).Alternatively, calculate the average cell parameters of selected datasets with CELLPARM, merge them with xscale and convert the final reflection file in MTZ format using the xds package [].
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

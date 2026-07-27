@@ -1,0 +1,26 @@
+{
+  "entry_id": "6QQE",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "HEWL was crystallized using the sitting-drop vapour-diffusion method (1:1 ratio in 2 µl drops) in a crystallization condition consisting of 250–400 mM NaCl, 100 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL was crystallized using the sitting-drop vapour-diffusion method (1:1 ratio in 2 µl drops) in a crystallization condition consisting of 250–400 mM NaCl, 100 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were cryoprotected by transfer into a solution consisting of the reservoir solution diluted with 20%(v/v) glycerol (99.5% grade)."
+    }
+  ],
+  "note": "This paper describes three proteins (Cerulean, HEWL, AtPhot2LOV2); only the HEWL-specific crystallization paragraph (sitting-drop, NaCl/sodium acetate) was used. The cryoprotection sentence describing dilution with glycerol is stated generically for 'the crystals' without protein-specific attribution, but was included as it appears to apply across all crystal types including HEWL."
+}

@@ -1,0 +1,20 @@
+{
+  "entry_id": "5EBH",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution for lysozyme was 0.1 M sodium acetate pH 4.6, 1.25 M sodium chloride."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution for lysozyme was 0.1 M sodium acetate pH 4.6, 1.25 M sodium chloride."
+    }
+  ],
+  "note": "The paper describes a separate manual 'control experiment' cryo step (2 µl drop of respective reservoir solution + 20% glycerol, flash-cooled in liquid nitrogen) for lysozyme, thaumatin and proteinase K, but 5EBH's PDB title states it was processed with the automated CrystalDirect mounting/cryo-cooling technology, not the manual control protocol -- so that glycerol cryo step is not attributed to this entry. No cryoprotectant composition is stated for the CrystalDirect-automated harvesting/cryocooling of lysozyme specifically."
+}

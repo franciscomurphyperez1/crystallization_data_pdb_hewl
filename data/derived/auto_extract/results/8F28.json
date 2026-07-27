@@ -1,0 +1,47 @@
+{
+  "entry_id": "8F28",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "0.1 M acetate buffer pH 4.8 (acetic acid and sodium acetate)",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "All solutions were prepared in a 0.1 M acetate buffer pH 4.8, consisting of acetic acid (HAc) and sodium acetate (NaAc). HEWL (≥ 90%, Sigma-Aldrich) was dissolved in the acetate buffer at a concentration of 50 mg/mL as the stock solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "α,ω-dicarboxylic polyethylene glycol (COOH-PEG-COOH)",
+      "polymer_mw": "3.5 kDa",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solution contains 10% wt of α,ω-dicarboxylic polyethylene glycol (COOH-PEG-COOH, M.W.: 3.5 kDa) and 2 M sodium chloride (NaCl) in the acetate buffer."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride (NaCl)",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solution contains 10% wt of α,ω-dicarboxylic polyethylene glycol (COOH-PEG-COOH, M.W.: 3.5 kDa) and 2 M sodium chloride (NaCl) in the acetate buffer."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solution contains 10% wt of α,ω-dicarboxylic polyethylene glycol (COOH-PEG-COOH, M.W.: 3.5 kDa) and 2 M sodium chloride (NaCl) in the acetate buffer."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride (NaCl)",
+      "reported_as": "drop",
+      "evidence": "Immediately prior to crystallization experiments, equal volumes of the stock solution and a 1.1 M NaCl acetate buffer solution were mixed and centrifuged at 15,000 rpm for 10 min. The supernatant solution is used as the sample solution, which remains stable without spontaneous nucleation or crystal growth throughout the duration of nanopipette experiments."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Immediately prior to crystallization experiments, equal volumes of the stock solution and a 1.1 M NaCl acetate buffer solution were mixed and centrifuged at 15,000 rpm for 10 min. The supernatant solution is used as the sample solution."
+    }
+  ],
+  "note": "This paper uses a nanopipette-assisted crystallization method (NanoAC), not classic vapor diffusion or simple batch mixing. A 'precipitant solution' (PEG + NaCl + acetate buffer) is backloaded into the nanopipette and diffuses into a separate 'sample solution' droplet (HEWL + diluted NaCl + acetate buffer) where the nanopipette tip is inserted and the crystal actually forms. Mapped the nanopipette-loaded precipitant solution to reported_as='mother_liquor' (analogous to a reservoir that diffuses toward the crystal but never contains it) and the sample solution the crystal physically sits in to reported_as='drop'. PEG is only stated as present in the precipitant (nanopipette) solution, not stated explicitly as reaching the droplet, so it is reported only at the mother_liquor stage per paper-only rule."
+}

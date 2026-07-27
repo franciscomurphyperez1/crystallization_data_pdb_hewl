@@ -1,0 +1,58 @@
+{
+  "entry_id": "9RBG",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL (13 mg mL−1) was crystallized using the hanging drop vapor diffusion method and 1.1 M sodium chloride and 0.1 M sodium acetate pH 4.0 as a reservoir."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL (13 mg mL−1) was crystallized using the hanging drop vapor diffusion method and 1.1 M sodium chloride and 0.1 M sodium acetate pH 4.0 as a reservoir."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Cs2[VV2O4(mal)2]·2H2O",
+      "reported_as": "ligand_soak",
+      "evidence": "Pre-grown HEWL crystals were then soaked in stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for 7 days."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "ligand_soak",
+      "evidence": "Pre-grown HEWL crystals were then soaked in stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for 7 days."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "Pre-grown HEWL crystals were then soaked in stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for 7 days."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "After treatment with Cs2[VV2O4(mal)2]·2H2O, the HEWL crystals were cryopreserved for X-ray diffraction by transferring them into a solution consisting of 75% reservoir solution and 25% glycerol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "cryo_soak",
+      "evidence": "After treatment with Cs2[VV2O4(mal)2]·2H2O, the HEWL crystals were cryopreserved for X-ray diffraction by transferring them into a solution consisting of 75% reservoir solution and 25% glycerol."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "After treatment with Cs2[VV2O4(mal)2]·2H2O, the HEWL crystals were cryopreserved for X-ray diffraction by transferring them into a solution consisting of 75% reservoir solution and 25% glycerol."
+    }
+  ],
+  "note": "Paper describes two HEWL crystal forms: 'structure A' (9RBG, 13 mg/mL protein, 20 °C, crystals within one day) and 'structure B' (9RBT, 100 mg/mL protein, 37 °C, crystals within a few hours). Anchor text pairs 'structures A and B ... (PDB codes 9RBG and 9RBT)', matching the paper's presentation order, so the first Methods paragraph (20 °C route) was used for 9RBG; the second paragraph (37 °C route, same crystallization condition, different soak duration) belongs to 9RBT and was not extracted here."
+}

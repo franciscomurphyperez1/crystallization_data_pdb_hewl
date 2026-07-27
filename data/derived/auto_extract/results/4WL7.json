@@ -1,0 +1,5 @@
+{
+  "entry_id": "4WL7",
+  "components": [],
+  "note": "Paper states HEWL micro-crystals were grown using the vapour-diffusion method, citing Lomb et al., 2011 for the method, but does not itself name any buffer, precipitant, cryoprotectant, or other chemical component of the crystallization drop -- the methods text is focused on serial-crystallography data collection/processing (ID13 beamline setup, Si3N4 sandwich sample mounting, NanoPeakCell, CrystFEL) rather than crystallization chemistry. Per rule 1, the citation to Lomb et al. 2011 does not count as this paper stating the components, so no components are extracted. No pH is stated for the crystallization condition."
+}

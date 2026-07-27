@@ -1,0 +1,129 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9FA5
+PDB title: Lysozyme structure at room temperature by serial synchrotron crystallography with COC chips
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The atomic coordinates and structure factors have been deposited in the PDB with accession code PDB 9FA5.
+[paragraph] All structural data generated in this study are available in the Protein Data Bank repository (https://www.rcsb.org/) under accession code PDB 9FA5.
+
+=== PAPER TEXT (paragraph_text, section: 'Protein Crystallization / Device Filling / Bead Velocity Determination / Vacuum Compatibility Experiments / X-ray Scattering and Diffraction / Data Processing and Structure Determination' [cryst_sec]) ===
+[HEWL] Lysozyme crystals were prepared in two size ranges. A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared. Small cuboid crystals (∼15 μm × 10 μm × 10 μm) were grown overnight at room temperature using the batch method, by mixing 1 mL of the precipitant with 175 μL of the protein solution (Figure S1). For larger crystals, both solutions were diluted by half, producing needle-like crystals (∼60 μm × 6 μm × 6 μm). Only the cuboid microcrystals were used in the serial diffraction experiments.
+
+
+Polystyrene beads of 45 μm diameter were used to demonstrate the capture ability of crystals inside the traps of the fixed-target devices. Devices were filled by pipetting 10 μL of IPA to the inlet reservoirs filling the channels by capillary action. A negative pressure of 50 mbar was then applied to the outlet reservoir through a pump (MFCS-EZ, Fluigent, France) to replace the IPA with an aqueous solution containing F108 to avoid bead clogging. The pump was connected to the outlet reservoir by Tygon tubing. Once the liquid meniscus decreased below the level of the inlet reservoir, 5 μL of bead suspension was added to the inlet. During the filling procedure, the fluid in the inlet reservoir was continuously agitated with a pipet tip in order to prevent inlet clogging. Pressure was applied to the outlet until bead trapping was observed in the last row of the device section which took about 60 s. Following trapping, the channel was washed with 5 μL water to remove any beads that were not trapped. The entire filling process was observed under a stereomicroscope (Olympus SZ61, Japan) while the stage was illuminated by a Schott ACE1 gooseneck lamp. Moreover, each trap of the devices was inspected under the microscope to find the bead occupancy. The trapping efficiency (TE) of the device was calculated using the method described in the Supporting Information. In order to redistribute the polystyrene beads throughout the channels, 50 mbar negative pressure was applied to the inlet for 2 s and subsequently to the outlet for 10 s. This procedure was repeated 10 times before determining TE again. The redistribution sequence was also performed with polystyrene beads at 10 mbar pressure.
+
+[HEWL] Similarly, for lysozyme crystals, the channels were first filled with IPA and then 5 μL of crystallization buffer was added to the inlets once the meniscus of IPA decreased below the top surface of the inlet reservoirs. Then, 4 μL of small lysozyme crystal slurry were added to the inlet and 50 mbar negative pressure was applied to the outlet the same way as described above for the beads. Once the liquid meniscus decreased below the level of the inlet reservoir, 4 μL crystallization buffer was pipetted into the inlet reservoir to prevent it from drying out. Also, the inlet reservoir was continuously agitated with a pipet tip to prevent the crystals from accumulating and clogging the inlet. The Tygon tubing was removed from the outlet reservoir to stop applying the negative pressure once crystals occupied the last row of traps of the device. For needle-shaped lysozyme crystals, 5 μL crystal slurry was added after filling the device with buffer as above. The same pressure was applied to the outlet while adding another 5 μL of crystal suspension. The channels were washed with a total of 30 μL buffer solution after the second round of crystal slurry addition. The traps were checked under the stereomicroscope to find the number of traps occupied with crystals following the same procedure as outlined above. In order to evenly distribute the crystals throughout the channels, negative pressure was applied to the inlet for 2 s and subsequently to the outlet for 10 s. This cycle was repeated 10 times and trap occupancy was determined by microscopy inspection to determine the TE.
+
+
+The migration of 45 μm beads during the filling process at vacuum pressures of 10, 20, 30, and 50 mbar was recorded by video microscopy in the first-generation fixed-target device and the velocities were determined by particle tracking analysis as reported earlier. In brief, the particles recorded were tracked using ImageJ manually and the distance the particle traveled was calculated. Then, the traveled distance was divided by the time required for this migration distance to calculate the velocity at different pressures (summarized in Figure S2). The obtained experimental particle velocity was used in the numerical model (see details of the numerical model in the Supporting Information).
+
+
+After filling the complete devices with crystals, the inlets and outlets were sealed with 10 min epoxy glue. The devices were stored for 24 h at room temperature before performing vacuum compatibility tests. Weight measurements were performed before placing the devices inside a vacuum chamber. To assess the resilience of the fixed target device within a high vacuum environment (<10–5 mbar), the devices underwent multiple placements in such conditions—a notable challenge due to the time-consuming process of spinning down and venting the chamber associated with the requisite turbomolecular pump. To address this challenge and facilitate rapid testing and replacement of the device the primary chamber was interlinked with an ultrahigh vacuum (UHV) chamber situated beneath it, with the two sections separated by a gate valve. The main chamber utilized a roughing pump (XDS35i dry scroll pump, Edwards Ltd., U.K.) while the UHV chamber employed a turbomolecular pump (Turbo V 301 NAV, Agilent) supported by an additional roughing pump (XDS35i dry scroll pump, Edwards Ltd., U.K.). Prior to testing, the UHV chamber underwent pre-evacuation to high vacuum, with the gate valve closed. During the loading phase, the devices were introduced into the main chamber at atmospheric pressure through a vacuum door. Subsequently, the main chamber was evacuated to a rough vacuum (∼10–1 mbar) using its designated roughing pump. As the pressure reached an optimal level, the gate valve was opened, while the main vacuum chamber remained isolated from the roughing vacuum pump. For the removal or replacement of the device in a vacuum, the gate valve was securely closed, and the upper chamber was vented to facilitate the opening of the main door, providing access to the device within the main chamber. The vacuum chamber pressure was monitored using 972B Pressure Transducers (MKS).
+
+The mass of the devices was measured at 1, 1.5, and 2.5 h after placing them in the vacuum chamber with a Mettler Toledo UMX2 microbalance (Mettler Toledo, Switzerland). The amount of liquid loss over time was calculated by subtracting the mass at each time point (Wt) from the initial device mass (Wi). This was expressed as % liquid loss at each assessed time point (%L):
+
+The total liquid mass (Lt) in the device was determined to amount 19.17 mg by calculating the volume of the channel sections and assuming a density of water of 0.9982 g/mL.
+
+
+Diffraction experiments were performed at the ID29 beamline at the ESRF-EBS (Grenoble, France) using a 1% bandwidth X-ray beam focused to 4 μm × 2 μm (H × V) (fwhm) with a pulse length of 90 μs at a repetition rate of 231.25 Hz., A ∼240 μm thick COC fixed-target microfluidic chip was mounted on a holder frame of 3 cm × 3 cm and scanned using an S-shaped trajectory with an X-ray energy of 11.56 keV (wavelength of 1.072 Å). Diffraction frames were recorded every 30 μm with a vertical spacing of 30 μm using a 90 μs X-ray pulse. Data acquisition was performed with a MD3upSSX diffractometer and X-ray diffraction data were recorded using a Jungfrau 4M detector placed at a distance of 99 mm from the fixed-target chip. Data collection statistics are listed in Table S1.
+
+To quantify the X-ray scattering background from the fixed-target device, radial intensity (I) as a function of the radial integrated scattering vector (q) was plotted using MATLAB 2023a (Mathworks). The MATLAB script was developed to group pixels at certain distances from the beam center and then to calculate the average intensity of those pixels in each group. The distance value for each group was converted to the q value and was plotted against I. The equation used to find q is
+
+where 2θ is the angle of diffraction and λ is the wavelength of the X-ray beam.
+
+
+All data processing was carried out remotely using the Virtual Infrastructure for Scientific Analysis (VISA, https://visa.esrf.fr) platform. Hit-finding was performed using a GPU version of NanoPeakCell implementing the Peakfinder8 algorithm. An SNR of 3000, a threshold of 5, and a minimum of 2 pixels per peak to identify a minimum of 10 peaks were used as hit-finding parameters. The Bragg reflections were integrated using the software package CrystFEL, (version 0.10.1) after indexing was attempted with CrystFEL’s indexamajig using the algorithms MOSFLM, DIRAX, XDS, XGANDALF and ASDF, in that order. The intensities were integrated by applying radii of 4, 5, and 7 and merged into the point group 4/mmm, using the CrystFEL program partialator.
+
+[HEWL] MTZ files for phasing and refinement were generated by the CTRUNCATE program from the CCP4 software package and a fraction of 5% reflections were included in the generated Rfree set. Initial phases were obtained by molecular replacement with MOLREP. We used the previously published serial crystallography structure (PDB 5UVJ) for lysozyme as the search model. The obtained model was refined using alternate cycles of automated refinement with REFMAC5 and manual inspection was performed with COOT. The final refined structure was validated using the Protein Data Bank (PDB) validation service prior to deposition. The atomic coordinates and structure factors have been deposited in the PDB with accession code PDB 9FA5. The final refinement statistics of the protein are given in Table S1. 2mFo-DFc electron density maps and simulated annealing mFo-DFc omit maps were calculated with the MAPS tool in the PHENIX software suite. All structure figures presented in this manuscript were generated with PYMOL (version 2.4.1) (Schrödinger LLC).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

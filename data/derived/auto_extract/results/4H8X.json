@@ -1,0 +1,33 @@
+{
+  "entry_id": "4H8X",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Crystals were grown using the hanging-drop vapor-diffusion method with a protein concentration ranging from 50 to 75 mg ml−1 in 0.1 M sodium acetate buffer pH 4.8."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    }
+  ],
+  "note": "4H8X is part of the X-ray crystallography dose series (0.07-1.05 MGy), which used the crystals grown with ethylene glycol as cryoprotectant. The paper's alternative recipe (soaking in 20% glycerol instead) is explicitly stated to apply only to the separate UV-visible microspectrophotometry crystals, so glycerol was not included here. No separate cryo-soak solution is described for the crystallographic crystals beyond flash-cooling in liquid nitrogen."
+}

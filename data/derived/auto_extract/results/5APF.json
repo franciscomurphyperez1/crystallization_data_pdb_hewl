@@ -1,0 +1,32 @@
+{
+  "entry_id": "5APF",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The protein was dissolved in 50 mM sodium acetate, pH 4.5, to final concentrations ranging from 30 to 100 mg/ml."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "A precipitant solution of 1 M sodium chloride and 25% (v/v) ethylene glycol in the same buffer were used."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "A precipitant solution of 1 M sodium chloride and 25% (v/v) ethylene glycol in the same buffer were used."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "A precipitant solution of 1 M sodium chloride and 25% (v/v) ethylene glycol in the same buffer were used."
+    }
+  ]
+}

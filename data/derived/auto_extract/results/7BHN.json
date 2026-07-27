@@ -1,0 +1,40 @@
+{
+  "entry_id": "7BHN",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2 mL of 50 mg mL−1 HEWL (Sigma L4919) dissolved in 20 mM sodium acetate pH 4.6 were pipetted to a 15 mL polypropylene tube"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citric acid",
+      "system": "citrate",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "N-acetyl-D-glucosamine (GlcNAc)",
+      "reported_as": "ligand_soak",
+      "evidence": "Substrates, N-acetyl-D-glucosamine (GlcNAc, Sigma A8625) and ertapenem (MedChemExpress, USA) were dissolved in water to a final concentration of 50 mg mL−1 (226 mM) and 398 mg mL−1 (0.8 M), respectively, and filtered through a 0.22 μm syringe filter.; GlcNAc was placed in the models according to the initial Fo (time point)–Fo (resting) and mFo–DFc maps."
+    }
+  ],
+  "note": "7BHN is the HEWL 2 s drop-on-drop time point with GlcNAc substrate (per PDB title and anchor text), so the GlcNAc ligand-soak row applies to this entry; the ertapenem substrate in the same paragraph is for the separate CTX-M-15 structures and was excluded. Two pH values are stated for different stages of the batch-mixing growth (protein stock pH 4.6 vs. crystallization/mixing buffer pH 3.0, which forms the final mother liquor the crystal sits in) -- top-level ph uses the later, mother-liquor value (3.0) per the last-meaningful-stage rule; the brief (2 s) GlcNAc soak has no stated pH of its own."
+}

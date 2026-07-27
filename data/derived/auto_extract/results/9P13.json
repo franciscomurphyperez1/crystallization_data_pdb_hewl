@@ -1,0 +1,26 @@
+{
+  "entry_id": "9P13",
+  "ph": 4,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (Hampton Research) was diluted to 35 mg/mL in 20 mM sodium acetate, pH 4.6."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized in 0.78 M sodium chloride and 0.1 M sodium acetate pH 4."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized in 0.78 M sodium chloride and 0.1 M sodium acetate pH 4."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "entry_id": "3G3A",
+  "ph": 5.6,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "ammonium sulfate",
+      "reported_as": "drop",
+      "evidence": "The VLRB.2D-HEL complex crystallized in 2.0 M ammonium sulfate and 0.1 M sodium citrate (pH 5.6)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium citrate",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "The VLRB.2D-HEL complex crystallized in 2.0 M ammonium sulfate and 0.1 M sodium citrate (pH 5.6)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ammonium sulfate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of VLRB.2D-HEL and VLRB.2DMut13-HEL were cryoprotected in 3.5 M ammonium sulfate and 30% (w/v) glycerol, respectively, prior to flash cooling."
+    }
+  ],
+  "note": "3G3A is the VLRB.2D-HEL complex per the anchor text's deposition sentence. The paper also describes crystallization of unbound VLRB.2D (70% MPD, 0.1 M Hepes pH 7.5, entry 3G39) and the VLRB.2DMut13-HEL mutant complex (8% PEG 8000, 0.1 M Tris-HCl pH 8.5, entry 3G3B), which were excluded as they belong to other entries. The cryoprotection sentence uses 'respectively' to pair VLRB.2D-HEL with 3.5 M ammonium sulfate and VLRB.2DMut13-HEL with 30% glycerol."
+}

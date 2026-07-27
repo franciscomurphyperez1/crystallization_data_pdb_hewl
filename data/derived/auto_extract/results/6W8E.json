@@ -1,0 +1,33 @@
+{
+  "entry_id": "6W8E",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme working solutions were made by weighing and dissolving the lysozyme in 50 mM sodium acetate buffer, pH 4.5."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "Sodium acetate ..., sodium chloride ..., polyethylene glycol 6000 ... were dissolved in ultrapure Milli-Q water ... and the stock solutions filtered through a 0.45-μm syringe filter. ... This syringe-pump design delivers the 2 ml of precipitant solution to the parallel crystallization cells in one second."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "Sodium acetate ..., sodium chloride ..., polyethylene glycol 6000 ... were dissolved in ultrapure Milli-Q water ... and the stock solutions filtered through a 0.45-μm syringe filter. ... This syringe-pump design delivers the 2 ml of precipitant solution to the parallel crystallization cells in one second."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paraton-N oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals from recovered crystallization boxes were harvested directly from the dialysis membrane using synthetic fiber cryo-loops imbibed in Paraton-N oil (Hampton Research, Aliso Viejo, CA, USA). The crystals were immediately plunged into liquid N2 for storage for data collection at the synchrotron."
+    }
+  ],
+  "note": "Dialysis-based (not vapor-diffusion) crystallization: protein solution and precipitant solution sit on opposite sides of a membrane, so 'mother_liquor' was used for the precipitant-side components (sodium chloride, PEG 6000) rather than 'drop'. The paper lists sodium acetate, sodium chloride and PEG 6000 together as stock solutions used to prepare the precipitant delivery system, but only sodium acetate is explicitly re-stated as the lysozyme working-solution buffer (50 mM, pH 4.5); whether sodium acetate is also present in the outer precipitant solution is not stated, so it is reported only in the protein_stock role here."
+}

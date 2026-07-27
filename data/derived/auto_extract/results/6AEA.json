@@ -1,0 +1,58 @@
+{
+  "entry_id": "6AEA",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    }
+  ],
+  "note": "6AEA = TEMED5h per anchor text. The paper states two alternative Hampton Screen II conditions (1: NaCl+PEG6000; 9: NaCl+sodium acetate pH 4.6) were both used for the class of Not-heated/treated/co-crystallised samples, without specifying which condition number produced this specific entry -- so PEG 6000 vs sodium acetate (and the corresponding pH 4.6) is ambiguous for 6AEA; NaCl is common to both so reported with higher confidence. Similarly the cryoprotectant sentence offers ethylene glycol OR 1,2-propanediol without saying which applies to this entry. pH omitted at top level because it is tied to the ambiguous condition-9 sodium acetate buffer only. The glycine pH 2.2/8.6 buffers described earlier in the paragraph are explicitly for the Not-heated control samples, not the TEMED-treated 6AEA, so excluded. The 'prepared as mentioned in our previous study' sample-prep description is a citation and was excluded per rule 1."
+}

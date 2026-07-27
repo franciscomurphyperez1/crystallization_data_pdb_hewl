@@ -1,0 +1,39 @@
+{
+  "entry_id": "7BMS",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Table 1, row 5 (Crystallization column): 50 mM NaAc pH 4.5, 1.5 M CsCl"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "CsCl",
+      "reported_as": "drop",
+      "evidence": "Table 1, row 5 (Crystallization column): 50 mM NaAc pH 4.5, 1.5 M CsCl"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 5 (Cryo-protectant column): 50 mM NaAc pH 4.5, 1.5 M CsCl, 20% (v/v) EG"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "CsCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 5 (Cryo-protectant column): 50 mM NaAc pH 4.5, 1.5 M CsCl, 20% (v/v) EG"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "EG",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 5 (Cryo-protectant column): 50 mM NaAc pH 4.5, 1.5 M CsCl, 20% (v/v) EG"
+    }
+  ],
+  "note": "Entry 7BMS corresponds to row 5 of Table 1 (crystallization/cryo-protectant conditions for HEWL), matched via the anchor text listing PDB codes 7BMO-7BMS in the same order as the data-collection table columns (1(7BMO)...5(7BMS)). CsCl is classified as precipitant because, unlike sibling entries 7BMO-7BMR (which use 1.71 M NaCl as the crystallization salt plus a separate CsCl soak for phasing), row 5/7BMS uses 1.5 M CsCl as its sole crystallization salt in place of NaCl -- matching the PDB title '1.5 M CsCl in crystallization condition and cryo protectant.' The Protein buffer column for row 5 lists 'H2O' only, so no protein_stock component (sodium acetate or CsCl) is reported for this crystal's protein-stock stage, even though the general Methods text mentions both 0.1 M sodium acetate pH 4.5 and 0.25 M CsCl as options used for other crystals."
+}

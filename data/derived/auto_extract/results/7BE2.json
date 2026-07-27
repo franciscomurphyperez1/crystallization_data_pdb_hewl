@@ -1,0 +1,32 @@
+{
+  "entry_id": "7BE2",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "native crystals of HEWL grown in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate or in 0.010 M HEPES pH 7.5 and 2.00 M sodium formate."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "drop",
+      "evidence": "native crystals of HEWL grown in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate or in 0.010 M HEPES pH 7.5 and 2.00 M sodium formate."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[Rh2(μ-O2CCH3)4]",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystals of metal-free HEWL were soaked in a solution of the reservoir containing a large excess of [Rh2(μ-O2CCH3)4] for 1 year and 7 days, respectively."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals 3–6 were flash-frozen with 30% (v/v) glycerol as a cryo-protectant."
+    }
+  ],
+  "note": "PDB title '...(6)' plus the anchor-text PDB-code list (7bdz,7be0,7be1,7beb,7bec,7be2), which elsewhere in the paper is consistently ordered to match Crystal 1-6, identifies 7BE2 as Crystal 6, one of the two soaking-strategy crystals (Crystals 5-6). The paper states two native-growth conditions (20% ethylene glycol/0.100 M sodium acetate pH 4.5/0.600 M sodium nitrate, or 0.010 M HEPES pH 7.5/2.00 M sodium formate) paired via 'respectively' with two soak durations (1 year, 7 days), but never states by number which growth condition/duration belongs to Crystal 5 vs Crystal 6. Assigned the second-listed pair (HEPES/sodium formate, 7-day soak) to Crystal 6 by analogy with the paper's consistent list-ordering convention seen elsewhere -- this pairing is an inference, not an explicit statement in the text."
+}

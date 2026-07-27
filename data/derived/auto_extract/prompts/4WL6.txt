@@ -1,0 +1,156 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4WL6
+PDB title: Raster-scanning protein crystallography using micro and nano-focused synchrotron beams
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: 4wl6
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and methods' [methods_filtered]) ===
+ID13 is a versatile beamline that provides ESRF users with intense micro-focused (0.3–2.5 µm, micro-branch, EH2) and nano-focused (100–500 nm; nano-branch, EH3) beams. The focusing optics used to generate the micro-beam are Be-based compound refractive lenses (CRL) consisting of 56 single lenses. Each lens has a curvature radius of 50 µm in the apex. For the nano-beam, Si-based linear compound refractive lenses in crossed geometry (so-called NFL lenses; Schroer et al., 2005) are used.
+
+At the micro-branch of ID13, sample centring and positioning are performed with translation stages (Micos, Germany), with 200 nm incremental steps in the x/y directions (HPS-170) and an overall travel range of 160 mm, and incremental steps of 100 nm in the vertical direction (UPL-160) with a travel range of 25 mm. In the nano-branch, the sample centring and scanning are operated via a P622K075 piezo z stage (vertical direction) mounted on a P622K074 piezo xy stage. The minimum incremental movement as mounted on the nano-setup of ID13 is 10 nm in the vertical direction and 20 nm in the two horizontal directions. This arrangement of piezo stages is mounted on an M-810 miniature hexapod. The piezo stages and the hexapod were manufactured by Physik-Instrumente (PI GmbH, Karlsruhe, Germany). The hexapod and the piezo stage can translate in the three spatial dimensions over distances of about 10 mm and 250 µm, respectively.
+
+Diffraction data were recorded using an ESRF-built Frelon 4M CCD area detector with 2048 × 2048 pixels and 50 µm pixel size (Coan et al., 2006) in the 2× binning mode (1024 × 1024 pixels and 100 µm pixel size; ∼0.35 s readout time). Data were collected in raster scanning mode, i.e. by translating samples through the focus in two directions perpendicular to the incident beam.
+
+
+[HEWL] Tetragonal (P43212) micro-crystals (20 × 20 × 20 µm) of hen egg-white lysozyme (HEWL) were grown using the vapour-diffusion method (Lomb et al., 2011) and directly pipetted from their drops into an Eppendorf tube. Gentle centrifugation for 300 s (6000 rev min−1) settled the crystals at the bottom of the tube.
+
+500 nl of the crystalline precipitate were pipetted onto a 500 nm thick Si3N4 wafer (frame thickness 200 µm) before laying another Si3N4 wafer (of the same thickness) onto it in a back-to-back fashion (Fig. 1 ▶). Si3N4 wafers were from Silson, Northampton, England (http://www.silson.com). Sandwiching the Si3N4 wafers back to back was essential to prevent crystals from slithering down during the diffraction experiment. The Si3N4 sandwich was placed over a steel washer, glued onto it using SuperGlue and the sandwich border was hermetized using Araldite resin (Fig. 1 ▶ a). The washer was glued onto a small glass piece, itself glued onto a brass pin that was introduced into an adjustable magnetic crystal mount. The usable Si3N4 surface was 2.5 × 2.5 mm. For presentation to the X-ray beam, the mounts were either placed onto an xyz translation table (micro-focused beam; ESRF ID13-EH2) or onto a miniature hexapod (nano-focused beam; ESRF ID13-EH3). Data sets collected using the micro- and nano-focused beams are referred to as ‘micro’ and ‘nano’, respectively. Data collection was segmented into scans of 41 (horizontal, fast scanning) by 41 (vertical, slow scanning) steps, each started at a remote location on the wafer. The track length of photoelectrons from 1 Å wavelength X-rays in water and protein has been estimated to be ∼3 µm (Cole, 1969). Within the same scan, X-ray shots were accordingly spaced by 10 (>2.5 + 3) and 5 (>0.2 + 3) µm for the micro (beam size 1.5 × 2.5 µm) and nano (beam size 0.15 × 0.18 µm) data sets, respectively (Table 1 ▶).
+
+[HEWL] Sample presentation to the X-ray beam. (a) A brass pin and a washer are glued onto a piece of glass. (b) The concave surface of the first Si3N4 wafer is glued onto the washer. (c) 500 nl of crystalline slurry is gently deposited onto the membrane. (d) The second Si3N4 wafer is sandwiched over the first. (e) The sandwich is sealed with Araldite resin in order to avoid drying of the material. Following this step, the brass pin is introduced into a magnetic crystal mount. (f) Three-dimensional rendering of steps (a)–(e). (g, h) Overview (g) and close-up view (h) of the lysozyme crystals in the Si3N4 sandwich.
+
+As calculated using RADDOSE (Paithankar et al., 2009).
+
+Exposure times were 0.2 and 0.1 s per shot for the micro and nano data sets, respectively. The flux densities of the micro- and nano-focused beams were 2.67 × 1016 and 6.48 × 1017 photons s−1 mm−2, respectively, while the calculated doses per image (and thus the average doses of the data set) were 3.2 and 29.1 MGy, respectively (Table 1 ▶). The micro and nano data sets consist of ∼41 and ∼84 scans (69 319 and 139 985 frames), corresponding to ∼9 and 20 h of data collection, respectively. The rate of data acquisition was limited by the readout time of the detector.
+
+
+Regardless of whether the data are collected at an XFEL or at an SR source, a major challenge in serial crystallography is hit finding. Also, background scattering must be subtracted to permit an accurate measurement of the diffracted intensities (Boutet et al., 2012). Data correction must, however, be performed cautiously. Indeed, in a given volume crystals and solvent are mutually exclusive, so the amount of background to be subtracted needs to be scaled on a per-pattern basis. Specific to the use of a Frelon CCD camera, raw images must also be corrected for distortion and a flat-field correction applied (metrology correction). Together, these requirements prompted us to undertake the coding of a multi-processing, GUI-driven Python-based hit finder and corrector, which we named NanoPeakCell. The flowchart of actions performed by NanoPeakCell is depicted in Fig. 2 ▶(a) and includes conversion of images (the supported input formats include EDF, SMV, MCCD, CBF, TIFF, HDF5, SACLA-HDF5 and LCLS-XTC) into a suitable format for data processing with CrystFEL (HDF5 format) and/or cctbx.xfel (‘pickle’ format), as well as the generation of the parameter files and scripts needed to run CrystFEL in a user-friendly fashion (Fig. 2 ▶ b). Of note, NanoPeakCell not only selects hits (i.e frames with actual diffraction spots) on the basis of a single pixel being higher than a given threshold, but also checks whether a sufficient (user-provided) number of such pixels are present to allow further indexing. To allow determination of the effective resolution limit of the serial data set, NanoPeakCell additionally performs a maximum projection of selected hits on the fly (see Supplementary Fig. S1). Finally, NanoPeakCell performs Bragg-peak finding using a local maximum algorithm and outputs the peak list in a supplementary data set of the HDF5 file, if the user selects for this output format, or in a text file otherwise. This can allow the rapid elimination of both blank and low-resolution images. Similar indexing rates were obtained when using the peak-finding function implemented in CrystFEL and that implemented in NanoPeakCell. Using the latter, however, avoids spending time optimizing the peak-detection parameters in CrystFEL. Accordingly, in this work, Bragg-peak finding was performed using NanoPeakCell and peak locations were fed into CrystFEL (using the --­peaks=hdf5 option in the indexamajig module) for indexing (Kirian et al., 2011; White et al., 2012, 2013). NanoPeakCell is installed on the ESRF ID13 micro-focused (ID13-EH2) and nano-focused beamlines (ID13-EH3), where it can be controlled either through the GUI or from the command line, and its development is continuing. Typical raw and corrected images from the micro and nano data sets are shown in Fig. 3 ▶. Others details concerning NanoPeakCell and its use at various facilities (including ESRF, LCLS and SACLA) will be published elsewhere.
+
+The new NanoPeakCell pre-analysis software for serial crystallography. (a) Workflow of the actions performed by NanoPeakCell. (b) Overview of the graphical user interface (GUI) of NanoPeakCell. On the left, the user can define important experimental parameters, as well as parameter values used during the hit-finding and peak-finding procedures (red inset). On the bottom left, the user can select the correction(s) to be performed and the output format(s) for saving hits (red inset). Each hit is displayed in the central panel, with yellow circles around Bragg peaks. NanoPeakCell can also be used as a data-visualization program. The right panel is dedicated to display adjustments and allows results from previous runs of NanoPeakCell to be reloaded for inspection. Users can also use NanoPeakCell to view raw data in any of the supported formats.
+
+Data correction and finding Bragg peaks. (a), (b) and (c) show the same diffraction pattern from the micro data set before (a) and after (b, c) background subtraction. (c) shows the Bragg peaks found by NanoPeakCell in this diffraction pattern. Likewise, (d), (e) and (f) show the same diffraction pattern from the nano data set before (d) and after (e, f) background subtraction. The Bragg peaks found by NanoPeakCell are highlighted in (f) (yellow circles).
+
+Data were processed using CrystFEL (Kirian et al., 2011; White et al., 2012, 2013). CrystFEL indexing relied on MOSFLM (Powell et al., 2013), Dirax (Duisenberg, 1992) and XDS (Kabsch, 2010). Bragg-peak integration was performed using the ‘rings-nocen’ method in CrystFEL, with concentric rings of five, seven and nine pixels to determine the peak, buffer and background regions, respectively. The radius of the three-dimensional intensity profile was 5 × 10−4 Å−1. The divergences of the micro- and nano-focused beams were determined experimentally (Table 1 ▶). Merging of integrated intensities was performed using Monte Carlo integration in CrystFEL (Kirian et al., 2011; Table 2 ▶).
+
+Values in parentheses are for the highest resolution shell.
+
+As defined in White et al. (2012).
+
+As defined in Karplus Diederichs (2012).
+
+As calculated by TRUNCATE (French Wilson, 1978) in CCP4 (Winn et al., 2011).
+
+As defined in Engh Huber (1991).
+
+As calculated by MolProbity (Chen et al., 2010).
+
+The initial data processing was performed using conservative 〈I/σ(I)〉 (>2) and R split (∼50%) criteria to determine the highest resolution shells. Based on these criteria, the micro and nano data sets were integrated to 1.95 and 1.85 Å resolution, respectively (Table 2 ▶). These two data sets, and their corresponding structures, are referred to as ‘conservative micro’ and ‘conservative nano’. The statistics of the conservative data sets, shown in Table 2 ▶, are of excellent quality, as judged by R split, CC1/2 and Wilson B factor. Supplementary Fig. S2 shows the convergence of data-quality indicators such as R split and CC1/2 as a function of resolution and the number of images. It indicates that in both data sets the CC1/2 values at 1.7 Å resolution remain well above the 0.135 limit advised by Karplus & Diederichs (2012). The presence of diffraction signal up to this resolution in both data sets is also visible in the azimuthal integrations of the maximum projections of the indexed patterns (Supplementary Fig. S1). Thus, we performed a more progressive integration, in which CC1/2 and iterative pair refinement (Karplus & Diederichs, 2012) were used instead of strict 〈I/σ(I)〉 and R split criteria to determine the high-resolution cutoffs. These two 1.7 Å resolution data sets and their corresponding structures are referred to as ‘progressive micro’ and ‘progressive nano’. The only difference between the progressive nano (or progressive micro) and the conservative nano (or conservative micro) data sets is thus the resolution cutoff.
+
+In order to determine whether it is the greater number of images or the smaller beam size that explain the much better statistics of the nano data sets (both conservative and progressive) when compared with those of the micro data sets, we also generated ‘reduced nano’ data sets by randomly selecting, in the nano data sets, a number of hits equivalent to that used to produce the micro data set. The same number of indexed patterns was thus used to produce the progressive reduced nano and the conservative reduced nano data sets, which only differ in the resolution cutoff.
+
+
+[HEWL] Data were converted to mtz format and phased by molecular replacement using Phaser (McCoy et al., 2007) with PDB entry 1ljn (Harata & Kenai, 2002) as the starting model. To verify whether the structural information contained in our data sets could have allowed automated model building, we attempted fitting of the full HEWL amino-acid sequence into various molecular-replacement maps using phenix.autobuild with default settings (Terwilliger et al., 2008). The maps were generated from molecular-replacement trials with six different lysozyme models. The first three models consisted of the main-chain and side-chain atoms from residues 1–127 (full protein), 1–65 (N-terminal half) or 66–127 (C-terminal half). The other three were composed of the main-chain atoms of residues 1–127, 1–65 or 66–127. In all cases, ∼98% of the main chain and 90–98% of the side chains were reconstructed (Supplementary Table S1).
+
+Structures were refined by iterative cycles of reciprocal-space and real-space refinement. Reciprocal-space refinement was performed using the PHENIX software suite (Adams et al., 2010) and included refinement of coordinates and atomic displacement parameters (B factors). Manual modifications in real space were performed using Coot (Emsley & Cowtan, 2004). Unbiased refined 2mF o − DF c and mF o − DF c electron-density maps are shown in Figs. 4 ▶(a) and 4 ▶(b) for the two progressive data sets. To further assess the quality of these data, residues 96–116 were deleted from the model and reciprocal-space refinement was undertaken (eight cycles of positional and B-factor refinement, including two cycles of simulated annealing). In the resulting 2mF o − DF c map from both data sets, quasi-perfect electron density is observed around the omitted residues (Figs. 4 ▶ c and 4 ▶ d).
+
+[HEWL] Unbiased 2mF o − DF c OMIT electron-density maps. (a, b) Overview of the electron density around Trp108 in unbiased 2mF o − DF c OMIT electron-density maps (contour level 1.2σ) calculated from the progressive micro (a) and progressive nano (b) data sets. (c, d) Unbiased 2mF o − DF c electron-density maps (contour level 1.2σ) calculated from the micro (c) and nano (d) data sets using as a starting model a truncated model of lysozyme lacking residues 96–116. Residues 96–116 are shown as pink sticks, while the residues used for generating the maps are shown as ribbon diagrams. That the electron-density maps shown in (c) and (d) cover virtually all of the atoms in residues 96–116 highlights the quality of the structural information contained in the progressive micro and progressive nano data sets.
+
+[HEWL] We attempted to compare our data sets (conservative micro and conservative nano) with a variety of previously published HEWL data sets, including (i) two low-dose data sets collected using conventional oscillation methods either at 100 K (PDB entry 1vds; S. Aibara, A. Suzuki, A. Kidera, K. Shibata, T. Yamane, L. J. DeLucas & M. Hirose, unpublished work; data collected on a rotating anode) or RT (PDB entry 3zek; in situ data collection on a synchrotron beamline; Pinker et al., 2013), (ii) an SFX data set collected in vacuum and at RT using 40 fs XFEL pulses (PDB entry 4et8; Boutet et al., 2012) and (iii) an SSX data set collected at RT by flowing a crystal slurry across a synchrotron X-ray beam (PDB entry 4o34; Stellato et al., 2014). In the following, these data sets (PDB entries 1vds, 3zek, 4et8 and 4o34) are referred to as ‘low-dose 100 K’, ‘low-dose 295 K’, ‘SFX’ and ‘Flow-SSX’, respectively. Data sets were scaled using SCALEIT from CCP4 (Winn et al., 2011; Supplementary Figs. S3 and S4). The unweighted R iso values between the various data sets are high, suggesting non-isomorphism, whereas the compilation of unit-cell parameters rather points towards all data sets (and the resulting structures) being isomorphous. A possible hypothesis to explain this apparent lack of isomorphism is that it emerges from errors in intensity distributions introduced by the Monte Carlo integration. Accordingly, and as observed previously by Schlichting and coworkers, the weighted R factors are drastically lower (Boutet et al., 2012), in particular at low resolution. However, weighted R factors may not be the most appropriate metric to directly compare data sets collected using different methods, owing to multiple systematic errors in signal-to-noise estimation and scaling. Regardless, our data tend to better agree with the data collected using conventional methods than with the data collected using Flow-SSX or SFX. A possible explanation is that errors introduced during the Monte Carlo integration of the various serial data sets add up during the scaling procedure.
+
+Structure-factor amplitude Fourier difference (F o − F o) maps were calculated between the various data sets after the structure-factor amplitude differences were q-weighted to meliorate their estimates (Colletier et al., 2007). F o − F o maps between data sets i and j were thus computed using observed structure-factor amplitudes of data sets i and j and calculated phases from model i, i.e. [qw(F o j − F o i)]exp(−iϕj). For comparison purposes, all F o − F o maps were computed to a resolution of 2.1 Å (i.e. the resolution of the Flow-SSX data set). The figures were produced using PyMOL (Schrödinger), gnuplot or home-made Python scripts.
+
+Within the same scan, X-ray shots were accordingly spaced by 10 (>2.5 + 3) and 5 (>0.2 + 3) µm for the micro (beam size 1.5 × 2.5 µm) and nano (beam size 0.15 × 0.18 µm) data sets, respectively (Table 1 ▶).
+
+Table 2 ▶).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

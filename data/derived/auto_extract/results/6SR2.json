@@ -1,0 +1,53 @@
+{
+  "entry_id": "6SR2",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate pH 3.0",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Microcrystals (≤1 × 1 × 3 μm3) of hen egg white lysozyme (Sigma-Aldrich Chemie GmbH (Schnelldorf, Germany)) were grown by rapidly mixing cold solutions of protein (32 mg ml−1 in 0.2 M Na acetate pH 3.0) and precipitant (20% NaCl, 6% PEG 6000, 1 M Na acetate pH 3.0) in a 1:3 ratio in a 4 °C cold room."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Microcrystals (≤1 × 1 × 3 μm3) of hen egg white lysozyme (Sigma-Aldrich Chemie GmbH (Schnelldorf, Germany)) were grown by rapidly mixing cold solutions of protein (32 mg ml−1 in 0.2 M Na acetate pH 3.0) and precipitant (20% NaCl, 6% PEG 6000, 1 M Na acetate pH 3.0) in a 1:3 ratio in a 4 °C cold room."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "Microcrystals (≤1 × 1 × 3 μm3) of hen egg white lysozyme (Sigma-Aldrich Chemie GmbH (Schnelldorf, Germany)) were grown by rapidly mixing cold solutions of protein (32 mg ml−1 in 0.2 M Na acetate pH 3.0) and precipitant (20% NaCl, 6% PEG 6000, 1 M Na acetate pH 3.0) in a 1:3 ratio in a 4 °C cold room."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate pH 3.0",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Microcrystals (≤1 × 1 × 3 μm3) of hen egg white lysozyme (Sigma-Aldrich Chemie GmbH (Schnelldorf, Germany)) were grown by rapidly mixing cold solutions of protein (32 mg ml−1 in 0.2 M Na acetate pH 3.0) and precipitant (20% NaCl, 6% PEG 6000, 1 M Na acetate pH 3.0) in a 1:3 ratio in a 4 °C cold room."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "After overnight crystallization, the microcrystals were washed with storage solution (10% NaCl, 0.1 M Na acetate pH 4.0)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate pH 4.0",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "After overnight crystallization, the microcrystals were washed with storage solution (10% NaCl, 0.1 M Na acetate pH 4.0)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "gadoteridol (Gd3+:10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triacetic acid)",
+      "reported_as": "ligand_soak",
+      "evidence": "Prior to SFX data collection, the lysozyme nanocrystalline slurry was supplemented by 100 mM gadoteridol (Gd3+:10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triacetic acid)."
+    }
+  ],
+  "note": "Growth was batch mixing (protein + precipitant solutions), not vapor diffusion; storage/wash solution pH (4.0) used as top-level ph per rule 7 since it is the last stage with a stated pH before the gadoteridol soak (which states no pH)."
+}

@@ -1,0 +1,118 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6Q8T
+PDB title: Cryo structure of HEWL at 81 kGy
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Models of the cryo- 40.3 MGy/s series dataset 1 (Protein Data Bank [PDB] ID code 6Q8T) and of the RT 2.4 MGy/s series dataset 1 (PDB ID code 6Q88) are superimposed on the difference Fourier maps in A and in C and E, respectively.
+[paragraph] Data deposition: The atomic coordinates and structure factors have been deposited in the Protein Data Bank, https://www.wwpdb.org (PDB ID codes 6Q88 and 6Q8T).
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization and Data Collection. / Dose Calculation. / Data Reduction and Processing and Structure Refinement. / Difference Map Calculation and Integration in Real Space. / Code Availability.' [cryst_sec]) ===
+[HEWL] HEWL (Roche) was crystallized as described previously (). Briefly, crystallization was achieved using the batch method by mixing 10 µL of HEWL solution (20 mg/mL) in 150 mM ammonium acetate, pH 4.5, and 10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0. Crystals of 25 × 15 × 15 μm3 grew within a few hours and were subsequently centrifuged in a benchtop centrifuge at 2,000 × g and a 0.5-μL drop of the pellet deposited on solid supports for X-ray data collection. For RT data collection, the drop was sandwiched between two 2.5 mm × 2.5 mm × 0.5-μm silicon nitride wafers (Silson) and sealed with cyanoacrylate adhesive (Super Glue; Locktite). For data collection at 100 K, the drop was deposited on a 5- to 10-μm-thick microporous silicon chip [SUNA Precision ()] and excess precipitant solution was blotted. The chip was then flash-cooled in a gaseous nitrogen stream of a cryocooler (Oxford Cryosystems) operating at 100 K.
+
+Data collection was performed on the microbranch of the ESRF “Microfocus Beamline” (ID13) using the raster-scanning serial crystallography approach (). The temperature in the experimental hutch was controlled by air conditioning and set to 22 °C and is referred to as RT in this study. In the focal plane, the shape of the X-ray beam can be accurately represented using a Voigt profile: similar to a Gaussian with weak but broad tails caused by parasitic scattering and aberrations of the X-ray optics. For the collection of high-dose rate series datasets at RT and at 100 K, an unattenuated beam with 2.7 × 1012 photons/s and a FWHM of 3.0 μm (h) × 1.5 μm (v) was used. In order to collect a RT low-dose rate series, the beam was attenuated by adjusting the gap of the beamline’s u18 in-vacuum undulator (giving then 1.5 × 1011 photons/s) resulting in FWHM dimensions of 2.5 μm (h) × 1.5 μm (v). The photon flux of the beam was measured using a silicon diode (type CANBERRA 300–500CB) which had been cross-calibrated with a diode of the same type certified by “Physikalisch-Technische Bundesanstalt.” The beam profile was measured via X-ray absorption of a gold-wire (50-µm diameter; Cambridge Ltd.), which was mounted on the scanner instead of the sample and was scanned through the beam in the horizontal and the vertical directions. The error in beam dimensions was estimated to be less than 300 nm in the horizontal, and less than 150 nm in the vertical directions. The X-ray beam energy was 13.45 keV (0.9219 Å) with a divergence of 0.67 mrad (h) and 0.7 mrad (v). We took advantage of the EIGER X 4M capability () to carry out shutterless data collection at a frame rate of close to 500 Hz (497.5 Hz, i.e., one frame every 2.01 ms) over a period of 100.5 ms (50 images, RT high-dose rate series), 160.8 ms (80 images, RT low-dose rate series), or 201 ms (100 images, cryo- high-dose rate series) at each sample position. The detector readout time was 10 μs, so that the total exposure time per frame was 2.01 ms, whereas the recording time per frame was 2.0 ms. The data acquisition periods included shutter opening and closing times (∼10 ms each, before and after translation to a new position). Thus, the first five and the last five frames were discarded. The fifth frame corresponded to a faint image acquired during shutter opening, with an intensity corresponding to 7.8% of the total intensity of the following full frames (i.e., corresponding to an average dose of 6.2 kGy for the RT and cryo- series collected at 40.3 MGy/s and of 0.37 kGy for the RT series collected at 2.4 MGy/s) that has been taken into account in the dose calculation. As a consequence, the 100.5-, 160.8-, and 201-ms series are composed of 40, 80, and 90 consecutive diffraction patterns at each sample position, respectively. Data collection positions were spaced by 10 μm, horizontally and vertically. After having moved to a new position, a settling time of 100 ms was allowed before the start of data collection so that sample oscillations owing to motor movements had ceased.
+
+
+The program RADDOSE-3D (, ) was used to estimate the average dose, corresponding to the average over the region of the crystal where 95% of the energy is deposited by a Gaussian beam (ADG95). For sufficiently small crystals and/or small beams, the probability that photoelectrons will escape the irradiated volume is higher than the probability of being absorbed (), thus reducing the dose. This phenomenon, known as photoelectron escape, is significant for the microbeams used in this study and needs to be considered in dose calculations. The most recent version of RADDOSE-3D () takes photoelectron escape into account as well as the entry into the crystal of photoelectrons from irradiation of surrounding liquid. For the crystals and incident X-ray energy used, the median range of photoelectrons is predicted to be 2 μm. The high-dose rate series, both at RT and at 100 K, were collected at 40.3 MGy/s, while the RT low-dose rate series was collected at 2.4 MGy/s. If photoelectron escape had not been taken into account, apparent average dose rates would have been 76.0 and 5.0 MGy/s, respectively.
+
+
+NanoPeakCell () was used for processing of SSRS data. Selected hits were indexed and integrated with CrystFEL 0.6.2 (). Indexing relied on MOSFLM (), XDS (), and Dirax (). Real-space refinement was carried out in Coot () and reciprocal space refinement in Phenix (). Details can be found in SI Appendix.
+
+
+Structure factor amplitude Fourier difference maps were calculated for all three series with respect to the lowest-dose dataset of the RT low-dose rate and the cryo- series, i.e., FoRT-LDRn – FoRT-LDR1, FoRT-HDRn – FoRT-LDR1, and FoCRn – FoCR1, with RT-LDRn, RT-HDRn, and CRn being the 80 RT low-dose rate, the 40 RT high-dose rate, and the 90 cryo- datasets, respectively. Because of a high structure factor isomorphism between the two RT series, the lowest-dose dataset of the RT low-dose rate (RT-LDR1; corresponding to a dose of 5 kGy) could be used as the reference dataset for both RT low- and high-dose rate series. Q-weighted difference maps were calculated as described earlier (), using custom-made scripts () implemented in CNS (). Maps were calculated on an absolute scale (e− per cubic angstrom) at a resolution of 2.04 and 1.9 Å for both RT series and the cryo- series, respectively. The resolution cutoff of each series was set to that of the highest-dose dataset in each series.
+
+In order to quantify specific radiation damage, a custom-made Python script was used to integrate electron density in the difference maps around all atoms of the model (). The integration volume was a sphere with a radius r proportional to the square root of the refined B factor of the respective atom of the first dataset in each series used for the calculation of difference maps (LDR1 or cryo1): , as described in ref. . For disulfide bonds, integration was performed over the two sulfur atoms and summed (Fig. 4). For Pro70, it was carried out over all modeled atoms (SI Appendix, Fig. S6). As a control for the RT high-dose rate series (Fig. 4D), we integrated over a sphere with a radius proportional to the square root of the refined B factor of the respective atom of the nth dataset. In the resulting graph, the dose at which the integrated signal in Fourier difference maps was maximum (about 0.5 MGy) remained unchanged.
+
+
+All Python scripts have been deposited on GitHub and are accessible at https://github.com/coquellen/RADDAM_2019 ().
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

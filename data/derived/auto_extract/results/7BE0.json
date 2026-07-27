@@ -1,0 +1,32 @@
+{
+  "entry_id": "7BE0",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "Four crystals of the adduct (Crystals 1–4) were obtained by cocrystallization in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Four crystals of the adduct (Crystals 1–4) were obtained by cocrystallization in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "Four crystals of the adduct (Crystals 1–4) were obtained by cocrystallization in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[Rh2(μ-O2CCH3)4] (dirhodium tetraacetate)",
+      "reported_as": "protein_stock",
+      "evidence": "Crystals of the Rh/HEWL adduct that was formed upon reaction of [Rh2(μ-O2CCH3)4] with HEWL in 10:1 metallodrug to protein molar ratio (incubation time is 24 h) were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    }
+  ],
+  "note": "7BE0 is inferred to be 'Crystal 2' by matching the order of the six-crystal narrative (Crystals 1-4 cocrystallization, 5-6 soaking) to the order of PDB codes listed ('7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2') -- no explicit crystal-number-to-PDB-code table is given. Under this mapping, 7BE0/Crystal 2 was obtained by cocrystallization and 'flash frozen without cryoprotectant,' so no cryoprotectant component (e.g. glycerol) is reported despite it being used for Crystals 3-6. Concentrations are out of scope per instructions."
+}

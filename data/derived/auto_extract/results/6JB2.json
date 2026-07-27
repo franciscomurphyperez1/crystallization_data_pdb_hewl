@@ -1,0 +1,46 @@
+{
+  "entry_id": "6JB2",
+  "ph": 8.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "TRIS-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight."
+    },
+    {
+      "role": "additive",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "Each complex (WT·HEL or Y102A·HEL) was crystallized in a solution containing 100 mM sodium nitrate and 16% PEG-3350 (pH 8.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG-3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "Each complex (WT·HEL or Y102A·HEL) was crystallized in a solution containing 100 mM sodium nitrate and 16% PEG-3350 (pH 8.0)."
+    },
+    {
+      "role": "additive",
+      "name_raw": "lithium chloride",
+      "reported_as": "drop",
+      "evidence": "The complex between HEL and the mutant Y102A was independently crystalized in a buffer containing 100 mM lithium chloride and 18% PEG-3350."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG-3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "The complex between HEL and the mutant Y102A was independently crystalized in a buffer containing 100 mM lithium chloride and 18% PEG-3350."
+    }
+  ],
+  "note": "The paper lists entry codes 6JB2 and 6JB5 together as 'Y102A D3-L11 in complex with HEL' without distinguishing which code corresponds to which crystallization condition. Two candidate growth conditions are described for this complex: one shared with WT (100 mM sodium nitrate, 16% PEG-3350, pH 8.0) and one described as an independent crystallization of the Y102A complex (100 mM lithium chloride, 18% PEG-3350, no pH stated). Both are included since the text does not resolve which applies to 6JB2 specifically; pH 8.0 is reported at top level from the shared condition (consistent with the dialysis buffer pH)."
+}

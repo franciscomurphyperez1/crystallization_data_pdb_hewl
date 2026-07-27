@@ -1,0 +1,20 @@
+{
+  "entry_id": "3WPJ",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5)."
+    }
+  ],
+  "note": "Per anchor text, 3WPJ is the 'Native' dataset, collected before the K2PtCl6/NaCl/sodium-acetate solution was introduced into the capillary ('Datasets were obtained from the crystal before and after introducing the platinum solution'). That later soak solution belongs to the timepoint entries (3WU7, 3WPK, 3WU8, 3WU9, 3WPL, 3WUA), not to 3WPJ, so it is excluded here."
+}

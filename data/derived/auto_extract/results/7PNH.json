@@ -1,0 +1,38 @@
+{
+  "entry_id": "7PNH",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grew in the presence of 20% ethylene glycol, 0.1 M sodium acetate buffer pH 4.5 and 0.6 M sodium nitrate."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grew in the presence of 20% ethylene glycol, 0.1 M sodium acetate buffer pH 4.5 and 0.6 M sodium nitrate."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grew in the presence of 20% ethylene glycol, 0.1 M sodium acetate buffer pH 4.5 and 0.6 M sodium nitrate."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Pt2c",
+      "reported_as": "ligand_soak",
+      "evidence": "The Pt complex dissolved in 100% DMSO was added to a drop containing the crystals up to a final concentration of 5 mM, reaching a protein-to-metal compound molar ratio of 1:3.5 for RNase A and of 1:5 for HEWL."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "ligand_soak",
+      "evidence": "The Pt complex dissolved in 100% DMSO was added to a drop containing the crystals up to a final concentration of 5 mM, reaching a protein-to-metal compound molar ratio of 1:3.5 for RNase A and of 1:5 for HEWL."
+    }
+  ],
+  "note": "Sodium nitrate's functional role is not explicitly stated by the paper (no explicit 'precipitant'/'additive' label given); classified as precipitant based on its role in the stated growth recipe. Anchor text gives a soaking duration of 12 days for the Pt2c ligand_soak stage, consistent with the Methods text ('after 12 days of soaking'). The RNase A reservoir recipe (22% PEG 4K, 10 mM sodium citrate pH 5.1) and the enzymatic-assay buffer (0.050 M sodium acetate pH 5.0) are excluded as not applicable to HEWL crystallization."
+}

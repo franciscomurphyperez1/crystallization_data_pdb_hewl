@@ -1,0 +1,130 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4WMG
+PDB title: Structure of hen egg-white lysozyme from a microfludic harvesting device using synchrotron radiation (2.5A)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The structure has been deposited in the Protein Data Bank (Berman et al., 2000, 2003) as entry 4wmg.
+[paragraph] PDB reference: hen egg-white lysozyme, 4wmg
+
+=== PAPER TEXT (paragraph_text, section: 'Crystal growth and trapping / Estimation of trap efficiency / Diffraction data collection and crystal structure determination' [cryst_sec]) ===
+[HEWL] Hen egg-white lysozyme (HEWL) microcrystals were generated as described by Falkner et al. (2005) except that (i) a highly pure, commercially available preparation of HEWL was used as sample material (EMD Millipore, 5950-5GM) and (ii) the cross-linking step was omitted to avoid damaging the crystals. Lyophilized lysozyme was resuspended at 20 mg ml−1 in sodium acetate pH 3.5, split into 50 ml aliquots and stored at −20°C. For crystallization, the lysozyme solution was thawed and spun for 5 min at 13 000 rev min−1 (Eppendorf, 5415D) to remove any precipitate or fine-particulate matter. The clarified solution was then transferred to a fresh microcentrifuge tube and crystallization solution (20% sodium chloride, 8% polyethylene glycol 8000, 0.5 M sodium acetate pH 3.5) was added at a ratio of 1:3 protein:buffer. Crystals of ∼10–15 µm in size typically formed within 10 min. Smaller crystals could be obtained by chilling the crystallization buffer to 4°C and incubating the batch at the same temperature, whereas larger crystals could be obtained at room temperature. Crystal size could be further fine-tuned by mixing and matching the various temperature treatments.
+
+Crystals were loaded into microfluidic chips using a syringe pump (Harvard Apparatus). To determine the loading efficiency, a simplified version of the chip was used which lacked the X-ray window and was bonded to a PDMS-covered glass slide to permit inspection on a microscope stage (Olympus CKX41). For diffraction experiments, loading was monitored using a variety of microscopes available at the beamlines. In all cases, chips were first primed by injecting crystallization buffer from the outlet towards the inlet using a 25 µl threaded-plunger syringe (Hamilton 1702LT), which was connected to the outlet by a short length of tubing (Weico Wire ETT-26) that inserted directly into the outlet opening. The tubing outer diameter was matched to the gauge of the inlet and outlet openings, creating a watertight seal. Buffer was slowly injected by hand until all of the channels were filled, all bubbles were pushed out of the flow cell and a meniscus formed at the inlet. The syringe was then disconnected; the tubing was left in the outlet and directed towards the outflow collection tube.
+
+[HEWL] After chip priming, the crystal slurry was drawn into another length of tubing pre-filled with crystallization buffer using a 50 µl plunger-operated syringe (Hamilton 1705TLL). Since the crystals tend to settle, the slurry had to be agitated by repeated cycles of gentle plunging and ejection. The syringe was then placed into the syringe pump, the tubing inserted into the inlet and slurry pumped through the chip at a flow rate of 0.5 µl min−1. This flow rate was established as optimal for lysozyme microcrystals, which permitted flow through the channels without overly rapid insertion of crystals into the traps. While this procedure worked well with several types of non-lysozyme crystals, we expect that the flow rate will likely need to be adjusted empirically when working with particularly heavy or fragile crystals or with viscous buffers.
+
+Loading experiments were monitored and video-recorded for future analysis. After loading was complete, the chip was further photographed for visual inspection of trapped crystals. For X-ray diffraction studies, the inlet and outlet tubing was cut close to the chip and sealed with epoxy; the chip was then affixed to the magnetic base as described above and mounted on the goniometer in preparation for data collection.
+
+
+Assuming that all crystals flowing through the trap array can be captured at a trap site, the capturing efficiency of each individual trap can be calculated as the probability of the crystal taking the trap channel versus the bypass channel (Chung et al., 2011). This probability can be expressed in terms of a volumetric flow ratio,
+
+where Q A is the volumetric flow rate through the trap channel and Q B is the volumetric flow rate through the bypass channel. If we approximate the same pressure differences across the trap channel and the bypass channel, we can express the volumetric flow ratio (Q B/Q A) as
+
+where L is the channel length, W is the channel width and H is the channel height. These equations assume a random distribution of crystals throughout the flow channel. It should be noted, however, that in our trap-array design crystals are ‘guided’ towards the trap using a relatively narrow, slanting channel that approaches the trap at a 30° angle. This feature may help ensure the observed high rate of crystal capture.
+
+
+Diffraction data were collected by X-ray exposure of trapped crystals in the chip. XFEL diffraction images were collected at the Linac Coherent Light Source (LCLS) X-ray Pump Probe (XPP) endstation. Since XFEL time was limited to a single brief testing period (∼2 h), only a few test images were obtained at XPP using a 80 fs pulse with 3 µm beam size. A Rayonix MX170-HS detector was used to record XFEL images. Microfocus synchrotron images were collected on beamline 12-2 at Stanford Synchrotron Radiation Laboratory (SSRL). A 10 × 10 µm beam size was utilized for all experiments, using 5 s exposures yielding 2.0 × 1012 photons s−1. RADDOSE-3D (Zeldin et al., 2013) was used to estimate an average total X-ray dose of 2.4 MGy for a 10 × 10 × 15 µm crystal. A Dectris PILATUS 6M detector was used to record the diffraction images.
+
+Data used for structure solution were obtained entirely on SSRL beamline 12-2 from 16 chips. Since automated data-collection software for the crystal-capturing chips is currently in development, each trapped crystal had to be targeted manually, which limited the number of images that could be collected during the 24 beamline hours allocated to this work. The trap arrays are much larger than a typical cryo-loop, for which the beamline goniometer was optimized, and hence required more time for translation and targeting. As a result, no more than 10–20 diffraction images could be collected before the flow channel dehydrated owing to water diffusion into the PDMS material. The dehydration caused a rapid flow of bubbles that cleared the channels and traps of crystals and forced us to cease data collection and mount a new chip. These problems, which contributed to limiting the completeness of the collected data, can be addressed in the future by adjustments to the beamline hardware, the development of automated data-collection software and improvements to sample-loading techniques, including pre-hydrating the PDMS chips to reduce or eliminate dehydration. Fortunately, the chips appeared (by visual inspection) to be mounted solidly in place, and did not sag, bend or detach. Furthermore, no shifting of trapped crystals was observed during chip handling or mounting. Once the chip was sealed, all movement in the channels ceased, presenting the crystals as stationary targets. While we did not observe any slippage by eye, we cannot rule out slippage on the submillimetre level. We are designing a new chip holder with this possibility in mind and are exploring goniometer settings that would address any persistent slippage problems.
+
+[HEWL] To randomize the orientation of trapped crystals versus the incident beam, chips were rotated 0, 5, 10, 15, 25 and 30° in both clockwise and counterclockwise directions, yielding a total rotational range of up to 60°. Images were indexed and integrated using the cctbx.xfel software suite (Hattne et al., 2014). Of the 265 collected images, 232 could be integrated to variable resolution limits (Supplementary Fig. S1 and Supplementary Table S1). Of these, 212 images were successfully scaled, merged and post-refined using PRIME (Uervirojnangkoorn et al., 2015), yielding an 83.0% complete data set to 2.5 Å resolution. While the resolution cutoff for conventional oscillation data sets is conservatively placed where CC1/2 ≃ 0.3–0.5, the variable nature of the serial diffraction images may affect the sensitivity and usefulness of the CC1/2 statistic. Consequently, we empirically selected a resolution where refinement was the most stable, with overall completeness >80% and an average of two observations per Miller index. CC1/2 decreased relatively smoothly up to this resolution and became erratic in higher resolution bins. Much of this behavior can be attributed to the missing cone of diffraction data as well as the particularly small number of reflections yielded by the tetragonal HEWL crystals. Furthermore, as PRIME is still under development and this is the first time, to our knowledge, that cctbx.xfel has been used to process serial ‘pseudo-still’ images (i.e. 0.02° oscillation) collected at a synchrotron source rather than at an XFEL source, there are a number of beamline-specific parameters (such as beam energy and polarization) that must be taken into account for optimal data processing. Efforts are under way to modify PRIME to take these parameters into account.
+
+[HEWL] Although the unit-cell parameters for tetragonal HEWL are well documented in the literature and the Protein Data Bank, we felt it necessary to simulate an unknown unit cell to determine whether the data set obtained from the chips would be sufficiently robust for structure solution. To this end, we carried out the first round of indexing and integration without supplying any target unit-cell parameters. The point group P4, as well as the typical unit-cell parameters of tetragonal HEWL, were immediately identified by cctbx.xfel for at least a third of the images. We then used these parameters as targets for a second round of indexing and integration. However, PRIME does not yet include a systematic absence-analysis method, and moreover scaling statistics alone may not unambiguously determine the space group of the merged data set. To determine the space group, we therefore performed two separate rounds of molecular replacement (MR) with Phaser (McCoy et al., 2007) using a room-temperature structure of lysozyme (Pinker et al., 2013) from which all water molecules, heteroatoms and side chains had been removed. In each case, Phaser was instructed to search for solutions in all space groups within each of the two possible tetragonal point groups (P4 and P422). While robust solutions were found in each round, the P4 run yielded a solution in space group P43 with LLG = 117.2 and TFZ = 12.4, while the P422 run yielded a solution in space group P43212 with LLG = 316.94 and TFZ = 21.0. The better of these solutions was consistent with the space group reported for every tetragonal lysozyme structure in the Protein Data Bank and was thus used in subsequent refinement.
+
+[HEWL] For reasons of completeness, diffraction data to only 2.5 Å resolution were used for refinement, even though I/σ(I) remained high (>4) to 2.3 Å resolution and beyond. The structure was refined using CNS (Brunger, 2007) and PHENIX (Adams et al., 2010), while manual rebuilding and adjustment were carried out in Coot (Emsley et al., 2010). Despite the somewhat substantial X-ray dose received by each crystal at room temperature, no evidence of radiation damage could be seen in the MR-derived electron-density maps or the final refined structure. Final refinement statistics are shown in Table 1 ▶; although the R work and R free are somewhat higher than might be expected for HEWL at 2.5 Å resolution (27.2 and 30.7%, respectively), this modest inflation is likely to be owing to the challenges associated with reconstructing fully recorded reflections from still images and is expected to improve as the PRIME is developed further. All structural figures were produced in PyMOL (Schrödinger; http://www.schrodinger.com). The structure has been deposited in the Protein Data Bank (Berman et al., 2000, 2003) as entry 4wmg.
+
+Values in parentheses are for the highest resolution shell.
+
+Final refinement statistics are shown in Table 1 ▶; although the R work and R free are somewhat higher than might be expected for HEWL at 2.5 Å resolution (27.2 and 30.7%, respectively), this modest inflation is likely to be owing to the challenges associated with reconstructing fully recorded reflections from still images and is expected to improve as the PRIME is developed further.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

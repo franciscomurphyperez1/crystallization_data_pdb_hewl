@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6J",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    }
+  ],
+  "note": "Crystals were subsequently embedded in monoolein (LCP) for serial crystallography sample delivery ('The crystals were embedded in LCP by mixing the protein crystals in their buffer with pre-melted monoolein...'); not reported as a component since monoolein is a lipidic host matrix, not a buffer/precipitant/cryoprotectant/ligand/additive/scavenger. The paper also describes KR2 rhodopsin crystallization (different protein, different PDB entries) -- excluded entirely per anchor text confirming 9I6J is one of the HEWL mother-liquor structures. Top-level ph uses the crystal storage/washing solution (pH 4.0), the last stage before LCP embedding, per rule 7; growth-stage pH (3.0) is preserved in the component evidence text."
+}

@@ -1,0 +1,53 @@
+{
+  "entry_id": "5OER",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 ml of protein solution (32 mg ml−1 hen egg white lysoyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20 % NaCl, 6 % PEG 6,000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left over night at room temperature on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6,000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20 % NaCl, 6 % PEG 6,000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left over night at room temperature on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20 % NaCl, 6 % PEG 6,000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left over night at room temperature on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in crystal storage solution (8% NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in crystal storage solution (8% NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "gadoteridol",
+      "reported_as": "ligand_soak",
+      "evidence": "At least 30 min prior to data collection, 100 mM gadoteridol (Gd3+:10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triacetic acid) was added to the storage solution and the crystals were left to incubate at room temperature."
+    }
+  ],
+  "note": "Crystals grown by batch mixing (not vapor diffusion) at 20 C, then washed into an 8% NaCl/0.1 M sodium acetate storage solution (pH 4.0, last stated stage) that was subsequently spiked with 100 mM gadoteridol for at least 30 min at room temperature before data collection -- no separate cryoprotection/flash-cooling step is described (room-temperature serial-crystallography data collection via injector)."
+}

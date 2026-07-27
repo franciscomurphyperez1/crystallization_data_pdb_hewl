@@ -1,0 +1,12 @@
+{
+  "entry_id": "4TWS",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "Gd-HPD03A",
+      "reported_as": "drop",
+      "evidence": "A reference dataset was collected at Advanced Light Source beamline 8.3.1 from a lysozyme crystal measuring 0.12 x 0.21 x 0.3 mm grown with Gd-HPD03A [a neutral gadolinium complex with 10-(2-hydroxypropyl)-1,4,7,10-tetra-azacyclododecane-1,4,7-triacetic acid) as previously described."
+    }
+  ],
+  "note": "The paper's own text is almost entirely about MLFSOM diffraction-image simulation and error modeling, not crystallization. The only crystallization-relevant statement is that the crystal was 'grown with Gd-HPD03A ... as previously described' -- the compound name is stated directly by this paper, but the actual growth method (buffer, precipitant, pH, etc.) is only cited to prior work and not restated here, so no buffer/precipitant/pH/cryoprotectant components or pH value can be extracted."
+}

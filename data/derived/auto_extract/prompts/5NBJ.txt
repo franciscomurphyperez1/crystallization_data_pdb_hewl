@@ -1,0 +1,128 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5NBJ
+PDB title: DLS Tetragonal - ReHEWL
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The PDB deposition code for the DLS tetragonal refinement is 5nbj.
+[paragraph] PDB reference: hen egg-white lysozyme with bound rhenium, 5nbj
+[paragraph] DLS tetragonal refinement : data submitted to PDB (PDB entry 5nbj)..
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization / X-ray data collection, structure solution and refinement' [cryst_sec]) ===
+[HEWL] Standard crystallization conditions for hen egg-white lysozyme (20 mg) consisting of pH 4.7, 10% NaCl, 0.04 M sodium acetate with fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water in sitting-drop conditions, initially without DMSO but with silicone oil as cryoprotectant, led to crystals with no diffraction. With the inclusion of DMSO at 7.5%(v/v), cryoprotection of the crystals with silicone oil yielded consistent and good diffraction. The use of Paratone oil caused decomposition of the crystals upon contact with the Paratone oil in conditions either without or with DMSO; this was plainly visible under a visible-light microscope. Pure silicone oil was thus utilized. The crystal was transferred into the oil on a microscope slide and moved for ∼3 s to allow complete coating. The crystals grew over a period of approximately three weeks. DMSO is typically used as a ‘drug vehicle’ to increase the in vitro and in vivo solubility of pharmaceuticals within the bloodstream, to increase the accessibility of drugs to cell membranes and muscle tissue, and to allow them to cross the blood–brain barrier (typically at dosages below 6 ml kg−1; Kelava et al., 2011; Swanson, 1985; Santos et al., 2003; Colucci et al., 2008). Therefore, our in vitro crystallization condition has a clinical context, although the use of DMSO in the clinical context still remains controversial (Hall et al., 2014). Carbonyl ligands in the coordinated fac-[Re(CO)3]+ to HEWL were directly confirmed as measured by their signature stretching frequencies in solid-state infrared spectra (IR, cm−1): v(CO) = 2011, 1997, 1863.
+
+
+[HEWL] The rhenium–HEWL data collection was first conducted on an in-house Bruker PLATINUM135 detector with the crystal sample at a distance of 50 mm from the detector. An X-ray exposure time of 10 s per 0.5° crystal rotation angle was used with an X-ray wavelength of 1.5418 Å. The data were processed using the Bruker PROTEUM2 internal software package. X-ray data were also collected on beamline I04 at Diamond Light Source (DLS) using an X-ray wavelength of 0.9763 Å so as to optimize the rhenium f′′ anomalous signal at the Re L I absorption edge. Both of the X-ray diffraction data collections were carried out at a fixed temperature of 100 K for the samples. Data and space-group validation were further confirmed with Zanuda and MOSFLM (Lebedev & Isupov, 2014; Leslie & Powell, 2007; Battye et al., 2011) in the CCP4 software suite. The structures were solved via molecular replacement, using the reported lysozyme structure with PDB code 2w1y (Cianci et al., 2008) as a molecular-replacement search model within Phaser (McCoy et al., 2007), and were then refined in REFMAC5 (Vagin & Teplyakov, 2010) in CCP4i (Winn et al., 2011). Protein model refinement was initially conducted in the tetragonal space group P43212. Owing to apparent unresolvable symmetry indications near the Leu129 residue, space-group validation was considered in triclinic (P1) and then orthorhombic (P212121) symmetry utilizing Zanuda (Lebedev & Isupov, 2014) and MOSFLM (Leslie & Powell, 2007) in the CCP4 software suite (Winn et al., 2011). The orthorhombic P212121 space group was selected based on reasonable rhenium–amino-acid bond distances as found in the CSD and better clarity of the electron density for the coordinated ligands. The R int values were basically indistinguishable [0.077 (1.453) in P212121 versus 0.077 (2.066) in P43212], which we attribute to the protein being in the higher symmetry, while the lower symmetry space group is a better choice for the rhenium-compound binding with respect to feasible bond distances. The successful placement of two individual protein subunits using the same search model (PDB entry 2w1y) was a direct confirmation of the crystal-packing layout. A similar orthorhombic space-group allocation has indeed been seen before, for example in an HEWL structure containing cisplatin (Tanley et al., 2012). With respect to the archived data, the authors make the following statement of rationale for the finalized data files that we have firstly deposited in the PDB and secondly deposited as Supporting Information to this article, guided by a referee and the editor as well as our own views.
+
+The PDB is focused on the protein. The protein refines best, with the most sensible ADPs, in the tetragonal space group. In the orthorhombic space group, the protein ADPs are flagged as poorer by PARVATI (http://skuld.bmsc.washington.edu/parvati/; Merritt, 1999), but the rhenium–ligand distances and the best defined electron density refined in the orthorhombic space group more sensibly fit the prior knowledge from the CSD. To resolve this dichotomy, and to respect everyone’s wish to deposit an acceptable set of coordinates in the PDB, whilst also not compromising the prior knowledge in the CSD, we deposited in the PDB the tetragonal refined coordinates for the synchrotron data with the Re atoms but with the ligand atoms removed. The ligand model of the rheniums bound to the protein is however best served in the orthorhombic space group, and we deposit as Supporting Information to this article the best model, both chemically and with respect to fit to the X-ray diffraction data, along with the synchrotron diffraction data. Since the home-laboratory Cu Kα data provided an important second X-ray wavelength, and were therefore important in decisions about Re-atom placement, but were not concerned with protein details, we provide the orthorhombic refined home-laboratory data model and structure factors with this article as Supporting Information. Therefore, in summary, the best protein model refinement has been deposited in the PDB (synchrotron) with the highest symmetry for the protein (tetragonal). The best model for the rhenium ligand–protein inter­actions is attached to this article (synchrotron, ortho­rhombic).
+
+Model building and adjustment were conducted within the Coot molecular-graphics program (Emsley & Cowtan, 2004) alternating with cycles of REFMAC5 in CCP4i. Alternatively, refinement for software comparison was conducted in PHENIX (Afonine et al., 2012). Ligand-binding occupancies were calculated using SHELXTL (Sheldrick, 2008), with further manual adjustment guided by residual F o − F c electron-density peak evidence.
+
+The ‘quasi bite angle’ (QBA), in addition to the specific bond distances measured (and supported by the diffraction precision index; Gurusaran et al., 2014; Kumar et al., 2015), provides increased insight into the binding mode when compared with the small-molecule rhenium bite angles and related bond distances. We have also made extensive use of the Cambridge Structural Database using the rigorous search tools that the CSD provides.
+
+The PDB deposition code for the DLS tetragonal refinement is 5nbj. In each refinement the finalized protein model coordination and the respective diffraction data sets (structure factors) and the PDB validation reports were provided to the editor for their use and for the referees. The raw diffraction images for the synchrotron and home laboratory data sets are available at Zenodo (Brink & Helliwell, 2017). Table 1 ▸ provides a summary of the data and the model refinements: column 1, tetragonal, synchrotron data, model of the protein with rheniums (deposited in the PDB); column 2, ortho­rhombic, synchrotron data, model of the protein refined with rheniums and ligands; column 3, home-laboratory Cu Kα data, model of the protein refined with rheniums and ligands.
+
+Overall diffraction resolution values are given, with values for the outer diffraction resolution shell in parentheses.
+
+The raw diffraction images are available at Zenodo (Brink & Helliwell, 2017).
+
+Note that the order of the a, b, c unit-cell parameter values in Table 1 ▸ follows the respective conventions of the two different diffraction data-processing programs that we have used.
+
+The CC1/2 metric is more recently introduced than the Bruker software used with the APEX II instrument, which therefore does not include it. The other, much used, metric of 〈I/σ(I)〉 crossing 2 is provided.
+
+In the case of anisotropic protein model refinement undertaken at a diffraction resolution worse than ∼1.6 Å the calculated DPI formula denominator value of [number of observations (21313) − number of refined parameters (20690)] is approaching zero and the DPI estimate thus becomes unstable. Therefore, the distance values from our Cu Kα data cannot have reliably reported e.s.d. values. Details regarding the ‘DPI webserver’ can be found in Kumar et al. (2015). We prefer to use an anisotropic refinement for the Cu Kα case as it improved the F o − F o residual density, in particular around the Re atoms and their coordinated ligands.
+
+Additional refinement protocols and tables discussing various aspects are included in the Supporting Information. Supplementary Table S1(a): comparison of the effects on F o − F c residual electron-density map peaks by the various refinement programs of SHELXL, PHENIX and REFMAC including the proper utilization of rhenium f′ and f′′ values. Supplementary Table S1(b): comparison of the effects on F o − F c residual electron-density map peaks by the various refinement programs of PHENIX and REFMAC involving orthorhombic and tetragonal refinements. Supplementary Table S2: comparison of anomalous difference electron-density peak heights in the Cu Kα and DLS (λ = 0.9763 Å) diffraction data. Supplementary Table S3: table of Re-atom distances from their cognate specific residues as well as their metal occupancies and B factors for Cu Kα diffraction data. Supplementary Table S4: table of selected bond distances and angles derived from the Diamond Light Source (λ = 0.9763 Å) diffraction data set for the cases not discussed in the main text.
+
+Table 1 ▸ provides a summary of the data and the model refinements: column 1, tetragonal, synchrotron data, model of the protein with rheniums (deposited in the PDB); column 2, ortho­rhombic, synchrotron data, model of the protein refined with rheniums and ligands; column 3, home-laboratory Cu Kα data, model of the protein refined with rheniums and ligands.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

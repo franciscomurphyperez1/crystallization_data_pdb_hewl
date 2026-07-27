@@ -1,0 +1,272 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7BMR
+PDB title: HEWL in cesium chloride (0.25 M CsCl in protein buffer and 1.71 M CsCl in cryo protectant)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Atomic coordinates and structure factors have been deposited in the Protein Data Bank under the accession codes: 7BMO, 7BMP, 7BMQ, 7BMR, 7BMS, for hen egg white lysozyme and 7BMU, 7BMV, 7BMW, 7BMX, 7BMY, 7BMZ for ctp62.
+
+=== PAPER TEXT (paragraph_text, section: 'Reagents, buffers, and protein preparation / Crystallization / Data collection and processing / Structure solution and refinement / Anomalous difference maps and final ion assignment' [cryst_sec]) ===
+The composition of the purification buffers of the p62 PH domain are the following (IMAC: immobilized metal affinity chromatography, SEC: size exclusion chromatography).
+
+Lysis buffer: 50 mM CHES pH 9.0, 0.3 M NaCl, 5 mM Imidazole.
+
+Elution buffer (IMAC): 50 mM CHES pH 9.0, 0.3 M NaCl, 0.25 M Imidazole.
+
+NaCl-buffer (SEC): 20 mM CHES pH 9.0, 0.25 M NaCl.
+
+CsCl-buffer (SEC): 20 mM CHES pH 9.0, 0.25 M CsCl.
+
+The DNA sequence encoding the p62 PH domain from Chaetomium thermophilum was cloned into a pBADM-11 vector (EMBL) with an N-terminal 6 × His-tag and a TEV cleavage site. P62 PH was expressed in Arctic Express (DE3) RIL cells (Agilent). After cell harvest, the pellet was resuspended and lysed in Lysis buffer, and purified in two steps. First, IMAC was performed using Ni-TED beads (Macherey–Nagel) and bound protein was eluted with Elution buffer. Second, SEC was performed using a HiLoad 16/600 Superdex 200 pg column (Cytiva) with either NaCl-buffer or CsCl-buffer. Peak fractions were pooled and concentrated with centrifugal filter units (Merck Millipore) to 11–13 mg/ml.
+
+[HEWL] HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl. No further purification steps were applied.
+
+
+Crystallization experiments were performed using the vapor diffusion method. All solutions used for crystallization were filtered through 0.2 µm filters (Sartorius Stedim Biotech) prior to use.
+
+[HEWL] Crystallization of HEWL was pursued via the hanging drop method in 24 well plates (Crystalgen). 3 µl of protein solution at a concentration of 50 mg/ml was mixed with 3 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Crystals appeared within 1 or 2 days with edge lengths mostly between 200 und 500 µm. Crystallization and cryo-protectant conditions are listed in Table 1.
+
+Crystallization trays of p62 PH were set up via the hanging drop method in 24 well plates. 1 µl of protein solution at a concentration of 11–13 mg/ml was mixed with 1 µl precipitant solution and equilibrated against 1 ml of the precipitant solution. Plate like crystals appeared within 1 or 2 days with edge lengths mostly between 200 and 600 µm, and a thickness of 20–30 µm. Crystallization and cryo-protectant conditions are listed in Table 6.
+
+Crystals were harvested with cryo-loops (Hampton Research) and flash frozen in liquid nitrogen.
+
+
+[HEWL] Data were collected via the rotation method and datasets were indexed, integrated, and scaled with XDS. One dataset per crystal was collected comprising a full rotation of 360°, except for crystals #3 and #4 of p62 PH. For these, two datasets (2 full rotations of 360°) from one crystal were collected, combined, and brought to a common scale with XSCALE. Data were merged with Aimless. The HEWL data for the cesium approach were collected to resolutions similar to that of the p62 PH data to obtain more comparable data for the analysis. Data collection and processing statistics are given in Tables 2 and 7 for HEWL and p62 PH, respectively.
+
+
+[HEWL] Structure solution was performed using a unified unbiased approach applying the Crank2 pipeline that is part of the current CCP4 software package. We deliberately used the default workflow without any modifications, except for the number of SHELXD trials which were raised from 2,000 to 10,000. We used the SAD pipeline that comprises the following setup: 1) Substructure detection with SHELXC,SHELXD, 2) substructure phasing using refmac5, 3) hand determination using solomon and multicomb, 4) density modification with parrot and refmac5, 5) automated model building with buccaneer, refmac5, and parrot, and 6) model refinement using refmac5. The resolution cutoff for substructure detection that is suggested by default from SHELXC was used in all cases and ranged between 3.2 and 2.4 Å for all datasets. Phasing was performed using all data. We used 10 initial sites as estimate for the substructure search for all datasets. The structure solution procedure for each dataset is given in Tables 3 and 8 for HEWL and p62 PH, respectively. The main indicators for the quality of each step in the phasing procedure are listed in Tables 4 and 9 for HEWL and p62 PH, respectively. The structures were completed and corrected with Coot. Structures were refined directly against the SAD data with refmac5. The substructure occupancy was refined as well. Model stereochemistry was analysed via the MolProbity server. Refinement and model statistics are given in Tables 2 and 7 for HEWL and p62 PH, respectively. Final statistics for the Cs atoms for HEWL and p62 PH are given in Tables 5 and 10, respectively. (Tables 8, 9, 10).
+
+
+Anomalous difference maps were generated by directly refining against the SAD data and were used as guidance for final ion placement. Anomalous peak heights of sulfur from cysteines/methionines were used as reference to distinguish cesium from other ions. Hereby, peaks clearly exceeding the sulfur peak heights were attributed to cesium. Chloride ions were placed based on the comparison with datasets without cesium. Potassium and chloride ions were distinguished by consideration of bonding distances,.
+
+| # | Protein buffer | Crystallization | Cryo-protectant |
+|---|---|---|---|
+| 1 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M NaCl15% (v/v) EGa |
+| 2 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.50.25 M CsCl1.46 M NaCl15% (v/v) EG |
+| 3 | H2O | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG |
+| 4 | 0.25 M CsCl | 50 mM NaAc pH 4.51.71 M NaCl | 50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG |
+| 5 | H2O | 50 mM NaAc pH 4.51.5 M CsCl | 50 mM NaAc pH 4.51.5 M CsCl20% (v/v) EG |
+
+| # | Protein buffer | Crystallization | Cryo-protectant |
+|---|---|---|---|
+| 1 | 20 mM CHES pH 9.00.25 M NaCl | 0.9 M KCl19% (w/v) PEG 4000 | 0.9 M KCl19% (w/v) PEG 400020% (v/v) glycerol |
+| 2 | 20 mM CHES pH 9.00.25 M CsCl | 0.8 M KCl17% (w/v) PEG 4000 | 0.75 M KCl17.5% (w/v) PEG 400020% (v/v) glycerol |
+| 3 | 20 mM CHES pH 9.00.25 M CsCl | 0.6 M KCl15% (w/v) PEG 4000 | 0.25 M CsCl0.5 M KCl17.5% (w/v) PEG 400020% (v/v) glycerol |
+| 4 | 20 mM CHES pH 9.00.25 M NaCl | 0.9 M KCl17% (w/v) PEG 4000 | 0.75 M CsCl17.5% (w/v) PEG 400020% (v/v) glycerol |
+| 5 | 20 mM CHES pH 9.00.25 M CsCl | 0.9 M KCl17% (w/v) PEG 4000 | 0.75 M CsCl17.5% (w/v) PEG 400020% (v/v) glycerol |
+| 6 | 20 mM CHES pH 9.00.25 M NaCl | 0.7 M CsCl18% (w/v) PEG 4000 | 0.7 M CsCl18% (w/v) PEG 400020% (v/v) glycerol |
+
+| # | 1(7BMO) | 2(7BMP) | 3(7BMQ) | 4(7BMR) | 5(7BMS) |
+|---|---|---|---|---|---|
+| Beamline | P14 (PETRAIII) | ID29 (ESRF) | P14 (PETRAIII) | P14 (PETRAIII) | ID29 (ESRF) |
+| Wavelength (Å) | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.71075 |
+| Space group | P 43212 | P 43212 | P 43212 | P 43212 | P 43212 |
+| Unit cell parameters |  |  |  |  |  |
+| a/b/c (Å) | 78.63/78.63/36.76 | 78.95/78.95/36.87 | 78.75/78.75/36.81 | 78.97/78.97/36.81 | 75.93/75.93/35.71 |
+| α/β/γ (°) | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 |
+| Resolution range (Å) | 39.31–1.90 (1.94–1.90) | 39.48–1.90 (1.94–1.90) | 39.38–1.79 (1.82–1.79) | 39.48–1.78 (1.82–1.78) | 37.96–1.75 (1.78–1.75) |
+| Rmerge | 0.061 (1.650) | 0.057 (0.174) | 0.104 (0.452) | 0.152 (0.460) | 0.157 (0.421) |
+| Rpim | 0.013 (0.454) | 0.012 (0.039) | 0.023 (0.147) | 0.033 (0.155) | 0.033 (0.166) |
+| Observed reflections | 187,204 (8017) | 214,048 (12,322) | 221,409 (4371) | 222,086 (4158) | 223,578 (4113) |
+| Unique reflections | 9509 (582) | 9678 (619) | 11,383 (502) | 11,475 (508) | 10,988 (556) |
+| <I/σI> | 35.8 (1.5) | 43.4 (17.0) | 24.9 (4.5) | 18.1 (4.5) | 18.3 (4.5) |
+| CC1/2 | 1.0 (0.684) | 1.0 (0.994) | 0.999 (0.881) | 0.996 (0.882) | 0.996 (0.902) |
+| Completeness (%) | 99.5 (96.1) | 100.0 (100.0) | 98.7 (78.6) | 98.9 (80.4) | 99.6 (95.2) |
+| Multiplicity | 19.7 (13.8) | 22.1 (19.9) | 19.5 (8.7) | 19.4 (8.2) | 20.3 (7.4) |
+| Completeness anomalous (%) | 99.2 (96.2) | 99.9 (100) | 98.1 (68.7) | 98.3 (71.2) | 99.5 (92.9) |
+| RMS correlation ratio anomalous (low/high) | 1.58 (2.44/1.01) | 1.73 (4.25/0.94) | 2.7 (5.98/1.06) | 1.97 (4.55/1.19) | 1.55 (2.9/1–1) |
+| Multiplicity anomalous | 10.6 (7.3) | 12.2 (10.6) | 10.4 (5.0) | 10.3 (4.7) | 10.9 (3.8) |
+| Resolution range (Å) | 39.31–1.90 | 39.48–1.90 | 39.38–1.79 | 39.48–1.78 | 37.96–1.75 |
+| Number of reflections | 9017 | 9175 | 10,537 | 10,889 | 10,370 |
+| Number of atoms | 1176 | 1178 | 1171 | 1178 | 1187 |
+| Rwork | 0.208 | 0.155 | 0.209 | 0.177 | 0.175 |
+| Rfree | 0.254 | 0.195 | 0.257 | 0.212 | 0.209 |
+| Mean B-factor (Å2) | 23.441 | 18.865 | 18.518 | 17.969 | 16.969 |
+| RMS deviations |  |  |  |  |  |
+| Bond lengths (Å) | 0.014 | 0.018 | 0.018 | 0.02 | 0.028 |
+| Bond angles (°) | 1.572 | 1.79 | 1.784 | 2.04 | 2.005 |
+| Ramachandran statistics (%) |  |  |  |  |  |
+| Favored | 99.21 | 97.64 | 98.43 | 99.21 | 98.43 |
+| Allowed | 0.79 | 2.36 | 1.57 | 0.79 | 1.57 |
+| Outliers | 0 | 0 | 0 | 0 | 0 |
+
+| # | 1(7BMZ) | 2(7BMU) | 3(7BMV) | 4(7BMW) | 5(7BMX) | 6(7BMY) |
+|---|---|---|---|---|---|---|
+| Data collection and processing |  |  |  |  |  |  |
+| Beamline | BM14 (ESRF) | P14 (PETRAIII) | ID29 (ESRF) | ID29 (ESRF) | ID29 (ESRF) | ID29 (ESRF) |
+| Wavelength (Å) | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.7712 | 1.77114 |
+| Space group | C 2221 | C 2221 | C 2221 | C 2221 | C 2221 | C 2221 |
+| Unit cell parameters |  |  |  |  |  |  |
+| a/b/c (Å) | 34.74/106.17/76.21 | 34.46/106.52/75.90 | 39.74/102.30/75.09 | 40.25/101.76/75.10 | 34.27/106.78/75.32 | 34.43/106.79/75.87 |
+| α/β/γ (°) | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 | 90/90/90 |
+| Resolution range (Å) | 43.56–2.50 | 75.90–1.90 | 42.27–1.90 | 42.12–1.90 | 43.56–1.90 | 43.67–1.80 |
+|  | (2.60–2.50) | (1.94–1.90) | (1.94–1.90) | (1.94–1.90) | (1.94–1.90) | (1.84–1.80) |
+| Rmerge | 0.142 (1.176) | 0.080 (0.450) | 0.093 (1.420) | 0.123 (1.392) | 0.071 (0.266) | 0.150 (1.359) |
+| Rpim | 0.041 (0.473) | 0.017 (0.114) | 0.019 (0.296) | 0.025 (0.283) | 0.021 (0.080) | 0.026 (0.293) |
+| Observed reflections | 63,946 (3604) | 236,591 (9776) | 287,034 (15,642) | 300,407 (17,430) | 125,536 (7410) | 417,502 (10,544) |
+| Unique reflections | 5119 (521) | 11,097 (643) | 12,135 (692) | 12,177 (739) | 10,885 (658) | 12,670 (487) |
+| <I/σI> | 14.4 (1.6) | 28.7 (6.9) | 21.6 (2.1) | 17.4 (2.2) | 25.5 (9.2) | 22.0 (2.7) |
+| CC1/2 | 0.997 (0.633) | 0.999 (0.965) | 0.999 (0.841) | 0.998 (0.833) | 0.999 (0.983) | 0.999 (0.851) |
+| Completeness (%) | 99.1 (93.0) | 97.4 (90.0) | 97.8 (92.3) | 97.4 (93.6) | 96.3 (92.5) | 94.9 (65.1) |
+| Multiplicity | 12.5 (6.9) | 21.3 (15.2) | 23.7 (22.6) | 24.7 (23.6) | 11.5 (11.3) | 33.0 (21.7) |
+| Completeness anomalous (%) | 99.2 (93.2) | 96.6 (89) | 97.7 (92.1) | 98.1 (95.6) | 95.3 (90.4) | 94.5 (65.5) |
+| RMS correlation ratio anomalous (low/high) | 0.99 (1.01/1.07 | 1.16 (1.45/1.05) | 1.66 (4.05/0.97) | 1.77 (3.09/0.915) | 1.48 (3.36/0.90) | 1.81 (3.39/1.14) |
+| Multiplicity anomalous | 6.8 (3.6) | 11.0 (7.7) | 12.5 (11.7) | 13.1 (12.7) | 5.9 (5.8) | 17.0 (10.8) |
+| Refinement |  |  |  |  |  |  |
+| Resolution range (Å) | 43.56–2.50 | 53.26–1.90 | 42.27–1.90 | 42.12–1.90 | 43.56–1.90 | 43.67–1.80 |
+| Number of reflections | 4844 | 10,482 | 11,528 | 11,574 | 10,293 | 12,052 |
+| Number of atoms | 970 | 1073 | 944 | 987 | 1042 | 1101 |
+| Rwork | 0.202 | 0.162 | 0.193 | 0.198 | 0.184 | 0.183 |
+| Rfree | 0.266 | 0.224 | 0.223 | 0.221 | 0.216 | 0.215 |
+| Mean B-factor (Å2) | 41.74 | 28.638 | 43.584 | 45.198 | 23.412 | 19.978 |
+| RMS deviations |  |  |  |  |  |  |
+| Bond lengths (Å) | 0.012 | 0.019 | 0.018 | 0.019 | 0.019 | 0.02 |
+| Bond angles (°) | 1.598 | 2.004 | 1.826 | 1.93 | 1.94 | 2.108 |
+| Ramachandran statistics (%) |  |  |  |  |  |  |
+| Favored | 98.23 | 100 | 98.06 | 98.15 | 99.12 | 100 |
+| Allowed | 1.77 | 0 | 1.94 | 1.85 | 0.88 | 0 |
+| Outliers | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| # | Phasing method | Substructure determination | Initial phases | Density modification | Automated model building |
+|---|---|---|---|---|---|
+| 1 | SAD | SHELXC/SHELXD | refmac5 | parrot | Buccaneer |
+| 2 | SAD | SHELXC/SHELXD | refmac5 | parrot | Buccaneer |
+| 3 | SAD | SHELXC/SHELXD | refmac5 | parrot | Buccaneer |
+| 4 | SAD | SHELXC/SHELXD | refmac5 | parrot | Buccaneer |
+| 5 | SAD | SHELXC/SHELXD | refmac5 | parrot | Buccaneer |
+
+| # | Phasing method | Substructure determination | Initial phases | Density modification | Automated model building |
+|---|---|---|---|---|---|
+| 1 | RB (#5) | – | – | – | – |
+| 2 | RBa (#6) | – | – | – | – |
+| 3 | SAD | SHELXC/SHELXD | refmac5 | Parrot | Buccaneer |
+| 4 | SAD | SHELXC/SHELXD | refmac5 | Parrot | Buccaneer |
+| 5 | SAD | SHELXC/SHELXD | refmac5 | Parrot | Buccaneer |
+| 6 | SAD | SHELXC/SHELXD | refmac5 | Parrot | Buccaneer |
+
+|  | Sites/above 0.25 | Substructure determination | FOM initial phases all data | Density modification | Automated model building FOM/residues built % | Final refinement R/Rfree |
+|---|---|---|---|---|---|---|
+| 1 | 14 | CFOM 53.5 | 0.20 | 0.30 | 0.79/91 | 0.36/0.40 |
+| 2 | 14 | CFOM 54.1 | 0.31 | 0.43 | 0.77/100 | 0.33/0.37 |
+| 3 | 12 | CFOM 66.5 | 0.25 | 0.46 | 0.76/100 | 0.36/0.42 |
+| 4 | 11 | CFOM 50.0 | 0.31 | 0.41 | 0.89/100 | 0.27/0.32 |
+| 5 | 11 | CFOM 49.1 | 0.26 | 0.54 | 0.88/94 | 0.34/0.35 |
+
+|  | Sites/above 0.25 | Substructure determination | FOM initial phases all data | Density modification | Automated model building FOM/residues built % | Final refinement R/Rfree |
+|---|---|---|---|---|---|---|
+| 1 | 7 | CFOM 39.1 | 0.21 | 0.32 | 0.34/43 | 0.53/0.55 |
+| 2 | 7 | CFOM 32.1 | 0.16 | 0.39 | 0.45/0 | 0.55/0.54 |
+| 3 | 3 | CFOM 49.0 | 0.19 | 0.33 | 0.89/96.4 | 0.26/0.28 |
+| 4 | 4 | CFOM 40.1 | 0.20 | 0.33 | 0.89/91.7 | 0.27/0.32 |
+| 5 | 10 | CFOM 53.4 | 0.26 | 0.48 | 0.91/96.7 | 0.26/0.29 |
+| 6 | 9 | CFOM 49.9 | 0.23 | 0.47 | 0.91/98.3 | 0.28/0.31 |
+
+| # | CsCl supplement |  |  | Cesium sitea |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Sitese | Σ Occf | Occ/siteg |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dissb | Crysc | Cryod | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |  |  |  |  |
+| 1 | 0.25 | – | – |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0 | 0 |  |
+| 2 | 0.25 | – | 0.25 | 0.44/41.0 | 0.22/64.1 | 0.22/62.6 | 0.21/62.8 | 0.37/51.4 | 0.23/52.1 | 0.19/50.1 |  |  |  |  |  |  |  |  |  |  | 7 | 1.88 | 0.27 |
+| 3 | – | – | 1.71 | 0.37/31.1 | 0.81/39.7 | 0.45/44.9 | 0.43/34.5 | 0.89/35.4 | 0.35/34.8 | 0.38/33.5 | 0.27/44.1 | 0.28/39.5 | 0.21/46.2 | 0.71/74.0 | 0.44/51.7 | 0.32/37.7 | 0.4/064.3 | 0.34/54.3 |  |  | 15 | 6.65 | 0.44 |
+| 4 | 0.25 | – | 1.71 | 0.48/29,1 | 0.85/37.8 | 0.5/42.4 | 0.39/33.1 | 0.91/33.8 | 0.46/31.9 | 0.37/31.2 | 0.3236.0 | 0.3/36.7 | 0.27/40.7 | 0.63/69.6 | 0.38/50.6 | 0.30/38.2 | 0.34/51.0 | 0.30/38.3 | 0.38/46.1 |  | 16 | 7.18 | 0.45 |
+| 5 | – | 1.5 | 1.5 | 0.32/38.6 | 0.84/35.2 | 0.29/48.4 | 0.4/36.5 | 0.77/33.3 | 0.21/40.1 | 0.35/33.6 | 0.28/43.3 | 0.29/39.8 | 0.36/57.8 | 0.54/46.1 | 0.45/43.9 | 0.33/41.3 | 0.32/45.5 | 0.38/55.7 |  | 0.56/49.0 | 16 | 6.69 | 0.42 |
+
+| # | CsCl supplement |  |  | Cesium sitea |  |  |  |  |  |  |  | Sitesf | Σ Occg | Occ/siteh |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SECb | Crysc | Cryod | 1e | 2 | 3 | 4 | 5 | 6 | 7 | 8 |  |  |  |  |
+| 1 | – | – | – |  |  |  |  |  |  |  |  | 0 | 0 |  |
+| 2 | 0.25 | – | – |  |  |  | 0.25/69.3 |  |  |  |  | 1 | 0.25 | 0.25 |
+| 3 | 0.25 | – | 0.25 | 0.72/54.5 |  |  | 0.36/61.3 |  |  |  |  | 2 | 1.08 | 0.54 |
+| 4 | – | – | 0.75 | 0.9/72.2 |  |  | 0.41/84.7 |  | 0.27/101.7 | 0.42/128.7 | 0.2786.0 | 5 | 2.27 | 0.45 |
+| 5 | 0.25 | – | 0.75 | 0.68/28.9 | 0.67/39.6 | 0.36/44.3 | 0.43/44.8 | 0.38/45.0 | 0.31/48.9 | 0.27/41.3 | 0.33/44.6 | 8 | 3.43 | 0.43 |
+| 6 | – | 0.7 | 0.7 | 0.54/25.4 | 0.47/41.6 | 0.27/39.3 | 0.37/47.3 | 0.36/43.3 | 0.24/39.2 | 0.25/38.5 | 0.26/42.1 | 8 | 2.76 | 0.35 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

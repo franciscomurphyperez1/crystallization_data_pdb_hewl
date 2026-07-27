@@ -1,0 +1,76 @@
+{
+  "entry_id": "7YRK",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetic acid-sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "0.1 M acetic acid-sodium acetate buffer (pH 4.7) containing 2–6% (w/v) NaCl was used as the crystallization solution."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "CuST",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "MeOH",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetic acid-sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were then transferred to a drop comprising a mixture of 10 µL of crystallization solution and 5 µL of CuST-saturated solution in MeOH; this drop was incubated for a few minutes at 4 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetic acid-sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "The crystals were washed over the original crystallization solution to remove the excess CuST from the crystal surface."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetic acid-sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were soaked in a crystallization solution containing 20% ethylene glycol for a few minutes and then flash-cooled in liquid nitrogen."
+    }
+  ]
+}

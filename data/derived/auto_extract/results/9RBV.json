@@ -1,0 +1,39 @@
+{
+  "entry_id": "9RBV",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL (100 mg mL−1) was also crystallized at 37 °C using the hanging drop vapour diffusion method under the same crystallization condition [1.1 M sodium chloride and 0.1 M sodium acetate pH 4.0 as a reservoir]."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL (100 mg mL−1) was also crystallized at 37 °C using the hanging drop vapour diffusion method under the same crystallization condition [1.1 M sodium chloride and 0.1 M sodium acetate pH 4.0 as a reservoir]."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "Pre-formed HEWL crystals were then exposed to stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for a soaking time of a few hours at 37 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Pre-formed HEWL crystals were then exposed to stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for a soaking time of a few hours at 37 °C."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Cs2[VV2O4(mal)2]·2H2O",
+      "reported_as": "ligand_soak",
+      "evidence": "Pre-formed HEWL crystals were then exposed to stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for a soaking time of a few hours at 37 °C."
+    }
+  ],
+  "note": "9RBV is the 37 C / 100 mg mL-1 crystal (second Crystallization paragraph), soaked for 'a few hours' rather than the 7-day soak described for the first (20 C) crystal batch; no cryoprotection step is described for this 37 C entry -- diffraction was collected at 37 C, not after flash-cooling, so no cryoprotectant component is reported."
+}

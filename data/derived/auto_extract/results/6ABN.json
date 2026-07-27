@@ -1,0 +1,26 @@
+{
+  "entry_id": "6ABN",
+  "ph": 8.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "glycine",
+      "system": "glycine",
+      "reported_as": "drop",
+      "evidence": "Crystals of Not-heated (or native) HEWL was obtained and used as the control in two different solutions consisting 50 mM glycine pH 2.2 and 50 mM glycine pH 8.6."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    }
+  ],
+  "note": "6ABN is the 'Not-heated (native)' control at pH 8.6, grown directly in 50 mM glycine pH 8.6 per the anchor text/title. The paper separately states Hampton Research Crystal Screen II Conditions 1 (2 M NaCl, 10% PEG 6000) and 9 (2 M NaCl, 0.1 M sodium acetate pH 4.6) were used for crystallising 'Not-heated, treated and co-crystallised HEWL samples', but does not state whether this applies to the pH 8.6 glycine control specifically or to a separate crystallization batch -- since neither Hampton condition states pH 8.6, these NaCl/PEG/acetate components were left out for this entry rather than guessed. The cryoprotectant sentence states ethylene glycol OR 1,2-propanediol without specifying which was used for this particular crystal; both are listed since the paper names both as possibilities applied generally to 'the crystals'."
+}

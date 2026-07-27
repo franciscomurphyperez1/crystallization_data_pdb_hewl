@@ -1,0 +1,53 @@
+{
+  "entry_id": "5T3F",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "citrate buffer",
+      "system": "citrate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme was dissolved in 10 mM pH 4.6 citrate buffer at a concentration of 40 mg/mL"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "mixed 1:1 with the well solution consisting of 25% (w/v) PEG3350 and 50 mM citrate buffer pH 4.0"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citrate buffer",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "mixed 1:1 with the well solution consisting of 25% (w/v) PEG3350 and 50 mM citrate buffer pH 4.0"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "SeU (selenourea)",
+      "reported_as": "ligand_soak",
+      "evidence": "The powder of SeU was picked up by 2 μL pipette tip and directly transferred into the mother liquor. After 10 min, the color of mother liquor turned to slightly brown due to the oxidation of SeU"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "2-methyl-2,4-pentanediol (MPD)",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal was fished out and washed with the well solution containing additional 20% (v/v) 2-methyl-2,4-pentanediol (MPD), then flash frozen in liquid nitrogen."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG3350",
+      "polymer_mw": "3350",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal was fished out and washed with the well solution containing additional 20% (v/v) 2-methyl-2,4-pentanediol (MPD), then flash frozen in liquid nitrogen."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citrate buffer",
+      "system": "citrate",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal was fished out and washed with the well solution containing additional 20% (v/v) 2-methyl-2,4-pentanediol (MPD), then flash frozen in liquid nitrogen."
+    }
+  ]
+}

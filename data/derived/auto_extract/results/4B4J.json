@@ -1,0 +1,20 @@
+{
+  "entry_id": "4B4J",
+  "ph": 8.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme was dissolved in 200 mM Tris (titrated to pH 8.0 with HCl; σ = 9.90 mS cm−1), washed three times in the same buffer in an Amicon Ultra-4 centrifugal filter device with a 3 kDa molecular-weight cutoff and then concentrated to approximately 35 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "(RS)-MPD",
+      "reported_as": "drop",
+      "evidence": "The reservoir solutions (300 µl) were 60%(v/v) (R)-, (S)- or (RS)-MPD in water. [PDB reference: lysozyme, crystallized with (RS)-2-methyl-2,4-pentanediol, 4b4j]"
+    }
+  ],
+  "note": "Sodium azide is listed among materials purchased ('Tris base, sodium azide and hydrochloric acid were purchased from Fisher Scientific...') but the paper never states it was actually added to any crystallization/protein solution, so it is omitted per paper-only rule. HCl is used only as a titrant to reach pH 8.0 for the Tris buffer, not as a distinct component with a listed role. Paper explicitly states no cryoprotectant was used for the MPD-grown crystals (only the water-control crystals were dipped in Paratone N before diffraction), so no cryoprotectant row is added, consistent with presence-only labeling."
+}

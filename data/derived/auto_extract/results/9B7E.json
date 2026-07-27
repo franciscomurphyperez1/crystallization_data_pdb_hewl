@@ -1,0 +1,5 @@
+{
+  "entry_id": "9B7E",
+  "components": [],
+  "note": "This paper's Methods text is about X-ray data compression testing (raster-scanning data collection, HDF5 compression algorithms, frame rates) and does not describe HEWL crystallization conditions at all -- no buffer, precipitant, cryoprotectant, or pH information is given."
+}

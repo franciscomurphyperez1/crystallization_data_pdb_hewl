@@ -1,0 +1,5 @@
+{
+  "entry_id": "9B7C",
+  "components": [],
+  "note": "Paper text is entirely about data collection/processing methods (Careless scaling, Precognition indexing, PHENIX refinement, PyMOL visualization) for lysozyme, PYP, thermolysin, and SARS-CoV-2 Nsp3 Mac1 datasets. The only statement about NaI-soaked lysozyme crystal preparation is 'NaI-soaked lysozyme crystals were prepared as described previously (citation)' -- a citation to prior work, which per the rules does not count as this paper stating the crystallization conditions. No chemicals, buffers, precipitants, cryoprotectants, or pH values for HEWL crystallization are named anywhere in this paper's own text."
+}

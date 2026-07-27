@@ -1,0 +1,134 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6P4D
+PDB title: Hen egg lysozyme (HEL) containing three point mutations (HEL3x): R21Q, R73E, and D101R
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] (A) Structures of RigidR101D (in green) and FlexR101D (in yellow) antigens were determined in complex with Hy10 and Hy104X (with VH mutations L4F, Y33H, S56N, and Y58F) antibodies, respectively (PDB identifiers 6p4d and 6p4A).
+[paragraph] Protein structure data have been deposited in Protein Data Bank (PDB) (entries 6p4a, 6p4b, 6p4c, and 6p4d).
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and Methods' [methods_filtered]) ===
+[HEWL] Mice used in this study were bred at the Australian BioResources and held at the Garvan Institute of Medical Research in specific pathogen-free conditions. The Garvan Animal Ethics Committee approved all mice protocols and procedures. C57BL/6 (nontransgenic) mice were purchased from the Australian BioResources (Moss Vale). Hy10-transgenic (SWHEL) mice have been described previously (). These mice carry a single copy VH10 anti-HEL heavy chain variable region coding exon targeted to the endogenous Ighb allele plus multiple copies of the VH10-κ anti-HEL light-chain transgene. SWHEL mice on a CD45.1 congenic (Ptprca/a) C57BL/6 background were also homozygous Rag1−/− (, ), which prevented endogenous Ig variable region gene rearrangements so that all B cells expressed the Hy10 B cell receptor (BCR). HEL3X self-lysozyme is an R21Q, R73E, and D101R triply mutated HEL protein () which binds with low–intermediate affinity (1/KD =1.1 × 107 M−1) to Hy10. Transgenic mice on the C57BL/6 background expressed HEL3X as an integral cell surface protein, by addition at the C terminus of the transmembrane segment and cytoplasmic tail of the H2Kb class I major histocompatibility protein (). The transgene was controlled by the human ubiquitin C (UBC) promoter, resulting in membrane-bound HEL3X (mHEL3X) expression on the surface of all nucleated and anucleate cells.
+
+
+[HEWL] Recipient mice of 8 to 12 wk of age were lethally irradiated (2 × 425 cGy) using an X-RAD 320 Biological Irradiator (Precision X-Ray). Femoral, humeral, and tibial bone marrow cells were aspirated into RPMI (Gibco) with 10% heat-inactivated fetal calf serum (FCS) (Gibco), 2 mM l-glutamine, and 100 U/mL penicillin RPMI media (Gibco). Fifteen hours after irradiation, recipient mice were transplanted with an i.v. injection of 5 to 10 × 106 bone marrow cells. For mHEL3X transgenic (CD45.2+) recipients, injected bone marrow cells were 80% of SWHEL.Rag1−/− (CD45.1+) origin and 20% of mHEL3X transgenic (CD45.2+) origin. Control nontransgenic mice were reconstituted with less (45%) SWHEL.Rag1−/− (CD45.1+) and more (55%) wild-type (CD45.2+) bone marrow, so that comparable frequencies of anti-HEL B cells in the transitional subset of the spleen were obtained in chimeras irrespective of self-antigen (mHEL3X) expression, as described previously (). Chimeras were analyzed 8 to 14 wk after reconstitution.
+
+
+[HEWL] Purified HELWT was purchased from Sigma-Aldrich. Recombinant HEL3X and DEL proteins (Fig. 1) were secreted in Pichia pastoris and purified from culture supernatants by ion exchange chromatography as previously described (, , –). The DEL used in this study is the D65N + N103D double mutant of the DEL-II isoform used previously in this model (, ). The amino acid sequences corresponding to the HEL or Hy10 Fab heavy- and light-chain variants were cloned into the pCEP4 expression vector (Thermo Fisher Scientific) for transient expression in Expi293 cells (Thermo Fisher Scientific), essentially as previously described (). Fab heavy chains contained a C-terminal his-tag for purification purposes. Transformations were performed as per the manufacturer’s instructions. In the case of Fab expression, equal equivalents of heavy- and light-chain plasmid were used. Due to limited yields when expressed in isolation, for structural studies FlexR101D was coexpressed and purified in complex with Hy104X Fab. For this purpose, a 1:1:1 ratio of antigen, heavy- and light-chain plasmid was used in transformations. HEL3X and RigidR101D were purified from cell culture supernatant via affinity chromatography employing immobilized anti-lysozyme VHH camelid D2L19 (). Hy10 variants or the complex with FlexR101D were purified from cell culture supernatant using Talon resin (Takara). Fractions were further purified by gel filtration using a S200 26/60 column plumbed with 25 mM Tris (pH 8.0), 150 mM NaCl as the running buffer. The RigidR101D-Hy10 complex was formed prior to gel filtration by combining RigidR101D and Hy10 at a 3:1 ratio. Finally, peak fractions were pooled and concentrated with spin filters (Amicon Ultracel 10KMWCO, Merck).
+
+
+[HEWL] Crystals of HEL3X spontaneously grew at a concentration of 12 mg/mL in a solution comprising gel-filtration buffer; 25 mM Tris (pH 8.0), 150 mM NaCl. Crystals were suspended for 10 s in mother liquor supplemented with 25% (vol/vol) glycerol, prior to being looped and flash frozen in liquid nitrogen. Crystals of RigidR101D-Hy10 were grown in a vapor-diffusion hanging-drop format by combining equal volumes (2 μL) of protein complex (5.5 mg/mL) with well solution (100 mM BisTrisPropane [pH 7.0], 22% [wt/vol] PEG3350). Crystals of FlexR101D-Hy104X were grown in a vapor-diffusion hanging-drop format by combining equal volumes (2 μL) of protein complex (3.4 mg/mL) with well solution (100 mM citrate [pH 4.2], 1 M LiCl, 11% [wt/vol] PEG3350). Crystals of Hy104X Fab alone grew out of conditions in which FlexR101D was also present. The vapor-diffusion hanging drop experiment involved combining an equal volume (400 nL) of protein complex (6.8 mg/mL) with well solution (Molecular Dynamics screen JCSG+, condition C2; 100 mM citrate [pH 4.0], 1 M LiCl, 20% [wt/vol] PEG6000). This commercial screen was dispensed with a Mosquito liquid handling robot (TTP Labtech), as employed for other crystals before optimizations were performed in 24-well plates. Apart from the HEL3X crystal, no explicit cryoprotection protocol was employed, and crystals were directly flash frozen in liquid nitrogen. X-ray diffraction data were recorded at the Australian Synchrotron on beamline MX2 using a Dectris Eiger ×16M detector. In each case, a 360° sweep of data was recorded, then deconvolution into 3,600 images (0.1° each). Reflections were indexed and integrated using either iMOSFLM (HEL3X) () or XDS (RigidR101D-Hy10, FlexR101D-Hy104X, Hy104X) (). Space groups were determined with POINTLESS () and scaling and merging were performed with AIMLESS (), both part of the CCP4 suite of software (). Structures were determined by molecular replacement using PHASER (), with the search model for the HEL3X structure comprising a high-resolution HEL template (PDB entry 1lks) (), and the search model for the other structures comprised of HEL and/or variable and constant domain pairings (domains VH + VL, and CH1 + CL1) of the complex between HEL and Hy10 (PDB entry 3d9a) (). Components of the 3d9a-derived search models were omitted, HEL residues 73 to 78, and Hy10 heavy-chain residues 26 to 34. Rigid body and rounds of restrained B-factor refinement were performed with REFMAC5 (), interspersed with inspection and manual model modification using COOT (). Waters were modeled into fobs-fcalc density providing their positions satisfied sensible H-bonding networks. Loops omitted from search models were added late in refinement. Diffraction data and model refinement statistics are shown in SI Appendix, Table S1.
+
+[HEWL] In comparing the structures of Hy104X unliganded or bound to FlexR101D, and Hy10 complexed with RigidR101D, we considered if different crystal contacts could affect potential flexibility. All three crystallized in different orthorhombic space groups, precluding use of isomorphism to simplify the scrutiny of differences. However, in the case of the FlexR101D complex, the untethered loop (disulfide removed), is relocated to a position in space where the atoms involved make no contact with symmetry-related molecules, and adopts a swung-out position similar to a human C77A lysozyme variant where the same disulfide bond is missing (, ).
+
+
+[HEWL] HEL proteins were desalted into conjugation buffer (0.35 M D-mannitol [Sigma] and 0.01 M sodium chloride [Sigma]) using PD-10 columns (Amersham) as described previously (, ). For conjugation, SRBCs were washed three times in phosphate-buffered saline (PBS) and once in conjugation buffer as described previously (). SRBCs were then resuspended in a final volume of 1 mL conjugation buffer containing 10 µg/mL. The solution was mixed on a platform rocker on ice for 10 min. One hundred microliters of 100 mg/mL N-(3-dimethylaminopropyl)-N-ethylcarbodimide hydrochloride (Sigma) was then added and the solution was mixed for a further 30 min on ice. SRBCs were then washed four times in PBS. Confirmation of successful conjugation was performed by flow-cytometric analysis of SRBCs using Alexa Fluor 647-conjugated Hy9 antibody. A total of 2 × 108 conjugated or unconjugated SRBCs were i.v. injected into each chimeric mouse.
+
+
+[HEWL] On the day of harvest, organs were collected into PBS containing 1% bovine serum albumin (BSA) (Bovostar), cell suspensions passed through a 70-µm cell strainer (Falcon), and centrifuged 1,500 rpm (440 × g) for 5 min at 4 °C. Fc receptors were blocked with unlabeled anti-CD16/32 (eBioscience) before staining. To detect HEL mutant-binding cells, cells were stained with 2 µg/mL (0.14 μM) of the respective HEL mutant protein, followed by Alexa Fluor 647-conjugated Hy9. Anti-IgG1-FITC (BD Pharmingen) stains were followed by 5% mouse serum before staining for other surface molecules. Cells were filtered using 35-µm filter round-bottom FACS tubes (BD Pharmingen) immediately before data acquisition on a LSR II analyzer (BD Pharmingen). Forward- and side-scatter threshold gates were applied to remove red blood cells and debris and ∼5 to 7 × 106 events were collected per sample. Cytometer files were analyzed with FlowJo software (FlowJo LLC).
+
+
+[HEWL] Purified Hy10 Fab fragments were buffer exchanged into PBS using equilibrated ZebaSpin columns (Thermo Fisher Scientific). Fab samples were requantified and incubated with EZ-Link NHS-PEG4-Biotinylation reagent (Thermo Fisher Scientific) at a 5:1 biotin-to-protein ratio. Free biotin was removed from the samples by repeating the buffer exchange step in a second ZebaSpin column equilibrated with PBS. Affinity of interactions between biotinylated Fabs and purified lysozyme proteins by Biolayer Interferometry (BLItz, ForteBio), essentially as previously described (). Streptavidin biosensors were rehydrated in PBS containing 0.1% wt/vol BSA for 1 h at room temperature. Biotinylated Fab was loaded onto the sensors “on-line” using an advanced kinetics protocol, and global fits were obtained for the binding kinetics by running associations and dissociations of lysozyme proteins at a suitable range of molar concentrations. The global dissociation constant (KD) for each 1:1 Fab-lysozyme interaction was determined using the BlitzPro 1.2.1.3 software.
+
+
+Cell suspensions were prepared and germinal center B cells identified as for flow cytometry as described previously (, ). Single-cell sorting into 96-well plates (Thermo Fisher Scientific) was performed on a FACSAria or FACSAriaIII (BD Pharminigen). B cells from each mouse were analyzed individually to ensure that overrepresentation of one particular clone did not affect mutation analysis. The VDJH exon of the Hy10 heavy-chain gene was amplified from genomic DNA by PCR, sequenced, and analyzed as previously described ().
+
+
+HELR101D rigid and the HELR101D flex C76S/C94S variant were protonated according to states at pH 7.0 and placed in an explicitly solvated TIP3P water box with borders of 12 Å. Na+ and Cl− ions were added as necessary to neutralize the total charge. This system was parameterized by the AMBER ff16SB all-atom force field. Each protein was subjected to energy minimization and equilibration before production simulations were run in the NPT ensemble. Each simulation was allowed to run for 1,000 ns and repeated independently three times using AMBER 16.
+
+
+[HEWL] ELISA detection of serum concentrations of antibodies binding to HEL mutant proteins were measured as previously described (). High-binding plates (Corning) were coated with the respective mutant protein and bound serum antibody quantified using the same IgH chain isotype-specific secondary antibodies used for flow cytometry. Antibody levels were quantified against Hy10 standards.
+
+
+GraphPad Prism 6 (GraphPad Software) was used for data analysis. When the data were normally distributed, an unpaired Student’s t test was performed for analysis. When data were not normally distributed, Welsh’s correction was applied. For all tests, P < 0.05 was considered statistically significant. Unless otherwise stated error bars represent arithmetic mean. Flow cytometric plots of multiple samples are presented as mean and SE or mean. For all figures, data points indicate individual mice. *P < 0.05, **P < 0.01, ***P < 0.001, ****P < 0.0001.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

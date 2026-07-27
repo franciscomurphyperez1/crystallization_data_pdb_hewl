@@ -1,0 +1,5 @@
+{
+  "entry_id": "9B7F",
+  "components": [],
+  "note": "The provided Methods text describes only the data-compression benchmarking experiment (beamline setup, detector, HDF5 compression algorithms, multiprocessing benchmarks) for a HEWL crystal. It does not describe any crystallization, buffer, precipitant, cryoprotectant, or soaking conditions, so no components can be extracted."
+}

@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6M",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C on a slowly rotating wheel shaker."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "After gravity-induced settling, the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "After gravity-induced settling, the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)."
+    }
+  ],
+  "note": "Growth was by batch mixing of protein solution with precipitant solution (not vapor diffusion), so the mixed precipitant-solution components are tagged reported_as='drop' per rule 5's guidance for a setup with no separate reservoir. The crystal-storage/wash solution is tagged 'harvesting'. The paper text provided does not describe any relative-humidity-specific treatment step distinguishing 9I6M (65% RH) from the sister entries 9I6J/9I6K/9I6L (95/85/75% RH); the crystallization/harvesting steps extracted here are common to all four and no RH-specific chemical step appears in this excerpt. Monoolein (LCP host lipid used for sample delivery in embedding/injection) was not included as a component since it does not fit any of the allowed roles (buffer/precipitant/cryoprotectant/ligand/additive/scavenger/ligand_solvent) -- it is a delivery-medium lipid, not a crystallization-solution chemical."
+}

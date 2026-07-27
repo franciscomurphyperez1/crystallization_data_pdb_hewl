@@ -1,0 +1,34 @@
+{
+  "entry_id": "7NJF",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The lyophilized powder was dissolved to 65 mg ml-1 in 50 mM sodium acetate pH 4.7."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "5 µl protein solution was mixed with 5 µl precipitant solution (33% PEG 4000, 0.5 M NaCl, 50 mM sodium acetate pH 4.5) prior to deposition on the chip."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 4000",
+      "polymer_mw": "4000",
+      "reported_as": "drop",
+      "evidence": "5 µl protein solution was mixed with 5 µl precipitant solution (33% PEG 4000, 0.5 M NaCl, 50 mM sodium acetate pH 4.5) prior to deposition on the chip."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "5 µl protein solution was mixed with 5 µl precipitant solution (33% PEG 4000, 0.5 M NaCl, 50 mM sodium acetate pH 4.5) prior to deposition on the chip."
+    }
+  ],
+  "note": "Anchor text identifies 7njf as the centrifuged in-chip-grown lysozyme crystal (chip 4). The paper describes a post-growth centrifugation step for these chips ('resealed over ~500 µl water ... centrifuge mode at 1400 min-1 ... spun for 1 min'), but that step introduces only water, not a new chemical component, so no additional harvesting/cryo_soak component row is added. No lysozyme-specific soak, cryoprotectant, or ligand stage is described; data collection was at room temperature."
+}

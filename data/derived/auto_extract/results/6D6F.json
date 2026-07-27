@@ -1,0 +1,24 @@
+{
+  "entry_id": "6D6F",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "Triclinic lysozyme crystals were grown using 10 mg ml-1 protein against 0.3 M NaNO3, with microseeding yielding the largest crystals."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "For triclinic lysozyme, tetragonal lysozyme and some cubic insulin crystals, the cryosolution supplemented a stabilizing solution (0.3 M NaNO3, 5% NaCl and 20 mM sodium phosphate pH 9.2/0.2 mM EDTA, respectively; see Supplementary Table S1)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "xylose",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals and their internal cryoprotectants were triclinic lysozyme [23.5%(w/w) xylose], trigonal trypsin (well solution), hexagonal thermolysin [50%(w/w) xylose] and tetragonal thermolysin [50%(w/w) glucose]."
+    }
+  ],
+  "note": "The paper covers many crystal forms collectively rather than singling out entry 6D6F by PDB code in the Methods text (the anchor text only confirms the PDB reference, without additional entry-specific detail). Xylose as triclinic lysozyme's cryoprotectant and NaNO3 as its growth/stabilizing-solution component were identified from generic (multi-crystal) statements naming 'triclinic lysozyme' explicitly, consistent with the PDB title's '47% xylose as cryoprotectant', though the Methods text itself only quantifies xylose at 23.5%(w/w) for a separate stated experiment (concentration not reported here per instructions)."
+}

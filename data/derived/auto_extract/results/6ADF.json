@@ -1,0 +1,65 @@
+{
+  "entry_id": "6ADF",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of Not-heated, treated and co-crystallised HEWL samples."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "TEMED",
+      "reported_as": "protein_stock",
+      "evidence": "For preparation of co-crystallised sample, HEWL was mixed with TEMED and incubated for 45 min at 4 °C (the molar ratio of TEMED was approximately 100 times more than HEWL), and then centrifuged for 5 min at 14000 rpm and used in crystallisation."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol (EDO)",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol (PGO)",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration) and the addition of 25% (v/v) ethylene glycol (EDO) or 20% (v/v) 1,2 Propanediol (PGO)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration)..."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration)..."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were grown in (with about 20% increase in precipitant concentration)..."
+    }
+  ],
+  "note": "The paper states two Hampton Research Crystal Screen II conditions (Condition 1: NaCl + PEG 6000; Condition 9: NaCl + sodium acetate pH 4.6) were used for crystallisation of all HEWL sample types including the co-crystallised (TEMED-co, 6ADF) sample, without specifying which single condition applies to this particular entry -- both are reported. Likewise, the cryoprotectant step used either ethylene glycol or 1,2-propanediol without specifying which for this crystal -- both are reported. The pH=4.6 given is only stated for Condition 9's sodium acetate component; Condition 1 has no stated pH. TEMED is the co-crystallisation ligand named in the PDB title and is added at the protein-stock stage per the text, well before the crystallisation drop is set up."
+}

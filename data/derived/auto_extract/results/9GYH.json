@@ -1,0 +1,34 @@
+{
+  "entry_id": "9GYH",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Crystals of iodoacetamide-reacted HEWL (AM-HEWL) were obtained in sitting drops by adding a 2 µl aliquot of protein solution (0.1 M sodium acetate pH 5.1, 8 mg ml−1 HEWL pH 5.1) to 2 µl reservoir buffer..."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "...to 2 µl reservoir buffer [0.05 M sodium acetate, 30%(w/v) PEG MME 5000, 1.0 M sodium chloride pH 4.6] and storing at 20°C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG MME 5000",
+      "polymer_mw": "5000",
+      "reported_as": "drop",
+      "evidence": "...to 2 µl reservoir buffer [0.05 M sodium acetate, 30%(w/v) PEG MME 5000, 1.0 M sodium chloride pH 4.6] and storing at 20°C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "...to 2 µl reservoir buffer [0.05 M sodium acetate, 30%(w/v) PEG MME 5000, 1.0 M sodium chloride pH 4.6] and storing at 20°C."
+    }
+  ],
+  "note": "Iodoacetamide was only present during the pre-crystallization tagging reaction and was extensively washed out (ten cycles of concentration/dilution) before the sample was used for crystallization, so it is not reported as a crystallization-stage component. No separate cryoprotection/soak step is described -- the paper states the crystal 'was used without cryoprotection since it was already cryoprotected by the crystallization conditions,' so the reservoir/drop components above are the only ones reported (no additional cryo_soak row)."
+}

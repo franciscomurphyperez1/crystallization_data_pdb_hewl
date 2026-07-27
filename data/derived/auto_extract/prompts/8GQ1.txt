@@ -1,0 +1,109 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8GQ1
+PDB title: HyHEL10 Fab complexed with hen egg lysozyme carrying arginine cluster in framework region of light chain.
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB Code(s): 8GQ1;
+[paragraph] Data collection and refinement statistics are summarized in Table 5 and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization and X‐ray crystallography data collection/refinement / MD simulation' [cryst_sec]) ===
+[HEWL] The Fabs were dialyzed against 10 mM Tris–HCl (pH 8.0), 150 mM NaCl together with lysozyme and further purified by size exclusion chromatography using a HiLoad 26/600 Superdex 75‐pg column (Cytiva) equilibrated with 10 mM Tris–HCl (pH 8.0), 150 mM NaCl. The crystallization screening was carried out using an Oryx8 protein crystallization robot (Douglas Instruments). Small‐sized crystals were obtained in 0.2 M sodium citrate tribasic dihydrate, 0.1 M Tris hydrochloride (pH 8.5), 30% polyethylene glycol 400. The obtained crystals were harvested with conventional cryoloops and cryocooled in liquid nitrogen. Diffraction data were collected using the automated data collection system, ZOO (Hirata et al., ), at the beamline BL32XU of SPring‐8 in Japan. The diffraction data from 21 crystals were merged, and finally obtained the data with a resolution of 3.13 Å. Molecular replacement was performed using CCP4 PHASER (McCoy et al., ) using the obtained structure factor and a model with a similar structure (PDB ID: 3D9A). After the molecular replacement, 100 cycles of jelly body refinement was performed using CCP4 REFMAC5 (Murshudov et al., ). Several iterations of manual model building using Coot (Emsley et al., ) and 30 cycles of jelly‐body refinement were carried out followed by the restrained refinement using phenix.refine (Liebschner et al., ) to obtain the final structure. The R work/R free factors of the final model were 0.231 and 0.269, respectively. Data collection and refinement statistics are summarized in Table 5 and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.
+
+Data collection and refinement statistics.
+
+
+[HEWL] MD simulation was performed using GROMACS 2016.3 with the CHARMM 36 m force field. The Fab structure of the HyHel10 Fab/HEL complex (PDB ID: 3D9A) was used as the wild‐type structure. For the R5‐mutant structure, the mutated residues were substituted for the corresponding wild‐type residue. Using the CHARMM GUI, both wild‐type and R5‐mutant structures were solvated with TIP3P water in a rectangular box such that the minimum distance to the edge of the box was 15 Å under periodic boundary conditions. Na and Cl ions were added to neutralize the protein charge, then further ions were added to mimic a salt solution concentration of 0.15 M. Each system was energy minimized for 10,000 steps and equilibrated with NVT ensemble at 298 K for 1 ns. A further production run was performed for 400 ns with NPT ensemble, and the time step was set to 2 fs throughout the simulations. A simulation was repeated three times for both systems of wild‐type and R5‐mutant with different initial velocities, and the snapshots were saved every 10 ps. To assess the stability of our simulations, we first computed the root mean‐square deviation (RMSD) of the Cα atoms after superimposing the Cα atoms of each structure during the simulations. Reference to the initial structure of the production runs suggested that our simulations were well equilibrated after 50 ns, therefore the last 350 ns trajectories of each simulation was used for analysis. Principal component analysis was performed using analysis modules implemented in Gromacs. Principal component analysis was performed on MD trajectories using Cα atoms. The trajectories were processed using the Gromacs tool gmx covar, and covariance matrices were computed for each CDR loop after superposing with the FR. The obtained covariance matrix was analyzed with the gmx anaeig command to obtain eigenvectors. The results were visualized by matplotlib library in python (Hunter, ). To evaluate the flexibility of the CDR loops, phi and psi dihedral entropies were computed with the X‐Entropy package (Kraml et al., ). Both phi and psi dihedral angles were calculated with the gmx chi command of gromacs.
+
+Data collection and refinement statistics are summarized in Table 5 and the final model was deposited to Protein Data Bank as PDB ID: 8GQ1.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

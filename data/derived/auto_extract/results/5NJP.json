@@ -1,0 +1,59 @@
+{
+  "entry_id": "5NJP",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "dissolved to 126 mg ml−1 in 50 mM acetate buffer pH 3.5 and filtered through a 100 nm filter"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "mother_liquor",
+      "evidence": "adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 4000",
+      "polymer_mw": "4000",
+      "reported_as": "mother_liquor",
+      "evidence": "adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "N,N',N''-Triacetylchitotriose (CTO)",
+      "reported_as": "ligand_soak",
+      "evidence": "N,N′,N′′-Triacetylchitotriose {...} was dissolved in water and mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 4000",
+      "polymer_mw": "4000",
+      "reported_as": "ligand_soak",
+      "evidence": "mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension"
+    }
+  ],
+  "note": "Batch-mixed microcrystals (three parts precipitant to one part protein) are treated as mother_liquor rather than drop, since there is no vapor-diffusion equilibration. The CTO ligand solution (also containing NaCl and PEG 4000) was mixed 1:1 with the crystal suspension for 2 s (this entry, per ANCHOR TEXT) or 50 s immediately before X-ray exposure, tagged as ligand_soak. No pH is stated for the ligand-soak solution itself, so the reported pH (3.5) reflects the growth/protein-stock stage only."
+}

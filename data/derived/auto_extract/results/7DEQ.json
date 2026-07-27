@@ -1,0 +1,32 @@
+{
+  "entry_id": "7DEQ",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "(GlcNAc)4",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in D2O from a mixture of 5 µl 40 mg ml−1 lysozyme containing 2.1 mg ml−1 (GlcNAc)4 and 5 µl 0.7 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the hanging-drop method at 293 K."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in D2O from a mixture of 5 µl 40 mg ml−1 lysozyme containing 2.1 mg ml−1 (GlcNAc)4 and 5 µl 0.7 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the hanging-drop method at 293 K."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in D2O from a mixture of 5 µl 40 mg ml−1 lysozyme containing 2.1 mg ml−1 (GlcNAc)4 and 5 µl 0.7 M NaCl in a D2O buffer of 50 mM sodium acetate pD 4.5 by the hanging-drop method at 293 K."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Prior to conducting the X-ray diffraction experiments, the crystals were flash-cooled in liquid nitrogen after soaking in 30%(v/v) glycerol buffer."
+    }
+  ],
+  "note": "Entry 7DEQ is the lysozyme–(GlcNAc)4 complex crystallized in D2O for X-ray diffraction (per anchor text, distinct from the neutron-diffraction crystals and from 7br5/7der). The stated value is pD 4.5 (D2O buffer), reported here as ph since no separate pH field exists. The reservoir sentence (0.7 M NaCl in the same D2O acetate buffer) names the same components as the drop, consistent with hanging-drop vapor diffusion, so no separate row was added for it (reservoir is not a crystal-contact stage)."
+}

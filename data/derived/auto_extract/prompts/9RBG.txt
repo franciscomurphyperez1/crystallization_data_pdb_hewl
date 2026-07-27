@@ -1,0 +1,124 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9RBG
+PDB title: X-ray structure of decavanadate/lysozyme adduct obtained when the protein is treated with Cs2[V(V)2O4(mal)2]2H2O (structure A)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.
+[paragraph] For the “classic” method, an ensemble docking was performed, using the HEWL structures with PDB codes 2LYZ,8RTJ,8RTK, and the crystallographic structures A and B reported in this work (PDB codes 9RBG and 9RBT).
+[paragraph] Concerning the “symmetry mate” method, the docking was based on the two protein chains from crystallographic structures with codes 9RBG and 9RBT.
+[caption] Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, and 9RBT.
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization and data collection / Structure solution and refinement / Docking calculations' [cryst_sec]) ===
+[HEWL] HEWL (13 mg mL−1) was crystallized using the hanging drop vapor diffusion method and 1.1 M sodium chloride and 0.1 M sodium acetate pH 4.0 as a reservoir. The reservoir solution had a volume of 500 μL, while the drop was 2 μL. Crystals formed within one day at 20 °C. Pre-grown HEWL crystals were then soaked in stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for 7 days. After treatment with Cs2[VV2O4(mal)2]·2H2O, the HEWL crystals were cryopreserved for X-ray diffraction by transferring them into a solution consisting of 75% reservoir solution and 25% glycerol. The crystals were then fished using a nylon loop, rapidly cooled in liquid nitrogen, and shipped to synchrotrons. X-ray diffraction data were collected from two crystals at the XRD2 beamline of the Elettra synchrotron (Trieste, Italy) at 100 K, using a wavelength of 1.00 Å. The crystals diffracted X-rays to 1.46 Å and 1.18 Å resolution, respectively, at 100 K.
+
+[HEWL] HEWL (100 mg mL−1) was also crystallized at 37 °C using the hanging drop vapour diffusion method under the same crystallization condition. Crystals were grown within a few hours. Pre-formed HEWL crystals were then exposed to stabilizing solutions containing the mother liquor saturated with Cs2[VV2O4(mal)2]·2H2O for a soaking time of a few hours at 37 °C. X-ray diffraction data were collected from one crystal at the XRD2 Beamline of the Elettra synchrotron (Trieste, Italy) at 37 °C, using a wavelength of 1.00 Å. The crystal diffracted X-rays to 2.09 Å resolution. Data processing and scaling were performed using the Global Phasing autoPROC pipeline. Data collection statistics are presented in Table S1.†
+
+
+The structures were solved by using the molecular replacement method implemented in the Phaser program from CCP4 suite, and the structure from Protein Data Bank (PDB) with entry 193L as a template. Refinement was carried out using Refmac5. To confirm the presence of vanadium atoms, 2Fo–Fc, Fo–Fc and anomalous difference electron density maps were inspected using Coot. Ligand positions were restrained to facilitate geometry optimization. The final models refine to R-factor and Rfree values in the range of 0.191–0.239 and 0.235–0.312 (Table S1†). Figures were generated using PyMOL (https://www.pymol.org). Coordinates and structure factors were deposited in the PDB under the accession codes 9RBG, 9RBT and 9RBV.
+
+
+[HEWL] Dockings were run with the software GOLD 2024.2.0 of the Cambridge Crystallographic Data Centre (CCDC). Two approaches were adopted, one consisting of docking at one HEWL chain, referred herein as “classic”, and another consisting of docking at the interface between two HEWL symmetry mates in the crystal lattice, referred as “symmetry mate” approach. For the “classic” method, an ensemble docking was performed, using the HEWL structures with PDB codes 2LYZ,8RTJ,8RTK, and the crystallographic structures A and B reported in this work (PDB codes 9RBG and 9RBT). Concerning the “symmetry mate” method, the docking was based on the two protein chains from crystallographic structures with codes 9RBG and 9RBT.
+
+Where vanadium–protein covalent bonds were experimentally observed, covalent dockings were performed. Dummy hydrogen atoms were used to simulate vacant coordinative positions around the vanadium centre, following the method proposed in the literature for the study of covalent adducts with GOLD software.
+
+The models of [VV10O28]6−, [VV10O26]2−, and [VV2O5(mal)]2− were obtained from the crystallographic structures. For the covalent dockings, the dummy hydrogen atoms in [VV10O26]2− took the place of the protein atoms bound to the V centre. V–(dummy hydrogen) distances were set to 0.75 Å.
+
+Crystallographic water molecules, ions and possible small ligands were removed from the structures in the first series of calculations. Protonation states of Asp, Glu and His at pH 4.0 were calculated using H++.
+
+For the ensemble docking of the “classic” approach, the calculations were performed on an evaluation space defined by a 30 Å radius sphere which allows exploring all the protein. For the “symmetry mate” approach, the binding sites were defined close to the observed binding.
+
+All non-covalent dockings were rigid, while the covalent dockings comprehended some degree of flexibility: in the docking of [VV10O26]2− with the “symmetry mate” approach, the side chains of Lys1, Glu7, and Arg14 of both the symmetry mate chains were set free to move; in the docking of [VIVO]2+ free movement of Arg14, His15, Asp18, and Asn19 side chains in the five protein structures of the ensemble was allowed. For [VV2O5(mal)]2−, an additional docking was performed by keeping a [VV2O5(mal)]2− ion in the binding site, two Na+ ions and fourteen crystallographic waters near the binding site.
+
+GoldScore was set as the scoring function, with which the Fitness score parameter (F) – used for ranking the solutions –was calculated. 100 runs of genetic algorithm (GA) were performed for each calculation. The minimum number of operations was set to 100 000. Solutions were analysed through the F score and clustered according to the root mean square deviation (rmsd) of the atomic coordinates. Each cluster, representing a docking pose, contained solutions with rmsd values within 2.5 Å. Figures were generated with UCSF Chimera 1.18.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

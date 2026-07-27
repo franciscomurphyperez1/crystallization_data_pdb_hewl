@@ -1,0 +1,51 @@
+{
+  "entry_id": "3B6L",
+  "ph": 8,
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "SDS",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Tris pH8",
+      "system": "tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPD (racemic form)",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Tris pH8",
+      "system": "tris",
+      "reported_as": "drop",
+      "evidence": "In the second condition, the reservoir solution consists of 50 mM Tris pH8, 70% (~4.6 M) MPD (racemic form) and 6 mM SDS (condition II)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPD (~4.6 M, racemic form)",
+      "reported_as": "drop",
+      "evidence": "In the second condition, the reservoir solution consists of 50 mM Tris pH8, 70% (~4.6 M) MPD (racemic form) and 6 mM SDS (condition II)."
+    },
+    {
+      "role": "additive",
+      "name_raw": "SDS",
+      "reported_as": "drop",
+      "evidence": "In the second condition, the reservoir solution consists of 50 mM Tris pH8, 70% (~4.6 M) MPD (racemic form) and 6 mM SDS (condition II)."
+    }
+  ],
+  "note": "Paper describes two crystallization conditions/forms sharing one protein stock (4 mM SDS, 50 mM Tris pH8, 150 mM NaCl, 2 M MPD) mixed with two different reservoirs: condition I is MPD-free (100 mM sodium acetate pH 4.6, 2 M sodium formate) and condition II is 50 mM Tris pH8, 70% MPD, 6 mM SDS. No anchor text was provided to state which of 3B6L/3B72 corresponds to which condition. The PDB title given for 3B6L ('folded in SDS and 2-methyl-2,4-pentanediol') names SDS and MPD specifically, matching condition II's reservoir (which retains SDS and MPD) rather than condition I's MPD-free acetate/formate reservoir, so components here reflect condition II only -- this mapping is an inference from the title, not an explicit statement in the paper text. Crystals were harvested directly from mother liquor and flash-frozen with no added cryoprotectant (explicit absence, so no cryo_soak component recorded)."
+}

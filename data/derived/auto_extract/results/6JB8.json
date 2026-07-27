@@ -1,0 +1,33 @@
+{
+  "entry_id": "6JB8",
+  "ph": 8.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "TRIS-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight"
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight"
+    },
+    {
+      "role": "additive",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "Each complex (WT·HEL or Y102A·HEL) was crystallized in a solution containing 100 mM sodium nitrate and 16% PEG-3350 (pH 8.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG-3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "Each complex (WT·HEL or Y102A·HEL) was crystallized in a solution containing 100 mM sodium nitrate and 16% PEG-3350 (pH 8.0)."
+    }
+  ],
+  "note": "6JB8 is WT D3-L11 in complex with HEL (per anchor text). Used the WT/Y102A shared condition (100 mM sodium nitrate, 16% PEG-3350, pH 8.0), not the Y102A-only alternate condition (lithium chloride/PEG-3350) or the unbound D3-L11 condition (Tris-HCl/ammonium sulfate, entry 6JB9), both of which belong to other entries. Initial antibody+HEL mixing was done in PBS, but this was superseded by overnight dialysis into the Tris-HCl/NaCl buffer before crystallization, so PBS was not included as a component."
+}

@@ -1,0 +1,57 @@
+{
+  "entry_id": "8BOY",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs: 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs: 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate"
+    },
+    {
+      "role": "scavenger",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs: 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me (reservoir = 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me (reservoir = 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate)"
+    },
+    {
+      "role": "scavenger",
+      "name_raw": "sodium nitrate",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me (reservoir = 20% ethylene glycol, 0.10 M sodium acetate at pH 4.0, and 0.60 M sodium nitrate)"
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "1-Me,Me",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    }
+  ],
+  "note": "Paper lists two alternative reservoir recipes for HEWL crystallization without naming which PDB code each produced; the PDB title given for this entry states pH 4.0, matching only the first reservoir (0.10 M sodium acetate at pH 4.0), so that recipe was used here and the second (2.0 M sodium formate/0.1 M HEPES pH 7.5) was excluded. The soak solution is stated as '83% reservoir' plus DMSO and the Pt complex, so the three reservoir components are also carried into the ligand_soak stage rows; the paper does not restate their identity in that sentence, only the dilution fraction."
+}

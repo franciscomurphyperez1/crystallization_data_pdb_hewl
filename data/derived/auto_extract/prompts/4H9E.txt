@@ -1,0 +1,133 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4H9E
+PDB title: Radiation damage study of lysozyme - 0.84 MGy
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The resulting structures and experimental data have been deposited in the PDB as entries 4h8x, 4h8y, 4h8z, 4h90, 4h91, 4h92, 4h93, 4h94, 4h9a, 4h9b, 4h9c, 4h9e, 4h9f, 4h9h and 4h9i, with the absorbed doses starting at 0.07 MGy for 4h8x and incrementing by 0.07 MGy to 1.05 MGy for 4h9i.
+[paragraph] PDB reference: 4h9e
+
+=== PAPER TEXT (paragraph_text, section: 'Crystal preparation / UV–visible microspectrophotometry / Irradiations and EPR / X-ray crystallography' [cryst_sec]) ===
+[HEWL] CEWL crystals for the electron paramagnetic resonance (EPR) and X-ray crystallo­graphic experiments were prepared using protein purchased from Hampton Research without further purification. Crystals were grown using the hanging-drop vapor-diffusion method with a protein concentration ranging from 50 to 75 mg ml−1 in 0.1 M sodium acetate buffer pH 4.8. The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent. Drops of 10 µl were set up with a 1:1 protein:precipitant ratio. For the UV–visible spectroscopy (microspectrophotometry) studies, similar crystallization conditions were used with the exception that the cryoprotectant agent was incorporated by soaking crystals in mother liquor containing 20%(v/v) glycerol (water replaced by glycerol) rather than growing the crystals in the presence of ethylene glycol.
+
+
+Eight crystals were mounted in separate nylon loops (Hampton Research, Aliso Viejo, California, USA), flash-cooled and held at 100 K by an open-flow nitrogen stream, and were then irradiated on beamline I24 at Diamond Light Source. X-rays of energy 12.8 keV were used and the beam was defocused to 50 × 50 µm with incident fluxes ranging from 8.58 × 109 to 1.54 × 1012 photons s−1 at the sample position (filter transmission from 0.8 to 100%). This resulted in dose rates ranging from 1.5 to 2700 kGy s−1. Each crystal was subjected to a single X-ray exposure, the duration of which varied such that the total absorbed dose was ∼5 MGy. All doses were calculated using RADDOSE v.2 (Murray et al., 2004; Paithankar et al., 2009). An initial crystal orientation was chosen to yield the cleanest spectroscopic signal and changes in UV–visible optical absorbance were measured using an in situ microspectrophotometer with a 50 µm diameter probe beam to closely match the X-ray illuminated area. Spectra were collected using mirrored lenses (Bruker) mounted in an off-axis geometry with a deuterium halogen light as the light source (Ocean Optics). Absorption was monitored over the 300–800 nm wavelength range using a Shamrock 303 imaging spectrograph (Andor). Spectra were recorded every 200 ms for the duration of the experiment and for a period after the shutter was closed. To further probe saturation effects, an additional crystal was subjected to a series of 1 s exposures interspersed with 5 s rest periods during which the X-ray shutter was closed.
+
+
+For the EPR studies, the crystals were harvested directly from the crystallization drop and mounted in 1.0 mm outer diameter thin-walled quartz glass capillaries (Hampton Research, Aliso Viejo, California, USA). An approximate measure of crystal dimensions was made for each (±50 µm) using a stereo microscope. The capillaries were sealed at either end using wax and mounted on a sample stage for the EPR measurements. These were inserted one at a time into a Janis liquid-helium cryostat in the EPR instrument and cooled to a temperature of 4 K in less than 30 s (the cryostat maintains temperature through expansion of liquid helium into a vacuum environment). No attempt was made to obtain precise information on the alignment of the crystals with respect to the magnetic field. Crystals were irradiated in situ with median energy 50 keV X-rays at 4 K using a Varian/Eimac OEG-76H tungsten target tube operated at 70 kV, 20 mA and filtered by a 25 µm aluminium foil. The dose rate at the sample was 0.0125 kGy s−1 as determined by calibration with radiochromic film (Niroomand-Rad et al., 1998). Following irradiation, EPR data collection was performed on samples at 4 K. First-derivative EPR absorption spectra were recorded at the Q-band (35.3 GHz) microwave frequency. An upper limit on the formation of water ice during sample cooling was obtained by the observation that the EPR signal owing to H atoms was not observed. Ice irradiated at 4 K gives a distinctive 50 mT doublet owing to trapped H atoms (Johnson & Moulton, 1978). Lack of the doublet signal implies a limit on the ice content of a few percent of the crystal mass and, based on extensive experience with other organic samples at high concentration, the cooling procedure used created little to no water ice. As the system is closed, we cannot absolutely determine whether the sample has cooled amorphously or whether crystalline ice has formed. However, the EPR signal is largely independent of this (Bednarek et al., 1998), so unlike during crystallographic studies, the type of ice formed does not impact on the measurements.
+
+[HEWL] Double integration of the EPR spectra gave the number of trapped free radicals by comparison with the signal from a ruby standard mounted on the inside wall of the microwave cavity. A relatively weak quartz signal produced by radiation in the capillary was subtracted out as described previously (Purkayastha & Bernhard, 2004) and thereby the signal owing to the lysozyme crystal alone was isolated. The number of radicals per crystal mass is the radical concentration R(D) used to calculate the chemical yield. A total of three lysozyme crystals were studied; their dimensions, approximate volumes and the dose points at which spectra were recorded are given in Table 1 ▶. The mass of crystal 1 was determined by weighing the crystal sealed in the capillary before irradiation, repeating the measurement after irradiation with the capillary cracked to remove any mother liquor and finally dissolving the crystal and weighing just the dry capillary and wax sealant. The masses of the other two crystals were determined by scaling the known mass of the first crystal to the total free-radical concentration recorded at a dose of 20 kGy. These masses were validated by comparison with the measured dimensions (Table 1 ▶).
+
+After accumulating data at 4 K, crystal 3 was annealed to consecutively higher temperatures (50, 100 and 150 K), held at that temperature for 15 min and then returned to 4 K (where all radicals are trapped) to record the impact of annealing.
+
+Chemical yield is defined as the slope of the dose response at zero dose. The dose response for radicals trapped in the solid can be described bythe solution of which iswhere R is the radical concentration, k is the dose-dependent rate of radical destruction and R ∞ is the radical concentration at infinite dose (Nelson, 2005; Snipes & Horan, 1967). In order to obtain the expression for the chemical yield G, a Taylor expansion is applied under the condition kD << 1 (valid when destruction of the radical only returns it to the parent structure, i.e. zero to low doses), such that
+
+Under these conditions R reaches saturation at R ∞. The units of R are mol g−1 and the initial slope of the dose response, R versus D, is the chemical yield G in mol J−1.
+
+Of interest here are the two closely related radicals and described in §2.1 and shown in Fig. 1 ▶. and are collectively described by the radical concentration denoted R(SS). The fraction of trapped radicals ascribed to R(SS) is F(SS) = R(SS)/R(tot), where R(tot) is the concentration of all radicals trapped in the crystal. The free-radical yields associated with R(SS) and R(tot) are G(SS) and G(tot), respectively, each with units of mol J−1.
+
+The dose-response curves were recorded for the three separate crystals described earlier. The yield of all radicals trapped in each crystal, G(tot), was calculated from the initial slope of the curve described by (6). Nonlinear least-squares fits were performed using GraphPad Prism (GraphPad Software, San Diego, California, USA).
+
+[HEWL] In order to determine F(SS), the powder spectrum of was simulated using published g− and hyperfine coupling tensors reported by Lawrence et al. (1999), and the simulated spectrum was used to fit the R(SS) component of the EPR spectrum by matching the high-g component of the disulfide radical signal to the high-g spectral component of the simulated signal. The use of a powder spectrum assumes a large number of randomly oriented radicals. Simulations were performed using Powder Sim, a program developed in-house (Bernhard & Fouse, 1989). While treating the experimental spectrum as a powder spectrum is not strictly correct, it is a reasonable approximation because (i) the lysozyme crystal contains 32 magnetically distinct cysteines per unit cell (four per molecule and eight molecules per unit cell) and (ii) the signal anisotropy was difficult to discern when the crystals were rotated through 180° in 15° steps. Of course, (ii) is a direct consequence of (i).
+
+
+For crystallographic studies, crystals were harvested using nylon loops (Hampton Research, Aliso Viejo, California, USA) and flash-cooled in liquid nitrogen. They were shipped to the Stanford Synchrotron Radiation Laboratory (SSRL; Palo Alto, California, USA), where diffraction data were collected at 100 K remotely using a MAR325 CCD detector on beamline 9-2. The data were collected at an X-ray energy of 12 keV (1.033 Å) and a crystal-to-detector distance of 131.6 mm, and the beam was attenuated by 93.6%, giving a flux of 3.8 × 1010 photons s−1. Two initial images were recorded 90° apart and were used with the STRATEGY option of Blu-­Ice (González et al., 2008; McPhillips et al., 2002) to define an appropriate starting angle. A total of 15 data sets over 57° were collected using a 2 s exposure and an oscillation angle of 1° per image, with each data set starting at the same position as the first, thus ensuring that the same area of the crystal was irradiated during each data set. The crystal was approximately 0.3 × 0.3 × 0.3 mm in size, with the beam (approximating a top-hat profile) illuminating an area of 0.2 × 0.2 mm. The absorbed dose was estimated using the program RADDOSE v.2 (Murray et al., 2004; Paithankar et al., 2009) but was not adjusted for fresh regions of the crystal that rotated into the beam (estimated to reduce the calculated absorbed dose by less than 0.2% per degree).
+
+[HEWL] The data were integrated with HKL-2000 (Otwinowski & Minor, 1997) and reduced with SCALA (Evans, 2006). An initial model was obtained by molecular replacement using MOLREP (Vagin & Teplyakov, 2010) with the structure of lysozyme (PDB entry 6lyz; Diamond, 1974) as the search target. The resulting model was refined against the data using an iterative process combining PHENIX (Adams et al., 2010) with manual model building using Coot (Emsley et al., 2010). The process continued until there were no unexplained positive or negative peaks in the electron density above 5σ. Isomorphous difference Fourier maps, F o,n − F o,1 (Rould & Carter, 2003) were calculated with PHENIX (Adams et al., 2010) using the observed amplitudes from each data set and the phases derived from the model fitted to the first data set. This technique is a sensitive way to visualize specific damage (Weik et al., 2000; Carpentier et al., 2010). The maps were viewed in CCP4mg (McNicholas et al., 2011). The solvent accessibility of the cysteine residues involved in the disulfide bonds was calculated using AREAIMOL, part of the CCP4 package (Winn et al., 2011).
+
+|  | Dimensions (mm) | Volume† (mm3) | Mass(g) | Dose points for EPR measurements (kGy) |
+|---|---|---|---|---|
+| Crystal 1 | 0.60 0.50 0.40 | 0.12 | 208 | 5, 10, 20, 40, 60, 100, 150 |
+| Crystal 2 | 0.50 0.50 0.25 | 0.06 | 135‡ | 10, 20, 40, 60, 100 |
+| Crystal 3 | 0.50 0.50 0.40 | 0.10 | 185‡ | 20, 40, 100, 200, 300, 400, 500 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

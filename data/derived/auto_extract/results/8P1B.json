@@ -1,0 +1,40 @@
+{
+  "entry_id": "8P1B",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (Sigma–Aldrich) was dissolved in 100 mM sodium acetate, pH 3.0, to a final concentration of 25 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "additive",
+      "name_raw": "2-hydroxyethyl-cellulose",
+      "reported_as": "harvesting",
+      "evidence": "Cellulose matrix was prepared by dissolving 22%(w/v) 2-hydroxyethyl-cellulose in H2O, and left to swell overnight. For data collection, the crystals were embedded 1:4 in the cellulose matrix."
+    }
+  ],
+  "note": "Cellulose matrix is the viscous carrier medium the crystals were embedded in for serial-crystallography delivery, not a classic crystallization additive, but tagged additive/harvesting since none of the defined roles fit better and the crystal spends meaningful time in it before X-ray exposure. KR2 paragraphs in this Methods section describe a different protein and were excluded entirely."
+}

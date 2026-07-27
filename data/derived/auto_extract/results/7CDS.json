@@ -1,0 +1,47 @@
+{
+  "entry_id": "7CDS",
+  "ph": 3.1,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme powder (catalogue No. L6876-5G, Lot No. SLBT5180, Sigma–Aldrich) was dissolved in 10 mM sodium acetate pH 4.6 to a concentration of 40 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "system": "malonate",
+      "reported_as": "mother_liquor",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "system": "malonate",
+      "reported_as": "harvesting",
+      "evidence": "After the removal of the supernatant, 2.4 M sodium malonate pH 3.1 was added to resuspend the microcrystals at a concentration of 4 × 107 ml−1."
+    },
+    {
+      "role": "additive",
+      "name_raw": "PVA",
+      "reported_as": "harvesting",
+      "evidence": "After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick."
+    },
+    {
+      "role": "additive",
+      "name_raw": "glycerol",
+      "reported_as": "harvesting",
+      "evidence": "After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick."
+    }
+  ],
+  "note": "Batch method (mixed and stirred, not vapor diffusion), so growth-stage components are tagged mother_liquor rather than drop. The PVA/glycerol mesh-loop coating is a room-temperature mounting/humidity-control medium (no cryocooling occurs in this SS-ROX RT experiment), so it is tagged harvesting rather than cryo_soak and given role additive rather than cryoprotectant since the paper does not describe it as cryoprotection."
+}

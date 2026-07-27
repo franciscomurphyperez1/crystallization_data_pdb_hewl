@@ -1,0 +1,39 @@
+{
+  "entry_id": "7AVG",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "d8-glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    }
+  ],
+  "note": "7avg = D-HEWLPP per anchor text. Growth-stage values taken from the D-HEWL triclinic paragraph, which explicitly names D-HEWLPP in the drop composition. Cryo-soak paragraph applies d8-glycerol/D2O 'for both D-HEWL forms', which includes D-HEWLPP. Stated pH is actually pD (deuterated solvent); reported as ph=4.5 since it is the value given for both growth and cryo stages."
+}

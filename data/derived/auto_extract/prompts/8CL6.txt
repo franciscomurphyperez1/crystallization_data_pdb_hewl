@@ -1,0 +1,148 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8CL6
+PDB title: Lysozyme in matrix of hydroxyethylcellulose (HEC)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Coordinates and structure factors of the presented serial crystallographic SwissFEL structures have been deposited in the PDB database under accession codes: 8CL5 (Lysozyme, embedded in LCP), 8CL6 (Lysozyme, embedded in HEC), 8CL7 (KR2, dark state), 8CL9 (Tubulin (TD1), apo state), 8CLC (Tubulin (T2R-TTL), apo state), 8CLF (Tubulin (T2R-TTL), SolQ2Br bound state), 8CLB (Tubulin (T2R-TTL), Colchicine bound state), 8CLG (Tubulin (T2R-TTL), Epothilone A bound state), 8CLE (Tubulin (T2R-TTL), Vinblastine bound state), 8CLD (Tubulin (T2R-TTL), Ansamitocin P3 bound state), 8CLH (Tubulin (T2R-TTL), drug cocktail).
+
+=== PAPER TEXT (paragraph_text, section: 'Methods' [methods_filtered]) ===
+[HEWL] ## Lysozyme
+
+[HEWL] Lyophilized lysozyme was purchased from Sigma-Aldrich (specification L2879) and crystallised using a batch-crystallization approach. The lyophilized lysozyme was first resolved in 100 mM sodium acetate pH 3.0 to a final concentration of 25 mg/mL. In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0. Crystals grew overnight at 20 °C and presented size dimensions of approximately 2 × 2 × 5 μm. For LCP and HEC incorporation, a 100 μL aliquot of lysozyme crystal slurry was pelleted at 500x g for 60 s and the supernatant removed. Incorporation into the LCP was achieved by first preparing ‘empty’ LCP using monoolein in a 2:3 v/v ratio with 100 mM sodium acetate pH 3.0. The crystal pellet was then added to the ‘empty’ LCP followed by a volume of monoolein corresponding to 1.5 times the volume of added crystal slurry. Additional small aliquots of monoolein were added to bring the preparation into a clear LCP. Incorporation into HEC was carried out using a 3-way syringe coupler. The crystal slurry was mixed in a 1:6 volumetric ratio with 22% (w/v) HEC prepared in water.
+
+
+Protein expression and purification was based on previously described experiments. Protein crystallization of KR2 samples took place in LCP under conditions similar to those described in literature. LCP was formed by mixing protein buffer and monoolein in a 4:7 v/v ratio through coupled gas-tight Hamilton syringes. The formed LCP was extruded through Hamilton needles into plastic syringes loaded with precipitant solution containing 34% (w/v) PEG 200, 200 mM sodium acetate pH 4.4, and 150 mM MgCl2. Protein crystallization occurred overnight in the dark at 20 °C and yielded plate-like blue KR2 crystals with size dimensions of 20–35 × 20–35 × 1–3 μm.
+
+For SwissFEL sample preparation, the precipitant solution was washed out by soaking the LCP twice in a solution containing 34% (w/v) PEG 200 and 150 mM NaCl. The washed phase was harvested into Hamilton syringes in 60 μl fractions, and doped with 33 μl monoolein and 3.0 μl 50% (w/v) PEG 1500 to form a stable jetting phase. Before data collection, the crystal phase was mixed with LCP prepared from monoolein and a solution of 34% (w/v) PEG 200, 1 M Tris pH 9.0, and 150 mM NaCl through a 3-way syringe coupler. The volumes of the mixed phases were picked such that the water fraction of the mesophase would contain 34% (w/v) PEG 200 and PEG 1500, 200 mM Tris, and 150 mM NaCl. The applied procedure changed the former blue-colored KR2 crystals into red-colored crystals.
+
+
+Tubulin DARPin D1 (TD1) protein complex: first described by Pecqueur et al., detailed descriptions and protocols of how to express, purify and prepare necessary proteins and how to formulate the TD1 tubulin complex is presented by Mühlethaler et al.. The large-scale protein production essential for serial crystallography experiments at XFELs is described as well.
+
+Concentrated crystals were incubated with the non-binding trans-SBTubA4 at a concentration of 2.5 mM and then illuminated for 10 minutes at 385 nm to induce majority ligand isomerization towards the binding cis isomer. For both measured TD1 samples (the SBTubA4 incubated, and the compound-free apo protein state), incorporation into HEC was carried out using a 3-way coupler. In the process, crystals were crushed to a final size of 20 × 5 × 5 μm. The respective crystal slurry was gently mixed in a 1:1 volumetric ratio with 22% (w/v) HEC prepared in water.
+
+Tubulin T2R-TTL protein complex: detailed descriptions and protocols of how to express, purify and prepare necessary proteins and how to formulate the T2R-TTL tubulin complex is presented by Mühlethaler et al.. For the large-scale protein crystal production essential for serial crystallography experiments at XFELs, the T2R-TTL tubulin complex was concentrated to 20 mg/mL. In PCR tubes, first 4 μL of protein complex solution was provided and then carefully mixed with additional 6 μL of the precipitant solution containing 6% (w/v) PEG 4000, 30 mM MgCl2, 30 mM CaCl2, 100 mM MES/Imidazole, and 5 mM L-tyrosine. The PCR tubes were sealed with Parafilm and stored for two days at room temperature. The formed pellet of crystals with a homogenous size distribution of 30 × 5 × 5 μm was carefully resuspended and several setups were combined in a 1.5 mL Eppendorf tube. After the crystals have settled again, the supernatant was removed and the crystals used for compound incubation without any further concentration.
+
+For the single compound structures, concentrated crystals were incubated for 45 minutes with 1 mM of respective commercially available approved anti-tubulin drugs, namely colchicine, epothilone A, vinblastine, and ansamitocin P3. For the photochemical affinity switch SolQ2Br, 4 mM of inactive trans isomer were added and the concentrated crystals then illuminated for 45 minutes at 385 nm to drive majority isomerisation to the active cis isomer. For the cocktail structure, 1 mM each of colchicine, epothilone A, vinblastine, peloruside A, and ansamitocin P3 were added to the concentrated crystal solution. The crystals were then immediately prepared for injection into the X-ray beam. For all described T2R-TTL crystal systems, 20 μL of concentrated crystals were homogenously and gently embedded into 20 μL of a 22% HEC matrix using Hamilton syringes and a three-way-coupler.
+
+
+
+[HEWL] These data were collected in February 2020 at the SwissFEL Alvra experimental station. To reduce X-ray background scattering, the sample chamber was equilibrated to a 200-500 mbar helium environment. The data from lysozyme and tubulin crystals were collected at a photon energy of 12.0 keV with a pulse energy of 170 μJ. The pulse length was approximately 70 fs and was delivered at a repetition rate of 50 Hz. The X-ray intensity was adjusted using solid attenuators to maximize the diffraction signal without disrupting the sample injector flow or damaging the detector. The X-ray beam was focused using Kirkpatrick-Baez (KB) mirrors to a spot size of approximately 5 μm by 5 μm (vertical by horizontal, FWHM). Data were recorded using a Jungfrau 16 M detector in 4 M mode.
+
+
+These data were collected in September 2021 at the SwissFEL Alvra experimental station. To reduce X-ray background scattering, the sample chamber was equilibrated to a 200-500 mbar helium environment. The data from KR2 crystals were collected using a photon energy of 12.0 keV with a pulse energy of 440 μJ. The pulse length was approximately 70 fs and was delivered at a repetition rate of 100 Hz. The X-ray beam was focused using KB mirrors to a spot size of approximately 2 μm by 2 μm (vertical by horizontal, FWHM). Data were recorded using a Jungfrau 16 M detector in 4 M mode. The probing XFEL beam intersected with a circularly polarized pump laser. The laser pulses were of 150 fs duration, 575 nm wavelength and 5.7 μJ total energy in a focal spot of 90 × 90 μm2 beam (1/e2).
+
+
+All recorded serial crystallography data were indexed, integrated and merged using different versions of Crystfel,. Structural refinements of the models were done using PHENIX with iterative cycles of manual adjustments made in Coot. All figures were created using the PyMOL Molecular Graphics System, Version 2.0 Schrödinger, LLC.
+
+[HEWL] ## Lysozyme
+
+[HEWL] All data were indexed, integrated and merged using Crystfel version 0.9.1.,. Data were indexed using xgandalf. Data were integrated using the --rings option in indexamajig. Patterns were merged using partialator with the following options: --model = unity, --iterations = 3. Patterns were collected for lysozyme samples in LCP and HEC with corresponding hit rates of 23% and 43% respectively. To compare data quality, 25000 indexable patterns from both datasets were used and merged respectively to produce the crystallographic refinement table. The staraniso server was used for anisotropic correction of obtained data. The difference in the hit rates originates from the nature of the sample carrier (HEC allows for much higher densities of crystals as compared to LCP).
+
+
+In the experiment, full dark data was collected first and then light data was obtained (registered ratio 1:1 – light:dark). Indexing, integrating and merging of obtained tubulin crystal data was performed using Crystfel version 0.9.1. In detail, the peakfinder8 algorithm was used for peak detection, and xgandalf was used to index obtained data. Peaks were integrated using --threshold=450, --int-radius=3,4,8 --SNR = 4.0 --min-pix-count=2 --min-peaks=8 --tolerance=5,5,5,2.5. The partialator options --model=unity, --iterations=1.0, --push-res=1.5 were used to merge selected patterns. The staraniso server was used for anisotropic correction of obtained data.
+
+Difference density maps calculation: electron difference maps between light and dark KR2 datasets were calculated with Xtrapol8, using q-weighting, with data ranging from 1.7 Å to 7 Å. Extrapolation was also performed with Xtrapol8, using q-weighting and data ranging from 2.2 Å to 15 Å. The activation level was determined visually to be around 19%. A comparison of the refined structure with the corresponding dark and light models was done using PDB codes: 6TK6 (Femtosecond to millisecond structural changes in a light-driven sodium pump: Dark) and 6TK2 (Femtosecond to millisecond structural changes in a light-driven sodium pump: 1 ms).
+
+
+Indexing, integrating and merging of obtained tubulin crystal data was performed using Crystfel version 0.8.0., In detail, the peakfinder8 algorithm was used for peak detection, xgandalf was used to index obtained data.
+
+For TD1, peaks were integrated using --threshold=350, --ring-radius=2,3,5 --SNR = 3.75 --min-pix-count=2 --min-peaks=10 --highres=1.6; partialator options --model=unity, --iterations=1.0, --push-res=1.5 were used to merge selected patterns. The staraniso server was used for anisotropic correction of obtained data. The structure of the apo protein state was solved by molecular replacement with 5NQT (Tubulin Darpin room-temperature structure) as a search model. The cis-SBTubA4 bound protein state was solved by molecular replacement with the apo structure as a search model. The ligand restraints were generated with the grade server using their SMILES annotation.
+
+For T2R-TTL, peaks were integrated using --threshold=200, --ring-radius=2,3,5 --SNR = 4 --min-pix-count=2 --min-peaks=12 --highres=1.6; partialator options --model=unity, --iterations=1.0, --push-res=1.5 were used to merge selected patterns. The structure of the apo protein state was solved by molecular replacement with 4O2B (Tubulin-Colchicine complex) as a search model. The T2R-TTL cocktail structure was solved by molecular replacement with the apo structure as a search model. The T2R-TTL colchicine structure was solved by molecular replacement with 4O2B (Tubulin-Colchicine complex) as a search model. The T2R-TTL vinblastine structure was solved by molecular replacement with 5J2T (Tubulin-Vinblastine complex) as a search model. The T2R-TTL ansamitocin P3 structure was solved by molecular replacement with 7E4P (Crystal structure of tubulin in complex with Ansamitocin P3) as a search model. The T2R-TTL epothilone A structure was solved by molecular replacement with 4O4I (Tubulin-Laulimalide-Epothilone A complex) as a search model. All known commercially available approved anti-tubulin drugs structures and restraints were taken from PHENIX tool eLBOW. The T2R-TTL SolQ2Br structure was solved by molecular replacement with the apo structure as a search model. The ligand and restraints were generated with the grade server using their SMILES annotation.
+
+Difference density maps calculation: calculations of Folight − Fodark difference maps were performed using PHENIX v1.19.255 based on our apo protein data set containing 10,000 indexable images. Briefly, the multi-scaling option was used excluding amplitudes smaller than 3 sigma. For all calculated Folight − Fodark difference maps, the phases of the respective refined apo states were used.
+
+
+Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

@@ -1,0 +1,51 @@
+{
+  "entry_id": "7BMP",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "CsCl",
+      "reported_as": "protein_stock",
+      "evidence": "HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl; Table (HEWL): row 2 Protein buffer = 0.25 M CsCl"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Table (HEWL): row 2 Crystallization = 50 mM NaAc pH 4.5, 1.71 M NaCl"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Table (HEWL): row 2 Crystallization = 50 mM NaAc pH 4.5, 1.71 M NaCl"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Table (HEWL): row 2 Cryo-protectant = 50 mM NaAc pH 4.5, 0.25 M CsCl, 1.46 M NaCl, 15% (v/v) EG"
+    },
+    {
+      "role": "additive",
+      "name_raw": "CsCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table (HEWL): row 2 Cryo-protectant = 50 mM NaAc pH 4.5, 0.25 M CsCl, 1.46 M NaCl, 15% (v/v) EG"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table (HEWL): row 2 Cryo-protectant = 50 mM NaAc pH 4.5, 0.25 M CsCl, 1.46 M NaCl, 15% (v/v) EG"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "EG",
+      "reported_as": "cryo_soak",
+      "evidence": "Table (HEWL): row 2 Cryo-protectant = 50 mM NaAc pH 4.5, 0.25 M CsCl, 1.46 M NaCl, 15% (v/v) EG"
+    }
+  ],
+  "note": "Entry 7BMP identified as HEWL row 2 in Table 1 (protein buffer/crystallization/cryo-protectant table) via the data-collection statistics table listing '2(7BMP)'. CsCl is classified as 'additive' (heavy-atom salt used for anomalous phasing per the paper's cesium-site analysis); no 'heavy-atom' role exists in the allowed role list. Concentrations shown in evidence text are for source traceability only, per instructions concentration values themselves are out of scope."
+}

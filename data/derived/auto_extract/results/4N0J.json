@@ -1,0 +1,12 @@
+{
+  "entry_id": "4N0J",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "sclx4",
+      "reported_as": "drop",
+      "evidence": "The drops were prepared by combining 1 μL volumes of protein, sclx4 and the reservoir solution (Table S1†)."
+    }
+  ],
+  "note": "Hanging drop vapour diffusion at 20 °C is described, and sclx4 is named as combined into the drop, but the specific buffer/precipitant chemistry is only given in Table S1 (not provided in this text) or via 'similar conditions to those reported for lysozyme' (a citation to prior work, which per the rules does not count as this paper stating the components). No specific buffer, precipitant, or cryoprotectant chemical names or pH are stated in the provided text."
+}

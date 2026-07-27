@@ -1,0 +1,121 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5NJQ
+PDB title: Mix-and-diffuse serial synchrotron crystallography: structure of N,N',N''-Triacetylchitotriose bound to Lysozyme with 1s time-delay, phased with 4ET8
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: phased using PDB entry 4et8, 5njq
+
+=== PAPER TEXT (paragraph_text, section: 'Experimental procedure' [methods_filtered]) ===
+[HEWL] The lysozyme microcrystals used in this study were grown by the rapid-mixing batch method (Stellato et al., 2014). Crystals with sizes of between 6 and 8 µm in diameter were obtained by adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme (Sigma–Aldrich; dissolved to 126 mg ml−1 in 50 mM acetate buffer pH 3.5 and filtered through a 100 nm filter) at 1°C (ThermoStat C, Eppendorf, Germany). The resulting mixture was immediately subjected to rapid mixing and incubated for 30 min at 1°C. Shortly before the X-ray measurements, the suspension of microcrystals was centrifuged at 2000g and the supernatant was removed to achieve a twofold higher concentration of crystals for higher diffraction-pattern collection rates. N,N′,N′′-Triacetylchitotriose {O-[2-Acetamido-2-deoxy-β-d-glucopyranosyl-(1→4)]-O-[2-acetamido-2-deoxy-β-d-glucopyranosyl-(1→4)]-2-acetamido-2-deoxy-d-glucopyranose; Dextra, England} was dissolved in water and mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension.
+
+The serial crystallography experiment was performed on the P11 beamline at PETRA III (Burkhardt et al., 2016) using 13.5 keV photon energy X-rays focused to a spot of 4 × 8 µm (width × height) with a flux of 1.6 × 1013 photons s−1. A rotating beam chopper made of a 4 mm thick brass plate with holes for the X-rays to pass through was placed upstream of the focusing optics to generate X-ray pulses of 7.5 ms duration at a frequency of 25 Hz. The signal from a photodiode placed downstream of the chopper was used to trigger the readout of a PILATUS 6M detector, resulting in the collection of one diffraction image per pulse. The chopper was necessary to avoid sample heating caused by continuous exposure of the buffer to the intense focus and to allow control of the exposure time independent of sample delivery.
+
+[HEWL] Sample delivery of the microcrystals to the X-ray focus was performed using a specially developed tape-drive device. As shown in Fig. 1 ▸, the lysozyme microcrystal suspension was deposited onto the surface of polyimide tape that was continuously drawn from a feeder roll to a collector roll. The movement of the tape under the sample capillary formed a stream on the tape that was aligned with the X-ray focus. A set of rollers and motors controlled the tape speed and kept the tape under slight tension. During the experiment, a constant tape speed of 0.6 mm s−1 was used. This speed was chosen as it resulted in a translation distance of 24 µm between frames, which was fast enough to avoid repeated crystal exposures. As-received rolls of nonsticky polyimide tape with a width of 6 mm and a thickness of 12 µm (Caplinq, The Netherlands) were directly mounted on the device. The tape position was vertically confined by grooves in the tape-drive body that matched the width of the tape, as shown in Fig. 1 ▸(b). A photograph of the setup during the experiment can be seen in Supplementary Fig. S1. Our tape-drive design was derived from a previous device used at the National Synchrotron Light Source (Roessler et al., 2013) and LCLS (Roessler et al., 2016), in which a tape conveyor belt transported acoustically ejected protein crystal suspension droplets of 10–100 µm in diameter to a microfocused X-ray beam. In contrast to this device, our tape was oriented such that the X-ray beam was incident normal to the tape. Using this configuration, we had a combined thickness of tape and sample solution of only around 50 µm, resulting in a low scattered X-ray background level.
+
+The microcrystal suspension was placed in a reservoir that was attached to a motor programmed to rotate back and forth by 180° to prevent the protein crystals from settling during measurement. One side of the reservoir was connected to a water supply that was pressurized by an Elveflow OB1 flow controller to hydraulically actuate a plunger in the reservoir. The other side was connected to a borosilicate capillary with an internal diameter of 100 µm (Polymicro, USA), through which the microcrystal suspension flowed to a mixer before being deposited onto the tape. From a second reservoir, the aqueous ligand solution was also delivered to the mixer. Equal flow rates of microcrystal suspension and ligand solution of 0.6 µl min−1 were kept constant throughout the experiment, ensuring a 1:1 mixing ratio.
+
+Two different mixing times, 2 and 50 s, were measured using different mixer configurations based on a three-port microfluidic T-junction (Upchurch). For the 50 s mixing time, mixing was performed by flowing crystal suspension and ligand solution into the T-junction and connecting an outlet capillary that transports the mixed solution to the tape (Fig. 2 ▸ a). The length of the outlet capillary was 120 mm, resulting in a 48 s transport time of the mixed solutions to the tape surface. The tip of the sample-delivery capillary contacted the tape about 1 mm away from the X-ray focus. The translation time of the crystals on the tape was then about 2 s, resulting in a total mixing time of 50 s. For the 2 s mixing time, the protein crystal and ligand solutions were mixed at the capillary–tape contact point. This was accomplished by feeding the crystal suspension capillary (inner diameter 75 µm, outer diameter 150 µm) through the T-junction and into a square capillary with an internal edge length of 150 µm (Fig. 2 ▸ b). The ligand solution then flowed around the crystal suspension capillary through the remaining space in the square capillary to mix with the protein solution on the tape. The tip of this concentric transport capillary was also positioned around 1 mm away from the X-ray focus, resulting in a mixing time of around 2 s.
+
+[HEWL] Prior to the experiment, a series of tests were performed to understand the important parameters that determine the sample-stream width and thickness. Here, the width refers to the distance which the stream laterally spreads on the tape, while the thickness refers to the height of the stream normal to the tape surface. Assuming a micrometre focus and a frame rate of 25 Hz, tape speeds in the range of millimetres per second are sufficient to ensure that fresh sample is transported into the focus between frames. Capillaries of different sizes and contact angles were tested, but it was found that the sample-stream width for this slow tape speed was primarily determined by the sample flow rate and surface-wetting properties. A simple model assuming that the sample flow rate, f, is equal to the tape-translation speed, v, multiplied by the cross-sectional area of the stream was able to fit the dependence of the experimentally observed stream width on the flow rate and tape speed. Assuming a rectangular stream cross-section, the thickness of the sample stream is then given by t = f/(vw), where w represents the stream width. Using this expression and the observed width, streams of the lysozyme crystal suspension on untreated polyimide tape were found to keep an aspect ratio (t/w) of 0.08, consistent with a constant wetting angle. The total flow rate of 1.2 µl min−1 and tape speed of 0.6 mm s−1 used during the experiment resulted in a stream width of 500 µm measured by an inline microscope, which corresponds to a thickness of 40 µm.
+
+[HEWL] The average time necessary for a ligand molecule to diffuse to a lysozyme binding site was substantially different for each of the mixer configurations. The diffusion time of a ligand molecule in solution, t D, can be calculated from the average diffusion distance, x, and diffusion coefficient, D, according to t D = 〈x〉2/2D. The diffusion coefficient of chitotriose in water has been measured to be 3.5 × 10−6 cm2 s−1 (Groves et al., 2004). Considering the 50 s mixing case, mixing was performed in the T-junction, so the longest diffusion distance is approximately the capillary internal diameter of 100 µm. This results in a maximum time of 14 s for chitotriose to diffuse in solution for this mixer. For the 2 s case, mixing is performed on the tape, where the concentric geometry of the capillaries should result in a layering of the solutions, as illustrated in Fig. 2 ▸(b). An estimate of the diffusion time is then found from half of the thickness of the protein crystal suspension layer, as the ligand is approaching the centre from all sides. We assume that the wicking and spreading of the solutions onto the tape quickly results in uniform layers. In this case, the relative thicknesses of the layers are given by the flow rates. Using the total stream thickness of 40 µm, and assuming ligand:crystal:ligand solution layer thicknesses of 10:20:10 µm, a maximum solution diffusion time of 150 ms is then found for this case. The diffusion time of chitotriose from the surface to the centre of a 10 µm lysozyme microcrystal should be around 5 ms (Schmidt, 2013). Therefore, for both mixer configurations diffusion through the solution is expected to take the most time. These diffusion times also serve as an estimate in the uncertainty in the starting time of the binding reaction for the two mixer configurations, as crystals at different positions in the stream would be exposed to the ligand molecules at different times in this range. In this regard, mixing on the tape allows a much more precisely defined reaction time.
+
+[HEWL] Data were continuously collected for 8.5 h in each mixing configuration. This resulted in a total consumption of around 300 µl (18.9 mg) of lysozyme for each data set. The incoming data stream was monitored for hits using the OnDA software package (Mariani et al., 2016) and the live hit rate was displayed for fast feedback during the experiment. An offline version of OnDA called offDA (Mariani et al., 2016) was used to identify individual ‘hits’ from the complete set of collected diffraction patterns and convert them to HDF5 format. The detected hits were then indexed, integrated and merged in point group 4/mmm to a resolution cutoff of 1.70 Å using the CrystFEL analysis software for serial crystallographic data (White et al., 2012, 2013, 2016; White, 2014).
+
+MTZ files for crystallographic data processing were generated from CrystFEL merged reflection datafiles using F2MTZ from the CCP4 suite (Winn et al., 2011). Figures of merit were calculated using compare_hkl (R split, CC1/2 and CC*) and check_hkl (SNR, multiplicity and completeness), which are both part of CrystFEL.
+
+[HEWL] The lysozyme structure with PDB code 4et8 (Boutet et al., 2012) was used as the starting model for both mixing cases. Owing to non-isomorphism of the collected data sets with that of 4et8, R free flags were generated randomly using phenix.refine (Afonine et al., 2012), and the same set of R free flags was used for both data sets. Initial refinement was carried out using phenix.refine, with all isotropic atomic displacement parameters (ADPs) set to 20 Å2 and using simulated annealing. Ligands were then automatically placed in the initial F o − F c map using LigandFit (Terwilliger et al., 2006, 2007) in PHENIX (Adams et al., 2010), giving only the three-letter code CTO for N,N′,N′′-triacetylchitotriose as additional input. Restraints for CTO were generated using ReadySet! (Moriarty et al., 2009) in PHENIX, followed by iterative cycles of restrained maximum-likelihood refinement using phenix.refine and manual model rebuilding using Coot (Emsley et al., 2010). CTO grouped occupancy was refined in phenix.refine. After refinement, the isotropic ADPs of the tightest bound sugar ring of CTO matched the isotropic ADPs of the neighbouring lysozyme residues. Ordered solvent molecules and ions [chloride (Cl−) and sodium (Na+)] were placed in Coot, followed by further rounds of refinement in phenix.refine to convergence. Polygon (Urzhumtseva et al., 2009) and MolProbity (Chen et al., 2010) were used for validation of the final model and ValLigURL (Kleywegt & Harris, 2007) was used to check the geometry of the refined CTO molecule.
+
+[HEWL] To assess the influence of the starting lysozyme model, structure refinement was also carried out in both mixing cases using phenix.refine starting with the structure of lysozyme co-crystallized with N,N′,N′′-triacetylchitotriose (PDB entry 1hew; Cheetham et al., 1992). Before starting refinement, all isotropic ADPs were reset to 20 Å2, but no further modification of the structure was made as the ordered solvent and NAG-NAG-NAG bound to the active centre were unchanged. After initial refinement (rigid body, xyz coordinates, isotropic ADP, simulated annealing and real space), the resulting model and maps were inspected using Coot, followed by iterative cycles of restrained maximum-likelihood refinement using phenix.refine and manual model rebuilding using Coot. After the addition of riding H atoms with ReadySet! in PHENIX, the structural model was edited manually in Coot to remove the automatically placed, but chemically incorrect, H atom from the glycosidic O atom between C1 and C4 of the individual NAG residues. Polygon and MolProbity were used for validation of the final model. Final models from starting models based on both PDB entries 4et8 and 1hew for both mixing cases were compared with each other and with PDB entry 1hew in PyMOL.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

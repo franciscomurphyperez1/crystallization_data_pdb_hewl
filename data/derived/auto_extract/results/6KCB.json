@@ -1,0 +1,5 @@
+{
+  "entry_id": "6KCB",
+  "components": [],
+  "note": "Paper states only 'The lysozyme was crystallized using a previously reported procedure' -- a citation to prior work, which per the rules does not count as this paper stating the crystallization conditions. No buffer, precipitant, pH, or cryoprotectant for the actual crystallization is given in this paper's own text. The paper's substantive methods content concerns the room-temperature 'shortening' (fat) injection matrix used to deliver pre-formed crystals for serial millisecond crystallography (SMX), not the crystallization itself -- and that delivery medium does not correspond to any of the allowed component roles (buffer/precipitant/cryoprotectant/ligand/additive/scavenger/ligand_solvent), since it is a room-temperature sample-delivery matrix, not a cryoprotectant or crystallization-condition component."
+}

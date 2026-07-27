@@ -1,0 +1,112 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5FDJ
+PDB title: Hen egg lysozyme at room temperature solved from datasets acquired by ultrasonic acoustic levitation method and processed by CrystFEL
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Data Availability: Coordinates have been deposited in the Protein Data Bank under accession codes 5FDJ (levitation all), 5FEK (levitation small dataset) and 5FEL (conventional method).
+
+=== PAPER TEXT (paragraph_text, section: 'Methods' [methods_filtered]) ===
+The acoustic levitator cavity consisted of a bolt-clamped Langevin-type lead-zirconate-titanate (PZT) ultrasound oscillator with a resonance frequency of ~38 kHz and a concave glass mirror reflector with a mirror radius of curvature equal to 40 mm. The transducer horn and the mirror diameter were equal to 20 mm. The transducer was driven by a variable frequency driver that maintained the transducer at resonance with a driving power of 2.0 W and a vibration amplitude as measured by Michelson interferometry equal to 3.2 μ m (rms), which corresponded to an rms velocity of 0.8 m/s and a pressure of 0.33 kPa (rms) in ambient air. The cavity pressure was monitored by a PZT transducer attached to the mirror reflector holder. As the gap is increased from zero, a series of resonances with a period of one half the wavelength of the acoustic radiation was observed. The liquid droplets can be levitated at the pressure nodes. The peak cavity pressure was equal to ~3.6 kPa when the cavity was exactly at the third resonance. We loaded the droplets at a slightly reduced peak cavity pressure of ~2.1 kPa under the same transducer driving condition but at the gap distance 0.02 λ smaller than the third resonance gap, with an ultrasonic wavelength λ of 9 mm. We mounted the levitator on a separate translation stage so that we could align the position of the crystal in the levitating droplet to the X-ray beam independently of the adjustment of the levitation condition.
+
+
+[HEWL] Crystals of lysozyme were prepared by using the hanging-drop vapour diffusion method. The lysozyme protein solution (Alfa Aeser, Wardhill, MA, USA) had a concentration of 100 mg/ml in 50 mM Na acetate buffer at pH 4.5. The crystallization buffer consisted of 5% MPEG 5 K, 2 M NaCl, 50 mM Na acetate buffer at pH 4.5 and 25% ethylene glycerol. Then 10 μ l of the protein solution and the same amount of the crystallization buffer were mixed. The space group of crystals was P43212, the unit cell parameters were a = b = 80.02 Å, c = 37.69 Å, α = β = γ = 90.0°, for the conventional oscillation method, and a = b = 80.23 Å, c = 38.50 Å, α = β = γ = 90.0°, for the acoustic levitation method. Droplets of approximately 4 μ l crystallization buffer, each containing a single lysozyme crystals of approximately 200 μ m size, were loaded in the middle node of the acoustic standing wave field. We first harvested the crystals from the crystallization plate with a nylon loop and then picked up the crystals with the buffer droplet held by a quartz capillary. We were able to detach the droplet from the capillary and levitate it by transporting it to the levitation point of the cavity. The peak cavity pressure was set to 2.1 ± 0.1 kPa (rms) when loaded. By inspecting the droplet with an in-line optical microscope, we confirmed that the residual drift of the droplet position was much less than the X-ray beam size of 40 × 10 μ m2 (h × v, FWHM). From the optical inspection, we observed spinning of crystals (~1 rotation per second) as suggested by the internal recirculation of the levitated droplets,,, and the orbiting of crystals (~1–2 Hz) within the droplets. During the experiments, the ambient temperature was 23 ± 0.5 °C.
+
+
+The datasets collected with the EIGER X 16 M detector (Dectris, Baden, Switzerland) at 133 Hz in EIGER HDF5 format were first converted with in-house image converters into the CrystFEL HDF5 format with a calibrated mask image from Dectris for the detector. Next, they were indexed, integrated and merged in the CrystFEL 0.6.0 program suite. We used partialator as the post-refinement method for the datasets. Because post refinement with ‘Gaussian’ or ‘sphere’ models yielded a large number of rejected diffraction spots, the ‘unity’ model was used to minimize the number of rejected spots. The statistics for the data processing and analysis are shown in Table 1. The final Rwork/Rfree values of the refined structures from the datasets recorded with the EIGER X 16 M and the EIGER X 16 M (small dataset) were 17.6/22.8 and 17.8/22.8, respectively. We removed water molecules, light metals and any other additional molecules from the model structure 4XJB. Molecular replacement was individually performed for each dataset with MOLREP. After rigid body refinement with REFMAC, we inspected into the Fo - Fc maps and assigned water molecules and light metals. In (Fig. 3a,b), 2Fo-Fc and Fo-Fc maps are superimposed for each dataset.
+
+
+As a reference, a conventional X-ray diffraction experiment that used the standard oscillation method was conducted at room temperature with a crystal taken from the same crystallization batch as for the acoustic levitation experiments. After fishing a crystal on a kapton loop, we sealed it in a plastic capillary tube with a drop of crystallization buffer to avoid dehydration of the crystal during the experiment, using a room temperature experimental kit (MicroRT, MiTeGen, Ithaca, NY, USA). The crystal was rotated by a single phi axis goniometer at an oscillation range of 0.2°, and the diffraction images were collected at an exposure time of 0.1 second at a detector distance of 300 mm. We translated the crystal by 10 μ m for every 10 degrees of rotation to minimize the radiation damage. This procedure mimics the constant renewal of the crystal region exposed to X-rays in the levitation method, due to the spinning and orbiting of the crystal within the droplet. We collected 900 diffraction images in total. The dataset obtained was indexed and processed with XDS and XSCALE. We then solved the crystal structure by applying the molecular replacement method using MOLREP and refined by using REFMAC in the CCP4 program suite. The PDB code 4XJB was used as the model structure for the molecular replacement. See Table 1 for the detailed processing statistics.
+
+The statistics for the data processing and analysis are shown in Table 1.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

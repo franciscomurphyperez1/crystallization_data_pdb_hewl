@@ -1,0 +1,27 @@
+{
+  "entry_id": "5D5F",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaBr",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5-1 M NaBr, 50-100 mM sodium acetate pH 4.5, 15-30%(v/v) PEG 400."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5-1 M NaBr, 50-100 mM sodium acetate pH 4.5, 15-30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5-1 M NaBr, 50-100 mM sodium acetate pH 4.5, 15-30%(v/v) PEG 400."
+    }
+  ],
+  "note": "5D5F is the 'lyso-Br, IMISXcryo' entry per the anchor text. Crystals were grown in meso and the precipitant solution (NaBr/sodium acetate/PEG 400) surrounds the mesophase bolus continuously through IMISXcryo Step 4, where most (not all) of the precipitant is wicked away before direct plunge-cooling in liquid nitrogen -- no distinct cryoprotectant or soak solution is described for this method, so all three components are reported at a single stage (tagged 'mother_liquor' since this is an in-meso/LCP setup, not vapor diffusion). NaBr is described only within the 'precipitant solution' sentence, but note the entry title identifies this structure as solved by bromine-SAD, i.e. the bromide ion also serves as the heavy-atom anomalous scatterer -- the paper does not describe a separate bromide-soak step, so this is captured as a single precipitant-role NaBr component rather than split into a separate ligand/heavy-atom row. The 'harvested at 100 K' conventional/reference cryo-loop method (snap-cooled without added cryoprotectant) described elsewhere in the paper applies to a different, non-IMISX dataset and was not used for 5D5F, so it is not included here."
+}

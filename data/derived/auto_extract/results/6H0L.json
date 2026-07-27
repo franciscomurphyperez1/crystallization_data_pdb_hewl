@@ -1,0 +1,47 @@
+{
+  "entry_id": "6H0L",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme microcrystals were grown by rapidly mixing 2.5 ml of protein solution (hen egg white lysoyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0) and 7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "After gravity-induced settling, the crystalline pellet was washed several times in crystal storage solution (10% NaCl, 0.1 M sodium acetate buffer, pH 4.0)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "After gravity-induced settling, the crystalline pellet was washed several times in crystal storage solution (10% NaCl, 0.1 M sodium acetate buffer, pH 4.0)."
+    }
+  ],
+  "note": "Batch-mixing method (protein solution rapidly mixed with precipitant solution), not vapor diffusion; precipitant-solution components tagged mother_liquor for the growth stage. Crystals were washed into a separate crystal storage solution (harvesting stage, pH 4.0) before injection into the X-ray jet at 20 degC; no cryoprotectant or cryo-cooling step is described for the lysozyme sample."
+}

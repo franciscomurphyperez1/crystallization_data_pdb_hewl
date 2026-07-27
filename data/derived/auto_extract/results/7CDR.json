@@ -1,0 +1,58 @@
+{
+  "entry_id": "7CDR",
+  "ph": 3.1,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme powder (catalogue No. L6876-5G, Lot No. SLBT5180, Sigma–Aldrich) was dissolved in 10 mM sodium acetate pH 4.6 to a concentration of 40 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "reported_as": "drop",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystal growth was stopped by adding 800 µl 2.4 M sodium malonate pH 3.1, 3.6%(w/v) PEG 6000 to decrease the lysozyme concentration."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystal growth was stopped by adding 800 µl 2.4 M sodium malonate pH 3.1, 3.6%(w/v) PEG 6000 to decrease the lysozyme concentration."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "reported_as": "harvesting",
+      "evidence": "After the removal of the supernatant, 2.4 M sodium malonate pH 3.1 was added to resuspend the microcrystals at a concentration of 4 × 107 ml−1."
+    },
+    {
+      "role": "additive",
+      "name_raw": "PVA",
+      "reported_as": "harvesting",
+      "evidence": "After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick."
+    },
+    {
+      "role": "additive",
+      "name_raw": "glycerol",
+      "reported_as": "harvesting",
+      "evidence": "After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick."
+    }
+  ],
+  "note": "This is a room-temperature (not cryo-cooled) mesh-loop/humidity setup, so the PVA/glycerol mounting solution is tagged 'harvesting' with role 'additive' rather than 'cryo_soak'/'cryoprotectant'; no separate freezing or cryo-dip step is described. pH 3.1 (growth and all subsequent malonate stages) is reported as the top-level pH per rule 7 since it reflects the last stage before mounting; the 4.6 protein-stock pH is captured only on that component's evidence."
+}

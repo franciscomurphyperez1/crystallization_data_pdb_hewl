@@ -1,0 +1,25 @@
+{
+  "entry_id": "8AAZ",
+  "ph": 7.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "drop",
+      "evidence": "Crystal screening of lysozyme was performed by sitting-drop vapor diffusion by mixing 200 nL of protein at 20 mg/mL in buffer (10 mM Tris–HCl pH 7.0) with an equal volume of reservoir solution and incubating the plates at 21 °C. The reservoir solutions contained 10 mM Tris–HCl at pH 7.0, and the ATP/TPP concentration was varied between 0 and 80 mM."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Na2ATP",
+      "reported_as": "drop",
+      "evidence": "Crystals of the lysozyme–ATP complex were obtained in various conditions, with the best quality data collected on crystals from a condition containing 10 mM Tris–HCl pH 7.0, 80 mM Na2ATP, and 20 mg/mL protein at 294 K."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "perfluoropolyether cryo oil (PFO)",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were cryoprotected in perfluoropolyether cryo oil (PFO) prior to flash cooling in liquid nitrogen."
+    }
+  ]
+}

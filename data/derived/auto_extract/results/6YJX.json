@@ -1,0 +1,5 @@
+{
+  "entry_id": "6YJX",
+  "components": [],
+  "note": "Anchor text states accession codes explicitly: 'HEL and FaOMT ... deposited in the PDB with accession codes 6yjw and 6yjx, respectively' and 'PDB reference: O-methyltransferase, 6yjx' -- so 6YJX is the FaOMT-SAM structure, not HEL/lysozyme, despite the PDB title given above naming lysozyme. This paper's HEWL (HEL) crystallization conditions belong to 6YJW, not this entry. No HEWL crystallization components are reported for 6YJX; the FaOMT-specific conditions (0.2 M MgCl2, 0.1 M HEPES-NaOH pH 7.0, SAM, etc.) are out of scope since this extractor is for HEWL only."
+}

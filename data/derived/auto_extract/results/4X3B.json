@@ -1,0 +1,20 @@
+{
+  "entry_id": "4X3B",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "NaAc buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Hen egg white lysozyme microcrystals were grown by batch crystallization from a 50 mg/ml lysozyme solution in 0.1 M NaAc buffer (pH 4.0) and 8% NaCl as precipitant."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Hen egg white lysozyme microcrystals were grown by batch crystallization from a 50 mg/ml lysozyme solution in 0.1 M NaAc buffer (pH 4.0) and 8% NaCl as precipitant."
+    }
+  ],
+  "note": "Paper explicitly states 'No cryoprotectants were added before flash-cooling' -- an explicit absence, not presence, so per the rules no cryoprotectant component is recorded. Crystals were flash-frozen directly after the mother liquor was soaked off on the chip; no distinct cryo_soak or harvesting solution with different chemistry is described."
+}

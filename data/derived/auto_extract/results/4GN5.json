@@ -1,0 +1,27 @@
+{
+  "entry_id": "4GN5",
+  "ph": 7.4,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "AM3L15, 0.2 M HEPES pH 7.4, 5% MPEG 5,000"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPEG 5,000",
+      "polymer_mw": "5000",
+      "reported_as": "drop",
+      "evidence": "AM3L15, 0.2 M HEPES pH 7.4, 5% MPEG 5,000"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Purified, concentrated OBody in PBS pH 7.4 was combined with equimolar HEL in 10 mM sodium acetate pH 5.0 to yield concentrations of 40 mg/mL (OBody) and 45 mg/mL (HEL)."
+    }
+  ]
+}

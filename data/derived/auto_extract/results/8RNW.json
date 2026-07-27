@@ -1,0 +1,32 @@
+{
+  "entry_id": "8RNW",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution contained NaCl (1 M) and acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution contained NaCl (1 M) and acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "trans-[RuCl2(dmso)4] (t)",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystal soaking was conducted by adding 0.5 μL of 1, 2 (4 mM) or c, t (4 mM) to the drop."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "water",
+      "reported_as": "ligand_soak",
+      "evidence": "Similarly, a 20 mg/mL HEWL solution was used for crystallization and co-crystallization with c and t (all solved in water)."
+    }
+  ],
+  "note": "8RNW = t-so-HEWL per anchor text (soaked with trans-[RuCl2(dmso)4]). Soaking duration stated as 5 h before data collection. Cryoprotection (30% glycerol) is explicitly attributed only to the co-crystallized HEWL/HL crystals collected on the SuperNova diffractometer, not to the soaked crystals collected at BESSY II, so it was omitted here rather than assumed."
+}

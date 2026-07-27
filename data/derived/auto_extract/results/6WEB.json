@@ -1,0 +1,40 @@
+{
+  "entry_id": "6WEB",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "mother_liquor",
+      "evidence": "The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "poly ethylene glycol 4000",
+      "polymer_mw": "4000",
+      "reported_as": "mother_liquor",
+      "evidence": "The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The lysozyme (126 mg/mL in 50 mM acetate buffer pH 3.5) crystal were grown in 1 M sodium chloride, 40%(v/v) ethylene glycol, 15%(w/v) poly ethylene glycol 4000, 50 mM acetate buffer pH 3.5"
+    }
+  ],
+  "note": "Batch-mixing method (Wiedorn et al. 2018); a single growth-stage composition is given with no separately described soak/harvesting/cryo step, so all mother_liquor components reflect that one stated recipe. Concentrations omitted per instructions."
+}

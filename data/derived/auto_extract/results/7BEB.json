@@ -1,0 +1,38 @@
+{
+  "entry_id": "7BEB",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystals of the Rh/HEWL adduct ... were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "Crystals of the Rh/HEWL adduct ... were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "additive",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate. (Note: Crystals 1 and 2, grown in this same solution, were later stated to be 'flash frozen without cryoprotectant', indicating the paper itself does not treat this growth-stage ethylene glycol as a cryoprotection agent.)"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[Rh2(μ-O2CCH3)4]",
+      "reported_as": "drop",
+      "evidence": "Crystals of the Rh/HEWL adduct that was formed upon reaction of [Rh2(μ-O2CCH3)4] with HEWL in 10:1 metallodrug to protein molar ratio (incubation time is 24 h) were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution ... with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals 3–6 were flash-frozen with 30% (v/v) glycerol as a cryo-protectant."
+    }
+  ],
+  "note": "The paper describes six crystals (Crystals 1-6) with distinct conditions/treatments but lists the six PDB codes (7bdz, 7be0, 7be1, 7beb, 7bec, 7be2) only as a flat list, without explicitly stating which code maps to which crystal number. Assuming positional correspondence (Crystal 1=7bdz, 2=7be0, 3=7be1, 4=7beb, 5=7bec, 6=7be2, matching the order both lists are given in and the crystal-numbering convention used throughout the section), 7BEB = Crystal 4, obtained by cocrystallization (not soaking) and flash-frozen with 30% glycerol cryoprotectant (Crystals 3-6, per the text). This mapping is an inference from list order, not an explicit statement in the paper, so it is flagged here rather than asserted with certainty."
+}

@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6O",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    }
+  ],
+  "note": "Anchor text confirms 9I6O is the 95% RH lysozyme structure using the single crystallization protocol described (batch mixing, no vapor diffusion); the KR2 paragraph and other structural/data-collection detail were excluded as unrelated to HEWL crystallization chemistry. LCP embedding with monoolein was not recorded as a component since monoolein is a serial-crystallography delivery medium, not a buffer/precipitant/cryoprotectant/ligand/additive/scavenger/ligand_solvent."
+}

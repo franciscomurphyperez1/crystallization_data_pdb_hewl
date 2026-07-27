@@ -1,0 +1,125 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8S2V
+PDB title: SSX structure of Lysozyme grown in microfluidic droplets
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: lysozyme droplet, 8s2v
+
+=== PAPER TEXT (paragraph_text, section: 'Protein expression, purification and crystallization / Droplet microfluidics / Serial synchrotron crystallography / Mixing in droplets and image analysis' [cryst_sec]) ===
+[HEWL] ## Lysozyme
+
+[HEWL] Lysozyme (chicken egg white, Melford) was batch-crystallized using a ratio of one part 20 mg ml−1 lysozyme in 20 mM sodium acetate, pH 4.6 to four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0; [adapted from previous conditions (Martin-Garcia et al., 2017)]. The mixture was vortexed for 5 s and left to crystallize for 1 h at room temperature.
+
+
+Trypsin (bovine pancreas, type I, Merck) needles were crystallized using seeded vapour diffusion conditions as previously described (Heymann et al., 2014). Seed stocks were prepared by pooling crystals from many vapour diffusion drops, dilution in mother liquor [11–14%(w/v) PEG 4000, 15% ethyl­ene glycol, 200 mM SiSO4, 100 mM MES, pH 6.5] and vortexing with a Hampton Seed Bead for 180 s by alternating between 30 s of vortexing and 30 s on ice followed by storage at −20°C. Seeded-batch trypsin crystallization involved one part 65 mg ml−1 trypsin in 3 mM CaCl2 with benzamidine, one part mother liquor and one part seed prepared in mother liquor. The mixture was vortexed for 5 s and incubated at room temperature overnight.
+
+
+Plasmid encoding wild-type Pdx1.3 (UniProt ID: Q8L940; EC: 4.3.3.6; Rodrigues et al., 2017) was transformed into BL21 (DE3) competent E. coli cells, and grown to OD600 0.6 at 37°C. After induction with 25%(w/v) lactose and growth for a further 16 h at 30°C, cells were harvested by centrifugation. Cells were resuspended in lysis buffer [50 mM Tris pH 7.5, 500 mM sodium chloride, 10 mM imidazole, 2%(v/v) glycerol] and sonicated on ice. The lysate was ultracentrifuged at 140 000g at 4°C for 1 h, filtered and immobilized on a metal ion affinity chromatography HisTrap HP column (GE Healthcare). Pdx1 was washed and eluted with lysis buffer, containing 50 mM and 500 mM imidazole, respectively, as well as 5%(v/v) glycerol. The eluted protein was buffer-exchanged into gel filtration buffer (20 mM Tris pH 8.0, 200 mM KCl), before centrifugal concentration with a 30 kDa cut-off (Vivaspin 20, Sartorius). Crystals for preparing seeds were produced by combining (1:1) ∼12 mg ml−1 Pdx1 with mother liquor (600 mM sodium citrate, 100 mM HEPES pH 7) as 10 µl vapour diffusion drops in 24-well XRL plates (Molecular Dimensions). Crystals for seed stocks grew overnight and varied in size from 10 to 50 µm in length. Vortexing with a Hampton Seed Bead was carried out for a total of 180 s by alternating between 30 s of vortexing and 30 s on ice followed by storage at −20°C. Batch crystallization involved a 1:1:1 mixture of 12 mg ml−1 Pdx1, seed (105–107 ml−1) and mother liquor. In droplets a 2:1 mixture of seeds (107 ml−1) diluted in mother liquor with 12 mg ml−1 Pdx1 was used.
+
+
+
+Microfluidic devices (Whitesides, 2006) were replicated by soft lithography (Whitesides et al., 2001) using SU-8 on silicon wafers. Fabrication protocols for the different SU-8 heights are described in the SU-8 2000 technical data sheet made available by Kayaku Advanced Materials. Poly(di­methyl­siloxane) (PDMS, Sylgard 184) was cured on the SU-8 wafers at 60°C for 2 h, with the PDMS used to counter-mould polyurethane (Smooth-Cast 310) copies of the SU-8 wafers. Subsequent PDMS devices were cured in the polyurethane moulds for 2 h at 60°C. A range of different droplet microfluidic devices were used for the generation of nanolitre to femtolitre droplets. Droplet generation junction dimensions, flow rates and droplet characteristics for the different protein systems are documented in Tables S1–S3 (see the CAD-file in the supporting information). Tubing ports were introduced using 1 mm-diameter Miltex biopsy punches (Williams Medical Supplies Ltd). Devices were bonded to glass microscope slides using a 30 s oxygen plasma treatment (Femto, Diener Electronic) followed by channel surface functionalization using 1%(v/v) tri­chloro­(1H,1H,2H,2H-perfluoro­octyl) silane (Merck) in HFE-7500 (3M Novec).
+
+
+The experimental setup for droplet generation is shown in Fig. S1. The process involved the preparation of syringes containing protein, mother liquor and fluorinated oil (QX200, BioRad) which acts as the carrier phase. Pdx1 and trypsin I droplet preparations required the use of seeds within the mother liquor. Syringes were interfaced with 25 G needles (∼1.7 µl dead volume) for connecting to the microfluidic ports via polythene tubing (ID = 0.38 mm, OD = 1.09 mm, Smiths Medical). Syringe pumps (Fusion 100, Chemyx) were used to deliver reagents for droplet generation. Droplet generation was monitored using a Phantom Miro310 (Ametek Vision Research) high-speed camera mounted on an inverted microscope (CKX41, Olympus). Droplets were collected in microcentrifuge tubes and stored at room temperature for 2–3 days with a mineral oil overlay to prevent coalescence. Droplet dimensions and crystal occupancy were measured using a supervised ImageJ (NIH) process. Lambda (λ) is used to denote the average number of crystals per droplet.
+
+
+Crystals were retrieved from droplets by a procedure called ‘breaking the emulsion’. First, the QX200 oil is removed, then a tenfold volume (relative to emulsion volume) of mother liquor is added. Next, a volume of 1H,1H,2H,2H-perfluoro-1-octanol (PFO, Merck) is added to the emulsion with gentle pipetting used to break the emulsion. The PFO exchanges with the commercial surfactant surrounding the droplets, allowing the aqueous compartments of droplets to contact each other and coalesce. Finally, the single aqueous volume containing the crystals is removed for analysis by mounting on a coverslip for oil immersion imaging with a 60×/1.4NA objective (Olympus). Crystal dimensions were measured using a custom MATLAB script (https://github.com/luiblaes/Crystallography) and manually validated.
+
+
+[HEWL] Lysozyme and Pdx1 crystals were concentrated by settling and applied to sheet-on-sheet (SOS) chips (Doak et al., 2018). This involved removal of excess liquid and sandwiching 3–5 µl of the crystal slurry between two Mylar films and sealing inside a metal mount. A total of 81 800 images were collected per chip. Serial synchrotron crystallography (SSX) data for lysozyme and Pdx1 crystals grown in batch and within microfluidic droplets were collected on the new ID29 beamline at the European Synchrotron Radiation Facility (ESRF, France) using a 2 × 4 µm (V × H) beam of 11.56 keV X-rays, with a 90 µs pulse and 231.25 Hz repetition rate, and a 20 µm step movement between images. A JUNGFRAU 4M detector (Mozzanica et al., 2018) with a sample-to-detector distance of 175 mm (1.8 Å in the corner) was used to collect diffraction patterns. Full information on data processing, structure determination and refinement are available in the supporting information.
+
+
+[HEWL] Mixing of lysozyme crystals (7 × 2 µm; grown by batch crystallization) with 25 mM sulfanilic acid azochromotrop (SAA, Merck, λmax = 505–510 nm), a highly absorbing red dye, was investigated using 30 × 40 µm droplet-generation junctions with an oil:aqueous flow ratio of 2:1. The crystal:dye flow ratio was modulated along with total flow rates ranging from 7.5 to 45 µl min−1. To retain crystals in suspension for ensuring continuous crystal delivery to the microfluidic device, we used automated syringe rotation (Lane et al., 2019). In an alternative setup, a droplet generator producing SAA droplets was positioned upstream of an inlet for the introduction of pre-formed ∼70 µm-diameter droplets containing lysozyme crystals. The lysozyme and SAA droplets were synchronized for one-to-one interception, followed by surfactant exchange with PFO for droplet fusion and ensuing circulation-driven micromixing. This experiment involved 12.5 µl min−1 10%(v/v) QX200 in HFE7500, 4 µl min−1 lysozyme, 5 µl min−1 SAA dye and 4 µl min−1 PFO flow rates. For both strategies, diffusive-convective mixing of the SAA dye was captured by high-speed imaging (Phantom Miro310, Ametek Vision Research). Droplets were individually analysed to understand mixing with and without crystals. The coefficient of variation (CV) of the intensity of pixels defining each droplet was used as the mixing measure. CV approaches zero as the dye is homogenized throughout the droplet. The time from stream combination to a 5% pixel intensity CV value was used to define the mixing time. Mixing analysis was automated using a MATLAB script with 15 single droplet kymographs used to derive mixing time statistics.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

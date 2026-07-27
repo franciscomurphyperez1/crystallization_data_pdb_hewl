@@ -1,0 +1,46 @@
+{
+  "entry_id": "8ZSU",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "0.1 M acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "1 ml solution of paramagnetic protein solution containing HEWL, 250 mM Gadovist (Gd3+-2,2'2''-[10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triyl]triacetate, Gd3+-HPDO3A, Bayer AG), 0.5% agarose in 0.1M acetate buffer was placed in the lower section (biofabrication chamber) of the cuvette."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Gadovist (Gd3+-2,2'2''-[10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triyl]triacetate, Gd3+-HPDO3A)",
+      "reported_as": "drop",
+      "evidence": "1 ml solution of paramagnetic protein solution containing HEWL, 250 mM Gadovist (Gd3+-2,2'2''-[10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triyl]triacetate, Gd3+-HPDO3A, Bayer AG), 0.5% agarose in 0.1M acetate buffer was placed in the lower section (biofabrication chamber) of the cuvette."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "0.1 M acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "an upper chamber of the cuvette was filled with 1 ml of 0.1 M acetate buffer containing 13% w/v NaCl (Helicon) as the precipitation solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "an upper chamber of the cuvette was filled with 1 ml of 0.1 M acetate buffer containing 13% w/v NaCl (Helicon) as the precipitation solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer (precipitant solution re-applied)",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the agarose gel with embedded HEWL crystals was delicately transferred onto a glass slide. To prevent the agarose gel from drying out and to ensure crystal protection, the precipitant used for the crystallization was added."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl (precipitant solution re-applied)",
+      "reported_as": "harvesting",
+      "evidence": "the agarose gel with embedded HEWL crystals was delicately transferred onto a glass slide. To prevent the agarose gel from drying out and to ensure crystal protection, the precipitant used for the crystallization was added."
+    }
+  ],
+  "note": "8ZSU is the space model (8ZST=Earth, 8ZSU=space per anchor text); the described ISS bioassembler procedure is the space-model growth condition. Crystals were flash-frozen 'without additional use of cryoprotectants' -- explicit stated absence, no cryoprotectant component added. Agarose (gel matrix / diffusion barrier) is mentioned but has no matching role in the allowed list and was left out."
+}

@@ -1,0 +1,34 @@
+{
+  "entry_id": "9RV6",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Hen egg-white lysozyme (HEWL) (Sigma–Aldrich) was dissolved to a final concentration of 50 mg ml−1 in 0.1 M sodium acetate, pH 3.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    }
+  ],
+  "note": "Batch method, not vapor diffusion: protein solution and crystallization buffer were mixed 1:1 and left stationary overnight (~16 h) at 20°C to grow crystals; the paper itself refers to this mixed solution as 'mother liquor' during the loading step, so growth-stage components are tagged reported_as='mother_liquor' rather than 'drop'. No cryoprotectant or soak step is described -- crystals were loaded directly into MISP chips for room-temperature serial data collection, consistent with no flash-freezing/cryo step in this experiment."
+}

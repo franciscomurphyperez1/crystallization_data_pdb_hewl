@@ -1,0 +1,33 @@
+{
+  "entry_id": "4O34",
+  "ph": 3,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Microcrystals were obtained at room temperature by adding three parts of precipitant [14.7%(w/v) NaCl, 22%(w/v) PEG 8000, both from Sigma Aldrich, Germany, in 500 mM acetate buffer at pH 3] to one part of lysozyme (Sigma Aldrich, Germany, 100 mg ml-1 in the same buffer) followed by immediate thorough stirring for two minutes."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "Microcrystals were obtained at room temperature by adding three parts of precipitant [14.7%(w/v) NaCl, 22%(w/v) PEG 8000, both from Sigma Aldrich, Germany, in 500 mM acetate buffer at pH 3] to one part of lysozyme (Sigma Aldrich, Germany, 100 mg ml-1 in the same buffer) followed by immediate thorough stirring for two minutes."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Microcrystals were obtained at room temperature by adding three parts of precipitant [14.7%(w/v) NaCl, 22%(w/v) PEG 8000, both from Sigma Aldrich, Germany, in 500 mM acetate buffer at pH 3] to one part of lysozyme (Sigma Aldrich, Germany, 100 mg ml-1 in the same buffer) followed by immediate thorough stirring for two minutes."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG",
+      "reported_as": "harvesting",
+      "evidence": "Prior to data collection the crystal concentration was increased by a factor of two by centrifugation and the PEG concentration of the suspension was adjusted to 28%(w/v) to prevent settling in the sample reservoir and in the capillary during the measurements."
+    }
+  ],
+  "note": "Batch-mixed microcrystal suspension used directly for room-temperature serial crystallography; no separate cryo-cooling step is described, so no cryo_soak component applies. PEG concentration was re-adjusted after growth, prior to data collection, so PEG is reported at both the drop and harvesting stages (concentration itself out of scope per instructions)."
+}

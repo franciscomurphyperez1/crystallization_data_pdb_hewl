@@ -1,0 +1,128 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8WZF
+PDB title: Dark state SFX structure of hen egg white lysozyme microcrystals immobilized with a Mn carbonyl complex at RT.
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Atomic models and map coefficients were deposited to the Protein Data Bank (PDB) with accession code 8WZF, 8WZG, 8WZR, 8WZT, and 8WZV (https://www.rcsb.org/).
+
+=== PAPER TEXT (paragraph_text, section: 'Methods' [methods_filtered]) ===
+[HEWL] Hen egg white lysozyme and Mn(CO)5Br was purchased from Sigma-Aldrich and used as received. Other chemicals like acetic acid, sodium acetate, NaCl, PEG6000, etc. were purchased from TCI, Wako chemicals, etc., and used as received. The UV-visible spectra were measured on a UV-2400PC UV–vis spectrometer (Shimazu). The ATR-IR measurement was done using FT-IR4200 instrument (JASCO).
+
+[HEWL] ## Preparation of lysozyme microcrystals
+
+[HEWL] HEWL microcrystals were prepared by following previous reports with minor modifications. Briefly, 20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm). The crystals appeared within 5 min and centrifuged the tube to replace the buffer with precipitant. The process was repeated thrice to remove uncrystallized protein. The microcrystallization was found to be very sensitive to temperature. The microcrystals were stored in the refrigerator.
+
+[HEWL] ## Immobilization of [Mn(CO)3(wat)3]+ into HEWL microcrystals
+
+[HEWL] The Mn-carbonyl precursor complex, [Mn(CO)3(acetone)3](CF3SO3) was prepared by following a similar procedure as reported before. 150 mg of Mn(CO)5Br in 7 ml acetone was mixed with 1 equivalent of AgCF3SO3 and allowed to reflux overnight at 70 °C under argon atmosphere. The reaction was carried out with minimum exposure of light. Then, the mixture was filtered and the supernatant was evaporated to obtain a brown oil. 25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex. The mixture was then, syringe filtered (0.43 µm) to obtain a clear brown-yellow solution which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT followed by XFEL diffraction. [Mn(CO)3(wat)3]+ is known to form in situ by aquation of [Mn(CO)3(acetone)3](CF3SO3) and can react with HEWL,.
+
+
+[HEWL] The metal soaked HEWL microcrystals were washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl to remove unbounded metals. Then, the suspended microcrystals in 0.1 M acetate buffer, pH5.0 containing 6% NaCl was used for absorption spectral measurement. Similarly, the metal-bounded HEWL crystals was placed on the IR probe for ATR-IR measurement.
+
+
+XFEL experiments were performed at BL2 of SACLA,. The XFEL was operated with a repetition rate of 30 Hz, a photon energy of 10 keV, a pulse duration of <10 fs, and a focal spot of 1.5 μm in full width at half-maximum (FWHM). A nanosecond pump pulse with a wavelength of 365 nm was used at a repetition rate of 15 Hz or 10 Hz for the time-resolved experiments. In the case of 15 Hz, the light and dark images were collected alternately since the repetition rate of XFEL was 30 Hz. On the other hand, in the case of 10 Hz, the interleaved dark images were measured twice after a light image. 20 μJ pump pulses were focused on a beam size of 100 µm (FWHM). All dataset were collected using a MPCCD-phase III detector. The flow rate of the sample was 2.4 µl/min, crystal traveling speed was 9.0 mm/s, crystal traveling distance between pulses was 300 µm and the diameter of the nozzle was 75 µm.
+
+Preparation of grease-dispersed microcrystals, SFX data collection and data processing was done according to the previous reports. Briefly, a 200 µl of microcrystal containing the metal soaking solution (~108 crystals/ml) was centrifuged (tabletop centrifuge) followed by removal of 170 µl of supernatant. The remaining microcrystals were mixed with 200 µl of super Lube nuclear grade grease (No. 42150, Synco Chemical Co.) on a plastic plate. Then, the grease-dispersed Lys-MnCO3 microcrystals were transferred into a 200 µl sample cartridge of a high-viscosity cartridge-type injector. To keep the temperature maintained at 293 K, a cooling jacket of the injector was used. However, the temperature at a nozzle part of the injector was not controlled. Therefore, the sample temperature was presumed to have elevated to 299–300 K during measurement.
+
+
+A real-time data processing pipeline based on Cheetah and CrystFEL, guided data collection and found and wrote hit images as HDF5 files. The detector geometry was refined with geoptimiser. Indexing was performed by the XGANDALF algorithm. Calculations were parallelized by GNU parallel. The datasets were collected over four sessions. For each session, merging strategies were optimized by testing no scaling, scaling in process_hkl, and scaling in partialator, while the per-image resolution limit by the push-res parameter was varied. The resulting strategies were scaling by partialator without partiality correction, push-res = 0.75 for datasets collected in 2021 November and 2.00 (2024 February) or Monte Carlo integration by process_hkl without scaling, push-res = 0.75 (2020 November) and 1.25 (2022 October). Friedel pairs were merged. Although some datasets diffracted to higher resolutions, all datasets were truncated at 1.6 Å to facilitate difference map comparison.
+
+
+[HEWL] The X-ray crystal structure used for the QM/MM calculations was the HEWL structure in dark with a resolution of 1.7 Å. A monomer model was solvated into a water droplet with a 30 Å radius and the whole system was kept in a neutral charge by replacing some water molecules with eight Cl– ions. The whole system was equilibrated via classical molecular dynamics (MD) within the Amberff99 and TIP3P force fields under fixing the coordinates of heavy atoms determined by the X-ray crystallography. The equilibration process was annealing MD at 300 K for 2 ps to relax the solvent water molecules and added hydrogen atoms for the lysozyme.
+
+After the annealing, QM/MM model was constructed. The QM region consists of a side chain of His15, Mn(I), three CO, and two water molecules (Supplementary Fig. 12). For the electronic structure description, the density functional theory (DFT) at B3LYP-D3/DZVP was resorted. The remaining part of the system was treated at the same MM level with the Amberff99 and TIP3P force field as used in the equilibration. B3LYP-D3 means hybrid exchange-correlation functional B3LYP with Grimme’s D3 dispersion correction, and the basis set DZVP is double zeta plus polarized one, LANL-2DZ ECP for Mn atom and 6-31G* for other atoms. The DFT method can properly reproduce the relative stabilities and geometrical structures in small size molecules and larger size molecules such as active sites containing transition metal centers,. Geometry optimization was carried out for all the atoms within a 10-Å radius from the original Mn center. An electronic embedding scheme and hydrogen atom link were adapted for the QM-MM interface, and non-bonded interactions between QM and MM regions are explicitly computed without introducing a cutoff for all energy calculations. Reaction pathways and transition states were searched with the NEB method. We used 13 and 19 images for each reaction pathway. In the NEB calculations, reactions of a ligand exchange to a solvent water molecule were investigated. The nearest solvent water molecule was included in the QM region depending on the reaction steps (Fig. 5). Energy profiles in the excited states were evaluated on the NEB optimized pathway in the ground state, which is an approximation but practical to reduce the computational demands for a high number of reaction steps. The excited states were calculated at the time dependent DFT (TDDFT) with the B3LYP-D3/DZVP. UV–Vis absorption spectra calculations were performed at TDDFT with CAMB3LYP/TZVP level, where TZVP means basis sets of LANL-2TZ for Mn atom and 6-311 + G* for other atoms,. QM region for the UV–vis spectra calculation includes the side chain of Asp87 to neutralize the total charge of the QM region in the QM/MM system (Supplementary Fig. 14). All the MD and QM/MM calculations were performed using the NWChem 6.8 program package. The molecular structures shown in Fig. 5 were drawn using the VMD program.
+
+
+Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

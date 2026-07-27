@@ -1,0 +1,46 @@
+{
+  "entry_id": "8WZT",
+  "ph": 5.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer, pH3.0",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer, pH5.0",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex... which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT followed by XFEL diffraction."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex... which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[Mn(CO)3(acetone)3](CF3SO3), aquates in situ to [Mn(CO)3(wat)3]+",
+      "reported_as": "ligand_soak",
+      "evidence": "The Mn-carbonyl precursor complex, [Mn(CO)3(acetone)3](CF3SO3) was prepared... which was added into the HEWL microcrystals... and allowed to soak (cyclo-mixture) for 4–5 days at RT followed by XFEL diffraction. [Mn(CO)3(wat)3]+ is known to form in situ by aquation of [Mn(CO)3(acetone)3](CF3SO3) and can react with HEWL."
+    }
+  ],
+  "note": "Two acetate/NaCl compositions are stated: growth (pH3.0, 28% NaCl, 8% PEG6000) and a later 4-5 day ligand soak (pH5.0, 6% NaCl, Mn-carbonyl complex). Top-level ph reflects the soak stage per rule 7, since the crystal spent the longest, last-in-time period there before XFEL diffraction."
+}

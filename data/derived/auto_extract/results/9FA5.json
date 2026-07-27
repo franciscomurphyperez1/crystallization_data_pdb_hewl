@@ -1,0 +1,27 @@
+{
+  "entry_id": "9FA5",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "A 40 mg/mL lysozyme solution in 0.5 M sodium acetate buffer (pH 3.5) and the precipitant solution 20% w/v NaCl and 6% w/v PEG 6000 were prepared."
+    }
+  ],
+  "note": "Batch method: protein solution and precipitant were mixed directly to form the growth drop (cuboid microcrystals used for this structure), so growth-stage components are tagged reported_as='drop' rather than 'protein_stock'. The larger, diluted-solution needle crystals were not used for the deposited structure and are excluded. Later device-loading steps only mention generic 'crystallization buffer' or 'buffer solution' without naming specific chemicals, so no additional components could be extracted from those stages."
+}

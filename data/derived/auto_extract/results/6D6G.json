@@ -1,0 +1,18 @@
+{
+  "entry_id": "6D6G",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "Triclinic lysozyme crystals were grown using 10 mg ml-1 protein against 0.3 M NaNO3, with microseeding yielding the largest crystals."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "For triclinic lysozyme, tetragonal lysozyme and some cubic insulin crystals, the cryosolution supplemented a stabilizing solution (0.3 M NaNO3, 5% NaCl and 20 mM sodium phosphate pH 9.2/0.2 mM EDTA, respectively; see Supplementary Table S1)."
+    }
+  ],
+  "note": "The paper describes cryoprotectant selection generically across many crystal types/solutions tested (per Supplementary Table S1, not included in this text) rather than stating which specific cryoprotectant was used for this specific entry (6D6G). The PDB title says '47% MPD' but that is entry metadata, not a sentence from the paper's own Methods text naming the component, so it was not included as a component. A separate sentence states one triclinic lysozyme crystal used 23.5%(w/w) xylose as internal cryoprotectant, but that pertains to a distinct 'four crystals' external-oil-contraction experiment and is not confirmed to be this entry, so it was also excluded. No pH is stated for triclinic lysozyme's growth or cryo condition."
+}

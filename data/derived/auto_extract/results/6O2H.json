@@ -1,0 +1,27 @@
+{
+  "entry_id": "6O2H",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate (NaOAc)",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg white lysozyme (Hampton Research) was dissolved in 20 mM sodium acetate (NaOAc) pH 4.6 at a stock concentration of 100 mg per mL, passed through a 0.2 μm filter, and used without further purification."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Triclinic crystals were grown using a microbatch-under-oil technique with 8 μL drops containing 5–15 mg per mL protein, 224–300 mM NaNO3, and 50 mM NaOAc pH 4.5 that were covered with 20 μL paraffin oil (Hampton Research)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "Triclinic crystals were grown using a microbatch-under-oil technique with 8 μL drops containing 5–15 mg per mL protein, 224–300 mM NaNO3, and 50 mM NaOAc pH 4.5 that were covered with 20 μL paraffin oil (Hampton Research)."
+    }
+  ],
+  "note": "Growth is micro-batch (not vapor diffusion): a room-temperature/4C temperature-cycled setup, so 'drop' here is the sealed batch mixture itself, not a vapor-diffusion drop equilibrating to a reservoir. Data collection was at room temperature (no cryo-cooling), so no cryoprotectant or cryo_soak stage is reported. Crystals were harvested into capillaries with '10 uL reservoir solution in the tip', but the paper does not name this solution's composition, so no component was extracted for it. pH: protein stock was pH 4.6, but the growth-drop pH (4.5) is used per rule 7 since growth is the last/dominant stage."
+}

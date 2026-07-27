@@ -1,0 +1,45 @@
+{
+  "entry_id": "7BMO",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "0.25 M CsCl",
+      "reported_as": "protein_stock",
+      "evidence": "Table 1, row 1 (7BMO), 'Protein buffer' column: '0.25 M CsCl'; cf. 'HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl.'"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Table 1, row 1 (7BMO), 'Crystallization' column: '50 mM NaAc pH 4.5, 1.71 M NaCl'."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Table 1, row 1 (7BMO), 'Crystallization' column: '50 mM NaAc pH 4.5, 1.71 M NaCl'."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 1 (7BMO), 'Cryo-protectant' column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EG'."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 1 (7BMO), 'Cryo-protectant' column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EG'."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "EG",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, row 1 (7BMO), 'Cryo-protectant' column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EGa' (footnote 'a' not defined in the provided text)."
+    }
+  ],
+  "note": "Row 1 of Table 1 was matched to entry 7BMO via the data-collection/refinement table, whose columns are explicitly labeled '1(7BMO)', '2(7BMP)', '3(7BMQ)', '4(7BMR)', '5(7BMS)' in the same row order. Table 1 cells contained concatenated line breaks (e.g. '50 mM NaAc pH 4.51.71 M NaCl'), split here into separate buffer/precipitant/cryoprotectant components. The 'Protein buffer' column's CsCl is labeled 'buffer' by the paper's table header, but is not a pH-buffering agent -- it is the Cs+ species the paper studies via anomalous (SAD) phasing ('Chloride ions were placed based on the comparison with datasets without cesium... peaks clearly exceeding the sulfur peak heights were attributed to cesium'), so it is classified here as role=additive rather than role=buffer."
+}

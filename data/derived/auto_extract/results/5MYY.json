@@ -1,0 +1,12 @@
+{
+  "entry_id": "5MYY",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "cadmium sulfate",
+      "reported_as": "protein_stock",
+      "evidence": "prior to crystallization, 50 mg ml−1 HEWL solution was incubated with 25 mM cadmium sulfate for 30 min at 293 K."
+    }
+  ],
+  "note": "Paper states 'Crystallization details are presented in the Supporting Information' for HEWL -- the actual drop/reservoir buffer and precipitant composition is not given in the Methods text provided here, only the pre-crystallization cadmium soak of the protein stock. No pH is stated for the HEWL condition specifically (the 0.1 M HEPES pH 7.5 mentioned is for the separate ETR1 sample, not HEWL)."
+}

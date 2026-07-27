@@ -1,0 +1,26 @@
+{
+  "entry_id": "8DZ7",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate (NaOAc)",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg white lysozyme from Gallus gallus (Sigma) was dissolved in 20 mM sodium acetate (NaOAc) pH 4.6 at a concentration of 100 mg/mL, passed through a 0.2 µm filter and subsequently diluted using the same buffer to the working concentrations (specified below)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Crystals were harvested from drops equilibrated against a reservoir of 1.0–1.1 M NaCl and 0.1 M NaOAc pH 4.6."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystals were harvested from drops equilibrated against a reservoir of 1.0–1.1 M NaCl and 0.1 M NaOAc pH 4.6."
+    }
+  ]
+}

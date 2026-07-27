@@ -1,0 +1,116 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4Z98
+PDB title: Crystal Structure of Hen Egg White Lysozyme using Serial X-ray Diffraction Data Collection
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: hen egg-white lysozyme, 4z98
+
+=== PAPER TEXT (paragraph_text, section: 'Crystal growth and chip loading for optical imaging of microcrystals within silicon nitride chips / Diffraction data collection and crystal structure determination' [cryst_sec]) ===
+[HEWL] Hen egg-white lysozyme (HEWL) microcrystals were grown as described by Falkner et al. (2005), except that a commercially available preparation of HEWL (OmniPure, 5950-OP) was used and the crystal cross-linking step was omitted. Lyophilized lysozyme was resuspended at 20 mg ml−1 in sodium acetate pH 3.5 and split into 50 µl aliquots that were then stored at −20°C. For crystallization, the lysozyme solution was thawed and then spun for 10 min at 13 000 rev min−1 in a bench-top centrifuge (Eppendorf 5424) to remove any precipitate or fine-particulate matter. The clarified solution was then transferred to a fresh microcentrifuge tube and crystallization buffer was added at a 1:3 (protein:buffer) ratio. To generate crystals of 10–15 µm in size, a 20% sodium chloride, 8%(w/v) poly(ethylene glycol) 8000, 0.5 M sodium acetate pH 3.5 solution was used. Crystals formed within 15 min when the solution was placed on ice or in a 4°C cold room.
+
+[HEWL] For optical imaging of chips loaded with HEWL microcrystals, the microcrystalline slurry was first agitated by pipetting the mixture up and down. Next, 0.5 µl of this preparation was spotted on top of a photoresist-patterned silicon nitride window. For covering chips, a piece of 8 µm thick Kapton film (SPEX SamplePrep, catalog No. 3511) of sufficient dimensions to cover all silicon nitride observation windows was cut using a razor blade and placed on top of the solution. Images of crystals on the chip were taken using an Olympus IX71 microscope fitted with a Retiga 2000R camera (Q Imaging).
+
+[HEWL] For X-ray data collection on Stanford Synchrotron Radiation Laboratory (SSRL) beamline BL12-2 and the X-ray Pump Probe (XPP) endstation of the Linac Coherent Light Source (LCLS), chips were loaded and covered as described for optical imaging. At the Advanced Photon Source, 0.5 µl freshly prepared HEWL microcrystal slurry was pipetted onto four consecutive windows, as only four windows were accessible for data collection on each silicon nitride chip owing to the geometry of the mounting devices and beamline end­station.
+
+
+[HEWL] Background-scattering X-ray diffraction experiments were performed on SSRL beamline BL12-2 with a 10 µm beam, 3 s exposures and 0.02° oscillations. X-ray diffraction experiments on 10–15 µm HEWL microcrystals used a 10 µm beam, 5 s exposures and 0.02° oscillations. Images were collected on a Dectris PILATUS 6M detector. 5 × 30 mm channel-based chips (Supplementary Fig. S1) were used for all measurements. A custom-made chip mount was used for all experiments. Crystals positioned either entirely on a silicon nitride surface or entirely on a photoresist-coated silicon nitride surface produced diffraction without any noticeable differences (Supplementary Fig. S2). Both diffraction images were subsequently indexed with the expected space group and unit-cell parameters for tetragonal HEWL microcrystals (P43212, a = b = 79.1, c = 38.1 Å, α = β = γ = 90.0°).
+
+[HEWL] X-ray diffraction experiments were performed using 10–15 µm HEWL microcrystals at the XPP endstation of the LCLS with a 3 µm unattenuated beam and 40 fs pulses. Test exposures of 5 × 30 mm channel-based chips (Supplementary Fig. S1) were taken using either 40 fs pulses of a 3 µm un­attenuated beam (Supplementary Figs. S3a, 4a and 4b) or a 30 µm unattenuated beam (Supplementary Figs. S4c and S4d) at 9 keV. Still (zero-oscillation) images were collected on a Rayonix MX325 detector. 5 × 30 mm channel-based chips (Supplementary Fig. S1) and a custom-made chip mount (a standard magnetic base with a machined chip-holding slot) were used for all measurements. The detector was positioned such that the corner corresponded to a resolution of ∼2.0 Å. Using JBluIce–EPICS (Stepanov et al., 2011), crystals were moved into the beam by first focusing on a single 1 mm2 silicon nitride window at low magnification. Subsequently, the magnification was increased to such a level that individual microcrystals could clearly be seen, and a single microcrystal was then manually targeted for exposure.
+
+[HEWL] Collection of a full data set took place on the The General Medical Sciences and Cancer Institutes Structural Biology Facility (GM/CA) beamline 23-ID-D at the Advanced Photon Source (APS) using a zero-oscillation, serial data-collection strategy with a 10 µm diameter beam and a PILATUS3 6M detector. Chips were mounted using a custom-made chip holder developed at GM/CA. A total of 324 (0.25 s exposure) images were collected during <8 h of beamtime. Eight chips were used for data collection, with chips generally remaining mounted and under observation for 30–60 min in duration; one chip was examined for 107 min. HEWL microcrystals were located by eye by manually rastering from the upper left-hand to lower right-hand corner of a silicon nitride window. After exposing crystals within a single window, the chip was translated to the adjacent window, and this window was also rastered manually. Hydrophilic photoresist stripe-based chips (10 × 30 mm device dimensions, stripe-patterned) were used in these experiments.
+
+[HEWL] To establish the minimum X-ray dose necessary for maximum-resolution data-set collection, a single HEWL microcrystal was first subjected to a series of ten 1.0 s exposures of radiation to determine the time at which the diffraction resolution limit began to decrease. After a single microcrystal survived only one 1.0 s exposure, a lower dose series of ten 0.3 s exposures were performed on another single microcrystal. The resolution decreased during the second 0.3 s exposure. After ten 0.1 s exposures revealed that the resolution limit did not extend to the edge of the detector, a 0.25 s exposure was chosen for data-set collection.
+
+[HEWL] A total of 324/324 (0.25 s exposure) diffraction images were indexed and integrated using the cctbx.xfel software suite (Hattne et al., 2014). PRIME was then used to successfully merge, scale and post-refine 324/324 of the integrated images (Uervirojnangkoorn et al., 2015). The lysozyme structure was determined by molecular replacement using Phaser (McCoy et al., 2007) and refined using phenix.refine (Adams et al., 2010), while manual rebuilding and adjustment was carried out in Coot (Emsley et al., 2010). R free-flagged reflections were withheld from all output maps, beginning with the molecular-replacement maps.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

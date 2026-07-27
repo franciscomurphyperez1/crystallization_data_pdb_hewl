@@ -1,0 +1,160 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8QCU
+PDB title: Lysozyme covalently bound to fac-[Re(CO)3-imidazole] complex, incubated for 38 weeks.
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: HEWL-[Re(CO)3-Im], 8qcu
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization conditions / Data collection, integration, scaling and refinement / Infrared spectroscopic analysis' [cryst_sec]) ===
+[HEWL] HEWL (15.0 mg, 1.048 µmol, 1 eq.) was dissolved in water (0.5 ml). fac-[Et4N]2[Re(CO)3(Br)3] (11.8 mg, 0.015 mmol, 14.6 eq.) was dissolved in water (0.5 ml). To the metal compound solution, imidazole was added (3.0 mg, 0.0441 mmol, 42.0 eq.) and dissolved. A buffer solution of 50:50 1.0 M NaCl and 0.05 M sodium acetate buffer at 4.5 pH was prepared. The protein and metal solutions were then combined. The protein–metal mixture was then treated to 1 ml of the buffer solution and gently blended. The protein–metal–buffer solution was transferred to a 96-well sitting-drop plate with buffer in the reservoir and the cells sealed. Crystals containing rhenium complexes were consistently observed 4 days after crystallization was set up. These were left soaking in the mother liquor for the duration of the time series. The first X-ray diffraction data collection was carried out one week (7 days) after the crystallization was set up.
+
+Subsequent crystallization trays were set up under identical conditions to allow for sequential data collections at both laboratory and tuneable synchrotron X-ray diffraction sources. In total, eight crystal structures were collected at the different time intervals of 1 week, 3 weeks, 9 weeks, 11 weeks, 14 weeks, 18 weeks and 38 weeks from the time of crystallization. All crystallization setups were conducted under laboratory climate control at 17°C and the crystal trays were stored under identical conditions. Selected photographic images of the protein crystals used for the data collection are shown in Fig. 1 ▸. Table 1 ▸ summarizes the diffraction data collection, processing and model-refinement statistics.
+
+[HEWL] Examples of the HEWL-Re-Imi crystals grown with co-crystallization of HEWL with fac-[Et4N]2[Re(CO)3(Br)3] and excess imidazole as viewed through a polarizing microscope at 45× magnification in sitting-drop 96-well plates. Both crystal images are from the same crystallization plate, the different external crystal morphologies are typically affected by small changes in the crystallization media and are unlikely to be related to the presence of rhenium (Liu et al., 2010; Pusey & Nadarajah, 2002; Judge et al., 1999).
+
+Statistics for the highest-resolution shell are shown in parentheses. SI indicates supporting information.
+
+
+
+Laboratory datasets were measured at weeks 1, 11 and 14 with a Bruker D8 Venture 4K Kappa Photon III C28 diffractometer utilizing a Cu Kα X-ray generator with λ = 1.5418 Å. Data collections were conducted at 100 K without cryoprotectant and detector distances of 70 mm. Diffraction data processing was achieved using the Bruker PROTEUM4 software suite, space group determination with POINTLESS (Evans, 2011) and the scaling of the data with AIMLESS (Evans & Murshudov, 2013). The diffraction resolution cut-off of the data was that suggested by POINTLESS and AIMLESS. The resolution was confirmed by running the refined crystallographic models through the PDB_REDO server (Joosten et al., 2014) and checked to ensure sufficient completeness in the high-resolution shells. Molecular replacement in Phaser (McCoy, 2007) and the PDB entry 2w1y (Cianci et al., 2008) were used. Refinement of the molecular models was done using Phenix (Liebschner et al., 2019). Viewing and further optimization was conducted in Coot (Emsley et al., 2010). Alternating between the Phenix-refined structure and the PDB_REDO model led to a converged final molecular model.
+
+
+Datasets from weeks 3, 18 and 38 were collected on the I04 beamline at Diamond Light Source (DLS). All were collected with an X-ray wavelength of 0.9760 Å to increase the rhenium f′′ anomalous signal of the Re L 1 absorption edge to a value of approximately 12.1 electrons versus the 5.9 electrons for Cu Kα sources, implying a 2.1 increase in an anomalous difference density map peak. Diffraction data collections were performed at 100 K with Paratone-N as cryoprotectant. The crystal-to-detector distances for the data collections were set at 168.3 mm. The data reduction, space group determination and scaling were carried out using fast_dp (Winter & McAuley, 2011), xia23dii (Winter et al., 2013) and xia2dials (Winter et al., 2018) on the DLS autoprocessing and downstream-processing service. Refinement of the molecular models against the crystal diffraction datasets was achieved using Phenix and Coot. The mtz and pdb files for each of the time points are available as supporting information. The raw diffraction images for each time point are archived at DLS and will be publicly released. These total nearly 150 GB and Zenodo allows up to 50 GB. We have nevertheless placed the 38 weeks worth of DLS raw diffraction images totalling 24 GB at Zenodo (Jacobs et al., 2024) for immediate access alongside the PDB deposition files.
+
+
+Both the laboratory and the DLS data contained rhenium metal atoms as indicated by the anomalous difference density maps. Metal occupancy values were guided by the anomalous difference density map, the F o − F c difference map as well as free refinement within Phenix. In each case the anomalous difference Fourier peak heights analysis is not as good as the occupancy value estimates in the model refinements. The changes with wavelength of the anomalous difference Fourier peak heights in such a pair of anomalous difference Fourier maps provide firmer evidence than an individual anomalous difference Fourier map single peak height value. Previously, the three model refinement workflows (SHELXTL, CCP4 and Phenix) were compared (Brink & Helliwell, 2017) and these three workflows, based on the same processed diffraction dataset, do show a variation in the final derived model, especially their estimates of the atomic B factors. There is then some sort of systematic error/bias in those procedures. By employing the same workflow to compare each member of the time series, we think it is reasonable to assume that the differences between the model of each time point are indeed real. Furthermore, perhaps more importantly, we have estimated the errors on the coordinates of atoms that have shown any movement in order to estimate their significance.
+
+The addition of metal complexes to the models was achieved using the eLBOW (Moriarty et al., 2009), REEL (Moriarty et al., 2017) and ReadySet functionalities available in Phenix. The metal complex coordinate files were imported from the Cambridge Structural Database (CSD) (Groom et al., 2016). The complexes fac-[Re(CO)3(Imi)2 X] [where X = Asp101, Asp119 (ligand CIF files named VHL)] and fac-[Re(CO)3(Imi)(H2O)X] [where X = His15, Asp101, Asp119 (ligand CIF files named REI)], were generated from the CSD entry EZASIH (Alberto et al., 1999). The protein refinement software uses the valence shell electron pair repulsion (VSEPR) theory to define the geometries of ligands in the protein. The VSEPR model does not account for bonds typically found in metal complexes (i.e. bonds formed of the metal d orbitals). Therefore, in formatting the ligand file the metal carbonyl bonds were defined as a single bond between the metal and the carbon carbonyl and the carbon–oxygen as a triple bond which gave the desired facial geometry expected for fac-[Re(CO)3 X 3] systems. The molecular model of each time point was refined anisotropically against their respective diffraction dataset. For the rhenium centres these were made isotropic if required for their mobility and/or disorder.
+
+After the molecular model refinements were finalized, each PDB coordinates file (week 1 through to week 38) was submitted to the diffraction precision index server Online_DPI (Kumar et al., 2015) to obtain the standard uncertainties on all atomic positions. Bond distances and their respective errors were calculated for the protein–metal bonds, which had not been restrained. These geometries and their error estimates were compared with the average small-molecule values as found in the CSD. Note that, in general, small-molecule crystallographic structure errors tend to be two orders of magnitude smaller than macromolecular structures since the diffraction resolutions are usually 0.8 Å or better.
+
+
+Infrared spectroscopic measurements were made on individual single crystals obtained from the 96-well plate crystallization trays. A single crystal was sacrificed per spectrum. A Bruker Tensor 27 ATR Standard System infrared spectrophotometer equipped with a 4000–370 cm−1 laser range was used. All spectra were collected at room temperature.
+
+|  | Week 1 | Week 3 | Week 9 | Week 11 | Week 14 | Week 18 | Week 38 | Week 38 |
+|---|---|---|---|---|---|---|---|---|
+| Data reduction |  |  |  |  |  |  |  |  |
+| Space group | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 |
+| Unit-cell parameters |  |  |  |  |  |  |  |  |
+| a (Å) | 78.59 (1) | 80.99 (1) | 81.08 (1) | 80.75 (1) | 80.92 (1) | 81.23 (1) | 81.12 (1) | 81.1089 (2) |
+| b (Å) | 78.59 (1) | 80.99 (1) | 81.08 (1) | 80.75 (1) | 80.92 (1) | 81.23 (1) | 81.12 (1) | 81.1089 (2) |
+| c (Å) | 36.98 (3) | 37.14 (3) | 37.09 (3) | 37.02 (3) | 37.03 (3) | 37.22 (3) | 37.19 (3) | 37.1986 (2) |
+| α = β = γ (°) | 90 | 90 | 90 | 90 | 90 | 90 | 90 | 90 |
+| Molecules per asymmetric unit | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Detector | Photon III C28 | Eiger2 XE 16M | Eiger2 XE 16M | Photon III C28 | Photon III C28 | Eiger2 XE 16M | Eiger2 XE 16M | Eiger2 XE 16M |
+| Crystal-to-detector distance (mm) | 70.0 | 168.3 | 168.3 | 70.0 | 70.0 | 168.3 | 168.3 | 168.3 |
+| X-ray source | Laboratory Cu Kα | DLS | DLS | Laboratory Cu Kα | Laboratory Cu Kα | DLS | DLS | DLS |
+| X-ray wavelength (Å) | 1.54 | 0.976 | 0.976 | 1.54 | 1.54 | 0.976 | 0.976 | 1.54 |
+| Observed reflections | 275950 (23373) | 28818 (2634) | 897581 (3426) | 71132 (6058) | 49264 (4607) | 76847 (7362) | 87971 (7685) | 24795 (1841) |
+| Unique reflections | 12159 (1185) | 14456 (1347) | 66836 (5537) | 35755 (3215) | 24700 (2340) | 38460 (3712) | 44171 (3979) | 12515 (1007) |
+| Resolution (Å) | 22.21–1.75 (1.813–1.75) | 36.22–1.68 (1.74–1.68) | 40.54–1.23 (1.274–1.23) | 22.61–1.23 (1.274–1.23) | 22.44–1.41 (1.45–1.41) | 27.44–1.21 (1.253–1.21) | 36.28–1.15 (1.191–1.15) | 57.37–1.76 (1.823–1.76) |
+| Completeness (%) | 99.61 (100.00) | 98.62 (92.23) | 97.06 (77.45) | 90.94 (86.98) | 98.97 (95.88) | 99.78 (98.33) | 98.87 (89.54) | 97.64 (80.69) |
+| R merge | 0.1982 (1.777) | 0.081 (2.220) | 0.039 (1.911) | 0.251 (3.056) | 0.161 (1.330) | 0.075 (0.424) | 0.090 (2.098) | 0.082 (0.152) |
+| R p.i.m. | 0.04225 (0.4066) | 0.033 (1.555) | 0.011 (0.982) | 0.045 (1.592) | 0.029 (0.471) | 0.015 (0.162) | 0.018 (0.854) | 0.017 (0.151) |
+| [I/σ(I)] | 12.97 (1.19) | 16.30 (0.74) | 23.9 (0.1) | 11.60 (0.16) | 15.19 (2.57) | 48.74 (4.34) | 21.34 (0.78) | 32.32 (6.07) |
+| Multiplicity | 22.7 (19.7) | 19.5 (13.0) | 22.5 (8.2) | 32.4 (3.6) | 25.8 (7.8) | 22.4 (7.9) | 21.0 (6.4) | 18.9 (1.1) |
+| Mn(I) half-set correlation CC1/2 | 0.998 (0.723) | 0.995 (0.424) | 1.000 (0.330) | 0.99 (0.445) | 0.952 (0.547) | 0.993 (0.927) | 0.994 (0.448) | 0.998 (0.962) |
+| Cruickshank DPI (Å) | 0.084 | 0.072 | 0.026 | 0.042 | 0.040 | 0.023 | 0.022 | 0.077 |
+| Average B factor (Å2) | 25 | 34 | 21 | 19 | 15 | 20 | 23 | 22 |
+|  |  |  |  |  |  |  |  |  |
+| Refinement |  |  |  |  |  |  |  |  |
+| R factor | 0.194 (0.316) | 0.196 (0.3303) | 0.154 (0.2908) | 0.226 (0.6248) | 0.160 (0.2961) | 0.147 (0.1932) | 0.158 (0.3570) | 0.180 (0.2809) |
+| R free | 0.250 (0.3681) | 0.235 (0.3151) | 0.182 (0.3239) | 0.257 (0.5988) | 0.197 (0.3131) | 0.173 (0.2292) | 0.177 (0.3969) | 0.225 (0.3409) |
+| R.m.s.d. angles (°) | 1.46 | 1.39 | 1.22 | 1.36 | 1.26 | 1.26 | 1.15 | 1.20 |
+| Ramachandran plot |  |  |  |  |  |  |  |  |
+| Most favoured (%) | 97.64 | 98.43 | 97.64 | 98.43 | 98.43 | 98.43 | 98.43 | 97.64 |
+| Additional allowed (%) | 2.36 | 1.57 | 2.36 | 1.57 | 1.57 | 1.57 | 1.57 | 2.36 |
+| Disallowed (%) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| PDB entry/data access | SI | SI | SI | SI | SI | SI | 8qcu | SI |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

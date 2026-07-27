@@ -1,0 +1,20 @@
+{
+  "entry_id": "8SCY",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Stock solutions of 2 M NaCl with 0.1 M sodium acetate buffer pH 4.6 and 1 M l-sodium potassium tartrate with 0.1 M ADA buffer pH 6-6.5 were used as the precipitant solutions for lysozyme and thaumatin, respectively."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Stock solutions of 2 M NaCl with 0.1 M sodium acetate buffer pH 4.6 and 1 M l-sodium potassium tartrate with 0.1 M ADA buffer pH 6-6.5 were used as the precipitant solutions for lysozyme and thaumatin, respectively."
+    }
+  ],
+  "note": "8SCY is identified via the anchor text as the SSRL synchrotron lysozyme structure, crystallized in situ under micro-batch conditions using the NaCl/sodium acetate precipitant solution described for lysozyme. The paper also describes a separate agarose-hydrogel variant and a different XFEL/LCLS crystallization protocol (1:1 protein:mother liquor, 1 M NaCl/0.1 M sodium acetate pH 4.6) for smaller dispersed crystals used at the MFX beamline, but neither is stated to be the source of the synchrotron-deposited 8SCY crystal, so they were left out."
+}

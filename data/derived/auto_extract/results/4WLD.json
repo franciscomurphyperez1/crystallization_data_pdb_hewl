@@ -1,0 +1,26 @@
+{
+  "entry_id": "4WLD",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Tetragonal crystals of HEWL (Wako Pure Chemical Industries, Osaka, Japan) were obtained by the batch crystallization method from a solution consisting of 40 mg ml−1 lysozyme, 50 mM sodium acetate buffer pH 4.5, 0.8 M sodium chloride at 293 K."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "Tetragonal crystals of HEWL (Wako Pure Chemical Industries, Osaka, Japan) were obtained by the batch crystallization method from a solution consisting of 40 mg ml−1 lysozyme, 50 mM sodium acetate buffer pH 4.5, 0.8 M sodium chloride at 293 K."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "harvesting",
+      "evidence": "Because the solubility of tetragonal crystals of lysozyme increases with pressure (Suzuki et al., 2002), the salt concentration of the solution was increased to 1.5 M before pressurization."
+    }
+  ],
+  "note": "Paper describes two crystallized species (free HEWL and a HEWL-(GlcNAc)4 complex) grown by the same batch method; ANCHOR TEXT ('PDB reference: HEWL, 0.1 MPa, 4wld') identifies 4WLD as the free HEWL structure, so the (GlcNAc)4 complex's components were excluded. The salt increase to 1.5 M before pressurization is included as a harvesting-stage NaCl row since it describes a solution change applied before the high-pressure/atmospheric-pressure structures were collected from these batch-grown crystals."
+}

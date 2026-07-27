@@ -1,0 +1,137 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6SIM
+PDB title: SAD structure of Hen Egg White Lysozyme recovered by inverse beam geometry data collection and univariate analysis
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: hen egg-white lysozyme, inverse-beam geometry, univariate, 6sim
+
+=== PAPER TEXT (paragraph_text, section: 'Protein purification and crystallization / X-ray diffraction data collection / Univariate treatment of reflection intensities / Pairing of anomalous reflections and multivariate Bayesian machine learning / Bayesian machine learning of structure-factor amplitudes and their anomalous difference / Phasing, model building and refinement of the structures / Correlation between the paired reflections' [cryst_sec]) ===
+[HEWL] Tetragonal lysozyme crystals [Fig. 1 ▸(c)] were grown according to the method described previously (Lundholm et al., 2015), using lyophilized hen egg-white lysozyme (Sigma–Aldrich, St Louis, Missouri, USA). The crystals were cryo-cooled in liquid nitro­gen.
+
+Survivin was expressed in Escherichia coli and purified according to the protocol described previously (Garcia-Bonete et al., 2017). The His-tag was removed by thrombin digestion and a subsequent gel-filtration purification step. The crystallization conditions were discovered in the PACT crystallization screening (Molecular Dimensions) using a Mosquito LCP robot (TTPLabtech). The protein was concentrated in a buffer containing 50 mM Tris pH 8.0, 150 mM NaCl and 1 mM DTT (dithiothreitol) to 20 mg ml−1 and mixed 1:1 with the precipitation solution (0.2 M sodium citrate pH 6.5, 0.1 M bistris propane and 20% PEG 3500). The crystals were grown using the sitting-drop vapour diffusion method at room temperature (20°C). The rod-like crystals [Fig. 1 ▸(a)] appeared in approximately 1–3 days and were cryo-cooled in liquid nitro­gen using 20% glycerol as additional cryoprotectant on micro-loops (MiTeGen).
+
+
+The data were collected at beamline ID30B at the European Synchrotron Radiation Facility (ESRF, Grenoble, France). This beamline is a tunable-wavelength end-station, which covers the energy range of 6–20 keV (de Sanctis et al., 2016; McCarthy et al., 2018). The zinc X-ray absorption edge was identified by an X-ray fluorescence scan performed prior to the diffraction data collection. The beamline is equipped with a DECTRIS Pilatus 6M-F detector and an MD2-S X-ray Microdiffractometer. The diffractometer has a maximum speed of 720° s−1 (dynamic precision 2.3 mdeg). The maximum speed was 120° s−1 during the experiment when the crystal was reoriented during IBG data collection. At this speed, the dynamic precision is approximately 0.3 mdeg. The sphere of confusion at kappa 0° is 1 µm at the maximum speed. The X-ray beam is controlled by a vacuum-compatible rotary shutter developed at the ESRF. The shutter is controlled by the MD2-S control software and it is synchronized to the detector with an accuracy of 1 to 3 ms.
+
+Two different types of data aquisition were tested: CR and IBG data collection (Fig. 2 ▸). The CR data collection consisted of collecting 360° rotation range in a single sweep. During IBG data collection, after every 10° rotation wedge the crystal was reoriented by a 180° rotation and a complementary inverse rotation wedge was collected containing the Friedel’s pairs of the first wedge. In both cases, the crystals were initially randomly oriented. The IBG collection was performed using the beamline control software to assign starting angles, image and run numbering for each data set. The data collection parameters were determined with the help of EDNA software (Incardona et al., 2009). The individual data sets and the estimated absorbed doses are summarized in Table S1 in the supporting information. The absorbed dose was estimated with the program RADDOSE-3D (Bury et al., 2018). R D values for the individual data sets were calculated with the program XDSSTAT (Diederichs, 2006) and they are plotted in Figs. S1, S2 and S3.
+
+Comparison of CR and IBG collection approaches. The crystal is represented in yellow and the I(+) and I(−) reflections as plus and minus symbols.
+
+[HEWL] The X-ray wavelengths were adjusted according to the different scattering elements in the survivin and lysozyme crystals, Zn [λ = 1.273 Å (9.66 keV)] and S, Na and Cl [λ = 1.550 Å (8.00 keV)], respectively. The beam size was always the same, 50 µm (horizontal) × 30 µm (vertical), and the estimated flux after attenuation is listed in Table S1. The X-ray beam in all cases intersected the spindle axis.
+
+[HEWL] X-ray diffraction data were collected from four survivin crystals (two CR and two IBG collections) and nine lysozyme crystals (four CR and five IBG collections).
+
+
+[HEWL] The IBG data wedges were pooled into two complementary data sets and were processed separately using the XDS package (Kabsch, 2010). The data from the half rotations of all crystals were scaled together using XSCALE (Kabsch, 2010). For univariate data reduction, X-ray diffraction images from CR and IBG merging were also treated by the program XDSCONV (Kabsch, 2010). The resolution was restricted to 3.2 Å and 1.61 Å for the survivin and lysozyme diffraction data, respectively.
+
+
+Unmerged reflections were generated by XDS and were scaled using XSCALE. The pairing of reflections was based on two criteria: either by their direct matching of Friedel’s pairs (up to 1° difference in IBG mode or 180° rotation ± 1° difference in CR mode) or by attempting to pair Bijvoet’s pairs up to 10° in the CR mode. If there were no valid pairs found, the reflection intensity was treated as a univariate observation. With every observation, pairing was attempted with any complementary observations. This was performed in two sweeps: first collecting I(−) complementary pairs of I(+) observations, then the complementary I(+) pairs of I(−) reflections. Once the best of the acceptable I(+)–I(−) pairing was found, both observations were flagged and they were never reused. After the two pairing sweeps, the still unpaired reflections were collected in unpaired I(+) and I(−) categories in addition to the naturally unpaired centric reflections.
+
+[HEWL] The pairing of acentric anomalous reflections was performed by an algorithm developed in the Python programming language with the libraries cctbx, pandas, NumPy and SciPy. cctbx and iotbx packages were used to map the scaled, unmerged, anomalous reflections to the asymmetric unit of the corresponding space groups of survivin (C2) and lysozyme (P43212) crystals. The pandas library was used to store and search among the large number of paired and unpaired reflection data obtained from the different crystals and data collection methods.
+
+
+The paired intensities were the basis of the Bayesian multivariate machine learning protocol developed with the help of the pymc3 library (Salvatier et al., 2016). The a priori distribution of the structure-factor amplitudes was assumed to be uniform (from 0 to 108). If the number of reflection pairs was more than or equal to five, then the paired anomalous reflections were analysed according to the method described previously (Katona et al., 2016) and any additional unpaired reflections were ignored. LKJ log-likelihood (ν = 1) (Lewandowski et al., 2009) and the lognormal (μ = 0, σ = 1) a priori distributions were used to generate the correlation matrix and individual variances, respectively. The covariance matrix of the multivariate normal distribution was calculated as described previously (Barnard et al., 2000). While the addition of unpaired observations (assuming univariate distribution) could improve the mean and variance estimates of F(+) or F(−), frequent numerical instabilities were observed during Markov chain Monte Carlo (MCMC) (Gilks et al., 1995) sampling when using mixed univariate/multivariate likelihoods. This limitation forced us to abandon the univariate fraction of the reflections. Very few reflections were lost in the Friedel’s pairing mode in this way. Successful pairing is less probable when targeting Bijvoet pairs observed in rapid succession, especially when starting with randomly oriented crystals. This resulted in a substantial drop in effective multiplicity when multivariate Bayesian inference was used in the Bijvoet pairing mode. If the number of reflection pairs was less than five, the pairs were split up and added to the unpaired I(+) and I(−) reflections. They were treated as independent, univariate, truncated normal distributions. Centric reflections, I(+) with no corresponding I(−) observations and I(−) with no corresponding I(+) observations, were always estimated as univariate, truncated normal distributions and no anomalous differences were estimated. Empirical Bayes priors such as Wilson’s were not used when treating the reflections with a non-standard method (Wilson, 1949). For all models, the MCMC sampling (Gilks et al., 1995) was performed with the Metropolis stepping method (Metropolis et al., 1953). Of the 100 000 total samples, the first 90 000 were discarded. The density of the posterior probability distribution was estimated using a multivariate kernel density estimation method for visualization purposes (Parzen, 1962).
+
+[HEWL] The multivariate analysis was not performed on the Bijvoet pairing of the survivin data set due to the low multiplicity in the CR or IBG data. However, because of the high symmetry of lysozyme crystals and high multiplicity of reflections, it was also possible to analyse the Bijvoet pairing using multivariate analysis.
+
+From the multivariate analysis, two files were generated, one log file and one structure-factor file (hkl), mimicking the CCP4 (F,SigF,DF,SigDF,isym) output format of XDSCONV. The log file contained diagnostic information regarding the multivariate Bayesian analysis and the hkl file contained the structure-factor and anomalous difference information necessary for further analysis. Bayesian analysis of approximately 1% of the reflections did not converge, generating an improbably high correlation parameter, high autocorrelation and drifting in the MCMC parameter traces. These reflections were reprocessed and, if the analysis repeatedly failed to converge, they were discarded from further analysis.
+
+
+[HEWL] The data file was transformed to a structure-factor file (mtz) using the F2MTZ and Cad utility and an R free flag was generated using the program Sftools of the CCP4 package (Winn et al., 2011). The phases were obtained using default options of Autosol (Terwilliger et al., 2009) in the PHENIX suite by selecting the most relevant scattering element for each protein (Zn for survivin and S for lysozyme) and the number of molecules per asymmetric unit was estimated according to the Matthews coefficient calculated by Xtriage (Table 1 ▸). The anomalous peak heights are summarized and compared in Table S2. For initial model building, Autobuild (Terwilliger et al., 2008) was used and the resulting initial model was manually rebuilt and refined using Coot (Emsley & Cowtan, 2004) and phenix.refine (Afonine et al., 2012), respectively.
+
+
+The paired intensities were also the basis of the maximum likelihood Pearson coefficient calculations using the library SciPy. Only reflections with more than five observation pairs were included in this analysis and the correlation between I(+) and I(−) values was determined. The d spacing (Å) was calculated using cctbx and uctbx packages. The resolution binning used to plot the Pearson correlation results was manually selected to keep similar bin sizes and to show how the correlation differs at higher resolution for each protein. Pearson correlation coefficients were calculated for the two data collection methods in each protein, except for the Bijvoet pairing of CR survivin diffraction data, which was not possible due to the low reflection multiplicity.
+
+The phases were obtained using default options of Autosol (Terwilliger et al., 2009) in the PHENIX suite by selecting the most relevant scattering element for each protein (Zn for survivin and S for lysozyme) and the number of molecules per asymmetric unit was estimated according to the Matthews coefficient calculated by Xtriage (Table 1 ▸).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

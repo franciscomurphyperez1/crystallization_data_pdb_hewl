@@ -1,0 +1,34 @@
+{
+  "entry_id": "7BHK",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2 mL of 50 mg mL−1 HEWL (Sigma L4919) dissolved in 20 mM sodium acetate pH 4.6 were pipetted to a 15 mL polypropylene tube and mixed with an equal volume of crystallization buffer"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citric acid",
+      "system": "citrate",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C"
+    }
+  ],
+  "note": "7BHK is the HEWL SACLA resting state (rapid-mixing batch method, per anchor text). No separate soak/harvesting/cryo stage is described for HEWL crystals -- crystals were used directly from the growth batch slurry at room temperature for SFX data collection. Protein-stock pH (4.6) is stated but per rule 7 the top-level ph reflects the last meaningful stage, the mixed crystallization buffer at pH 3.0. The 20 mM concentration for sodium acetate is out of scope per the extraction rules and was omitted despite appearing in the evidence sentence."
+}

@@ -1,0 +1,76 @@
+{
+  "entry_id": "8AJ5",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: ... (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B')."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: ... (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B')."
+    },
+    {
+      "role": "additive",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: ... (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B')."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "additive",
+      "name_raw": "ethylene glycol",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[VIVO(malt)2]",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium nitrate",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    },
+    {
+      "role": "additive",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    }
+  ],
+  "note": "The paper distinguishes two growth conditions; 8AJ5 is structure B, grown under condition (ii): 20% ethylene glycol, 0.1 M sodium acetate pH 4.0, 0.6 M sodium nitrate. The 'stabilizing solution' for the [VIVO(malt)2] soak is stated to contain 'the mother liquors', and the pre-X-ray cryoprotection solution is stated as 'a solution of the reservoir' plus 25% glycerol -- in both cases the paper does not re-name the individual growth-stage chemicals, but explicitly ties the later-stage solution's base composition back to the growth condition, so those components are carried forward as present-at-that-stage rows rather than re-derived from PDB or general knowledge. Ethylene glycol's role at growth was not explicitly labeled by the paper; classified as 'additive' since sodium nitrate parallels the precipitant role played by sodium formate in condition (i) and sodium acetate is clearly the buffer, leaving ethylene glycol as neither -- flagging this role assignment as an inference rather than an explicit statement."
+}

@@ -1,0 +1,64 @@
+{
+  "entry_id": "5I54",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium citrate/HCl buffer",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "The precipitant solution in the reservoir was 100 mM sodium citrate/HCl buffer of pH 3.5 containing 1.2 M sodium chloride."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The precipitant solution in the reservoir was 100 mM sodium citrate/HCl buffer of pH 3.5 containing 1.2 M sodium chloride."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium citrate/HCl buffer",
+      "system": "citrate",
+      "reported_as": "ligand_soak",
+      "evidence": "Soaking solution was similar to the precipitant solution, but additionally contained 9 M urea."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "ligand_soak",
+      "evidence": "Soaking solution was similar to the precipitant solution, but additionally contained 9 M urea."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "urea",
+      "reported_as": "ligand_soak",
+      "evidence": "Soaking solution was similar to the precipitant solution, but additionally contained 9 M urea. The soaking experiments were carried out separately for soak periods of 2, 4, 7 and 10 hours."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium citrate/HCl buffer",
+      "system": "citrate",
+      "reported_as": "cryo_soak",
+      "evidence": "One soaked crystal was picked onto a cryoloop, dipped for about 20–30 seconds into the cryo-protectant (soaking solution containing 25% glycerol) and immediately mounted on the goniometer for data collection."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "cryo_soak",
+      "evidence": "One soaked crystal was picked onto a cryoloop, dipped for about 20–30 seconds into the cryo-protectant (soaking solution containing 25% glycerol) and immediately mounted on the goniometer for data collection."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "urea",
+      "reported_as": "cryo_soak",
+      "evidence": "One soaked crystal was picked onto a cryoloop, dipped for about 20–30 seconds into the cryo-protectant (soaking solution containing 25% glycerol) and immediately mounted on the goniometer for data collection."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "One soaked crystal was picked onto a cryoloop, dipped for about 20–30 seconds into the cryo-protectant (soaking solution containing 25% glycerol) and immediately mounted on the goniometer for data collection."
+    }
+  ],
+  "note": "PDB title specifies this entry is the 4-hour soak variant; the paper describes soak periods of 2, 4, 7, and 10 hours in parallel but only 4 hours applies to 5I54 per the title. The cryo-soak solution is explicitly described as the soaking solution plus 25% glycerol, so buffer/precipitant/urea are carried into the cryo_soak rows as well. pH 3.5 is only explicitly stated for the growth/precipitant solution; the soaking solution is described as 'similar to' it, so pH 3.5 is used as the last-stage value per the paper's own wording rather than a restated number."
+}

@@ -1,0 +1,33 @@
+{
+  "entry_id": "9FUD",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "50 mg/mL HEWL (Sigma #L6876) in 20 mM sodium acetate pH 4.6 was mixed in a 1:1 ratio with 1 M sodium acetate pH 3.0, 20% (w/v) NaCl, 5% (w/v) PEG 6000 and quickly vortexed."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "50 mg/mL HEWL (Sigma #L6876) in 20 mM sodium acetate pH 4.6 was mixed in a 1:1 ratio with 1 M sodium acetate pH 3.0, 20% (w/v) NaCl, 5% (w/v) PEG 6000 and quickly vortexed."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "50 mg/mL HEWL (Sigma #L6876) in 20 mM sodium acetate pH 4.6 was mixed in a 1:1 ratio with 1 M sodium acetate pH 3.0, 20% (w/v) NaCl, 5% (w/v) PEG 6000 and quickly vortexed."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "50 mg/mL HEWL (Sigma #L6876) in 20 mM sodium acetate pH 4.6 was mixed in a 1:1 ratio with 1 M sodium acetate pH 3.0, 20% (w/v) NaCl, 5% (w/v) PEG 6000 and quickly vortexed."
+    }
+  ],
+  "note": "Batch method: two different pH values are stated for the two premix components (20 mM sodium acetate pH 4.6 protein stock; 1 M sodium acetate pH 3.0 precipitant mix), but no single stated pH for the resulting mixed batch/crystallization solution, so top-level 'ph' is omitted rather than guessed. The paper also describes a GlcNAc ligand-soak step for this HEWL batch ('For ligand soaking, N-acetyl-D-glucosamine ... was added to the HEWL microcrystals suspension'), but the PDB title and anchor text identify 9FUD as the apo (without ligand) entry -- 9FUE is the GlcNAc-soaked sister entry -- so the ligand-soak component is deliberately excluded here."
+}

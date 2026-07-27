@@ -1,0 +1,6 @@
+{
+  "entry_id": "9OZ5",
+  "ph": 5.2,
+  "components": [],
+  "note": "The paper describes a general gradient-equilibration device/method (starting solution -> target solution) but does not name the specific chemical composition of either solution for this entry in the provided text -- that detail is deferred to 'Table 1', which is not included here. The pH 5.2 value is tied to 'crystals used for diffraction analysis' (9OZ5 is the deposited diffraction structure), which 'included lysozyme in the target solution' -- lysozyme itself is the protein being crystallized, not a buffer/precipitant/cryoprotectant/ligand component, so it is not listed. The sentence 'Water for crystal quality assessments and ammonium sulfate for structure determination' cannot be unambiguously tied to this specific entry (it may describe other experiments in the paper), and the PDB title's '8% NaCl to 3% NaCl' figure is PDB metadata provided for entry identification, not this paper's own stated text, so no precipitant/buffer component is extracted for it."
+}

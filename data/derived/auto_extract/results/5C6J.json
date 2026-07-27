@@ -1,0 +1,26 @@
+{
+  "entry_id": "5C6J",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "and stored in a stabilization solution consisting of 8% NaCl in 0.1 M sodium acetate buffer pH 4.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "and stored in a stabilization solution consisting of 8% NaCl in 0.1 M sodium acetate buffer pH 4.0."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "gadoteridol",
+      "reported_as": "ligand_soak",
+      "evidence": "At least 30 min prior to data collection, 100 mM gadoteridol [Gd3+:10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triacetic acid] was added to the crystal suspension."
+    }
+  ],
+  "note": "Initial crystal growth is only described via citation to Boutet et al., 2012 ('grown as described previously'), which per rule 1 does not count as this paper stating growth conditions -- so no growth-stage/drop components are reported. Only the post-growth stabilization/storage solution and the pre-data-collection gadoteridol soak are stated in this paper's own text."
+}

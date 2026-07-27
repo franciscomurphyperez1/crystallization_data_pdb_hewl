@@ -1,0 +1,20 @@
+{
+  "entry_id": "4B49",
+  "ph": 8.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme was dissolved in 200 mM Tris (titrated to pH 8.0 with HCl; σ = 9.90 mS cm−1), washed three times in the same buffer..."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paratone N",
+      "reported_as": "cryo_soak",
+      "evidence": "No cryoprotectant was used, except for the crystals grown in the control, which were dipped into Paratone N (Hampton Research, Aliso Viejo, California, USA) immediately before the diffraction measurements."
+    }
+  ],
+  "note": "This paper describes multiple reservoir conditions (60% (R)-, (S)-, or (RS)-MPD in water, plus a water-only control). The PDB title ('...Lysozyme Crystallized without 2-methyl-2,4-pentanediol') and the anchor text ('crystallized without 2-methyl-2,4-pentane-diol, 4b49') identify 4B49 as the water-only control experiment, so no MPD component is reported for this entry despite MPD being central to the rest of the paper. Sodium azide and HCl are listed among purchased materials but are not stated as added to the crystallization condition itself (HCl is only used to titrate the protein-stock Tris to pH 8.0), so they are omitted per the paper-only rule."
+}

@@ -1,0 +1,45 @@
+{
+  "entry_id": "8BOV",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs: ... 2.0 M sodium formate and 0.1 M HEPES at pH 7.5."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using the hanging drop vapour diffusion method and the following reservoirs: ... 2.0 M sodium formate and 0.1 M HEPES at pH 7.5."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "HEPES",
+      "system": "HEPES",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "1-Me,Me",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals of the protein adduct with 1-Me,Me were obtained by the soaking procedure. The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "ligand_soak",
+      "evidence": "The HEWL crystals were soaked in a solution consisting of 83% reservoir, 17% DMSO, and 3.3 mM 1-Me,Me."
+    }
+  ],
+  "note": "Two alternative reservoirs are given for growth (pH 4.0 with ethylene glycol/acetate/nitrate, and pH 7.5 with sodium formate/HEPES). 8BOV's title states pH 7.5, so the second reservoir was selected as the growth condition for this entry; the pH 4.0 reservoir was assumed to belong to the sister entry 8BOY and excluded. Soak-stage buffer/precipitant rows reflect the '83% reservoir' component of the soak solution carrying over the growth-stage chemicals, per rule 4."
+}

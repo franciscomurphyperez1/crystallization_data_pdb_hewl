@@ -1,0 +1,53 @@
+{
+  "entry_id": "5UVJ",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "For the batch method, 40 µl of lysozyme at 50 mg ml−1 in 0.02 M sodium acetate pH 4.6 was mixed with 200 µl of a precipitant solution consisting of 18%(w/v) NaCl, 6%(w/v) PEG 6000, 0.1 M sodium acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "For the batch method, 40 µl of lysozyme at 50 mg ml−1 in 0.02 M sodium acetate pH 4.6 was mixed with 200 µl of a precipitant solution consisting of 18%(w/v) NaCl, 6%(w/v) PEG 6000, 0.1 M sodium acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "For the batch method, 40 µl of lysozyme at 50 mg ml−1 in 0.02 M sodium acetate pH 4.6 was mixed with 200 µl of a precipitant solution consisting of 18%(w/v) NaCl, 6%(w/v) PEG 6000, 0.1 M sodium acetate pH 3.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "For the batch method, 40 µl of lysozyme at 50 mg ml−1 in 0.02 M sodium acetate pH 4.6 was mixed with 200 µl of a precipitant solution consisting of 18%(w/v) NaCl, 6%(w/v) PEG 6000, 0.1 M sodium acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 5000 monomethyl ether",
+      "polymer_mw": "5000",
+      "reported_as": "drop",
+      "evidence": "Hanging drops consisted of equal volumes of either 80 or 100 mg ml−1 protein solution and reservoir solution consisting of 30%(w/v) PEG 5000 monomethyl ether, 1.0 M sodium chloride, 0.05 M sodium acetate trihydrate pH 4.6."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "Hanging drops consisted of equal volumes of either 80 or 100 mg ml−1 protein solution and reservoir solution consisting of 30%(w/v) PEG 5000 monomethyl ether, 1.0 M sodium chloride, 0.05 M sodium acetate trihydrate pH 4.6."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate trihydrate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Hanging drops consisted of equal volumes of either 80 or 100 mg ml−1 protein solution and reservoir solution consisting of 30%(w/v) PEG 5000 monomethyl ether, 1.0 M sodium chloride, 0.05 M sodium acetate trihydrate pH 4.6."
+    }
+  ],
+  "note": "The paper describes two alternative HEWL crystallization methods (batch and vapor-diffusion) but neither the Methods text nor the anchor text ('PDB reference: lysozyme, 5uvj') specifies which one produced the crystal deposited as 5UVJ, so components from both are reported here rather than guessing. Because the two methods give conflicting pH values (batch: protein-stock 4.6 / precipitant 3.0; vapor-diffusion reservoir: 4.6) and it's unclear which stage/method applies, no top-level 'ph' is reported. In the batch method the paper gives the pre-mix stock composition, not a directly stated post-mix concentration; per project convention for batch method this stock composition is treated as the effective drop composition, but only presence/role is reported here since concentration is out of scope."
+}

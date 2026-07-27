@@ -1,0 +1,160 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6MUZ
+PDB title: Lysozyme, room temperature structure solved by serial 3 degree oscillation crystallography
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: 6muz, lysozyme, 3° oscillation
+
+=== PAPER TEXT (paragraph_text, section: 'Protein crystallization / Beamline setup / Fixed-target silicon chips / Sample loading / Data collection / Data processing / Structure solution and refinement' [cryst_sec]) ===
+Fluoro­acetate dehalogenase (FAcD) was prepared and purified as described previously (Chan et al., 2011; Kim et al., 2017; Schulz et al., 2018). Large FAcD crystals were obtained using the hanging-drop method with 0.5 mM FAcD and a mother liquor of 16–20% PEG 3350, 100 mM Tris–HCl pH 8.5, and 200 mM CaCl2. We prepared a microseed stock from the large FAcD crystals using a Hampton Research seed bead kit (HR2-320); batch crystallization was carried out using a 1:1 ratio of the microseed stock to 0.5 mM FAcD solution. Crystals were 20 × 20 × 20 µm.
+
+[HEWL] Hen-egg-white lysozyme was purchased from Sigma and 50 mg ml−1 of lysozyme solution (in deionized H2O) was used for crystallization. A mixture of 1 ml of lysozyme sample and 3 ml of precipitant [20%(w/v) NaCl, 6% PEG 6 K, 0.5 M NaOAc pH 4.0] was prepared and stored at 4°C. Crystals appeared after 24 h (size = 10 × 10 × 10 µm). The solution in the tube was replaced by a storage solution [8%(w/v) NaCl, 0.1 M NaOAc pH 4.0]. The crystals grew slightly bigger (size = 40 × 40 × 40 µm) after 24 h in the storage solution. All tubes with lysozyme crystals were kept at 4°C.
+
+Sperm whale myoglobin (SWMb) was purified as described previously (Springer & Sligar, 1987; Mueller et al., 2015) with some modifications. Expression and purification of SWMb is described in detail in Section S1 of the Supporting information. To ensure the SWMb crystals were grown in the CO-bound form (CO-SWMb) all crystallization buffers were saturated with CO gas. The CO-SWMb crystals were grown in a 3 ml Monoject blood collection tube (Covidien, Mansfield, USA) that was prefilled with 1 atm (1 atm = 101325 Pa) of CO gas. Seeding was used to generate large quantities of small crystals. A micro-vial homogenizer (BP-7005-000) from Wilmad-LabGlass SP Scienceware (Vineland, NJ, USA) was used to break up the crystals into very small sizes. The CO-SWMb crystals were homogenized in 10 mM Tris–HCl pH 9.0 and 3.2 M NH4)2SO4 and washed two to three times with the same CO-saturated solution. The washed crystals were collected by centrifugation. The seeds were diluted 1:200 under the same buffer conditions. Each vial was injected with 180–200 µl of crystallization solution containing 12–13 mg ml−1 protein in 10 mM Tris–HCl pH 9.0 and 2.5–2.6 M (NH4)2SO4 pre-saturated with CO. To promote nucleation of large quantities of small crystals, 10 µl of prepared seed stock was injected into the tube. Suitable sizes of final crystals were obtained by adding ∼2 ml of 10 mM Tris–HCl pH 9.0 and 3.2 mM NH4)2SO4 pre-saturated with CO to each tube after crystals appeared. Crystals were 30 × 30 × 30 µm in size.
+
+
+Data were collected at beamline G3 of CHESS. G3 is an undulator-fed beamline with a dual W/B4C multilayer monochromator and a flat multilayer focusing mirror at 1.5% bandwidth. This produces the high flux necessary for narrow beams desired for collecting diffraction data from small crystals. Fig. 1 ▸ shows the beamline setup.
+
+Schematic of major beamline components. Shown is the arrangement with oscillation about the Z axis. The beam path is shown in yellow. A, beam-defining slit; B, CRL box with aperture; C, CRL positioning motors; D, air-bearing goniometer; E, three-axis piezo translation stage; F, chip holder; G, EIGER detector.
+
+The bandwidth of this setup is higher than a more typical protein crystallography beamline with a silicon-based monochromator. This was chosen to increase the number of photons entering the sample. Serial Laue crystallography using ‘pink beams’ of 4–5% bandwidth has been demonstrated to reduce the number of crystal samples needed (Meents et al., 2017). Data collected at 1.5% bandwidth is sufficiently monochromatic to be processed with standard data-reduction software, offering a good compromise between Laue and monochromatic methods.
+
+
+Smaller crystals require narrow beams and high flux density to optimize diffraction. At the G3 beamline of CHESS, we installed a stack of 31 beryllium compound refractive lenses (CRLs) (RXOptics), which focus 2.0 × 1011 photons s−1 at 10.2 keV (1.216 Å) into a 7 × 9 µm(V × H) (FWHM of Gaussian profile) focal waist 250 mm from the middle of the stack (Snigirev et al., 1996, 1998).
+
+Additionally, the X-ray beam upstream of the CRL stack was collimated via a series of slits (beam-defining and guard) to reduce scatter and ensure optimal illumination upon the entrance to the CRL stack. Matching the upstream beamsize closely to the diameter of the CRL entrance (350 µm) proved optimal. A 200 µm guard aperture downstream from the CRL stack removed parasitic scatter from helium, air and the stack itself.
+
+
+At every point in the experiment, minimizing parasitic scatter from any material in the beampath is integral to improving the SNR of crystal diffraction. We used thin window materials, helium flight paths and sample-chamber environments wherever possible. Kapton windows (8 µm thickness) separated the helium flight path containing the ion chambers and the CRL stack from upstream air. A large Mo beamstop (700 µm) was placed downstream from the sample position to eliminate scatter generated by the focused beam by acting on the atmosphere within the sample chamber up to the detector. Finally, we installed a positive-helium-pressure sample chamber (a translucent polyethyl­ene bag) from the end of the aperture housing to the detector. It also enclosed the sample position, the inline camera and the downstream beamstop. This simple enclosure reduced the background scatter by a factor of two or more.
+
+
+Regular positioning of wells on chips ensures high hit rates. An air-bearing goniometer (Aerotech), mounted with the rotation axis perpendicular to the X-ray beam waist and controlled by a servo controller (Parker Motion), was used for sample oscillation. The oscillation velocity was 10° s−1; current hardware constraints inhibited faster oscillation. The axis of oscillation can either be along the X or the Z axis; Fig. 1 ▸ shows a beamline setup with oscillation about the Z axis. Both orientations are suitable for collecting data, and each has its own strengths. A setup with oscillation about the X axis is better suited for ‘typical’ protein crystallography beamline setups that have oscillation about the X axis but the torque applied by the translation stages can lead to hardware fatigue and increased sphere of confusion. Oscillation about the Z axis is nonstandard but alleviates these concerns. We have collected data using both orientations without issue and the diffraction data in this study was taken with oscillation about the Z axis as shown in Fig. 1 ▸.
+
+We use fast piezo stages of a design identical to that described by Sherrell et al. (2015) to translate the chip in the holder to fixed positions. We used two SLC-1750 ultrafast positioners (SmarAct) for X and Z translations and a single SLC-2450 positioner (SmarAct) for translation in the Y direction (parallel to the beam); the latter was useful for determining the beam-waist position. These positioners use piezoelectric motors that are driven with an SDC controller (SmarAct). For higher level control, we used a Geobrick LV-IMS-II (Delta Tau) for simultaneous and synchronizing motions. Positioner control and alignment was carried out using the PEwin32 Pro 2 software (Delta Tau), using a two-coordinate system in the xz plane orthogonal to the beam axis, defining the top-left, top-right and bottom-right wells to determine the precise chip alignment. The GeoBrick controller updates positions and velocities for all three axes every 450 µs and corrects the desired position with a built-in closed-loop amplifier proportional-integral-derivative controller. Wells can be visualized in one of two ways: with an in-line camera attached to a microscope for optical visualization or with X-rays and active framing of the detector to minimize silicon scattering, which occurs at defined positions around 1.6 Å. The former is cruder but faster, the latter slower but more accurate. Chip alignment using X-rays takes less than three minutes.
+
+
+A critical component of this setup is timing oscillation to coincide with detector-exposure framing and subsequent pausing of data collection, while the translation stages move the next sample well into the beam. Between collecting data frames while rotating the sample, translating to a new sample and repeating data collection on the new sample for thousands of samples, all moving motors must be correctly synchronized for the desired oscillation and exposure. Synchronization was maintained through precise timing from the servo controller of the air-bearing goniometer (Aerotech) combined with a delay generator to trigger detector framing.
+
+The servo motor controller for the air-bearing is connected to a delay generator (Stanford), and to the translation-stage controller via a voltage stepper that converts the 5 V TTL (transistor–transistor logic) signal from the servo to 18 V for the translation-stage controller. At the beginning of the oscillation motion, a 5 V TTL signal is sent from the servo controller to the delay generator and to a fast shutter (Uniblitz), which is set to open for positive TTL signals. The delay generator forces a delay of 69 ms to account for acceleration of the goniometer and the shutter opening (12 ms). The delay generator then sends out 5 V TTL pulses of a defined length, equal to 0.2° oscillation per pulse (20 ms at 10° s−1 oscillation rate), to the detector, with a delay of 10 µs between pulses. The number of pulses is dependent on the total oscillation and the oscillation angle per frame: for 0.2° oscillation per frame 5 pulses are sent for 1° oscillation, 15 pulses for 3° etc.
+
+A correction has to be made because goniometer oscillation accelerates at a finite rate. All oscillations were performed with an extra 0.5° at the beginning and end of oscillation; thus, a 1° measured oscillation moved a total of 2° etc., ensuring reliably repetitive movement. Upon completion of the oscillation, the servo sends a −5 V TTL signal out, closing the shutter. The Geobrick is triggered to move the translation stage the distance of one well. Translation is fast (<10 ms). To simplify data reduction, data were collected during rotation in only one direction, i.e. the 5 V TTL signal is only sent out in one oscillation direction. Thus, the goniometer moved back to its initial state before resuming data collection while the translation stage was moving the chip to the next well. Collection of oscillation data in this manner is currently about an order of magnitude slower than ‘still’ data collection with the same translation hardware (2.5 Hz for oscillation data collection versus 30+ Hz for still). A video of the oscillation and translation, with the oscillation axis in the X direction, is available in the Supporting information.
+
+
+In order for data collection to be performed in a reasonable amount of time, a fast-framing detector is required. We used an EIGER 1M detector (Dectris) for data collection. The EIGER enables fast, shutterless data collection with negligible ‘dead’ time between frames, and features a small pixel size and single photon counting. As described above, detector framing is controlled by pulses sent by the delay generator. Collecting data frames in so-called ‘fine phi-sliced’ mode, as done here, has been shown to improve data quality in shutterless data collection (Mueller et al., 2012; Casanas et al., 2016). Thus, framing was done in increments of 0.2° oscillation per frame. At 10° s−1 oscillation rate, this corresponds to a frame rate of 50 Hz. The dead time in between frames is 10 µs, giving a data loss of 0.05%.
+
+
+Chips were prepared as described previously (Mueller et al., 2015; Oghbaey et al., 2016; Sherrell et al., 2015). Each chip consists of 1, 4 or 9 grids of 40 × 40 well features, for a total of 1600, 6400 or 14 400 wells, respectively. Each well feature has an opening size of 110 ± 5 µm on the top and 20 ± 5 µm at the bottom (Fig. 2 ▸). The wells were 150 µm deep. The size of the well can be modified by the length of the etch time, anywhere from 5 to 100 µm. The pit shape of the feature is ideal for trapping a crystal and removing the excess liquid in it. The exact positioning of the wells in an array, with submicrometre accuracy, enables very precise access to individual crystals with no further need for rastering or pre-scanning on the beamline.
+
+Optical microscopy image of a fixed-target chip containing one grid of 40 × 40 microwells.
+
+The ability to precisely position microcrystal samples and translate to them quickly increases the sampling rate; the possible addition of inline mapping (Oghbaey et al., 2016) will increase the already high hit rate. An added benefit of the design of the chip is the isolation of crystal samples within individual wells; this eliminates radical diffusion from one sample to the next, ensuring radiation-free ‘fresh’ samples with every new exposure. Perhaps most importantly, the fixed-target approach minimizes the sources of background scatter, thus maximizing the SNR of even weak diffraction from microcrystals.
+
+
+Sample loading was performed at a temperature of 20°C and a humidity of 60% in order to prevent salt-crystal formation. To control the humidity, all loading was done within a homemade, mobile, acrylic glove box equipped with a humidifier. Depending on crystal density of the sample, between 200 and 500 µl of crystal suspension was transferred using a pipette to the top of the chip. A gentle suction was applied from below the chip in order to pull the crystals into the features of the chip. If crystals are robust, a vacuum can be applied, but for sensitive crystals simply wicking moisture through the wells with a paper towel is effective. For the crystals in this study, a vacuum was applied. The loaded chip was sandwiched into a custom holder and quickly covered, front and back, with 3 µm Mylar film in order to prevent crystals from drying out during room-temperature data collection. The chip structure allows a large number of microcrystals to be loaded using turbulent fluid flow, which introduces random orientation of crystals to ensure sufficient sampling of reciprocal space. A typical crystal was 30–50 µm in diameter.
+
+
+The sample holder containing the chip was placed on the translation stage and the helium bag chamber closed. The chip was oriented with the wells pointing toward the detector so the beam path was limited only to the well-hole size. After chip alignment, as described in Section 2.2.3, data collection was initiated. All data collection was performed at room temperature. For 6400 wells and 1° oscillation, data collection was complete in about 40 min.
+
+
+Data processing occurred broadly in three steps: (1) an initial screening step to determine which datasets have indexable Bragg peaks, which are then merged to determine the unit cell and overall crystal symmetry; (2) reprocessing with the correctly determined space group and crystal system; and (3) a filtering and optimization of the merging step. The data-processing strategy was adapted from the one described on the XDSWiki (https://strucbio.biologie.uni-konstanz.de/xdswiki/index.php/SSX-PepT_Se).
+
+Individual datasets were processed with XDS (Kabsch, 2010) using a bash script for automation (Section S5 in the Supporting information). A full XDS run takes a few seconds on a modern multicore processor if parallel execution is run (xds_par). If there are insufficient spots found for indexing, if indexing or refinement fails, or if integration fails, XDS ends without producing a list of Miller indices, intensities and sigmas (the XDS_ASCII.HKL file). In this way, each XDS run is its own triage for a dataset. The IDXREF step of XDS is a critical filter for data quality as it defaults to terminate the program if less than 50% of reflections are indexable to a single unit cell. The maximum error and minimum fraction of indexed spots needed can be relaxed if the defaults are too restrictive but in our experience they do not need to be changed.
+
+Datasets were initially processed in space group P1. Because each dataset contained, at most, a few degrees of oscillation data, there was usually not enough data to find information about the crystal system or space group symmetry – only the reduced cell. However, the reduced cell was usually sufficient to filter out datasets that were significant outliers (e.g. salts).
+
+Datasets were merged with XSCALE. The initial reference dataset for scaling was chosen arbitrarily. The initial merging step was done in P1 with the average reduced unit cell. The crystal system and point group were then determined with POINTLESS (Evans, 2011), part of the CCP4 suite (Winn et al., 2011). In cases where there was indexing ambiguity, the highest symmetry space group with a significant probability was chosen. The individual datasets were then reprocessed with the correct unit cell and space group in XDS. This time, only the INTEGRATE and CORRECT steps needed to be run. Correction factors were not applied for individual datasets; this was done later during the final scaling steps. XSCALE was then rerun. Data filtering and optimization were done with the program XSCALE_ISOCLUSTER, using the CC clustering method (Brehm & Diederichs, 2014; Diederichs, 2017). We filtered outlying datasets based on the strength (SNR) and distance away from the center of the cluster. We did not require multiple clusters for any of our datasets. Datasets with a calculated strength × cos(θ) < 0.6, where θ is the angle from the center of the cluster, were removed. The filtered datasets were then rescaled together with XSCALE, with the dataset with the highest strength × cos(θ) chosen as the reference dataset. Corrections for decay, modulation and absorption were applied only in the final step. Data-resolution cutoffs were set to the CC1/2 cutoff given by XSCALE.
+
+
+[HEWL] The structure was solved by molecular replacement using PHASER (McCoy et al., 2007) as a component of PHENIX (Adams et al., 2010), with starting models from the Protein Data Bank: FAcD (PDB entry 6fsx; Schulz et al., 2018); lysozyme (PDB entry 1dpx; Weiss et al., 2000) and native SWMb without CO (PDB entry 1vxa; Yang & Phillips, 1996). Refinement was completed with the phenix.refine routine of PHENIX. TLS domains were identified using the TLSMD server, and the TLS domains were used in the final stages of refinement (Painter & Merritt, 2006).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

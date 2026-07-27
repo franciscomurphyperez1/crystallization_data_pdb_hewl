@@ -1,0 +1,27 @@
+{
+  "entry_id": "4XJB",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    }
+  ],
+  "note": "Entry 4XJB is the native lysozyme structure collected at 293 K via IMISX (per anchor text 'Lyso-Native, 293 K, 4xjb'), i.e. room-temperature in-meso data collection, not the separate liquid-nitrogen snap-cooled 100 K reference data set described elsewhere in the paper -- so no cryo_soak stage applies here. The NaBr-substituted precipitant described for bromide-derivatized crystals (Lyso-Br) is a different sample and is excluded."
+}

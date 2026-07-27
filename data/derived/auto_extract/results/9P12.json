@@ -1,0 +1,27 @@
+{
+  "entry_id": "9P12",
+  "ph": 4,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (Hampton Research) was diluted to 35 mg/mL in 20 mM sodium acetate, pH 4.6."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized in 0.78 M sodium chloride and 0.1 M sodium acetate pH 4."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized in 0.78 M sodium chloride and 0.1 M sodium acetate pH 4."
+    }
+  ],
+  "note": "Paper covers three proteins (lysozyme, thaumatin, thermolysin) sharing a common shipping/setup protocol; only lysozyme-specific components were extracted. No separate soak, harvesting, or cryoprotectant step is described for lysozyme -- this is a room-temperature in-situ setup with no cryo-cooling mentioned, so no cryo_soak row was added. pH used is the crystallization-condition pH (4), the last stage the crystal had meaningful time in, rather than the earlier protein-stock pH (4.6), per the stated precedence rule."
+}

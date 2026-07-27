@@ -1,0 +1,132 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6H0L
+PDB title: Hen egg-white lysozyme structure determined with data from the EuXFEL, 9.22 keV photon energy
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Coordinates and structure factor amplitudes have been deposited in the Protein Data Bank under accession codes 6H0K (lysozyme, 7.47 keV), 6H0L (lysozyme, 9.22 keV), 6GW9 (concanavalin A) and 6GWA (concanavalin B).
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization / Injection / Imaging the jet / Jet speed determination / Data collection / Data processing and structure solution / Code availability / Data availability' [cryst_sec]) ===
+[HEWL] Jack bean meal was obtained as a fine powder from Sigma (J0125). Proteins were extracted following published procedures,. To this end, 50 g of jack bean powder were suspended in 200 ml of phosphate buffer (100 mM, pH 8.0) and stirred for 1 h at 4 °C. After centrifugation, acetone was added to the supernatant to yield 28% and incubated over night at 4 °C. After centrifugation the acetone concentration was increased to 31.6% and stirred for 1 h at RT. Upon further centrifugation the acetone concentration was increased to 50% and stirred 1 h at RT. After a final round of centrifugation the pellet was dissolved in 50 ml 50 mM Tris pH 8.0. This solution was dialyzed for 48 h against water at 4 °C. Rod- and rugby-ball-shaped crystals appeared overnight. After 2 weeks of storage at 4 °C, needle-shaped crystals appeared. Lysozyme microcrystals were grown by rapidly mixing 2.5 ml of protein solution (hen egg white lysoyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0) and 7.5 ml precipitate solution (20% NaCl, 6% PEG 6000, 0.1 M sodium acetate pH 3.0). The mixture was left over night on a slowly rotating wheel shaker. After gravity-induced settling, the crystalline pellet was washed several times in crystal storage solution (10% NaCl, 0.1 M sodium acetate buffer, pH 4.0). The microcrystal size depends on protein concentration and temperature: ~1 µm crystals were obtained using a protein concentration of 32 mg ml−1 at 4 °C22; the microcrystals were slightly larger (~2 × 2 × 3 µm) when using a protein concentration of 50 mg ml−1 at room temperature.
+
+
+[HEWL] A suspension of microcrystals in their mother liquor was injected into the X-ray interaction region via a liquid microjet produced by a gas dynamic virtual nozzle (GDVN) using helium as the focusing gas. The sample flow rate was 30–40 µl min−1, and gas pressure 400–500 psi at the inlet of the GDVN’s gas supply line, corresponding to a flow rate of 140–250 ml min−1. All samples were 20 µm filtered prior to injection, and the suspension was adjusted to contain 10–15% (v/v) settled crystalline material. During injection the sample was kept in a rotating temperature-controlled reservoir (20 °C for lysozyme microcrystals, 4 °C for jack bean protein microcrystals) to prevent crystal settling.
+
+Jet speed is a parameter of utmost importance for our experiment, determining not only the rate at which sample is replenished in the X-ray interaction region but also the distance of microcrystals probed by consecutive X-ray pulses. Jet speed was therefore measured in situ (described below) during data collection both on a regular basis and for each change in flow conditions (e.g., new sample, crystal concentration, change in liquid flow rate or helium pressure, new GDVN, etc.). To enable comparison of all data collected in a liquid jet, jet speed was always set to a value of 40–50 m s−1, typically ~45 m s−1, by adjusting the sample flow rate and the pressure of the focusing gas.
+
+
+[HEWL] The liquid jet was imaged from an off-axis perspective (orthogonal to both X-rays and jet flow direction) using a 10× infinity-corrected objective in combination with a 200 mm tube lens and a camera (Basler pilot pIA2400-17gm, Basler AG, Germany). The optical resolution of the imaging system, determined with a resolution target (Edmund Optics), was 1.6 µm. During data collection the camera pixels were 2 × 2-binned, resulting in recorded images with a scale of 0.68 µm pixel−1. To illuminate the jet for high time resolution imaging while preventing motion-induced blurring, which may preclude any speed analysis for liquid jets running at the speeds required for MHz data collection, the femtosecond (fs) SASE1 optical pump laser was employed for jet illumination as described in ref. . The fs laser pulse and the camera were triggered by the EuXFEL global trigger (10 Hz) that indicates the arrival of an X-ray pulse train, thus the images were recorded at a set delay relative to the arrival of the pulse train. We set this delay to image the jet shortly after the second pulse generated a visible gap in the jet, thus imaging the effect of the first two pulses on the jet (see Fig. 1a). The optical images were recorded 124 ns (lysozyme) and 13.4 ns (jack bean proteins) after the second XFEL pulse. The imaging time delay was chosen such that the gap made by the second pulse in the jet was clearly visible during the experiment, in order to provide feedback for the proper alignment of the jet (i.e., the best alignment occurred when the gap size was maximized, which indicates that the jet acquired the maximum possible radiation dose). The jets carrying lysozyme, because they were less stable in shape than the urease/concanavalin jets, required a longer imaging delay such that a larger gap size compensated for the jet’s shot-to-shot jitter.
+
+
+In situ measurement of jet speed is constantly required for MHz data collection to verify that the gap produced by one X-ray pulse has moved downstream before arrival of the subsequent X-ray pulse. This is particularly important when flow conditions change. Measuring jet speed is generally done by tracking a feature over time. In our case, the tracked “feature” was the center of the gap produced by the XFEL interaction with the jet, which is flushed downstream by the subsequently injected sample at the speed of the jet itself. Imaging two gaps in the jet that are produced by two X-ray pulses therefore allows determining jet speed in a single image provided the imaging quality and time resolution is high enough to determine the center of both gaps: If the two gaps are located at distance d from each other, and the corresponding X-ray pulses were spaced by Δt, then jet speed v is obtained as v = d/Δt (see Fig. 1a).
+
+
+[HEWL] The experiment was performed at the SPB/SFX instrument of the EuXFEL,. Ten pulse trains per second consisting of 50 pulses at 1.128 MHz intra-train repetition rate (886 ns spacing between pulses as measured during the experiment) were used for data collection. We note that during our experiment, the EuXFEL could deliver up to 60 pulses per train to SPB/SFX and that the accelerator was indeed running in 60-pulse mode, with the first 10 pulses used for electron orbit feedback and then being sent to the pre-undulator dump, without lasing. While an increase in the electron orbit stability has been observed in the accelerator with this procedure, possible increases in positional or intensity stability of X-rays at the SPB/SFX instrument have not yet been determined. We chose to discard the first 10 pulses before the sample, due to the possibility that the first pulses in a full train currently may have lower intensities due to the feedback loop requiring the first pulses in a train to optimize beam properties over the remainder of a given train. Thus, using the first several pulses in a maximum-size train could have led to an underestimate of sample damage. The photon energy was tuned to 7.47 and 9.22 keV for the lysozyme control data sets and to 7.48 keV for the jack bean protein microcrystals data set. For the lysozyme control data, the crystal size was chosen so as to have the diffraction limit fall within the boundary of the detector, to be able to see any damage effects on the diffraction resolution (1 × 1 × 1 μm for the 7.47 keV data, 2 × 2 × 3 μm for the 9.22 keV data). At the beginning of each shift the X-ray focus size was minimized by adjusting the photon energy, and then measured, by imaging the size of the fluorescent spot produced by single focused XFEL pulses on a YAG screen (Ce:YAG, 20 µm thickness, Crytur) placed at the interaction region. The X-ray focus was ~15 µm for the 7.47 keV lysozyme and the 7.48 keV jack bean protein data and ~28 µm for the 9.22 keV lysozyme data. For each individual X-ray pulse, the pulse energy was recorded by an X-ray gas monitor detector (XGMD) upstream of the experimental hutch. Microcrystals were injected into the X-ray interaction region using a GDVN as described above.
+
+
+[HEWL] Data from the AGIP detector was calibrated using the calibration pipeline established at EuXFEL,, with constants provided by the facility and the AGIPD consortium. CASS was used for online data analysis, hit identification and data preprocessing. Indexing and integration were performed with CrystFEL version 0.6.3. The detector distance was the same for each of the five shifts of data collection. The position of the sample jet was continuously adjusted to maximize the hit rate. The positions and orientations of individual sensor modules of the AGIPD were refined as described. The quality of the lysozyme control data was investigated using custom-written python- and mathematica scripts as well as programmes from the CCP4 suite. Lysozyme structures were refined against the 7.47 and 9.22 keV datasets using PHENIX (including simulated annealing), after molecular replacement with PHASER. In the 7.47 keV structure, 99.2%, 0.8%, and 0.0% of residues are in the preferred, allowed and disallowed regions of the Ramachandran plot, respectively. For the 9.22 keV structure, these numbers are 99.2%, 0.8%, and 0.0%. Complete data and model statistics are given in Table 1.
+
+The concanavalin A data were phased by molecular replacement with PHASER, using PDB entry 1JBC as the search model after removal of the waters and the metal ions. A clear solution (TFZ = 8.9) was found, and the structure was refined by iterative cycles of rebuilding in COOT and refinement in PHENIX, including simulated annealing. The final model has excellent geometry, with 97.4% of residues in the preferred regions of the Ramachandran plot, 2.6% in allowed regions and 0.0% in disallowed regions. A phased anomalous difference density map was calculated to help identify the metal ions bound to the protein. As expected at the photon energy used for data collection (7.48 keV), clear anomalous difference density (6.9σ peak height) was found at the position of the calcium ion, but none was found for the other metal ion, which was modeled as a magnesium ion based on the lack of anomalous signal, the coordination as well as the expected metal content for native concanavalin A.
+
+The concanavalin B data were treated by AMBIGATOR to remove the indexing ambiguity,. These data were then also phased by molecular replacement with PHASER using PDB entry 1CNV as the search model after removal of the waters, again resulting in a very clear solution (TFZ = 12.6). The final structure was obtained using iterative cycles of rebuilding in COOT and refinement in PHENIX (including simulated annealing), resulting in a model with excellent geometry, with 97.9% of residues in preferred regions, 1.7% in allowed regions and 0.4% (1 residue) in disallowed regions of the Ramachandran plot. This latter residue is in a highly strained part of the main chain, involved in a cis peptide known to occur in concanavalin B.
+
+Simulated annealing composite omit maps of representative regions of both structures are shown in Fig. 3. Atomic coordinates and structure factor amplitudes have been deposited in the Protein Data Bank under entry codes 6GW9 (concanavalin A) and 6GWA (concanavalin B). Data and model statistics for both structures are given in Table 1.
+
+
+Analysis scripts are available from the authors upon request.
+
+
+[HEWL] Coordinates and structure factor amplitudes have been deposited in the Protein Data Bank under accession codes 6H0K (lysozyme, 7.47 keV), 6H0L (lysozyme, 9.22 keV), 6GW9 (concanavalin A) and 6GWA (concanavalin B). Data from this experiment have been registered under DOI 10.22003/XFEL.EU-DATA-002038-00. Other data are available from the corresponding authors upon reasonable request.
+
+Complete data and model statistics are given in Table 1.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

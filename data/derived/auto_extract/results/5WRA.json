@@ -1,0 +1,5 @@
+{
+  "entry_id": "5WRA",
+  "components": [],
+  "note": "This paper's own text gives no buffer/precipitant recipe for lysozyme growth -- it only says the crystals were 'prepared following previously reported protocols' (a citation, which per the rules does not count as this paper stating the composition). The paper describes 3 lysozyme crystal sizes (1x1x1, 5x5x5, 20x20x30 um) grown at 3 different incubation temperatures (12, 17, 26 C for 10 min) and then each embedded in a different SFX delivery matrix (32% w/v hydroxyethyl cellulose, Super Lube nuclear grease, and 22% w/v hydroxyethyl cellulose, respectively), deposited as 3 separate PDB entries (5wr9, 5wra, 5wrb). Neither the Methods text nor the anchor text states which crystal size/matrix combination corresponds to entry 5WRA specifically versus its sister entries 5WR9/5WRB, so no size- or matrix-specific component (including the delivery-matrix materials) can be confidently assigned to this entry without guessing."
+}

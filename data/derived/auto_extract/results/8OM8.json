@@ -1,0 +1,31 @@
+{
+  "entry_id": "8OM8",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under three different experimental conditions: (i) 1.1 M sodium chloride, 0.1 M sodium acetate at pH 4.0 (structure A)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under three different experimental conditions: (i) 1.1 M sodium chloride, 0.1 M sodium acetate at pH 4.0 (structure A)"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[VIVO(empp)2]",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquor saturated with [VIVO(empp)2] for a soaking time in the range of 22–25 days."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Soaked crystals were fished after a few minutes’ incubation in a solution of the reservoir with 25% glycerol and flash-cooled in liquid nitrogen."
+    }
+  ]
+}

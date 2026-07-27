@@ -1,0 +1,27 @@
+{
+  "entry_id": "4XJI",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    }
+  ],
+  "note": "Anchor text identifies 4xji as the native lysozyme (Lyso-S) dataset collected at 100 K, distinct from the bromide-derivatized (Lyso-Br) crystals grown with NaBr substituted for NaCl -- that substitution was not applied here so NaBr is excluded. Crystals were grown in meso and bathed in the precipitant solution described (no separate reservoir/drop distinction applies to this LCP setup, so components are tagged mother_liquor). For the 100 K dataset the paper states crystals were harvested and snap-cooled in liquid nitrogen 'without added cryoprotectant', i.e. it explicitly states absence rather than presence, so no cryo_soak component is reported."
+}

@@ -1,0 +1,26 @@
+{
+  "entry_id": "4H9B",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystals were grown using the hanging-drop vapor-diffusion method with a protein concentration ranging from 50 to 75 mg ml−1 in 0.1 M sodium acetate buffer pH 4.8. The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5–15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    }
+  ],
+  "note": "This entry belongs to the crystallographic-studies series (4h8x-4h9i, PDB reference confirmed in anchor text), which grew crystals with ethylene glycol present from the start rather than the glycerol-soak exception described for the separate UV-vis microspectrophotometry studies. Crystals for crystallography were harvested with nylon loops and flash-cooled in liquid nitrogen directly (no additional soak chemical named), so no separate harvesting/cryo_soak component is reported beyond the growth-stage ethylene glycol."
+}

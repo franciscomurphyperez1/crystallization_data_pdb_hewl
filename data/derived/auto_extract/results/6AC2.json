@@ -1,0 +1,46 @@
+{
+  "entry_id": "6AC2",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "glycine",
+      "system": "glycine",
+      "reported_as": "protein_stock",
+      "evidence": "Not-heated HEWL dissolved in 50 mM glycine pH 2.2, was also crystallised as the control."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of the HEWL samples. ... Not-heated HEWL crystals were obtained from condition 9 after a 24 h period."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of the HEWL samples. ... Not-heated HEWL crystals were obtained from condition 9 after a 24 h period."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol (PGO)",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    }
+  ],
+  "note": "This entry (PDB title 'HEWL at pH 2.2') matches the not-heated control, dissolved in 50 mM glycine pH 2.2 as protein stock, then crystallised from condition 9 (2 M NaCl, 0.1 M sodium acetate pH 4.6). Per rule 7, ph=4.6 is reported as the last growth-stage pH stated (mother liquor/drop), not the earlier protein-stock pH 2.2 that appears in the entry title. Condition 1 (NaCl + PEG 6000) was used only for the Cin5h/PEA5h treated samples, not the not-heated control, so PEG 6000 is excluded here. Cryoprotectant-stage NaCl and sodium acetate are inferred from the paper's statement that the cryoprotectant solution was 'generally composed of the crystallisation conditions' with increased precipitant -- treated as presence-only per rule 4, no new concentration reported."
+}

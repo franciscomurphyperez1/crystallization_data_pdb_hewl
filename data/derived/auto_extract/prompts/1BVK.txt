@@ -1,0 +1,114 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 1BVK
+PDB title: HUMANIZED ANTI-LYSOZYME FV COMPLEXED WITH LYSOZYME
+
+=== PAPER TEXT (paragraph_text, section: 'Protein Expression. / Crystallization. / Data Collection. / Molecular Replacement Solution. / Crystallographic Refinement.' [cryst_sec]) ===
+[HEWL] The HuLys protein used in this study was a high affinity form with variable domain sequences identical to those published previously (). This molecule was expressed as an Fv fragment in the Escherichia coli strain 25F2, using the vector pAK19 (). In brief, 15 liters of defined medium () supplemented with 0.15% casamino acids, 1% glucose, and 20 μg/ml tetracycline was inoculated with 400 ml of a starter culture (absorbance at 600 nm 1.5–2) and grown in a fermentor (New Brunswick Scientific MPP, Edison, NJ) for 20 h at 37°C. Cells were harvested by centrifugation and subjected to osmotic shock to release periplasmic proteins (). The periplasmic fraction was clarified by centrifugation (30 min at 14,500 g) and passed through a lysozyme–Sepharose column. After extensive washes with PBS and high salt buffer (500 mM NaCl, 50 mM Tris, pH 8.5), the Fv was eluted with 50 mM diethylamine.
+
+
+[HEWL] The purified Fv was complexed with lysozyme and crystallized from phosphate buffer. Lysozyme (three times crystallized) was purchased from Sigma Chemical Co. (St. Louis, MO) and dissolved in PBS. HuLys–lysozyme complex was prepared by mixing the two in equimolar proportions, letting the solution sit for 30 min, and diluting to 10 μg/ml with PBS. There was immediate slight cloudiness upon mixing; the solution was spun in a bench-top centrifuge before setting up crystallizations. Crystallization was by vapor diffusion; both hanging drops and sitting drops in microbridges were used. Protein concentration was 7 or 10 mg/ml. The reservoir was 1.6 or 1.7 M phosphate (made by mixing equal volumes of K2HPO4 and NaH2PO4), and 0.1 M Hepes, pH 6.5. Equal volumes of protein and reservoir solutions were mixed to make the drop.
+
+
+Two x-ray diffraction data sets were collected to 2.9-Å resolution and 2.7-Å resolution, each from a single crystal at 4°C, using an r-axis detector. The two data sets were processed (Table 1) with DENZO and SCALEPACK (). The lower resolution data set, truncated to 3.5 Å, was used initially for determining the molecular replacement solution. Refinement was carried out when the higher resolution data set became available.
+
+
+[HEWL] A search model for molecular replacement was constructed by superposing molecule 2 of uncomplexed HuLys (), the molecule whose CDRs are less affected by crystal packing, upon the murine complexed structure and combining the HuLys and lysozyme structures. Molecular replacement was carried out using the program AMoRe () with the 3.5-Å resolution data set. The space group was determined to be P41212 from the four possibilities P4x212, x = 0, 1, 2, 3, by solution of the translation function. (There were no 00l reflections in the data set.) The unit cell dimensions were a = b = 97.7 Å, and c = 174.9 Å. After refinement of the translation functions for the two molecules in the asymmetric unit, the correlation coefficient was 0.63 and the R value was 0.38 (15–3.5 Å).
+
+
+The 2.7-Å resolution data set was partitioned by X-PLOR () into two sets, one for refinement and calculation of the working R value, and the other for calculation of the free R value (, ). A rigid-body refinement was performed at 3.5-Å resolution using X-PLOR, first with each complex as a rigid body, and then with each chain as a rigid body. The refinement resulted in a drop of both working R and free R from 0.46 to 0.32 (10–3.5 Å). Alternating rounds of positional and individual B value refinement, using both X-PLOR and TNT (), and model building, using QUANTA (Molecular Simulations, Inc., Burlington, MA), were performed (Table 2). No solvent molecules were included in the model. The values for working R and free R dropped from 0.35 to 0.21 and from 0.34 to 0.30, respectively (10–2.7 Å). A PROCHECK analysis () of the structure showed no residues in disallowed regions of a Ramachandran plot except for residue L51 of both molecules. This is also seen in the uncomplexed HuLys and REI and many other Fab structures. The residue is in a γ-turn conformation (). Residue numbering follows the Kabat system (). In this paper we precede each residue number with a chain designator, e.g., L51 for light chain residue 51.
+
+The two data sets were processed (Table 1) with DENZO and SCALEPACK ().
+
+Alternating rounds of positional and individual B value refinement, using both X-PLOR and TNT (), and model building, using QUANTA (Molecular Simulations, Inc., Burlington, MA), were performed (Table 2).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

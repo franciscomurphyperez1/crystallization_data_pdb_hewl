@@ -1,0 +1,157 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6YOC
+PDB title: Structure of Lysozyme from COC IMISX setup collected by still serial crystallography on crystals prelocated by 2D X-ray phase-contrast imaging
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: lysozyme from COC IMISX setup collected by still serial crystallography, 6yoc
+
+=== PAPER TEXT (paragraph_text, section: 'Protein production, crystallization and sample preparation / X-ray phase-contrast full-field imaging / Image analysis / Automatic serial crystallographic data collection / MX data processing and structure solution' [cryst_sec]) ===
+[HEWL] Lysozyme from chicken egg white and the peptide transporter, PepTSt, from Streptococcus thermophilus were used in this study. Lysozyme was sourced from Sigma (St. Louis, MO, USA), and PepTSt was produced recombinantly in Escherichia coli and purified from biomass following published protocols (Lyons et al., 2014). The LCP crystallization trials were performed by following the established protocol using two 100 µl Hamilton glass syringes and a coupler (Caffrey & Cherezov, 2009). Lysozyme-laden LCP was produced by mixing the 50 mg ml−1 lysozyme with mono­acyl­glycerol (9.9 MAG) in a volume ratio of 2 to 3. The PepTSt-laden LCP was obtained by mixing the 10 mg ml−1 protein solution with 7.8 MAG in a volume ratio of 1:1.
+
+[HEWL] For the IMISX plates setup (Huang et al., 2015), cyclic olefin copolymer (COC) film with 25 µm thickness or silicon nitride windows with 1 µm thickness (Silson Ltd, Warwickshire, England) and double-stick spacer with 141 µm thickness were used. The 200 nl protein-laden LCP was dispensed manually into an in situ plate, covered with 1000 nl precipitant solution and then sealed. The precipitant solutions consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) polyethyl­ene glycol (PEG) 400 for lysozyme and 250–325 mM NH4H2PO4, 100 mM 4-(2-hy­droxy­ethyl)-1-piperazine­ethane­sulfonic acid (HEPES) pH 7.0, 21– 22%(v/v) PEG 400 for the PepTSt crystallization trial. Steel beads (Cospheric, Santa Barbara, USA, SSMMS-7.8 1–22 µm stainless steel metal microspheres, 7.8 g cm−3) were included in some of the samples, typically 10–20 beads around each LCP sample, by including them in the precipitant. A bath-sonicated suspension of 3 µg beads in 60 µl of the precipitants mentioned above was prepared and 1000 nl were deposited on the 200 nl protein-laden LCP. In situ crystallization was performed at 20°C.
+
+[HEWL] The lysozyme crystals with 30 µm in their largest dimension grew within 30 min, and the IMISX wells were retrieved, excess precipitant was aspirated and the samples were mounted on a Y support (Huang et al., 2018). The PepTSt crystals of 15–20 µm in size were observed after 24 h and the samples were mounted on a Y support using the same method as for lysozyme.
+
+
+Propagation-based phase-contrast X-ray imaging was performed at the TOMCAT (X02DA) beamline of the SLS, Switzerland [Fig. 1 ▸(a)]. The X-ray source is a 2.9 T super­bending magnet, providing a photon source of 140 (h) × 45 µm (v) full width at half-maximum. Using a multilayer monochromator, a monochromatic X-ray beam of 18 keV energy was extracted with a flux of 1 × 1012 partially coherent photons s−1, shaped by slits in a rectangle of essentially homogeneous X-ray illumination, also called a top-hat beam. Partial coherence is a requirement for phase-contrast edge-enhancement imaging. The transverse coherence length was estimated to be 25 µm vertically and 5 µm horizontally (Lovric et al., 2014), which is sufficient for the investigated samples. Samples were placed at a distance of 25 m from the photon source on a motorized stack of translation stages for positioning with an additional rotation axis to compensate for sample tilt (see Fig. S1 in the Supporting information). A horizontally placed Cryojet 5 (Oxford Instruments) was used to control the sample temperature to 100 K with the nozzle end placed ∼7 mm away from the sample, and center and shield flows set to 9.0 and 9.5 l min−1, respectively. X-ray images were collected by a 18 µm thick GGG scintillator placed 190 mm downstream from the sample, imaged with a 20× microscope and a 2560 × 2160 pixel camera (PCO.EDGE 5.5), covering a field of view of 702 × 832 µm at the sample position [red square in Fig. 1 ▸(a)]. The effective pixel size (side of the square) seen by the microscope was 0.325 µm. Grid-scan imaging was performed in an automatized manner synchronizing stage motion, camera recording and shutter opening. After a coarse alignment of the sample in the beam, the following images were collected: ten dark images (with shutter closed), ten flat-field images (with the sample fully moved out of the beam while keeping it cryogenically cooled by moving 5 mm towards the cryojet) and four images on each grid position on the sample. Grid positions are set so that images overlap by 10% to allow stitching. 3 × 3 or 3 × 4 grids were sufficient to cover the whole LCP sample, of ∼1.5 mm in its largest length, even coarsely aligned. The recorded exposure time per image was 50 ms. To avoid shutter synchronization issues, for each series of ten or four images the shutter was opened 20 ms before the first image and closed 20 ms after the last image, resulting in a total of 240 ms exposure to the X-ray beam per grid position, of which 200 ms were recorded by the detector. Final images were obtained by averaging within each series of ten or four images and performing flat-field correction as follows
+
+
+The image-processing workflow is schematically presented in Fig. 1 ▸(b). Images were stitched in ImageJ 1.50i (Schneider et al., 2012) using the included plugin for grid-wise or collection stitching (Preibisch et al., 2009), which uses the Fourier transform phase-correlation method (Kuglin & Hines, 1975) to find translational offsets between sets of 2D or 3D images and is included in the standard distribution of ImageJ. Alternatively, the pair-wise registration plugin MosaicJ (Thévenaz & Unser, 2007) was also used successfully but it appeared less convenient because it required a manual coarse placement of the tiles prior to stitching. The stitched images were cropped around the region of interest (LCP sample). In some images, residual stripes appeared in spite of the flat-field correction. Therefore, a Fourier transform filter was applied to suppress frequencies lower than 40 pixels, as an empirical cutoff. Although images were already interpretable by eye thanks to the phase-contrast edge-enhancement effect around the crystals, a phase-retrieval step was performed following Paganin et al. (2002) in order to ease the automation of crystal detection (see Section S2 in the Supporting information). After phase retrieval, crystals appeared as distinct solid objects of the expected shape, in moderate contrast to the background. The spherical metal beads are easily identifiable thanks to the strong absorption from the metal which gives a strong contrast. Finally, images were converted into binary images with different thresholds for the detection of crystals or beads. A particle search was performed within the region of interest (LCP sample) using the built-in functionality in ImageJ, setting appropriate ranges in particle area (in pixels) and sphericity. The particle area was set to match the expected sizes of the crystals, taking into account the effective pixel size of 0.325 µm. The sphericity was used to exclude artefacts (sphericity < 0.2) and to discriminate crystals from metal beads (sphericity > 0.9). A list of results was exported as a list of 2D coordinates in the prelocation image plane for crystals or metal beads. References were either the positions of metal beads or easily identifiable features – such as silicon nitride window corners or bigger crystals – in the absence of metal beads.
+
+
+[HEWL] Samples were transferred in cryogenic condition to the PXI beamline (X06SA) of the SLS and mounted on the standard goniometer endstation [Fig. 1 ▸(c)]. Three-dimensional beamline motor coordinates for the reference marks (or a subset of them if not all of them are visible) were extracted with the help of the bookmark feature (commonly used for pseudo-helical data collection) in the user interface DA+ (Wojdyla et al., 2018), in which the user manually selects positions of interest by mouse clicking. The scan-request message sent by DA+ contains the bookmark coordinates to be used as reference marks. The geometrical transform between corresponding reference marks in the beamline space and prelocation image plane was determined using the transformations.py package (Gohlke, 2006) written by Christoph Gohlke. This package is a Python library for calculating 4 × 4 matrices for various geometrical transformations of arrays of 3D homogeneous coordinates, including translation, rotation, scaling and superimposition, as well as for converting between rotation matrices. In particular, the functions superimposition_matrix and decompose_matrix of the transformations.py package were used to determine the rotation angles linking the coordinates of the reference marks in the image plane and beamline space. The rotation matrix was recomposed using the compose_matrix function of the transformations.py package and applied to the coordinates of the crystals in the image plane to obtain coordinates in the beamline space. Further details can be found in Section S3. A new scan-request message was built with the calculated crystal coordinates and passed to the automatic data-collection routine as if it resulted from a raster-location process in the serial data-collection software CY+ (Basu et al., 2019). On each sample, a series of still images with a given tilt angle were first collected for all crystal positions. The tilt angle was applied by adding an ω offset to the coordinates. Still images were collected with tilt angles 0, +5, +10, +15, −5, −10 and −15° on each crystal position with one image per tilt angle, with 0.1 s exposure per frame. The number of positions is given in Table 1 ▸. Specifically, for the COC IMISX lysozyme sample, seven still images with different tilts were collected at each of the 357 positions, i.e. 2499 still images in total. After collecting the still series, a rotation wedge (miniset) was collected at each of the same crystal positions, with 0.2° and 0.1 s exposure per frame and a total range of 15° per position for lysozyme (−7.5° to +7.5°), i.e. 75 frames per position. For SiN lysozyme, still-image series were collected at 233 pre­located positions, and the minisets with 15° rotation were collected from the first 137 positions. Two chips were used for the SiN PepTSt sample. Still-image series were collected from both chips with 922 positions, and minisets were collected from chip 1 only (474 positions) with a 10° total rotation per position (−5° to +5°), i.e. 50 frames per position. The sample-to-detector distance was set to 200 mm. The beamline was set up to an energy of 12.4 keV and a beam size of 20 (h) × 10 µm (v). The full flux of 1.3 × 1012 photons s−1 was used to collect all the datasets.
+
+
+[HEWL] Still series were processed with the CrystFEL suite (White et al., 2012, 2016) version 0.6, with the unity model in partialator (Table 1 ▸). Rotation wedges were processed with XDS and XSCALE (Kabsch, 2010) using an automatic serial crystallography pipeline (Basu et al., 2019). A resolution cutoff in CC1/2 of ∼0.3 was manually applied to all datasets. Structures were phased by molecular replacement using Phaser (McCoy et al., 2007) with PDB entries 5d5f and 5d58 (Huang et al., 2016) as search templates for lysozyme and PepTSt, respectively. Phenix.refine (Afonine et al., 2012) was used to refine all structures. Data-collection parameters and refinement statistics are reported in Table 1 ▸. Dose values were calculated using the program RADDOSE-3D (Zeldin et al., 2013).
+
+|  | Lysozyme |  |  |  | PepTSt |  |
+|---|---|---|---|---|---|---|
+| Support | COC IMISX |  | Silicon nitride sandwich |  | Silicon nitride sandwich |  |
+| PDB code | 6yob | 6yoc | 6yod | 6yoe | 6yof | 6yog |
+| Data-collection mode | Rotation wedges | Still series with tilt | Rotation wedges | Still series with tilt | Rotation wedges | Still series with tilt |
+| No. of samples used | 1 | 1 | 1 | 1 | 1 | 2 |
+| No. of positions collected | 357 | 357 × 7 | 137 | 233 × 7 | 474 | 922 × 7 |
+| Indexing success rate† | 263/357 = 73.7% | 1511/2499 = 60.5% | 114/137 = 75% | 1051/1631 = 64.4% | 322/474 = 68.0% | 3384/6454 = 52.7% |
+| No. of merged images | 8250 images from 110 wedges | 1511 still images | 4500 images from 60 wedges | 1051 still images | 7350 images from 147 wedges | 3384 still images |
+| Space group | P43212 | P43212 | P43212 | P43212 | C2221 | C2221 |
+| Unit-cell parameters |  |  |  |  |  |  |
+| a, b, c (Å) | 79.17, 79.17, 38.24 | 78.70, 78.70, 37.79 | 78.99, 78.99, 38.19 | 78.50, 78.50, 40.46 | 102.45, 110.7, 111.18 | 102.43, 110.7, 111.28 |
+| α, β, γ (°) | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 | 90, 90, 90 |
+| Resolution (Å) | 39.60–1.85 (1.89–1.85) | 55.65–1.85 (1.89–1.85) | 39.49–1.60 (1.64–1.60) | 55.51–1.85 (1.89–1.85) | 46.52–2.45 (2.51–2.45) | 75.18–2.30 (2.39–2.3) |
+| R meas or R split ‡ | 0.25 (7.79) | 0.24 (0.95) | 0.21 (12.17) | 0.26 (1.20) | 0.47 (70.4) | 0.17 (2.15) |
+| 〈I/σ(I)〉 | 7.89 (0.52) | 3.59 (1.32) | 13.58 (0.86) | 2.30 (0.85) | 13.01 (1.34) | 3.73 (0.93) |
+| Completeness (%) | 99.4 (94.4) | 100 (100) | 99.7 (96.9) | 100 (96.4) | 100 (100) | 100 (99.95) |
+| Multiplicity | 17.44 (15.4) | 31.10 (16.7) | 40.98 (36.73) | 11.29 (5.6) | 52.17 (46.73) | 51.90 (32.6) |
+| CC1/2 | 0.99 (0.27) | 0.70 (0.34) | 0.99 (0.26) | 0.90 (0.22) | 0.99 (0.56) | 0.92 (0.33) |
+| Refinement |  |  |  |  |  |  |
+| Resolution (Å) | 39.58–1.85 | 55.98–1.85 | 39.49–1.60 | 55.51–1.85 | 49.55–2.45 | 55.64–2.30 |
+| No. of unique reflections | 10828 | 10612 | 16419 | 11268 | 23579 | 28440 |
+| R work/R free | 0.21/0.24 | 0.22/0.24 | 0.19/0.21 | 0.26/0.28 | 0.22/0.27 | 0.24/0.27 |
+| No. of atoms |  |  |  |  |  |  |
+| Protein | 1000 | 1000 | 1000 | 1000 | 3546 | 3475 |
+| Ligand/ions | 19 | 19 | 29 | 21 | 463 | 463 |
+| Water | 75 | 53 | 99 | 55 | 73 | 77 |
+| B factors (Å2) |  |  |  |  |  |  |
+| Protein | 33.75 | 33.33 | 31.66 | 46.82 | 68.55 | 57.31 |
+| Ligand/ions | 41.47 | 41.5 | 46.16 | 59.91 | 83.20 | 69.03 |
+| Water | 36.45 | 35.85 | 39.14 | 48.15 | 59.97 | 48.79 |
+| R.m.s. deviations |  |  |  |  |  |  |
+| Bond lengths (Å) | 0.008 | 0.005 | 0.016 | 0.003 | 00002 | 0.002 |
+| Bond angles (°) | 0.90 | 0.68 | 1.38 | 0.46 | 0.55 | 0.55 |
+| Ramachandran plot |  |  |  |  |  |  |
+| Favored (%) | 97.64 | 98.43 | 99.21 | 97.64 | 98.68 | 97.74 |
+| Allowed (%) | 2.35 | 1.57 | 0.79 | 2.36 | 1.32 | 2.26 |
+| Outliers (%) | 0 | 0 | 0 | 0 | 0 | 0 |
+| MolProbity clashscore | 4.03 | 1.51 | 2.98 | 3.51 | 6.36 | 5.86 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

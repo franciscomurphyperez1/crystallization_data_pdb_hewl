@@ -1,0 +1,159 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9ORX
+PDB title: X-ray diffraction structure of lysozyme complexed with N,N',N"-triacetylchitotriose from a cocktail-soaked crystal
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Single-crystal XRD structures of lysozyme and lysozyme–ligand complexes: 9ORW (), 9ORV (), 9ORY (), and 9ORX ().
+
+=== PAPER TEXT (paragraph_text, section: 'Protein Crystallization. / MicroED Sample Preparation. / MicroED Data Acquisition. / MicroED Data Processing and Structure Determination. / nMS of On-Grid Material. / Verification of On-Grid Protein Integrity within Crystals by Gel Electrophoresis. / nMS of Protein–Ligand Binding in Solution. / Single Crystal XRD and NMS of Macroscopic Crystals. / Fixed-Target Serial Synchrotron X-Ray Crystallography Data Collection and Processing. / LC-MS of E-64 and Natural Product Analogs. / Intact Protein LC–MS. / Papain–Inhibitor Activity Inhibition Assay. / Synthesis of Crude E-64 and E-64 Analogs. / ArrayED Ligand Printing and On-Grid Soaking.' [cryst_sec]) ===
+Twice-crystallized papain extract from papaya latex in buffered aqueous suspension at approximately 25 mg/mL protein concentration was purchased from Sigma and used for crystallization experiments without further purification. Crystals formed by vapor diffusion in sitting drop trays, where the commercial papain suspension was mixed with methanol at a 1:2 volume ratio of papain to methanol. A volume of 15 μL was typically targeted in each well, incubated with a reservoir solution containing 59% methanol and 889 mM NaCl. Large single crystals suitable for single-crystal XRD would typically grow within 48 h under these conditions. Such crystals were resuspended in 5 to 10 μL of reservoir solution, crushed by repeated pipetting, and used to seed fresh crystals by transferring small amounts of crystal fragments with horsehair and streaking across a freshly prepared sitting drop prior to incubation. For cocrystallization experiments, each potential ligand was dissolved in 66% methanol and included in the crystallization well, such that it was present at 1.6 times molar excess of papain in the well.
+
+[HEWL] ## Hen egg-white lysozyme (HEWL).
+
+[HEWL] HEWL lyophilized powder was purchased from Sigma and resuspended at 100 mg/mL in 80 mM Sodium Acetate pH 4.8. Crystals were formed by vapor diffusion in sitting well drop trays. The HEWL solution was mixed 1:1 with 80 mM sodium acetate pH 4.8 for a final concentration of 30 μL in each well. The sitting drop was incubated with a reservoir containing 800 mM NaCl and 80 mM sodium acetate pH 4.8. Large crystals grew within 48 h. For cocrystallization with N,N′,N-triacetylchitotriose, 10 mM N,N′,N″-triacetylchitotriose was included in the crystallization buffer.
+
+
+Escherichia coli BL21 cells were transformed with the plasmid pET-blaCTX-M and cultured in 2×YT medium supplemented with 2 M sorbitol, 50 mM betaine, and 50 μg/mL each of ampicillin and kanamycin. Cultures were incubated at 37 °C until an optical density of 0.6 (OD600) was reached, at which time protein expression was induced with the addition of 0.25 mM isopropyl β-D-1-thiogalactopyranoside (IPTG). Cultures were incubated overnight at 25 °C with vigorous shaking. Cells were harvested by centrifugation at 4,000× g for 15 min at 4 °C. The cell pellet was resuspended in lysis buffer containing 10 mM MES (pH 6.0) and 2 mM EDTA at 0.4 mS/cm conductivity. Cells were lysed by ultrasonication, and the lysate was clarified by centrifugation at 45,000 rpm for 1 h at 4 °C. Supernatant was diluted with lysis buffer to a conductivity of 1.4 mS before purification. Protein purification was carried out using ion exchange chromatography on a HiTrap CM Sepharose column equilibrated with 50 mM 2-(N-morpholino)ethanesulfonic acid (MES) buffer (pH 6.0) containing 2 mM EDTA, with a 0 to 0.15 M NaCl elution gradient. Eluted fractions were pooled, concentrated, and further purified using a HiPrep 16/60 Sephacryl S-300 HR size exclusion column in storage buffer (10 mM Tris pH 7.0, 50 mM NaCl, 2 mM EDTA). The protein was concentrated to 25.7 mg/mL and crystallized by vapor diffusion, either in hanging or sitting drop, against a reservoir solution of 1.4 M potassium phosphate pH 7.9. Large crystals suitable for single crystal XRD were grown by mixing the protein solution with the reservoir solution at a 1:1 volume ratio, while showers of smaller crystals suitable for MicroED could more rapidly be grown by adding preexisting CTX-M-14 β-lactamase microcrystal seeds to the drop.
+
+
+
+Crystals were resuspended in their sitting drops in a solution of 59% (v/v) methanol and 296 mM NaCl, and crushed by repeated pipetting to produce a 5 μL slurry of microcrystalline fragments. For structure determination of apo-form papain and ligand-soaked papain crystals, 0.5 μL of 500 mM DTT was added to the slurry. For each ligand soaking experiment, 4 μL of ligand solution (5.1 mM pure E-64, or between 1 to 2 mM crude E-64 or E65-A65) was added to the crystal slurry a set amount of time prior to plunge freezing. For pure E-64, samples were frozen 30 s, 4 min, and 10 min after the ligand was added. For microcrystals soaked with protease inhibitor cocktail, samples were frozen both 10 min and 4 h after adding the cocktail (purchased from Sigma as a powder and dissolved to its solubility limit). For microcrystals soaked with crude E-64 and crude E-64-A65, samples were frozen 4 h after ligand was added to the slurry. For papain–ligand cocrystals, no additional treatment was delivered after crushing crystals into slurries prior to freezing.
+
+All cryoEM samples were prepared on R2/1 Quantifoil holey carbon grids with a copper mesh. Grids were glow discharged using a PELCO easiGlow system on each side for 30 s each, with a plasma current of 15 mA, then mounted in an FEI Vitrobot with a humidity-saturated chamber held at 12 °C. 1 μL of 66% methanol was loaded on the back side of each grid, and 1.5 μL crystal slurry was loaded on the front. Excess solvent was blotted away from the grid by manually contacting only the back side with a piece of filter paper gripped in a long pair of tweezers for 10 s. An additional 1 μL of 66% (v/v) methanol was then quickly added to the same side of the grid crystals had been applied to wash away excess salt from the mother liquor and immediately blotted away, once again by blotting only the back side of the grid. The grid was then plunge frozen in liquid ethane and stored under liquid nitrogen until transferred to the TEM.
+
+[HEWL] ## HEWL.
+
+[HEWL] HEWL crystals were resuspended in their reservoir solution and crushed by repeated pipetting. For ligand soaking experiments, crystal slurries prepared in this manner were mixed at a 1:1 volume ratio with 5 mM N,N′,N″-triacetylchitotriose, or with a 1:1 mixture of 10 mM N,N′,N″-triacetylchitotriose and saturated protease inhibitor cocktail from Sigma. 1 μL of reservoir solution was loaded on the back side of each grid, and 1.5 μL crystal slurry was loaded on the front. Grids were then backblotted as detailed above for papain and plunge-frozen.
+
+
+CTX-M-14 β-lactamase crystals were resuspended in 0.5 M potassium phosphate pH 7.9 and crushed by repeated pipetting. For ligand soaking experiments, crystal slurries prepared in this manner were mixed at a 1:1 volume ratio with 5 mM avibactam, or with a 1:1 mixture of 10 mM avibactam and saturated protease inhibitor cocktail from Sigma. 1 μL of 0.5 M potassium phosphate pH 7.9 was loaded on the back side of each grid, and 1.5 μL crystal slurry was loaded on the front. Grids were then backblotted and plunge-frozen.
+
+
+[HEWL] MicroED data were collected at a ThermoFisher Scientific Talos F200C TEM operating at 200 keV, equipped with both a Direct Electron Apollo detector with a native frame rate of 60 Hz (), and a Ceta-D scintillator-based camera. A side-entry cryotransfer holder was used to preserve each grid used for data collection at 100 K. A typical data collection session spanned 2 to 4 h, where for each sample, a grid atlas was first acquired at 155× magnification on the DE Apollo using SerialEM (~30 min) (SI Appendix, Fig. S6 D, G, and J). Promising thin crystals with sharp edges were identified from these maps, navigated to, and a static diffraction pattern was acquired (SI Appendix, Fig. S6 E, H, and K). Crystals that diffracted well, producing many reflections to high scattering angles, were added to a list of potential targets (30 min to 1 h). At this stage, an assessment could be made on if the sample was likely to produce a series of useful diffraction datasets; if the distribution of crystals on the grid was too sparse, the vitreous ice layer surrounding the majority of crystals too thick, or the crystals themselves thicker than ~500 nm or damaged by the soaking treatment, the session was ended and a new sample prepared for the conditions of interest. Promising crystals were aligned to eucentricity at higher magnification using imaging-mode settings at 4,300× magnification, spot size 11, with the C2 lens condensed to ~44.8%. This configuration gave an electron beam flux density of approximately 0.01 e−/Å2s on the sample, which was suitable for minimizing dose delivered to each crystal prior to diffraction data collection. Diffraction was measured by centering each crystal of interest within a 100 μm diameter selected area aperture projecting an area approximately 3 μm in diameter onto the specimen, and illuminating the crystal in diffraction mode with a parallel beam, configured at spot size 10 with a C2 lens current of ~45.5% and a virtual camera length of 960 mm. This configuration produced an electron beam flux density of approximately 0.03 e−/Å2s on the sample. A single 3 s diffraction exposure was acquired on each crystal using the Ceta-D detector to assess whether it diffracted well, while subsequent acquisition was performed on the DE Apollo. Continuous-rotation tilt series in diffraction mode were acquired on each crystal targeting as wide an angular wedge as was achievable without the crystal of interest becoming obstructed, typically no more than 120°. Depending on an initial assessment of diffraction quality of the crystal, one of two data collection schemes was performed. For papain crystals that diffracted well, to high resolution, the stage rotation speed was set to 0.6°/s, paired with 90-frame integration on the DE Apollo, to produce a movie of images corresponding to 1.5 s effective exposures and 0.9°/frame oscillations through reciprocal space. For more weakly diffracting papain crystals, the stage rotation speed was set to 0.3°/s paired with 180-frame integration on the DE Apollo, as allowing greater electron flux per final frame of the movie positively influenced the measurable diffraction signal. However, this slower configuration typically necessitated the merging of more partial datasets to achieve high data completeness, as crystals would suffer from radiation damage prior to completing a tilt series. In general, for papain, the faster acquisition strategy was more ideal for recording high-completeness datasets with more favorable data reduction statistics. For all data acquired on HEWL and CTX-M-14 β-lactamase samples, the 0.3°/s modality was used, as radiation damage did not appear to drastically compromise datasets acquired in this manner. Acquisition of each diffraction movie took approximately 3 to 6 min. All movies were collected using a binning factor of two during acquisition, such that frames were 4,096 × 4,096 pixels in size. Following MicroED data collection, grids were recovered into liquid nitrogen and stored until they could be analyzed by nMS.
+
+
+[HEWL] All MicroED movies from the DE Apollo camera were saved in MRC file format and converted to SMV image stacks using a script developed in-house and run using MATLAB version 2023b. The only modification made to pixel values in these movies during conversion was a universal addition of 1 to all pixels, such that no counts of zero were present in the converted images. Indexing and data reduction was performed using XDS (), and scaling and merging were performed using XSCALE (). For each dataset, phase retrieval was achieved by molecular replacement with a known model of apo-form papain (PDB ID: 9PAP) (), apo-form lysozyme (PDB ID: 1DPX) (), or apo-form M-14 β-lactamase (PDB 1YLT) () using PHASER (). Structure refinement was performed in PHENIX () by the following strategy: Reference model restraints from the original search model from the PDB were applied, while three cycles of refinement of XYZ coordinates in real and reciprocal space, group B-factors, and occupancies were performed. The model and map were then examined in COOT, and the model was edited to better agree with the measured data as indicated by maps in the Fo − Fc map. Water molecules were modeled in where positive peaks in the Fo − Fc map exceeding three sigma levels were found, if a hydrogen-bonding partner between 2.5 and 3.3 Å distance from the site was present and if they were not identified as close contacts with protein or other solvent atoms. Following these modifications, refinement was repeated in PHENIX, and this procedure was iteratively performed until no more modifications to the model were warranted. In the latter cycles of refinement, individual B-factors, rather than group B-factors, were refined only if doing so lowered the free R-factor and narrowed the gap between Rwork and Rfree. For papain–ligand complexes, as much refinement as was possible was performed prior to modeling any ligand in the active site. If evidence of a ligand was present in the Fo − Fc map in the form of strong peaks stemming from the active cysteine 25 residue and exceeding three sigma levels, the ligand was modeled prior to the final cycles of refinement. A 1.8 Å restraint, with an allowed SD of 0.02 Å, on the bond distance between the sulfur atom of Cys25 and the covalently bound carbon atom of the ligand was applied in PHENIX, and the occupancies of all ligand atoms were refined together as a group. The same ligand building strategy was performed for ligand-bound structures of lysozyme and CTX-M-14. No bond length restraint was required for refinement of lysozyme ligand bound structures, while a 1.38 Å restraint, with an allowed SD of 0.02 Å was enforced between the oxygen atom of the serine 70 sidechain and the acyl-forming carbon of avibactam.
+
+
+[HEWL] On-grid material was harvested by removing the grid from liquid nitrogen, allowing it to thaw, and immediately pipetting 7 µL of 150 mM ammonium acetate onto the grid surface. Repeated pipetting was done to dislodge and dissolve material on the grid, and once the sample was fully dissolved it was subjected to nMS analysis. Mass spectra were measured using a Thermo Q Exactive Plus UHMR Orbitrap instrument (Thermo Fisher Scientific, Bremen, Germany). NanoESI glass capillaries were pulled and coated with gold in-house. Samples were loaded into the gold coated capillary tubes and a 1.0 to 1.4 kV voltage was applied to the nanoESI source. All mass spectra are collected at a resolution of 12,500 at m/z 400 and instrument tuning parameters are listed in SI Appendix, Table S19. Native mass spectra were deconvoluted using UniDec (version 7.0.2), a software tool for Bayesian deconvolution of mass spectra (). Spectra were imported as Thermo raw data and processed with the following parameters for each protein crystal target. Papain: mass range of 5,000 to 50,000 Da, charge state range of 1 to 20, m/z range from 2,000 to 4,000, with masses sampled every 1 Da. HEWL: mass range of 1,000 to 50,000 Da, charge state range of 1 to 20, m/z range from 1,500 to 3,000, with masses sampled every 1 Da. CTX-M-14: mass range of 1,000 to 50,000 Da, charge state range of 1 to 20, m/z range from 2,000 to 4,000, with masses sampled every 1 Da.
+
+
+Microcrystalline protein samples were harvested from TEM grids as described above. Protein solutions were diluted to 0.25 mg/mL in 100 mM ammonium acetate and a total of 2 μg was loaded into each well. All samples were brought to a final concentration of 100 mM DTT and 1× NuPAGE™ LDS Sample Buffer (4×). 10 μL of SeeBlue™ Plus2 Prestained Protein Standard was loaded into the ladder. All samples were loaded onto Invitrogen™ NuPAGE™ Bis-Tris Mini Protein Gels, 4 to 12%, 1.0 to 1.5 mm 9-well gel and ran at 110 V for 50 min. Gels were stained with SimplyBlue™ SafeStain for visualization.
+
+
+All protein solutions were buffer exchanged into 150 mM ammonium acetate and diluted to 1 to 50 μM before loaded onto ESI tips. Ligands were added to the binding assays at an equimolar ratio of ligand to protein prior to nMS measurement.
+
+
+Macroscopic crystals, both unliganded and in complex with ligands, were mounted on Mitegen loops and flash-frozen under a nitrogen stream at 100 K. Ligand soaking and cocrystallization conditions matched the relative stoichiometry between protein and ligand used for the MicroED soaking experiments, though a longer 20 h soaking time was applied to allow sufficient time for the compound to diffuse through the crystal of interest. Complete XRD datasets were collected using a Rigaku FRE+ rotating anode X-ray diffractometer equipped with a Cu Kα source (λ = 1.54 Å) and a Rigaku HTC detector. Data were acquired with 2-min integrated exposures over 0.5° oscillations per frame, with total collection times of approximately 26 h per crystal. The detector was positioned at a distance of 78 mm from the crystal, mapping a resolution of 1.4 Å at the edge of the detector field.
+
+Equivalent crystals were prepared for nMS by sequentially washing them in three 10 µL aliquots of 500 mM ammonium acetate to remove excess crystallization solution. Following the washes, crystals were dissolved in 10 µL of a working buffer containing 150 mM ammonium acetate to promote complete dissolution. The resulting samples were centrifuged at 10,000× g for 5 min to ensure the removal of any residual crystal fragments. The supernatant was then transferred into glass capillaries for analysis.
+
+
+All SSX experiments were performed at the European Synchrotron Radiation Facility (ESRF) at beamline ID29 (). 5 µL of a concentrated slurry of papain microcrystals, either in apo-form or presoaked with a solution of E-64 or natural product analogs, was loaded between two faces of mylar foil and allowed to spread by capillary action. This film was loaded onto a fixed target chip and rastered while illuminated by an 11.56 keV X-ray beam delivering a series of 90 µs pulses at >1.2 × 1015 photons per second flux. Diffraction was acquired using the MXCuBE-Web software () on a Jungfrau 4 M detector, and frames containing diffraction were identified in real-time by the LimA2 software (). Reflections from these hits were indexed using the MOSFLM () and xGandalf routines () facilitated by CrystFEL (), with the most likely known unit cell and space group symmetry for papain enforced. Data were scaled in CrystFEL, after which phasing and refinement were performed by the same protocol as described above for single-crystal data.
+
+
+E-64 and analogs were diluted to a final concentration of 1 mg/mL, and 1 μL injections were used for each run. Samples were separated by reversed-phase liquid chromatography through a C18 column (Poroshell 120 HPLC Column 2.7 μm 3.0 × 50 mm) with a gradient flow from 0% ACN 0.1% formic acid to 100% ACN 0.1% formic acid at a flow rate of 0.6 mL/min over a course of 15 min. The samples were analyzed with an Agilent 6545 quadrupole time of flight (Q-TOF) LC-MS in positive ion mode with a 1260 Infinity LC system.
+
+
+Samples were crystallized, and papain was purified using the same method employed for ED-MS. For the preparation, samples were incubated at 57 °C for 1 h under either reducing conditions (2 mM TCEP) or nonreducing conditions (no TCEP). Subsequently, 4 mM iodoacetamide was added to alkylate the protein, and the reaction was carried out for 30 min in the dark. The reaction was quenched with 8 mM TCEP. The final reaction volume was adjusted to 30 µL, with the protein concentration standardized to 1 mg/mL as determined by NanoDrop absorbance at A280. For LC–MS analysis, 5 µL of the 1 mg/mL sample was injected onto a C18 column (ZORBAX Reversed-Phase 2.7 μm 2.1 × 150 mm). Separation was performed using a gradient elution from 0% ACN 0.1% formic acid to 100% ACN 0.1% formic acid at a flow rate of 0.8 mL/min over 15 min on an Agilent 6530 Q-TOF LC-MS system in positive ion mode coupled with a 1260 Infinity LC system.
+
+
+To test the inhibition efficiency of natural product E-64 analogs against papain, a series of cleavage inhibition assays were performed against the 150 kDa antibody OKT9, which is cleaved by papain. Solutions of OKT9, twice-crystallized papain extract, and E-64 analogs were diluted to working concentrations of 1 mg/mL, 1.25 mg/mL, and 2 mM respectively in digestion buffer (20 mM sodium phosphate pH 7.0, 10 mM EDTA). Reactions were carried out at a 1:10 papain:OTK9 mass ratio in 25 μL volumes testing cleavage ability in either the absence of E-64 analogs, or presence of E-64 analogs at 0.4 mM concentration. Reactions were carried out at 37 °C for 5 to 6 h before quenching by snap freezing the mixture in liquid nitrogen. Cleavage activity was assessed by SDS-PAGE, comparing inhibited and uninhibited lanes to OKT9 untreated with papain, where disappearance of a band at the 150 kDa position indicating OKT9 was taken as evidence of papain activity.
+
+
+Biosynthetic ligands were generated in one-pot reactions by adding precursor compounds to a solution containing the bioactive enzymes Cp1B and Cp1D, which catalyze the two-step reaction resulting in E-64 and its analogs. For the production of E-64, 100 μL reactions containing 50 mM sodium phosphate buffer 8.0, 25 μM Cp1B, 25 μM Cp1D, 5 mM (±)-trans-epoxy-succinic acid, 2.5 mM L-leucine, 5 mM agmatine, 10 mM ATP, and 10 mM MgCl2 were incubated at 30 °C for 16 h. Reactions producing E-64-A65 were prepared identically to those for E-64, but substituting the L-leucine group with 2.5 mM 2-amino-2-cyclobutylacetic acid and agmatine with 5 mM 1,8-diaminooctane. Following reaction completion, crude mixtures were spun through a 30 kDa Amicon concentrator tube to filter out the Cp1B and Cp1D enzymes. The flow-through from these spins containing the product inhibitors were used in subsequent experiments.
+
+
+Using a Scienion S3 microarrayer, droplets of a ~26 mM solution of E-64 (250 to 350 pL volume per drop) were automatically printed onto Quantifoil R2/2 Formvar/Carbon 200 Mesh Cu TEM grids in a 12 × 12 pattern, with one droplet per grid square (SI Appendix, Fig. S15 A and B). After drying, the printing process was repeated on the same grid to increase the amount of E-64 present. The grids were allowed to dry and stored under ambient conditions at room temperature until used for mixing with papain crystals and freezing. 2 μL of 66% methanol was added to the arrayed face of the grid and mixed for approximately 1 min by repeated pipetting. Grids were mounted in an FEI Vitrobot with a humidity-saturated chamber held at 12 °C. 1 μL of 66% methanol was loaded on the back side of each grid, and 1.5 μL crystal slurry pretreated with DTT was loaded on the front. The microcrystal slurry was allowed to mix with E-64 by incubating on the grid within the Vitrobot chamber for 5 min. After this waiting period, the grid was manually back blotted as described above, and plunge frozen into liquid ethane (SI Appendix, Fig. S15A).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

@@ -1,0 +1,27 @@
+{
+  "entry_id": "7S4W",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "their crystals grown on-site in 0.1 M sodium acetate (pH 3.0), 18% (w/v) sodium chloride and 6% PEG 400 for lysozyme ... using the batch method described previously (Martin-Garcia et al., 2017)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "their crystals grown on-site in 0.1 M sodium acetate (pH 3.0), 18% (w/v) sodium chloride and 6% PEG 400 for lysozyme ... using the batch method described previously (Martin-Garcia et al., 2017)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "mother_liquor",
+      "evidence": "their crystals grown on-site in 0.1 M sodium acetate (pH 3.0), 18% (w/v) sodium chloride and 6% PEG 400 for lysozyme ... using the batch method described previously (Martin-Garcia et al., 2017)."
+    }
+  ],
+  "note": "Batch method growth solution only; paper describes no separate soak/harvesting/cryo stage for HEWL specifically."
+}

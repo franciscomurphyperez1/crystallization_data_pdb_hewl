@@ -1,0 +1,136 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7CDQ
+PDB title: Lysozyme room-temperature structure determined by SS-ROX combined with HAG method, 83 kGy (3000 images)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: 7cdq
+
+=== PAPER TEXT (paragraph_text, section: 'Experimental' [methods_filtered]) ===
+[HEWL] Hen egg-white lysozyme microcrystals were prepared following the protocols of Falkner et al. (2005) and Nango et al. (2015) with some modifications. Lysozyme powder (catalogue No. L6876-5G, Lot No. SLBT5180, Sigma–Aldrich) was dissolved in 10 mM sodium acetate pH 4.6 to a concentration of 40 mg ml−1. The lysozyme from this lot has a property to generate numerous microcrystals when used in crystallization. 100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf). Crystal growth was stopped by adding 800 µl 2.4 M sodium malonate pH 3.1, 3.6%(w/v) PEG 6000 to decrease the lysozyme concentration. The size of the crystals can be controlled by changing the time of crystal growth. The suspension of microcrystals was then spun down at 3000g. After the removal of the supernatant, 2.4 M sodium malonate pH 3.1 was added to resuspend the microcrystals at a concentration of 4 × 107 ml−1, which was measured by counting the number of crystals using a cell-counter plate (catalogue No. 177-112C, Watson Bio Lab) under a stereomicroscope. Microcrystals of around 15 µm were used in this study to collect diffraction data to better than 2 Å resolution to enable the detection of small structural changes caused by local radiation damage.
+
+
+[HEWL] The lysozyme microcrystals were loaded onto a specially designed square polyimide mesh-loop with a size of 2 × 2 mm that had regularly arranged windows of 40 × 40 µm with a 10 µm line of polyimide between them (Protein Wave Corporation; Figs. 1 ▸ a and 1 ▸ b). The thickness of the mesh was 25 µm. After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick. During this process, a substantial amount of crystal suspension was extruded to the back side through the mesh windows. The excess crystal suspension was removed together with the excess PVA. After mounting the mesh-loop on the goniometer, air with a relative humidity (RH) of 73% was blown from the spindle direction at a flow rate of 8 ml min−1. Before equilibrium under the humidity-controlled air, the PVA solution has sufficient fluidity that the crystals diffuse into the PVA. We observed that the microcrystals were coated by the PVA glue using an optical microscope, as shown in Supplementary Fig. S1. The humidity controller used in this study was a HUM1-F (Rigaku). The temperature of the humidity-controlled air was determined by the temperature of the experimental hutch, which was controlled at 25°C. To stabilize the air flow and maintain constant humidity around the crystal, the mesh-loop was surrounded by a polyether ether ketone (PEEK) film extending from the nozzle of the humidity blower (Fig. 1 ▸ c). The thickness of the PEEK film was 12 µm. A side view of the mesh-loop onto which sample was loaded is shown in Supplementary Fig. S2, showing that the thickness of the PVA is marginal.
+
+
+Data collection was performed on BL41XU at SPring-8 (Hasegawa et al., 2013) using a wavelength of 1 Å. The beam size was 10 × 8.7 µm (vertical × horizontal; FWHM) and the photon flux without attenuation was 4.8 × 1012 photons s−1. The beam profile deviated from a Gaussian profile because the horizontal beam size was shaped using a slit at the secondary source, and the vertical beam size of 10 µm was obtained by changing the glancing angle of the focusing mirror from the best focus. The detector was an EIGER X 16M (Dectris) with a camera distance of 180 mm. Diffraction data were collected by SS-ROX; 100 horizontal helical scans were performed at 20 µm intervals in the vertical direction. In each helical scan, 222 images were collected with a translation step of 9 µm per image and a rotation step of 0.25° per image. A total of 14 data sets were collected using seven different dose conditions, 21, 42, 83, 210, 420, 830 and 1700 kGy, to inspect the influence of radiation damage (Table 1 ▸). These data are referred to in the following as LXXk-1 and LXXk-2 for the first and second data sets, respectively, where XX represents the dose in kGy. The dose was adjusted by combining the frame rate of the detector and attenuation of the incident beam intensity, which resulted in the use of different dose rates except for the data sets L420k, L830k and L1700k (Table 1 ▸). The dose was estimated using RADDOSE-3D (Zeldin, Gerstel et al., 2013), assuming a uniform beam profile of 10 × 8.7 µm (vertical × horizontal; FWHM) and crystal dimensions of 15 × 15 × 15 µm. The condition in which the beam completely passed through a crystal was used to estimate the dose in the helical scan. The average dose-exposed region (Zeldin, Brockhauser et al., 2013) was used as a metric for the absorbed dose.
+
+The contribution of background scattering from the PEEK film, PVA and polyimide of the mesh-loop was evaluated by collecting four scattering images: (i) without the PEEK film and the mesh-loop, (ii) with the PEEK film without mounting the mesh-loop, (iii) with the PEEK film and a PVA-coated mesh-loop by illuminating with X-rays at the center of a window of the mesh-loop and (iv) with the PEEK film and a PVA-coated mesh-loop by illuminating with X-rays at the polyimide of the mesh. All data were collected with a 1 s exposure time and an oscillation of 0.25° using a 9.8 × 9.4 µm (vertical × horizontal) beam with a photon flux of 5.6 × 1012 photons s−1 and a camera distance of 180 mm.
+
+Hit images were identified using the spot-finding software SHIKA (Hirata et al., 2019), which uses Cheetah (Barty et al., 2014) to find diffraction spots in each image. Images containing more than three spots within 5 Å resolution were assigned as hit images. Hit images were indexed and integrated with indexamajig from CrystFEL version 0.8.0 (White et al., 2016) using DirAx (Duisenberg, 1992) for indexing. After applying the Lorentz factor correction using the script correct_stream_nonempirical.py (https://github.com/keitaroyam/yamtbx), CrystFEL streams were merged using process_hkl from CrystFEL version 0.7.0 with per-image linear scaling.
+
+[HEWL] Lysozyme structures were refined from an initial model which was prepared as follows: after all heteroatoms had been removed from the lysozyme structure determined at RT (PDB entry 4eta; Boutet et al., 2012), it was refined against data derived by merging 9000 images collected at 83 kGy. Two malonate ions, one sodium ion and 49 waters were incorporated into the structure during this refinement. No further waters or malonate ions were added, and no alternate conformations were modeled during refinement of the structures shown in Table 2 ▸. Phenix.refine (Afonine et al., 2012) and Coot (Emsley et al., 2010) were used for refinement and model building, respectively.
+
+The resolution of each data set was estimated by a CC1/2 versus resolution plot by fitting the function ½{1 − tanh[(s − d 0)/r]} × dcc − dcc + b that is used in AIMLESS (http://www.ccp4.ac.uk/html/aimless.html) in the CCP4 package (Winn et al., 2011), where s denotes the square inverse of the Bragg spacing and the other variables d 0, r, dcc and b are determined by least squares. In the original function in AIMLESS b is fixed at 1, whereas we introduced it as a variable because a number of the data sets, especially those prepared by merging small numbers of images, had a CC1/2 of less than 1 even in low-resolution shells.
+
+The root-mean-square difference (r.m.s.d.) between the two structures was calculated by LSQKAB (Kabsch, 1976) in the CCP4 package. The Wilson B factor (B Wilson) was calculated by phenix.xtriage (Zwart et al., 2005). The average B factors were calculated by MOLEMAN (Kleywegt et al., 2001). The molecular-graphics figures were prepared using PyMOL (version 2.3; Schrödinger).
+
+| Dose (kGy) | Dose rate (MGy s−1) | Data-set name | Transmission of filter (%) | Detector frame rate (Hz) | No. of hits | No. indexed | Hit rate (%) | Index rate (%) |
+|---|---|---|---|---|---|---|---|---|
+| 21 | 2.1 | L21k-1 | 9.49 | 100 | 8977 | 6715 | 40.4 | 74.8 |
+| L21k-2 | 9581 | 7371 | 43.2 | 76.9 |  |  |  |  |
+| 42 | 4.2 | L42k-1 | 19.4 | 100 | 9617 | 7696 | 43.3 | 80.0 |
+| L42k-2 | 13657 | 9548 | 61.5 | 69.9 |  |  |  |  |
+| 83 | 8.3 | L83k-1 | 40.1 | 100 | 12783 | 9240 | 57.6 | 72.3 |
+| L83k-2 | 7987 | 6557 | 36.0 | 82.1 |  |  |  |  |
+| 210 | 21 | L210k-1 | 94.2 | 100 | 9803 | 5677 | 44.2 | 57.9 |
+| L210k-2 | 5099 | 4003 | 23.0 | 78.5 |  |  |  |  |
+| 420 | 23 | L420k-1 | 100 | 54 | 12583 | 7615 | 56.7 | 60.5 |
+| L420k-2 | 6404 | 4591 | 28.8 | 71.7 |  |  |  |  |
+| 830 | 23 | L830k-1 | 100 | 27 | 5081 | 3320 | 22.9 | 65.3 |
+| L830k-2 | 15322 | 6886 | 69.0 | 44.9 |  |  |  |  |
+| 1700 | 23 | L1700-1 | 100 | 13 | 9856 | 5167 | 44.4 | 52.4 |
+| L1700-2 | 3471 | 2691 | 15.6 | 77.5 |  |  |  |  |
+
+No further waters or malonate ions were added, and no alternate conformations were modeled during refinement of the structures shown in Table 2 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

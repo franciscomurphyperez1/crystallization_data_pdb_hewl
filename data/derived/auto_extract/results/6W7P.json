@@ -1,0 +1,40 @@
+{
+  "entry_id": "6W7P",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Sodium acetate (Mallinckrodt Baker, Inc., Paris, KY, USA), sodium chloride (Fisher Scientific, Fair Lawn, NJ, USA), polyethylene glycol 6000 (Sigma-Aldrich, Merck KGaA, Darmstadt, Germany) were dissolved in ultrapure Milli-Q water (EMD Millipore, Merck KGaA, Darmstadt, Germany) and the stock solutions filtered through a 0.45-μm syringe filter."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "Sodium acetate (Mallinckrodt Baker, Inc., Paris, KY, USA), sodium chloride (Fisher Scientific, Fair Lawn, NJ, USA), polyethylene glycol 6000 (Sigma-Aldrich, Merck KGaA, Darmstadt, Germany) were dissolved in ultrapure Milli-Q water (EMD Millipore, Merck KGaA, Darmstadt, Germany) and the stock solutions filtered through a 0.45-μm syringe filter."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "Sodium acetate (Mallinckrodt Baker, Inc., Paris, KY, USA), sodium chloride (Fisher Scientific, Fair Lawn, NJ, USA), polyethylene glycol 6000 (Sigma-Aldrich, Merck KGaA, Darmstadt, Germany) were dissolved in ultrapure Milli-Q water (EMD Millipore, Merck KGaA, Darmstadt, Germany) and the stock solutions filtered through a 0.45-μm syringe filter."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme working solutions were made by weighing and dissolving the lysozyme in 50 mM sodium acetate buffer, pH 4.5."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paraton-N oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals from recovered crystallization boxes were harvested directly from the dialysis membrane using synthetic fiber cryo-loops imbibed in Paraton-N oil (Hampton Research, Aliso Viejo, CA, USA). The crystals were immediately plunged into liquid N2 for storage for data collection at the synchrotron."
+    }
+  ],
+  "note": "Non-standard setup: precipitant solution (sodium acetate + NaCl + PEG 6000) is delivered by a microfluidic pump into a chamber separated from the protein solution by a dialysis membrane, not mixed as a drop. No 'reservoir'-equivalent category applies cleanly, so this precipitant solution is reported_as='mother_liquor' since it is the solution the crystal equilibrates against through the membrane. Only one pH is stated in the text (4.5, for the protein stock); no separate growth- or harvest-stage pH is given."
+}

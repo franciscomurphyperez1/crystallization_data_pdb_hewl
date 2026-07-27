@@ -1,0 +1,12 @@
+{
+  "entry_id": "6HT2",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Crystals were grown using the hanging-drop vapor-diffusion method from an unbuffered 1:1 mixture of sample solution and reservoir solution consisting of 1.5 M NaCl, starting from the reported crystallization conditions (Berthou et al., 1983; Vaney et al., 2001)."
+    }
+  ],
+  "note": "Paper explicitly describes the crystallization as unbuffered, so no buffer component or pH value is reported. The single-crystal microfocus X-ray structure (this entry, per anchor text) grew in the same crystallization drop used for the ED nanocrystals -- no separate soak/cryo stage or additional chemical is described for it."
+}

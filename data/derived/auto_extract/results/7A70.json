@@ -1,0 +1,51 @@
+{
+  "entry_id": "7A70",
+  "ph": 8.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Crystals of HEWL were obtained in hanging drop by adding an aliquot of 2 µL of protein solution (0.5 mol/dm3 Tris-HCl, 8 mg/mL HEWL, pH 8.5) to 2 µL of reservoir buffer (0.5 mol/dm3 Tris-HCl, 0.7 mol/dm3 NaCl, pH 8.5) and stored at 4 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "drop",
+      "evidence": "Crystals of HEWL were obtained in hanging drop by adding an aliquot of 2 µL of protein solution (0.5 mol/dm3 Tris-HCl, 8 mg/mL HEWL, pH 8.5) to 2 µL of reservoir buffer (0.5 mol/dm3 Tris-HCl, 0.7 mol/dm3 NaCl, pH 8.5) and stored at 4 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Crystals of HEWL were obtained in hanging drop by adding an aliquot of 2 µL of protein solution (0.5 mol/dm3 Tris-HCl, 8 mg/mL HEWL, pH 8.5) to 2 µL of reservoir buffer (0.5 mol/dm3 Tris-HCl, 0.7 mol/dm3 NaCl, pH 8.5) and stored at 4 °C."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "tetraoxosilicic(IV) acid",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were afterwards soaked in tetraoxosilicic(IV) acid and titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH) solution, in different concentrations (20–100 mmol/dm3 in buffer at pH 8.5 for both precursors and 1.7 mol/dm3 for TiBALDH only) for 5 days."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH)",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were afterwards soaked in tetraoxosilicic(IV) acid and titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH) solution, in different concentrations (20–100 mmol/dm3 in buffer at pH 8.5 for both precursors and 1.7 mol/dm3 for TiBALDH only) for 5 days."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "buffer",
+      "reported_as": "ligand_soak",
+      "evidence": "The crystals were afterwards soaked in tetraoxosilicic(IV) acid and titanium(IV) bis(ammonium lactato)dihydroxide (TiBALDH) solution, in different concentrations (20–100 mmol/dm3 in buffer at pH 8.5 for both precursors and 1.7 mol/dm3 for TiBALDH only) for 5 days."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "the crystal used for data collection were cryo-cooled using 25% ethylene glycol in the mother liquor."
+    }
+  ],
+  "note": "5-day soak in TiBALDH/silicic acid solution is long enough (per project convention) that it likely represents the crystal's bulk/last-solution composition, not a brief dip. The soak buffer is only named generically as 'buffer' (pH 8.5), not identified by family. At the cryo step the paper says 'ethylene glycol in the mother liquor' but does not restate which specific salts/buffer that mother liquor contains (the original Tris-HCl/NaCl reservoir, or the more recent TiBALDH/silicic-acid soak solution) at that stage, so no separate cryo_soak rows were added for those chemicals beyond ethylene glycol itself."
+}

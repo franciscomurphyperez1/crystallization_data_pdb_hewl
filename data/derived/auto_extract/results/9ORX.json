@@ -1,0 +1,39 @@
+{
+  "entry_id": "9ORX",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Sodium Acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "HEWL lyophilized powder was purchased from Sigma and resuspended at 100 mg/mL in 80 mM Sodium Acetate pH 4.8."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The HEWL solution was mixed 1:1 with 80 mM sodium acetate pH 4.8 for a final concentration of 30 μL in each well. The sitting drop was incubated with a reservoir containing 800 mM NaCl and 80 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The sitting drop was incubated with a reservoir containing 800 mM NaCl and 80 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "N,N′,N″-triacetylchitotriose",
+      "reported_as": "ligand_soak",
+      "evidence": "For ligand soaking experiments, crystal slurries prepared in this manner were mixed at a 1:1 volume ratio with 5 mM N,N′,N″-triacetylchitotriose, or with a 1:1 mixture of 10 mM N,N′,N″-triacetylchitotriose and saturated protease inhibitor cocktail from Sigma. ... Ligand soaking and cocrystallization conditions matched the relative stoichiometry between protein and ligand used for the MicroED soaking experiments, though a longer 20 h soaking time was applied to allow sufficient time for the compound to diffuse through the crystal of interest."
+    },
+    {
+      "role": "additive",
+      "name_raw": "protease inhibitor cocktail (Sigma)",
+      "reported_as": "ligand_soak",
+      "evidence": "For ligand soaking experiments, crystal slurries prepared in this manner were mixed at a 1:1 volume ratio with 5 mM N,N′,N″-triacetylchitotriose, or with a 1:1 mixture of 10 mM N,N′,N″-triacetylchitotriose and saturated protease inhibitor cocktail from Sigma. ... Ligand soaking and cocrystallization conditions matched the relative stoichiometry between protein and ligand used for the MicroED soaking experiments, though a longer 20 h soaking time was applied to allow sufficient time for the compound to diffuse through the crystal of interest."
+    }
+  ],
+  "note": "PDB title specifies 9ORX is 'from a cocktail-soaked crystal', distinguishing it from a separate cocrystallized entry described elsewhere in the same paragraph ('For cocrystallization with N,N′,N-triacetylchitotriose, 10 mM ... included in the crystallization buffer') -- that cocrystallization-buffer sentence was NOT used for this entry since it describes a different variant. Instead, the ligand-soak recipe (1:1 mixture of 10 mM triacetylchitotriose + protease inhibitor cocktail) was matched to the title's 'cocktail-soaked' wording; the macroscopic-XRD paragraph confirms the same stoichiometry was used for macroscopic crystals with a longer 20 h soak. No pH is stated for the soak solution itself, so the growth-stage pH (4.8) is carried as the last explicitly stated value. No cryoprotectant is named for the flash-freezing step."
+}

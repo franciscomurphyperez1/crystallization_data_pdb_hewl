@@ -1,0 +1,53 @@
+{
+  "entry_id": "8WZR",
+  "ph": 5.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "20 mg/ml of HEWL in 0.1 M acetate buffer, pH3.0 was added into the equal volume of precipitant containing 28% NaCl and 8% PEG6000 in 0.1 M acetate buffer, pH3.0 at 17 °C (700 rpm)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[Mn(CO)3(wat)3]+ (from [Mn(CO)3(acetone)3](CF3SO3) precursor)",
+      "reported_as": "ligand_soak",
+      "evidence": "25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex. The mixture was then, syringe filtered (0.43 µm) to obtain a clear brown-yellow solution which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT followed by XFEL diffraction. [Mn(CO)3(wat)3]+ is known to form in situ by aquation of [Mn(CO)3(acetone)3](CF3SO3) and can react with HEWL."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex ... which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "25 µl of the brown oil was mixed with 0.5 ml of 0.1 M acetate buffer, pH5.0 containing 6% NaCl and vortex ... which was added into the HEWL microcrystals which was previously washed with 0.1 M acetate buffer, pH5.0 containing 6% NaCl and allowed to soak (cyclo-mixture) for 4–5 days at RT."
+    }
+  ],
+  "note": "8WZR (100 ns post-photoexcitation) uses the same Mn-soaking procedure as the paper's other deposited entries (8WZF/8WZG/8WZT/8WZV per ANCHOR TEXT); no entry-specific crystallization variant is described. pH taken as 5.0 (the 4-5 day soak stage) per rule 7, overriding the pH3.0 growth stage. A post-soak wash described for UV-vis/ATR-IR spectroscopy ('washed ... to remove unbounded metals' / 'used for absorption spectral measurement') was omitted as it concerns a spectroscopy characterization aliquot, not the XFEL diffraction crystal, and would only duplicate the same acetate/NaCl composition already captured under ligand_soak."
+}

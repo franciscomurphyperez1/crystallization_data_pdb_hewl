@@ -1,0 +1,151 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7BHK
+PDB title: Crystal structure of hen egg white lysozyme using drop-on-drop SFX method.
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[frontmatter] Data availabilityCoordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).
+[paragraph] Coordinates and structure factors that were generated during the course of this study have been deposited in the Protein Data Bank with the accession codes 7BHK (HEWL SACLA resting state), 7BHL (HEWL SACLA 0.2 s time point), 7BHM (HEWL SACLA 0.6 s time point), 7BHN (HEWL SACLA 2 s time point), 7BH3 (CTX-M-15 SACLA resting state), 7BH4 (CTX-M-15 SACLA 0.6 s time point), 7BH5 (CTX-M-15 SACLA 2 s time point), 7BH6 (CTX-M-15 DLS I24 resting state), and 7BH7 (CTX-M-15 DLS I24 10 min time point).
+
+=== PAPER TEXT (paragraph_text, section: 'Crystal preparation / Sample injection and mixing / Fluorescence measurements of calcium-sensitive dyes / Diffusion simulation / Enzyme assays / Diffraction data collection / Data processing / Reporting summary' [cryst_sec]) ===
+[HEWL] Hen egg white lysozyme (HEWL) crystals were grown by the rapid-mixing batch method. In brief, 2 mL of 50 mg mL−1 HEWL (Sigma L4919) dissolved in 20 mM sodium acetate pH 4.6 were pipetted to a 15 mL polypropylene tube and mixed with an equal volume of crystallization buffer (1 M citric acid, 20% (w/v) NaCl, 5% (w/v) PEG 6000, pH 3.0) with vortexing at 22 °C. Crystals nucleated almost immediately and were left for at least 1 h to reach the maximal size (3–5 µm). The data for 0.6 and 2 s datasets were collected from the original crystal slurry (~107 crystals mL−1) whereas the data for the resting and 0.2 s datasets were collected from the same crystal batch, concentrated threefold.
+
+Recombinant CTX-M-15 (in the expression vector pOPINF) was expressed in SoluBL21 (DE3) E. coli cells and the His-tagged protein was purified by passage over Ni-NTA resin (Qiagen) in 50 mM HEPES (pH 7.5) and 400 mM NaCl and elution with the addition of 400 mM imidazole. The His-tag was then removed by incubation with 3C protease at 4 °C overnight and capture on Ni-NTA resin. CTX-M-15 protein was loaded onto a Superdex 75 size-exclusion column equilibrated with 50 mM HEPES (pH 7.5) and 150 mM NaCl. Peak fractions were concentrated to 20 mg mL−1 by centrifugation. CTX-M-15 crystals were nucleated with seeds generated from crushed ~500 µm sized crystals grown at 20 °C, by sitting drop vapor diffusion in CrysChem 24-well plates (Hampton Research). Drops comprised 1 µL of CTX-M-15 (20 mg mL−1, in 50 mM HEPES pH 7.5, 150 mM NaCl) and 1 μL of crystallization solution (0.1 M Tris pH 8.0, 2.4 M (NH4)2SO4) and were equilibrated against 500 μL of crystallization solution. For the seed stock, crystals were crushed, mixed with crystallization solution, and stored at −80 °C until needed. Microcrystals were then grown by sitting drop vapor diffusion in CrysChem 24-well plates at 20 °C. Drops comprised 2 μL of crystallization solution (2.0 M (NH4)2SO4, 0.1 M Tris pH 8.0), 1 μL of seed stock and 2 μL of enzyme (20 mg mL−1) and were equilibrated against 500 μL of crystallization solution. Rod-shaped crystals grew within 24 h, with a maximum width of 5 µm and length of 10–20 µm. They were then harvested and left to settle to increase the crystal concentration to ~8 × 107 crystals mL−1.
+
+
+Mixing experiments were performed in July 2019 under proposal 2019A8088 at the BL2 instrument at SACLA, Japan. During these experiments, the hutch temperature was typically between 34 and 36 °C. The conveyor belt was used in combination with acoustic droplet ejection (ADE) as described in detail in Fuller et al. with some modifications. The ADE transducer was used to deposit ~3 nL crystal slurry droplets at 30 Hz deposition frequency onto the surface of the Kapton belt (Fig. 1a, Supplementary Fig. 1). The microcrystal suspension was fed into the ADE well from a reservoir through a 250 μm ID fused silica capillary attached to a syringe held in a rotation motor that was programmed to rotate back and forth by 180° to prevent crystal settling. The XFEL master clock running at 30 Hz was used to trigger ADE droplet ejection, which in turn generated a TTL (transistor–transistor logic) signal to trigger a second, piezoelectric injector (PEI) head (PolyPico Technologies, Cork, Ireland) mounted downstream with respect to the belt movement and above the tape. The PEI was used to add an aqueous solution of substrates to the crystal-containing drops in the form of ~120 pL droplets dispensed from a disposable plastic cartridge (100 μm orifice), which was continuously refilled from a syringe pump through a 200 μm ID fused silica capillary. Substrates, N-acetyl-D-glucosamine (GlcNAc, Sigma A8625) and ertapenem (MedChemExpress, USA) were dissolved in water to a final concentration of 50 mg mL−1 (226 mM) and 398 mg mL−1 (0.8 M), respectively, and filtered through a 0.22 μm syringe filter. Crystal suspensions were filtered through a 100 μm capillary. Both crystal slurry- and substrate-containing syringes were kept at 4 °C to prevent the solutions from degrading.
+
+[HEWL] We tested dispensing substrate at a variety of frequencies, including the maximal achievable frequency of PEI in order to maximize the number of substrate drops hitting the crystal drop and so introducing as much substrate as possible. In order to reduce their consumption, substrates were added in the form of droplet bursts synchronized with the ADE slurry droplets. A camera viewing system was used to manually adjust the PEI trigger delay time that controlled the overlap between the crystal drop and the substrate burst. The calculated theoretical numbers of substrate solution drops merged with each crystal drop for data collected on HEWL and CTX-M-15 are presented in Supplementary Table 4. Reaction times were varied by changes in Kapton belt velocity, bringing the sample to a fixed beam interaction location. The setup allowed for reaction times between 0.1 and 6 s (600 and 10 mm s−1 tape speed, respectively). Our control datasets without substrate additions were recorded using 100 or 300 mm s−1 tape speed. The number of substrate drops dispensed per burst (between 10 and 20) slightly exceeded the number required to fully cover the crystal drop. We observed that this greatly simplified the drop synchronization process and resulted in much more stable ejection. Operation in burst mode (10 droplets at 30 Hz) reduced substrate consumption up to 20-fold as compared to continuous delivery (continued dispensing at 6.1 kHz) with 84–258 μL of substrate consumed per dataset. A further reduction in substrate consumption could have been achieved by using a smaller cartridge orifice (for example, 30 μm diameter instead of 100 μm) at the cost of lowering the maximal achievable substrate concentration (50 pL droplets instead of 120 pL) and increasing the probability of clogging if unanticipated particulates are present in the substrate solution.
+
+
+To experimentally assess substrate mixing and equilibration times through the ADE drops, the drop-on-drop setup was used to record the fluorescence of calcium-sensitive dyes in solution. A dye solution containing 1 mM Fura Red (Ca(II) KD of 400 nM, AAT Bioquest) and 1 mM Fluo-5N (Ca(II) KD of 90 µM, Thermo Fisher) was dispensed by ADE at 30 Hz onto the Kapton tape in the form of 4 nL drops. One to five drops of 100 mM CaCl2 solution were dispensed from the PEI onto the ADE drops at 0.5–1 kHz frequency. The PEI was equipped with a 100 µm orifice cartridge, which produced an average drop volume of 60 pL to yield an equilibrium concentration of 1.5–7 mM CaCl2. The fluorescence signal was measured at the same position as the XFEL interaction point with a fiber-coupled spectrometer (Ocean FX). The samples were excited by a 455 nm 10 mW LED (M455F1, Thorlabs). A long-pass filter with a cutoff at 500 nm blocked the scattered excitation light (FEL0500, Thorlabs). The tape speed was varied to adjust the interaction time. The fastest interaction time measured was 200 ms, with measurements constrained by the position of the PEI head and limited by the sensitivity of the optical system. Four scans of 300 ms integration time were averaged per measurement (signal from 10 drops on average). Each measurement was repeated 10 to 50 times with and without addition of CaCl2. As the residence time and thus the fluorescent signal of a single drop in the measured path is inversely proportional to the tape speed, the fluorescence signal was scaled by the inverse tape speed (Supplementary Fig. 5).
+
+To extract the strength of the fluorescence signal of one component, a function containing the single components’ normalized spectra scaled by a variable prefactor s was fitted to the averaged fluorescence spectrum from 510 to 750 nm according to Eq. (1) (SciPy package, Supplementary Fig. 5):where scdiode describes the residual diode scatter, flfluo the fluorescence of the Fluo-5N dye (calcium-dependent amplitude, λmax = 515 nm), flfura+ and flfura−, the calcium-free (λmax = 670 nm) and calcium-bound forms (λmax = 640 nm) of Fura Red, respectively, and c—a constant offset. The spectrum of the residual diode scatter was extracted from the highest amplitude measurement without CaCl2 (negligible dye contribution below 560 nm). The spectrum of Fluo-5N was used as given by the provider (Thermo Fisher). The spectra of both Fura Red forms were extracted from fluorescence measurements performed on an 8 µM dye solution in a cuvette either with or without CaCl2 (50 mM). The scaling factors of both calcium-bound dye species (sfluo and sfura+) were extracted and plotted versus the interaction time t. The time-dependent fluorescence increase was fitted by an exponential function according to Eq. (2):where a is a prefactor and τ is the rise time. It should be noted that a single exponential rise is insufficient to describe the physical processes of three-dimensional mixing and diffusion, though the fitted rise allows to compare the kinetics of the fluorescent increase with the simulations described below. To find a reasonable fit for the weak fluorescence signal from Fura Red, the results from the two fastest interaction time points were averaged (grayed out points in Fig. 1b).
+
+
+Kinetic simulations of the calcium-fluorescent dye systems were used to characterize the mixing process in the drop-on-drop system. Two extrema are possible: mixing entirely by diffusion and mixing entirely by hydrodynamic flow. The open-access software Kinetiscope (W. D. Hinsberg and F. A. Houle, Kinetiscope, www.hinsberg.net/kinetiscope, 2020) permits both regimes to be examined using a stochastic algorithm for both full three-dimensional reaction–diffusion simulations and for simple mass transfer simulations. The stochastic method is a type of kinetic Monte Carlo algorithm that provides a rigorous solution to the master equation for Markov systems, and is applicable to reaction–diffusion simulations. In brief, the system is described using particles to represent molecules, located in a system of compartments with specified dimensions. The compartments are coupled by diffusion paths in the 3-D system, and by mass transfer paths when multicompartment systems are used. The reaction scheme comprises discrete reaction and diffusion or mass transfer steps, with corresponding rate constants. The software generates fully spatially resolved concentration data on an absolute time base, providing insight into how the nano- and mesoscale-level behavior of the system gives rise to experimental observables.
+
+A three-dimensional reaction–diffusion simulation scheme was used to model the fluorescence of the calcium-sensitive dyes in order to predict the behavior of the time-dependent measurements with chemistry solely under diffusive control. This model assumes that the relative velocity of the PEI droplet and its collision with the large ADE drop on the tape make no contribution to the mixing time. The smaller, picoliter-sized PEI droplet(s) rest on top of the larger ADE droplet at time point zero, such that the transfer of species within the combined volume is driven purely by Fickian diffusion, i.e., the diffusion flux is proportional to the negative of the concentration gradient and there is no bulk flow of liquids. Reaction–diffusion simulations were performed to calculate overall reaction rates between calcium and the dyes after contact between ADE and PEI drops. The model was built such that the final volumes and assigned initial concentrations of species in both droplets matched those observed experimentally (4 nL for ADE and 3 × 60 pL for PEI, Supplementary Fig. 2 and Supplementary Table 1). Diffusion coefficients and rate constants were taken from the literature–; where exact data were unavailable, values were approximated using constants for similar chemical species (Supplementary Table 2). Concentration data as a function of time were averaged over the combined volume of the droplets.
+
+The existing model was then modified to construct an additional three-dimensional reaction–diffusion system using the software Kinetiscope (Supplementary Fig. 2). Species concentrations, reaction kinetics, and total drop volumes were kept constant and matched those used experimentally (Supplementary Tables 1 and 2). The Weber number of the large ADE droplet was first calculated, and three-dimensional idealizations of the internal mixing jets formed within a millisecond after collision described in literature were built using Kinetiscope (Supplementary Table 3). In this altered geometry, the three PEI drops were represented as conical volumes extending into the ADE drop (Supplementary Fig. 4). This was to investigate the effect of partial mixing on the diffusion time of calcium and dyes throughout the combined drop volume. While this system similarly assumes that the movement of species within the drops is entirely diffusive, it allows the simulation to start with the internal cone-like structures formed within milliseconds after impact. The formation of the fluorescent complexes was monitored by extraction of concentration data as a function of time averaged over the total drop volume.
+
+Mass-flow compartmental simulations of free colliding drops were also performed to obtain a lower bound on the mixing time of a process controlled purely by hydrodynamic flow with no diffusive movement of species. The relative velocity of the PEI droplet was estimated from the speed of ejection from the PEI head and the speed of the traveling tape. Calculation of the transfer rate of the calcium ligand was performed for picoliter-sized droplets traveling at this relative velocity and colliding with a 200 µm diameter droplet (Supplementary Table 3). Inertial mixing was used in multicompartment simulations that include proportional mass flow to evaluate the impact of hydrodynamic flow during the droplet collision on mixing time (Supplementary Fig. 3). In all three cases, the time-dependent concentrations of the fluorescent species (i.e., both calcium-bound dyes) were compared to the experimental fluorescence signals.
+
+
+All reactions were carried out in 10 mM HEPES pH 7.5, 150 mM NaCl at 25 °C using Greiner half area 96-well plates and a POLARstar Omega (BMG LabTech) plate reader. Kinetic parameters were calculated and analyzed using GraphPad Prism 6.0.0 for Windows, GraphPad Software, San Diego, CA, USA, www.graphpad.com,. Steady-state parameters kcat and KM for ertapenem hydrolysis were calculated by measuring initial rates of ertapenem hydrolysis with 5 µM CTX-M-15 and plotted against ertapenem concentration. Under the same experimental parameters, CTX-M-15 hydrolyses nitrocefin (a β-lactam reporter substrate) with a kcat of ~300 s−1 . 5 µM CTX-M-15 was required to initiate the very slow hydrolysis of ertapenem for kcat and KM determination. Kiapp and k2/K were calculated using direct competition assays, (under steady-state conditions without preincubation) against the chromogenic reporter substrate nitrocefin. The reciprocals of the initial rates of nitrocefin hydrolysis (at a fixed concentration of 50 µM) by 1 nM enzyme were plotted against ertapenem concentrations ranging from 156 nM to 20 µM and corrected to account for the KM of nitrocefin.
+
+
+[HEWL] Data at SACLA were collected at 34–36 °C (similar to the hutch temperature) using ~450 µJ X-ray pulses of 10 fs length at 10 keV and with X-rays focused to a spot of 1.4 µm FWHM at the sample position. Data were recorded at 30 Hz on a Rayonix MX300-HS detector operating in the 4 by 4 binning mode. Over the course of the SACLA data collection, the average ratio for crystal lattices integrated to images collected ranged from ~6 to 26%. Each dataset was collected within 30–80 min consuming between 162 and 420 µL of microcrystal slurry per one dataset, which corresponds to estimated average sample consumption of 1.40 and 0.27 µg of HEWL and CTX-M-15 per integrable detector frame, respectively.
+
+Room-temperature (21 °C) datasets on reference crystals as well as crystals exposed to substrate for 10 min were collected on beamline I24, Diamond Light Source. Data were recorded on a Pilatus 6 M detector with 10 ms exposure time (5.2 × 1012 ph s−1) using a beam size of 8 by 8 µm2 and an X-ray energy of 12.4 keV. Sample was mounted in the fixed-target setup with 100 µL of the microcrystal slurry or 100 µL of 1:1 (v/v) mixture of the slurry and 100 mM ertapenem solution loaded per single chip.
+
+
+[HEWL] Lysozyme data reduction was performed on frames identified as hits by Cheetah and achieved using cctbx.xfel,, as described previously. HEWL data were indexed with dials.stills_process in space group P43212 with the target unit cell of a = b = 79.3 Å, c = 38.2 Å, α = β = γ = 90° (subsequently refined as detailed below). Data were merged using cxi.merge,, with PDB entry 4ETA serving as the initial reference model. The resolution cut-offs for the final datasets merged with cxi.merge were determined in a standard procedure based on a combination of several criteria, including where the data falls below tenfold multiplicity, where CC1/2 no longer decreases monotonically, and where the values of I/σ(I) do not uniformly decrease any more. The resolution cut-offs were also confirmed in the ‘paired refinement’ test done using the PDB_REDO platform, which includes the implementation of the original algorithm from Karplus and Diederichs. In the first round of merging, integrated frames from all datasets were pooled together and the unit cell parameters were allowed to refine. This produced a ‘composite’ MTZ file with the unit cell parameters representing all data (a = b = 78.8 Å, c = 38.0 Å, α = β = γ = 90°). Next, a new reference model was obtained by running molecular replacement using the same coordinates against the ‘combined’ MTZ file with Phaser. The new reference model was then used in the second, final merging round in which the target unit cell parameters were fixed and only frames with unit cell parameters lying within 1% of these values were accepted. The reference model used in the final merging step was used as the starting point in structure refinement. The structures were refined via iterative cycles of refinement performed using Phenix and manual model rebuilding using Coot. Insights into ligand binding were obtained by examination of structure-factor amplitude Fourier difference maps, calculated with Phenix by subtracting observed structure-factor amplitudes for the resting dataset from those of the time point dataset, using phases calculated from the resting state model. GlcNAc was placed in the models according to the initial Fo (time point)–Fo (resting) and mFo–DFc maps. Restraints for GlcNAc were generated using the Grade Web Server (http://grade.globalphasing.org, 2020) using the identifier NDG. Data collection details and refinement statistics can be found in Supplementary Table 5.
+
+[HEWL] CTX-M-15 data were indexed and integrated using DIALS (synchrotron data) and cctbx.xfel,, (XFEL data). Images were indexed with dials.stills_process in space group P212121 with the target unit cell a = 45.3, b = 45.9, c = 118.5 Å, α = β = γ = 90° (subsequently refined as detailed below). Next, datasets were merged with cxi.merge,, using PDB entry 6QW8 as the initial reference model to provide starting unit cell parameters, which were allowed to refine. Resolution cut-off criteria were assessed in the same way as for the HEWL data. For the second and final round, reference models were obtained in Phaser by running molecular replacement with the same coordinates against the MTZ files from the first round of merging (unit cell parameters were allowed to refine further). The structures were refined via iterative cycles of refinement performed using Phenix and manual model rebuilding using Coot after molecular replacement with Phaser. Geometry restraints for ertapenem were calculated using eLBOW in Phenix. For isomorphous difference density map calculations, a second set of MTZ files merged using fixed unit cell parameters with 1% tolerance was produced, as described above for HEWL. Due to the differences in the unit cell parameters, data from SACLA and DLS I24 had to be treated separately (a = 44.89, b = 45.57, c = 117.61 Å for SACLA; a = 45.27, b = 45.97, c = 118.74 Å for I24). Data collection and refinement statistics details can be found in Supplementary Table 6.
+
+
+Further information on research design is available in the Nature Research Reporting Summary linked to this article.
+
+The calculated theoretical numbers of substrate solution drops merged with each crystal drop for data collected on HEWL and CTX-M-15 are presented in Supplementary Table 4.
+
+2 and Supplementary Table 1).
+
+Diffusion coefficients and rate constants were taken from the literature–; where exact data were unavailable, values were approximated using constants for similar chemical species (Supplementary Table 2).
+
+The Weber number of the large ADE droplet was first calculated, and three-dimensional idealizations of the internal mixing jets formed within a millisecond after collision described in literature were built using Kinetiscope (Supplementary Table 3).
+
+Data collection details and refinement statistics can be found in Supplementary Table 5.
+
+Data collection and refinement statistics details can be found in Supplementary Table 6.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

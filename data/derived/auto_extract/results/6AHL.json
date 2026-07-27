@@ -1,0 +1,24 @@
+{
+  "entry_id": "6AHL",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Large crystals of HEWL treated with Cin5h were obtained after two days in the presence of 1.2 M, 1.4 M and 1.6 M NaCl."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol (PGO)",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    }
+  ],
+  "note": "6AHL is the Cin5h (Cinnamaldehyde, 5h fibrillation) crystal, not the not-heated pH 2.2 control (which the anchor text identifies as 6AC2). The paper states 'Crystals of Cin5h and PEA5h were obtained by optimizing conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6)' without assigning a single condition specifically to Cin5h -- condition 9 is explicitly tied only to the not-heated control ('Not-heated HEWL crystals were obtained from condition 9'). Since PEG 6000 vs. sodium acetate/pH 4.6 could not be resolved specifically for 6AHL, only NaCl (common to both conditions and explicitly stated for Cin5h) is reported; no ph is reported for the same reason. Protein-stock buffer (50 mM glycine pH 2.2) is stated only for the not-heated control, not for Cin5h, so it is excluded here."
+}

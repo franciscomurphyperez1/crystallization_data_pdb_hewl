@@ -1,0 +1,33 @@
+{
+  "entry_id": "5KXR",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "harvesting",
+      "evidence": "All the crystals used for data collection at 278 K were mounted in cryo-mounts covered with low background MicroRT capillaries from MiTeGen containing well solution in the tip."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "All the crystals used for data collection at 278 K were mounted in cryo-mounts covered with low background MicroRT capillaries from MiTeGen containing well solution in the tip."
+    }
+  ],
+  "note": "5KXR is the 278 K dataset (PDB title: 'at 278K, Data set 3'). The paper's ethylene-glycol cryo-dip step ('dipping them in mother liquor containing 25–30% ethylene glycol') is stated only for crystals used at 100 K, a separate entry -- excluded here as not applicable to this 278 K structure. The 278 K crystals were instead mounted in MicroRT capillaries with well solution (same composition as growth: 1.0 M NaCl, 50 mM sodium acetate pH 4.5) in the tip, so that stage is recorded as 'harvesting' with the same two components."
+}

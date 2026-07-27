@@ -1,0 +1,38 @@
+{
+  "entry_id": "6RO3",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "fac-[Et4N]2[Re(CO)3(Br)3]",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "dimethyl sulfoxide (DMSO)",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Pure silicone oil was used as a cryoprotectant and yielded consistent and good diffraction since use of Paratone oil tended to cause decomposition of the crystals upon contact. The crystal was transferred into the oil on a microscope slide and moved to allow complete coating for ∼3 s."
+    }
+  ],
+  "note": "6RO3 = 2Yr-X, the crystal left undisturbed in the growth drop for two years at ~25°C before harvesting (per anchor text and 'Crystals in individual trays were left undisturbed for a period of one (1Yr-Y) and two years (2Yr-X)'); the growth-drop composition and pH are used since the only later step (silicone-oil transfer, ~3 s) is a brief cryo-dip, not long enough to displace the bulk drop chemistry."
+}

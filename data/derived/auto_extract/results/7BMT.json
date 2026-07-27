@@ -1,0 +1,46 @@
+{
+  "entry_id": "7BMT",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc pH 4.5",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystallization and cryo-protectant conditions are listed in Table 1; crystallization column: '50 mM NaAc pH 4.5, 1.71 M NaCl'."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Crystallization and cryo-protectant conditions are listed in Table 1; crystallization column: '50 mM NaAc pH 4.5, 1.71 M NaCl'."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc pH 4.5",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystallization and cryo-protectant conditions are listed in Table 1; cryo-protectant column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EG'."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystallization and cryo-protectant conditions are listed in Table 1; cryo-protectant column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EG'."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol (EG)",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystallization and cryo-protectant conditions are listed in Table 1; cryo-protectant column: '50 mM NaAc pH 4.5, 1.71 M NaCl, 15% (v/v) EG'."
+    }
+  ],
+  "note": "7BMT is not explicitly listed among the five PDB IDs the paper maps to Table 1 rows (1(7BMO), 2(7BMP), 3(7BMQ), 4(7BMR), 5(7BMS)), and no ANCHOR TEXT was provided to pin it to a specific row, so the exact table row for this entry could not be confirmed. The entry title 'HEWL in sodium chloride' (no mention of cesium) matches the recurring NaAc/NaCl/EG pattern shared by rows that do not add CsCl during crystallization or cryo-protection (e.g. row 1, whose CsCl-occupancy table entry shows zero cesium sites) rather than the CsCl-substituted rows, so components reflect that common NaCl-only pattern; the CsCl option mentioned for protein-stock dissolution and for some rows' crystallization/cryo conditions was left out since this entry's own title indicates no cesium was involved."
+}

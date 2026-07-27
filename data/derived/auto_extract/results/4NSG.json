@@ -1,0 +1,37 @@
+{
+  "entry_id": "4NSG",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "carboplatin",
+      "reported_as": "drop",
+      "evidence": "Co-crystallization of HEWL with carboplatin in NaBr solution was carried out under similar conditions as published by Dauter & Dauter (1999) and Lim et al. (1998) but co-crystallizing 20 mg ml−1 HEWL with 1.4 mg carboplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaBr solution."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "drop",
+      "evidence": "...co-crystallizing 20 mg ml−1 HEWL with 1.4 mg carboplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaBr solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "...co-crystallizing 20 mg ml−1 HEWL with 1.4 mg carboplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaBr solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaBr",
+      "reported_as": "drop",
+      "evidence": "Co-crystallization of HEWL with carboplatin in NaBr solution was carried out under similar conditions as published by Dauter & Dauter (1999) and Lim et al. (1998) but co-crystallizing 20 mg ml−1 HEWL with 1.4 mg carboplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaBr solution."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were each scooped into a loop using silicone oil as a cryoprotectant."
+    }
+  ],
+  "note": "The paper describes several other crystallization conditions (48 Hampton Research screens yielding MPD/citric acid, ammonium sulfate/sodium acetate/PEG 4000, sodium citrate/propanol/PEG 4000, and ammonium formate/HEPES conditions; plus imidazole/sodium acetate, Jeffamine 500/HEPES, and Na HEPES/sodium potassium tartrate conditions where carboplatin explicitly did not bind). These belong to other structures, not 4NSG -- the anchor text ('0.1M sodium acetate, 1M NaBr') and PDB title identify 4NSG specifically as the NaBr co-crystallization condition, so only that recipe's components are reported here. No pH is stated for this specific NaBr condition (pH values in the text attach only to the other, excluded conditions). Whether this NaBr co-crystallization was batch or vapor-diffusion is not stated for this specific protocol (no reservoir mentioned), so reported_as is given as 'drop' per the default rule."
+}

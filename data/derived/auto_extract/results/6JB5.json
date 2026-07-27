@@ -1,0 +1,32 @@
+{
+  "entry_id": "6JB5",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "TRIS-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight"
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "followed by dialysis against a buffer containing 20 mM TRIS-HCl, 100 mM NaCl, pH 8.0 overnight"
+    },
+    {
+      "role": "additive",
+      "name_raw": "lithium chloride",
+      "reported_as": "drop",
+      "evidence": "The complex between HEL and the mutant Y102A was independently crystalized in a buffer containing 100 mM lithium chloride and 18% PEG-3350."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG-3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "The complex between HEL and the mutant Y102A was independently crystalized in a buffer containing 100 mM lithium chloride and 18% PEG-3350."
+    }
+  ],
+  "note": "The paper describes two distinct crystallization conditions for the Y102A-HEL complex, but never maps entry codes 6JB2/6JB5 to a specific condition by name. The PDB title labels 6JB5 as 'form II'; the paper first gives a condition shared with WT-HEL (100 mM sodium nitrate, 16% PEG-3350, pH 8.0, 'Each complex...') and then describes a second condition as 'independently crystalized' for Y102A-HEL only (100 mM lithium chloride, 18% PEG-3350, no stated pH). Assumed the independently-derived condition corresponds to this entry's distinct 'form II', but this assignment is inferred, not stated verbatim for 6JB5 specifically -- flagging as uncertain. No pH is stated for this growth condition itself, so top-level ph is omitted (the pH 8.0 that does appear in the text belongs to the protein-stock dialysis buffer and to the other, shared condition)."
+}

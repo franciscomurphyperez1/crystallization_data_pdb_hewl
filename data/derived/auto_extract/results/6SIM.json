@@ -1,0 +1,5 @@
+{
+  "entry_id": "6SIM",
+  "components": [],
+  "note": "This paper states lysozyme crystals were 'grown according to the method described previously (Lundholm et al., 2015)' -- a citation, which per the rules does not count as this paper stating the crystallization components. The only HEWL-specific detail this paper's own text gives is that crystals were 'cryo-cooled in liquid nitrogen', which names a cooling medium, not a chemical component (no cryoprotectant chemical, e.g. glycerol/PEG/ethylene glycol, is named for lysozyme, unlike the survivin crystals which explicitly used '20% glycerol as additional cryoprotectant'). No buffer, precipitant, or pH is stated in this paper's text for the lysozyme condition, so components is empty."
+}

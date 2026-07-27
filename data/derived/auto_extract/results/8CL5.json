@@ -1,0 +1,47 @@
+{
+  "entry_id": "8CL5",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The lyophilized lysozyme was first resolved in 100 mM sodium acetate pH 3.0 to a final concentration of 25 mg/mL."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "additive",
+      "name_raw": "monoolein",
+      "reported_as": "harvesting",
+      "evidence": "Incorporation into the LCP was achieved by first preparing 'empty' LCP using monoolein in a 2:3 v/v ratio with 100 mM sodium acetate pH 3.0. The crystal pellet was then added to the 'empty' LCP followed by a volume of monoolein corresponding to 1.5 times the volume of added crystal slurry. Additional small aliquots of monoolein were added to bring the preparation into a clear LCP."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "Incorporation into the LCP was achieved by first preparing 'empty' LCP using monoolein in a 2:3 v/v ratio with 100 mM sodium acetate pH 3.0."
+    }
+  ],
+  "note": "8CL5 is the LCP-embedded lysozyme entry (per anchor text); the sibling HEC-embedding sentences (22% w/v HEC in water) belong to 8CL6 and were excluded. Growth-stage and harvesting-stage sodium acetate pH 3.0 are the same value throughout, so a single top-level pH is reported."
+}

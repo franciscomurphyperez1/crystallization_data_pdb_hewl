@@ -1,0 +1,39 @@
+{
+  "entry_id": "3WUA",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "K2PtCl6",
+      "reported_as": "ligand_soak",
+      "evidence": "An aqueous solution containing 10 mM K2PtCl6, 0.7 M NaCl, and 50 mM sodium acetate (pH 4.5) was introduced from this syringe upon data collection."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "An aqueous solution containing 10 mM K2PtCl6, 0.7 M NaCl, and 50 mM sodium acetate (pH 4.5) was introduced from this syringe upon data collection."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "An aqueous solution containing 10 mM K2PtCl6, 0.7 M NaCl, and 50 mM sodium acetate (pH 4.5) was introduced from this syringe upon data collection."
+    }
+  ],
+  "note": "Batch method (no reservoir); growth-stage solution tagged mother_liquor. 3WUA is the 3610 s time point in a soaking time-course from one crystal -- the platinum solution introduced via syringe is tagged ligand_soak. Both growth and soak stages state pH 4.5, so no ambiguity in choosing the last-stage pH."
+}

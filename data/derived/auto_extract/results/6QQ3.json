@@ -1,0 +1,33 @@
+{
+  "entry_id": "6QQ3",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "This seed solution was then mixed with 10% (w/v) NaCl, 25% (w/v) ethylene glycol, 100 mM Na Acetate pH 4.8 and with protein solution (75 mg · mL−1 in 100 mM Na Acetate pH 3.0) in a ratio of 1:2:3 μL (seed:precipitant:protein)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "This seed solution was then mixed with 10% (w/v) NaCl, 25% (w/v) ethylene glycol, 100 mM Na Acetate pH 4.8 and with protein solution (75 mg · mL−1 in 100 mM Na Acetate pH 3.0) in a ratio of 1:2:3 μL (seed:precipitant:protein)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na Acetate pH 4.8",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "This seed solution was then mixed with 10% (w/v) NaCl, 25% (w/v) ethylene glycol, 100 mM Na Acetate pH 4.8 and with protein solution (75 mg · mL−1 in 100 mM Na Acetate pH 3.0) in a ratio of 1:2:3 μL (seed:precipitant:protein)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na Acetate pH 3.0",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "This seed solution was then mixed with 10% (w/v) NaCl, 25% (w/v) ethylene glycol, 100 mM Na Acetate pH 4.8 and with protein solution (75 mg · mL−1 in 100 mM Na Acetate pH 3.0) in a ratio of 1:2:3 μL (seed:precipitant:protein)."
+    }
+  ],
+  "note": "Paper describes two crystal preparations; the anchor text (100-800 um crystal dimensions, drop with 4-6 crystals) matches the seeded, large-crystal protocol, not the separate 10-15 um slurry protocol (16.8% NaCl, 4.8% PEG 6000, 60 mM Na Acetate pH 3.0), which was excluded as belonging to a different crystal batch. The microseed stock used to nucleate (28% NaCl, 8% PEG 6000, 100 mM Na Acetate pH 3.0) was diluted 1e7-fold and then further diluted ~6-fold in the final seed:precipitant:protein mix, so its original components are not present in the final drop at meaningful levels and were omitted rather than carried forward."
+}

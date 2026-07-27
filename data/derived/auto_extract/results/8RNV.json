@@ -1,0 +1,26 @@
+{
+  "entry_id": "8RNV",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution contained NaCl (1 M) and acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution contained NaCl (1 M) and acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "cis-[RuCl2(dmso)4] (c)",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystal soaking was conducted by adding 0.5 μL of 1, 2 (4 mM) or c, t (4 mM) to the drop."
+    }
+  ],
+  "note": "8RNV is c-so-HEWL (soaking-derived, per 'Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL)...'), so the growth-stage crystallization solution (NaCl/acetate) is the plain HEWL crystallization used before soaking, and 'c' (cis-[RuCl2(dmso)4]) is added later as a soak, not in co-crystallization. The 30% glycerol cryoprotection sentence is grammatically attached only to data collection for the co-crystallized structures via SuperNova, not to the BESSY-II-collected soaked structures (which include 8RNV), so glycerol was not included as a component here despite data being collected at 100 K."
+}

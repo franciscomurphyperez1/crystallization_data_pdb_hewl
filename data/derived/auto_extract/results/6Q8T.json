@@ -1,0 +1,33 @@
+{
+  "entry_id": "6Q8T",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "ammonium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "crystallization was achieved using the batch method by mixing 10 µL of HEWL solution (20 mg/mL) in 150 mM ammonium acetate, pH 4.5, and 10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "ammonium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    }
+  ],
+  "note": "Batch method mixes two pre-mix stocks at different pH (protein stock pH 4.5, precipitant solution pH 4.0); the paper does not state a single pH for the resulting mixed growth solution, so top-level ph is omitted rather than guessed. For the 100 K (6Q8T) dataset, excess precipitant solution was blotted and the crystal flash-cooled directly -- no separate cryoprotectant/cryo-soak chemical is named in the text, so no cryo_soak component is reported."
+}

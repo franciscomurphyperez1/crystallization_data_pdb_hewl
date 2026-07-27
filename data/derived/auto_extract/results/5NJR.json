@@ -1,0 +1,59 @@
+{
+  "entry_id": "5NJR",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystals with sizes of between 6 and 8 µm in diameter were obtained by adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystals with sizes of between 6 and 8 µm in diameter were obtained by adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 4000",
+      "polymer_mw": "4000",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystals with sizes of between 6 and 8 µm in diameter were obtained by adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Crystals with sizes of between 6 and 8 µm in diameter were obtained by adding three parts of precipitant [1 M NaCl, 40%(v/v) ethylene glycol, 15%(w/v) PEG 4000, 50 mM acetate buffer pH 3.5 filtered through a 450 nm filter] to one part of lysozyme."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "...one part of lysozyme (Sigma–Aldrich; dissolved to 126 mg ml−1 in 50 mM acetate buffer pH 3.5 and filtered through a 100 nm filter) at 1°C (ThermoStat C, Eppendorf, Germany)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "N,N',N''-Triacetylchitotriose (CTO)",
+      "reported_as": "ligand_soak",
+      "evidence": "N,N′,N′′-Triacetylchitotriose {O-[2-Acetamido-2-deoxy-β-d-glucopyranosyl-(1→4)]-O-[2-acetamido-2-deoxy-β-d-glucopyranosyl-(1→4)]-2-acetamido-2-deoxy-d-glucopyranose; Dextra, England} was dissolved in water and mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension. For the 50 s mixing time, mixing was performed by flowing crystal suspension and ligand solution into the T-junction and connecting an outlet capillary that transports the mixed solution to the tape."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "ligand_soak",
+      "evidence": "N,N′,N′′-Triacetylchitotriose ... was dissolved in water and mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 4000",
+      "polymer_mw": "4000",
+      "reported_as": "ligand_soak",
+      "evidence": "N,N′,N′′-Triacetylchitotriose ... was dissolved in water and mixed with 5 M NaCl solution and 50%(w/v) PEG 4000 to achieve a concentration of 19.9 mM CTO in 1 M NaCl and 15% PEG 4000 before mixing with the microcrystal suspension."
+    }
+  ],
+  "note": "Batch-grown microcrystals; anchor text identifies 5NJR as the 50 s mixing-time CTO dataset (vs. a 2 s dataset for the same paper). The CTO ligand solution was mixed with the microcrystal suspension in-line for ~50 s before hitting the tape-drive X-ray focus -- a brief but real exposure, so its NaCl/PEG4000/CTO content is tagged reported_as=ligand_soak per rule 4, analogous to a brief cryo-dip. Only one pH (3.5) is stated in the paper, shared by both the precipitant recipe and the protein stock; no separate pH is given for the ligand-mixing stage."
+}

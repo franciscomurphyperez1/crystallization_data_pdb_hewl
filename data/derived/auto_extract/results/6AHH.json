@@ -1,0 +1,44 @@
+{
+  "entry_id": "6AHH",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) and 9 (2 M NaCl and 0.1 M sodium acetate pH 4.6) from Hampton Research Crystal Screen II were used for crystallisation of the HEWL samples. ... Finally, after 30 days, only a single crystal was obtained for PEA5h from condition 1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "Conditions 1 (2 M NaCl and 10% PEG 6000) ... from Hampton Research Crystal Screen II were used for crystallisation of the HEWL samples. ... Finally, after 30 days, only a single crystal was obtained for PEA5h from condition 1."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "PEA (aroma form of phenylethyl alcohol)",
+      "reported_as": "protein_stock",
+      "evidence": "Treated HEWL samples (at 2 mg/ml incubated with aroma form of Cin and PEA), were prepared as mentioned in our previous study."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "1,2 Propanediol (PGO)",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "cryo_soak",
+      "evidence": "The final cryoprotectant solutions were generally composed of the crystallisation conditions in which the crystals were obtained (with about 20 % increase in precipitant concentration) and the addition of 20 % (v/v) 1,2 Propanediol (PGO) as the cryoprotectant."
+    }
+  ],
+  "note": "Entry identity as the PEA5h sample is inferred from the PDB title ('Phenylethyl alcohol', 'aroma form', 'after 5 hours') matching the paper's 'PEA5h' condition, since the anchor text table only cross-references 6AC2 (pH 2.2 control), not 6AHH directly. PEA5h's single crystal came from unmodified condition 1 (optimization attempts failed for this sample), so the NaCl/PEG 6000 composition is taken from condition 1 as originally stated, not an optimized variant. No pH is stated for condition 1 or for the PEA5h protein stock, so 'ph' is omitted. Sodium acetate (condition 9, pH 4.6) applies only to the not-heated control sample, not PEA5h/6AHH, and is excluded."
+}

@@ -1,0 +1,39 @@
+{
+  "entry_id": "4OWC",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "K2PtI6",
+      "reported_as": "ligand_soak",
+      "evidence": "HEWL crystals were then soaked for 24 h in a 10 mM solution of either K2PtCl6, K2PtBr6 or K2PtI6."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "Each heavy-atom compound solution was obtained from a pre-made stock solution at 50 mM in acetate buffer."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paratone",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal from each soaking condition was scooped into a loop using Paratone as a cryoprotectant."
+    }
+  ],
+  "note": "Paper describes soaking with three heavy-atom compounds (K2PtCl6, K2PtBr6, K2PtI6); this entry (4OWC, PDB title 'PtI6 binding to HEWL') is identified as the K2PtI6 soak condition."
+}

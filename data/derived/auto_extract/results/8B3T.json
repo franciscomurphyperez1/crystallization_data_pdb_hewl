@@ -1,0 +1,39 @@
+{
+  "entry_id": "8B3T",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Hen egg-white lysozyme (Sigma–Aldrich) was prepared to a concentration of 126 mg ml−1 in 50 mM acetate buffer pH 3.5."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallizing agent contained 0.1 M sodium acetate, pH 4.6, 2.7 M NaCl, 15%(w/v) PEG4000, 6%(v/v) ethylene glycol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallizing agent contained 0.1 M sodium acetate, pH 4.6, 2.7 M NaCl, 15%(w/v) PEG4000, 6%(v/v) ethylene glycol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG4000",
+      "polymer_mw": "4000",
+      "reported_as": "drop",
+      "evidence": "The crystallizing agent contained 0.1 M sodium acetate, pH 4.6, 2.7 M NaCl, 15%(w/v) PEG4000, 6%(v/v) ethylene glycol."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "The crystallizing agent contained 0.1 M sodium acetate, pH 4.6, 2.7 M NaCl, 15%(w/v) PEG4000, 6%(v/v) ethylene glycol."
+    }
+  ]
+}

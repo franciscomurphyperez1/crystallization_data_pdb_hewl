@@ -1,0 +1,159 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 3WU8
+PDB title: Spatiotemporal development of soaked protein crystal; derivative 1080 sec
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.
+[paragraph] Database Deposition: Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were deposited in the Protein Data Bank database.
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization / Microtomography / Crystallography' [cryst_sec]) ===
+[HEWL] Chicken egg-white lysozyme (L6876, Sigma-Aldrich) was crystallized by the batch method. Lysozyme was dissolved in purified water at a concentration of 50 mg/ml and centrifuged at 20,000 × g for 10 min. The supernatant was mixed with an equal volume of 1.4 M NaCl aqueous solution containing 100 mM sodium acetate (pH 4.5). Boro-silicate glass capillaries with an approximate diameter of 0.7 mm (W. Müller) were filled with the mixed solution and incubated at 20°C to grow lysozyme crystals on the capillary glass surface. Capillaries bearing crystals were connected to one end of a bulb tee connector (732-8302, Bio-Rad) using brass tubes with outer/inner diameters of 1.2/0.8 mm and cemented using epoxy glue, as shown in Supplementary Fig. S3. Another end of the tee was attached to the goniometer head through a brass rod with a diameter of 1.2 mm. The branch end of the tee was connected to a syringe using silicone rubber tubing. An aqueous solution containing 10 mM K2PtCl6, 0.7 M NaCl, and 50 mM sodium acetate (pH 4.5) was introduced from this syringe upon data collection.
+
+
+Simple-projection microtomographic analysis was performed at the BL20XU beamline of SPring-8. Tetragonal crystals with dimensions of 140–150 μm perpendicular to the (1 1 0) face and 100–150 μm along the c axis were used for microtomographic analysis. The sample capillary was mounted on the microtomograph by using a brass fitting specially designed for the brass pin sample. Absorption contrast radiographs were recorded at 300 K with a CMOS-based X-ray imaging detector (AA50 and ORCA-Flash4.0, Hamamatsu Photonics) using monochromatic radiation at 11.550 keV and 11.580 keV. These X-ray energies correspond to energies below and above the Pt LIII edge, respectively. The X-ray energy was calibrated at the Au LIII edge (11.9197 keV) by using gold foil. The X-ray flux density was moderated to be approximately 1.5 × 1011 photons s−1 mm−2 by adjusting the undulator gap. The detector was placed 20 mm from the capillary to make sufficient space for rotation of the samples with tubing. The viewing field and effective pixel size of the image detector are 1.013 mm × 1.013 mm and 0.495 μm × 0.495 μm, respectively. It took 120 s to acquire each dataset. Datasets were obtained from the crystal before and after introducing the platinum solution into the capillary. Midpoints of the data acquisition were 135, 280, 770, 1090, 1590, and 2490 s after introduction. The data acquisition conditions are summarized in Table 3.
+
+aWidth × height.
+
+The obtained radiographs were subjected to a convolution-back-projection calculation using the program RecView (available from http://www.el.u-tokai.ac.jp/ryuta/) accelerated with CUDA parallel-computing processors. Each microtomographic slice perpendicular to the sample rotation axis was reconstructed with this calculation. The spatial resolution of the reconstructed image was estimated to be 1.2 μm by using three-dimensional square-wave patterns. The crystal images were resliced to align the c axis of the crystal lattice along the x axis of the three-dimensional image, and the (1 1 0) face parallel to the x-y plane. Finally, voxels in each 10 × 10 × 10 bin corresponding to a volume of 4.95 × 4.95 × 4.95 μm3 were averaged to improve the signal-to-noise ratio of the crystal images.
+
+
+Diffraction intensities from crystals undergoing soaking were collected at the BL26B2 beamline of SPring-8. The incident X-ray profile was nearly circular with a full width at half maximum of 120 μm. The photon flux in this incident beam was attenuated to 8 × 109 photons s−1 by using 400-μm-thick aluminum. The X-ray wavelength was calibrated at the Au LIII edge by using gold foil. Prior to the crystallographic data collection, an XAFS spectrum of the Pt LIII edge was acquired using a crystal soaked for 45 min. The X-ray wavelength was set below the edge of this spectrum (1.07345 Å, 11.550 keV) to reduce the absorbed dose. Time series datasets were collected using a tetragonal crystal of 120–130 μm in each dimension. Diffraction patterns of 45 frames were recorded at 300 K using a CCD detector (MarMosaic225, Rayonix) with an oscillation range of 2.0 degree per frame, an exposure time of 1.0 s per frame, and a crystal-to-detector distance of 150 mm. Datasets were obtained before and after introducing the platinum solution into the capillary. It took 165 s to acquire each dataset. Midpoints of the data acquisition were 250, 750, 1080, 1580, and 2510 s from introduction. An additional dataset at 3610 s was collected at the peak (1.07183 Å, 11.568 keV) of the XAFS spectrum with an oscillation range of 1.0 degree per frame, an exposure time of 2.0 s per frame, and a total oscillation range of 150 degree. Diffraction images were processed with the HKL2000 program suite. Statistics of the data collection are summarized in Table 4.
+
+All datasets were collected from one crystal.
+
+aBijvoet mates F+ and F− were treated as independent reflections.
+
+[HEWL] Native lysozyme structure 2LYM was used as a starting model for crystallographic refinement. Waters that exhibited electron densities lower than 0.5 electron Å−3 in the omit maps or that made contacts closer than 2.4 Å were removed from the model. The crystallographic R-factor calculated using this model was 0.179 for the native dataset in the 50–2.0 Å range. The model was subjected to crystallographic refinement using the program REFMAC of the CCP4 suite. Statistics of the refined structure are summarized in Table 4.
+
+Bijvoet difference maps were calculated using this native model and 750 s and 3610 s datasets. Five peaks higher than 0.15 electron Å−3 (corresponding to 5.7 σ in the 750 s map and 7.6 σ in the 3610 s map) were found in the Bijvoet difference maps and hence were identified as platinum sites. These sites also exhibited electron densities higher than 1.0 electron Å−3 in the omit maps calculated using the native model and derivative datasets, and they were tracked through the time series. The peak corresponding to water 180 of the starting model, which was removed owing to close contact with water 131, exhibited electron densities higher than 1.0 electron Å−3, though no Bijvoet peaks were found at this position. No other peaks met these electron density criteria.
+
+Derivative models were generated by incorporating the platinum sites and subjected to crystallographic refinement using REFMAC. Since the average B-factor of waters in the native model was 28.2 Å2, platinum occupancies were manually adjusted so that their B-factors fell within 30–40 Å2. Then the platinum occupancies were further refined. Statistics of the refined structures are summarized in Table 4. Native (3WPJ), 250 s (3WU7), 750 s (3WPK), 1080 s (3WU8), 1580 s (3WU9), 2510 s (3WPL), and 3610 s (3WUA) models were submitted to the Protein Data Bank.
+
+| X-ray energy (keV) | 11.550, 11.580 |
+|---|---|
+| Pixel size (μm)a | 0.495 × 0.495 |
+| Pixel dynamic range (bits) | 16 |
+| Viewing field size (pixels)a | 2048 × 2048 |
+| No. of sample frames per dataset | 450 |
+| Degrees per frame | 0.40 |
+| Exposures per frame (ms) | 200 |
+| Dataset collection time (s) | 120 |
+
+| Soaking (s) | Native | 250 | 750 | 1080 |
+|---|---|---|---|---|
+| Data collection |  |  |  |  |
+| Wavelength (Å) | 1.07345 | 1.07345 | 1.07345 | 1.07345 |
+| Space group | P43212 | P43212 | P43212 | P43212 |
+| Cell dimensions a, c (Å) | 79.21, 37.92 | 79.17, 37.90 | 79.18, 37.89 | 79.21, 37.86 |
+| Resolution (Å) | 50.0–2.00 (2.03–2.00) | 50.0–1.97 (2.00–1.97) | 50.0–2.00 (2.03–2.00) | 50.0–2.00 (2.03–2.00) |
+| Rsym | 0.078 (0.249) | 0.079 (0.247) | 0.079 (0.238) | 0.082 (0.268) |
+| I/σI | 23.1 (5.9) | 23.4 (5.3) | 22.6 (5.6) | 22.8 (5.1) |
+| Completeness (%) | 99.6 (100.0) | 99.6 (99.3) | 99.6 (99.8) | 99.6 (99.8) |
+| Redundancy | 6.9 (7.1) | 6.9 (6.9) | 6.9 (7.0) | 6.9 (7.0) |
+| Refinement |  |  |  |  |
+| Resolution (Å) | 50.0–2.00 (2.05–2.00) | 50.0–2.00 (2.05–2.00) | 50.0–2.00 (2.05–2.00) | 50.0–2.00 (2.05–2.00) |
+| No. reflections working/test set | 8178/405 (556/31) | 8149/408 (570/41) | 8155/404 (574/31) | 8139/402 (567/32) |
+| Rwork/Rfree | 0.163/0.206 (0.165/0.291) | 0.167/0.215 (0.179/0.293) | 0.169/0.197 (0.166/0.227) | 0.170/0.216 (0.187/0.248) |
+| No. atoms |  |  |  |  |
+| Protein | 1001 | 1001 | 1001 | 1001 |
+| Ligand/ion |  | 2 | 2 | 4 |
+| Water | 68 | 68 | 68 | 67 |
+| B-factors (Å2) |  |  |  |  |
+| Protein | 19.2 | 18.4 | 18.7 | 19.3 |
+| Ligand/ion |  | 34.7 | 33.4 | 36.3 |
+| Water | 28.2 | 26.7 | 27.4 | 28.1 |
+| R.m.s deviations |  |  |  |  |
+| Bond lengths (Å) | 0.013 | 0.013 | 0.013 | 0.013 |
+| Bond angles (°) | 1.53 | 1.51 | 1.56 | 1.57 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

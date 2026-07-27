@@ -1,0 +1,40 @@
+{
+  "entry_id": "7CJZ",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "lysozyme, from egg white, was purchased from Hampton Research (HR7–110, Aliso Viejo, CA, USA) and dissolved in a buffer containing 10 mM Tris-HCl, pH 8.0, and 200 mM NaCl to make a final concentration of 50 mg/mL."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "lysozyme, from egg white, was purchased from Hampton Research (HR7–110, Aliso Viejo, CA, USA) and dissolved in a buffer containing 10 mM Tris-HCl, pH 8.0, and 200 mM NaCl to make a final concentration of 50 mg/mL."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na-acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Equal volumes (100 ul) of lysozyme solution and crystallization solution (100 μl) containing 0.1M Na-acetate, pH 4.6, 6% (w/v) PEG 8000, and 10% (w/v) NaCl were mixed in a 1.5 mL microcentrifuge tube, vortexed, and finally incubated overnight at 22 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "Equal volumes (100 ul) of lysozyme solution and crystallization solution (100 μl) containing 0.1M Na-acetate, pH 4.6, 6% (w/v) PEG 8000, and 10% (w/v) NaCl were mixed in a 1.5 mL microcentrifuge tube, vortexed, and finally incubated overnight at 22 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Equal volumes (100 ul) of lysozyme solution and crystallization solution (100 μl) containing 0.1M Na-acetate, pH 4.6, 6% (w/v) PEG 8000, and 10% (w/v) NaCl were mixed in a 1.5 mL microcentrifuge tube, vortexed, and finally incubated overnight at 22 °C."
+    }
+  ],
+  "note": "Crystallization is batch method (equal volumes of protein and crystallization solutions mixed once in a sealed tube, vortexed, incubated overnight), so the stated crystallization-solution composition is a pre-mix stock, not necessarily the final drop concentration -- but concentrations are out of scope for this extraction, only presence/role/stage. After growth, crystals were embedded in a lard matrix for serial crystallography sample delivery at room temperature; lard is an inert delivery medium, not a crystallization chemical, so it was not recorded as a component (no defined role fits it and the paper does not describe it as a soak solution)."
+}

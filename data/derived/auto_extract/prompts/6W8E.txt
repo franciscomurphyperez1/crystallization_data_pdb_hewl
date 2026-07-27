@@ -1,0 +1,148 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 6W8E
+PDB title: Crystal Structure Analysis of Space-grown Lysozyme
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Structural data that support the findings of this study have been validated against reference standards and made publicly available within the Protein Data Bank with accession codes 6W7P (1 g lysozyme) and 6W8E (μg lysozyme).
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization reagents and apparatus / Design of the crystallization cell and gimbal system / Crystal handling, data collection, and structure determination' [cryst_sec]) ===
+[HEWL] Commercially available hen egg white lysozyme lyophilized powder was from MP Biomedicals, LLC (Solon, OH, USA). Sodium acetate (Mallinckrodt Baker, Inc., Paris, KY, USA), sodium chloride (Fisher Scientific, Fair Lawn, NJ, USA), polyethylene glycol 6000 (Sigma-Aldrich, Merck KGaA, Darmstadt, Germany) were dissolved in ultrapure Milli-Q water (EMD Millipore, Merck KGaA, Darmstadt, Germany) and the stock solutions filtered through a 0.45-μm syringe filter. Lysozyme working solutions were made by weighing and dissolving the lysozyme in 50 mM sodium acetate buffer, pH 4.5. Protein was dialyzed/concentrated using a 3 kDa MW cutoff microcon centrifugal device (EMD Millipore, Merck KGaA, Darmstadt, Germany). Protein concentration was measured using a NanoDrop 2000c UV–Visible spectrophotometer (Thermo Fisher Scientific, Wilmington, DE, USA). The crystallization cell was a 25 mm × 25 mm × 19 mm acrylic box purchased from a home goods products store. We chose a regenerated cellulose tubing commonly used for dialysis in the laboratory as a readily available, cheap, and biocompatible medium. We utilized a semipermeable cellulose membrane of 7 kDa MW cutoff without any activation as instructed by the manufacturer (Thermo Fisher Scientific, Wilmington, DE, USA). Square pieces of membrane of 50 mm × 50 mm were cut and molded with a machined finger tool before attachment to the container box. The membrane was molded into a conical shape such that the vertex is in contact to the precipitant solution and its external rim provides tightening for the lid sealing the chamber.
+
+
+We developed our own microfluidic precipitant deployment system, including a syringe-pump and pinch valve, which a micro servo motor releases upon launch. This syringe-pump design delivers the 2 ml of precipitant solution to the parallel crystallization cells in one second. A low-cost, single-wavelength UV LED and photodiode spectrophotometer was coupled to the experiment to measure the protein absorbance at 280 nm. The UV photodiode has a 250–310 nm responsivity band. The spectrophotometer system was tested in the laboratory to determine the gain and absorbance of the components of the crystallization cell. The box material is not UV-light-transparent and cutouts were done on the acrylic box and lid and sealed with polyethylene film to provide the maximal possible intensity excursion. At a distance of 25 mm to the photodiode, the UV absorption intensity of the experimental box was decreased by only 1.35% compared with the intensity measured in its absence. An inertial measurement unit (Bosch Sensortec BNO055) is used to measure the orientation and acceleration experienced within the inner gimbal box. A microSD to record experimental data and a printed circuit board around a SAMD21 microcontroller complete the electronics system. Again, for space constraints in the inner gimbal box, we used 1100 mAh, 3.7 V, 18350 LiPo batteries, and a 3.3 V buck-boost voltage converter. To provide thermal control we chose long-lasting ice packs, aerogel fiber insulation, and Joule heating. In all, the main power consumption is for heating (57%) and to power the UV LED, sensor, microcontroller, accelerometer, and SD reader (33%). The remainder 10% is left as safety margin. To start the crystallization experiment, we use linear acceleration data to detect launch and to prevent false-starts from jostling the system during integration, an acceleration threshold of 2.9 g for 250 ms was selected.
+
+
+[HEWL] Crystals from recovered crystallization boxes were harvested directly from the dialysis membrane using synthetic fiber cryo-loops imbibed in Paraton-N oil (Hampton Research, Aliso Viejo, CA, USA). The crystals were immediately plunged into liquid N2 for storage for data collection at the synchrotron. Data for μg and 1 g lysozyme were collected at SSRL beam lines 12-2 and 14-1, respectively. Crystallographic data, refinement statistics and validation reports are presented in Table 1. The X-ray diffracting power of space-grown and Earth-grown crystals differed qualitatively. The highest dispersion for a space-grown crystal was to a minimum Bragg spacing of 2.67 Å. The crystal belonged to the tetragonal space group P43 21 2, with unit cell dimensions: a = b 75.97 Å, c = 34.87 Å, α = β = γ = 90°, and contained one polypeptide chain per asymmetry unit. Earth-grown crystals of unit cell dimensions: a = b 78.86 Å, c = 37.15 Å, α = β = γ = 90°, belonged to the same space group but showed comparatively better X-ray diffraction power to a minimum Bragg spacing of 1.6 Å. The structure of the 1 g lysozyme was solved by the molecular replacement method with EPMR using the polypeptide chain of PDB: 5KXK as the search model. Residues 1–129 were unambiguously traced in the electron density map of the 1 g lysozyme, which was then used to phase the μg crystal data with Phaser. The latter could be traced for the polypeptide length except for regions 43–45, 67–72, and 128–129 for which very weak electron density prevented defining an accurate model. In the μg crystal, residues 41–51 deviate on average 1.5 Å from the 1 g lysozyme, which prevented defining an accurate modeling of atomic positions in the μg crystal for residues 43–45. No electron density exists for a metal ion, and, in fact, very weak and poorly defined electron density is evident for the nearby atoms (residues 67–72 could not be located and were not modeled). Refinement rounds using REFMAC with electron density map inspection in COOT were iteratively performed until refinement progressed to convergence. Data were reduced with XDS or Mosflm and scaled with SCALA. Throughout the structure determination and analysis, software within the CCP4 suite was used. Data validation against reference crystallographic data was done with Procheck. Graphic renderings were performed with Pymol .
+
+[HEWL] The 1 g lysozyme unit cell vectors fall well within the range found among tetragonal lysozyme crystal structures available from the Protein Data Bank (average value over 622 structures, SD in parentheses): a = b = 78.59 (0.84) Å, c = 37.54 (0.62) Å; range a = b = 75.89–81.41 Å, c = 35.36–39.96 Å whereas the μg lysozyme lattice vectors are the shortest.
+
+|  | μg Lysozyme | 1 g Lysozyme |
+|---|---|---|
+| Data collection |  |  |
+| Beamline | SSRL BL12–2 | SSRL BL14-1 |
+| Wavelength (Å) | 0.97946 | 1.19499 |
+| Space group | P43 21 2 | P43 21 2 |
+| Cell dimensions |  |  |
+| a, b, c (Å) | 75.97, 75.97, 34.87 | 78.87, 78.87, 37.15 |
+| α, β, γ (°) | 90.00, 90.00, 90.00 | 90.00, 90.00, 90.00 |
+| Unit cell/asymmetric unit vol (Å3) | 201,250/25,156 | 231,098/28,886 |
+| Mosaicity (°)a | 0.29 | 0.15 |
+| Wilson B-factorb | 59.6 | 20.7 |
+| Matthews coefficient (Å3/Da)c | 1.73 | 1.99 |
+| Solvent content (%)c | 29.1 | 38.3 |
+| Resolution (Å)d | 53.72 (2.67) | 39.43 (1.60) |
+| Rmergee | 0.085 (0.777) | 0.045 (0.619) |
+| I/σI ratiof | 11.7 (2.3) | 10.9 (1.7) |
+| Completeness (%)g | 99.6 (99.7) | 96.2 (99.6) |
+| Redundancyh | 6.1 (6.7) | 3.2 (3.0) |
+| Refinement |  |  |
+| Resolution (Å) | 30.0–2.67 | 30.0–1.60 |
+| No. reflections/test set | 2912/209 | 14,505/782 |
+| Rwork/Rfreei | 24.4/30.6 | 17.0/22.0 |
+| Fobs − Fcalc correlationj | 0.93 | 0.97 |
+| No. atoms |  |  |
+| Protein | 874 | 1014 |
+| Ligand/ion | 1 (chlorine) | 5 (1 sodium, 4 chlorine) |
+| Water | 6 | 140 |
+| B-factors |  |  |
+| Protein | 76.5 | 24.8 |
+| Ligand/ion | 65.6 | 30.1 |
+| Water | 52.9 | 38.8 |
+| R.m.s. deviations |  |  |
+| Bond lengths (Å) | 0.011 | 0.020 |
+| Bond angles (°) | 1.44 | 1.94 |
+| Ramachandran statisticsk |  |  |
+| Most favored regions (%) | 100 | 100 |
+| Disallowed regions (%) | 0 | 0 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

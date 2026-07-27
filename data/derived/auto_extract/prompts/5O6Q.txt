@@ -1,0 +1,133 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5O6Q
+PDB title: High pressure flash cooled hen egg white lysozyme
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Detailed tables of data statistics and model refinement are available in Supplementary Table S1 for lysozyme (PDB entry 5o6q) and in Supplementary Table S2 for concanavalin A (PDB entry 5o6n).
+[paragraph] If pressurization and cooling are combined in this study, a shrinkage of 4.8% of the unit cell can be calculated (4wld to 5o6q).
+[paragraph] All structures were determined at similar resolutions, are similarly well refined and have a low r.m.s.d. of less than 0.41 Å for the main-chain atoms compared with PDB entry 5o6q (this study; see Fig.
+[paragraph] PDB reference: lysozyme, 5o6q
+[paragraph] 5o6q (this study), blue.
+[paragraph] The following abbreviations are used in the table: T, temperature; p, pressure; r.m.s.d., root-mean-square difference of the main-chain atoms calculated by the least-squares superpose tool in Coot with respect to PDB entry 5o6q or 5o6n;
+[caption] Comparison of crystal structuresThe following abbreviations are used in the table: T, temperature; p, pressure; r.m.s.d., root-mean-square difference of the main-chain atoms calculated by the least-squares superpose tool in Coot with respect to PDB entry 5o6q or 5o6n;
+
+=== PAPER TEXT (paragraph_text, section: 'Proteins and crystallization / Crystal harvesting / High-pressure cooling / Sample transfer / Cooling tests of crystallization-screen ingredients / Data collection and evaluation of cooling tests / Data processing and analysis' [cryst_sec]) ===
+[HEWL] Hen egg-white lysozyme was purchased from Hampton Research (Aliso Viejo, California, USA). Concanavalin A (type IV) was purchased from Sigma–Aldrich (Steinheim, Germany). Lysozyme was dissolved in 0.02 M sodium acetate pH 4.6 to yield a concentration of 20 mg ml−1, and concanavalin A was dissolved in 0.025 M HEPES pH 7.0 at a concentration of 10 mg ml−1. They were crystallized by the sitting-drop method at 291 K in 200 nl drops at a 1:1 mixing ratio in the MPI Tray (Rathmann et al., 2017). For lysozyme the reservoir solution consisted of 0.8 M sodium chloride, 0.1 M sodium acetate pH 4.6. Concanavalin A was crystallized using 6%(w/v) PEG 8000, 0.1 M Tris pH 8.5 as the reservoir solution.
+
+
+To fit the needs of the high-pressure cooler, crystals were harvested with specially fabricated sample units (Fig. 2 ▸ a). Instead of handling crystals with loops or meshes, they were absorbed using capillary forces. A polyimide capillary with 250 µm inner diameter was purchased from Goodfellow GmbH (Bad Nauheim, Germany). The capillary was cut to form an angled tip and to a length of 5 mm. A nylon thread (Berkley, Columbia, USA) with a diameter of 220 µm was inserted into the polyimide capillary. The capillary was attached to a copper pin. The nylon thread protrudes about 1 mm from the copper pin and within the polyimide capillary. This is the limit to which the crystals can be absorbed. A cavity was pierced with a Minutien pin (http://www.fiebig-lehrmittel.de; 0.1 mm diameter) into the polyimide capillary at the end of the nylon thread (Fig. 2 ▸ b). The copper pin itself was mounted on a pin holder. This overall assembly is termed the sample unit. It can be extended after the cooling process to fit the SPINE standard for automated sample mounting (the sample unit together with the extension is called the sample holder). The copper pin, the pin holder and the extension were provided by Leica Microsystems Vienna (Vienna, Austria). A schematic showing the dimensions of the sample unit can be found in Supplementary Fig. S1. The sample units were pre-treated with 80%(v/v) ethanol in an ultrasonic bath and dried on a heat plate. This changed the wettability of the polyimide capillary remarkably. To harvest a crystal, the capillary was inserted into the mother liquor, pointing towards a crystal. As soon as the opening of the capillary had been submerged into the drop completely, the crystal was absorbed together with its mother liquor as shown in Fig. 2 ▸ 1. To protect the solution and crystal in the capillary, both ends of the capillary were closed immediately before cooling. A drop of a saturated solution of PEG 100 000 (the solution was extremely viscous and amenable for cleaning) was deposited onto the angled tip and cavity using an insect needle (http://www.fiebig-lehrmittel.de; 0.25 mm diameter). This could be applied very precisely and worked in more than 95% of the samples. Used sample units were cleaned with 2%(v/v) Decon 90 (Decon Laboratories Ltd, England) in an ultrasonic bath, rinsed with deionized water, treated again with ethanol and dried.
+
+
+The high-pressure cooler was based on the Leica EM ICE system (Vienna, Austria, see Fig. 3 ▸ a), which was modified to fit the needs of protein crystallography. Sample units were inserted into a cylindrical cartridge in the loading station. When a cooling cycle was started, the sample unit together with the cartridge was transferred to a high-pressure chamber, where the sample was cooled with pressurized liquid nitrogen. At a sensor placed in front of the high-pressure chamber, the maximum pressure of 220 MPa was attained after 18 ms and the minimum temperature of 110.5 K was achieved after 420 ms. The pressure in the high-pressure chamber was released after 315 ms (see Supplementary Fig. S2). After a cooling cycle had been initiated on the modified Leica EM ICE system, it took 4 s to complete the following procedure: the cartridge with the sample unit was picked up, moved to the high-pressure chamber, high-pressure cooled and dropped into the sample-storage dewar, where it was kept in liquid N2. The next cooling cycle could be started after a recovery time of about 60 s, which was necessary to build up the working pressure of the machine.
+
+The major modifications of the newly built prototype with respect to the EM ICE were a customized loading mechanism, modified cartridges and the described sample holders. This equipment currently cannot be used for standard EM sample preparation. A combination of both instrument types is under consideration.
+
+
+A semi-dry liquid N2 bath was designed to detach the sample unit from the cartridge and simultaneously attach the extensions to it. The complete sample holder was then transferred into a cryovial. The semi-dry liquid N2 bath consists of a container and a cover plate that provide space for all of the materials and tools that are needed (see Fig. 3 ▸ b). The bath was partly filled with liquid N2; the inlet plate was sitting directly above the liquid N2 level. Thus, gaseous nitrogen was formed in the top half of the container, resulting in a two-phase system. In this way, the preparation of samples took place in a cold and dry environment, while the samples were stored in a puck that was sitting inside liquid N2. After all cooled samples had been transferred they could be stored as usual.
+
+
+A concentration range of different precipitants was tested. These covered PEGs, polyols and salts. For this purpose, three commercially available screens were chosen that were used most frequently at the crystallization facility of the Max Planck Institute of Biophysics (Thielmann et al., 2012). The complex chemical mixtures originated from the screens The JCSG Core Suite I (Qiagen, Hilden, Germany), MemGold ECO (Molecular Dimensions, Suffolk, England) and JBScreen Classic HTS I (Jena Bioscience, Jena, Germany). The crystallization-screen ingredients per well can be downloaded from the websites of the manufacturers (https://www.qiagen.com, https://www.jenabioscience.com and https://www.moleculardimensions.com), our website (https://registration.cc.biophys.mpg.de/pickscreens/; Hedderich et al., 2011) or others (http://c6.csiro.au; Newman et al., 2010). All 288 conditions were downloaded from PICKScreens and sorted based on their precipitant. The main component of the solution was chosen to be the precipitant. In cases where the solutions contained 2-propanol and PEG 4000, the mixtures were evaluated. If three or fewer concentrations per precipitant were present in the screens, all of them were chosen to describe the minimum concentration needed for amorphous ice formation in cooling and HPC. If more solutions with varying precipitant concentrations existed in the screens, low concentrations were chosen to describe the minimum concentration per precipitant necessary to yield amorphous ice formation during cooling. All solutions were directly taken from the deep-well blocks of the corresponding screens. Each solution was cooled individually three times. For HPC samples the screen solution was absorbed into the sample unit (about 100 nl), closed with a saturated PEG 100 000 solution, cooled as depicted in §2.3 and tested as described in §2.6. A total of 255 samples were cooled by HPC. An overview of the results can be found in Figs. 4 ▸(a), 4 ▸(b) and 4 ▸(c). Amorphous ice was usually formed by HPC, as shown in Supplementary Fig. S3(c): the maximum of the diffuse scattering shifted to a lower d-spacing compared with the inner cubic ice ring. This indicated the formation of HDA ice, as shown by Kim et al. (2008).
+
+If no samples or one sample out of three could be cooled to form amorphous ice, the solutions were counted as not cooled successfully (orange in Fig. 4 ▸; if a solution in a well position was chosen for measurement, the counts for successful cooling are depicted in each well position for the three different screens). A transition zone for cooling was observed if only two out of three samples formed amorphous ice (light green in Fig. 4 ▸). If a solution could be cooled in three out of three samples the solution was counted as cooled successfully (green in Fig. 4 ▸). All solutions with the same or an increased precipitant concentration as a successfully cooled solution were extrapolated as suitable for HPC (the well position for the solution was marked in green without numbering). Solutions which had precipitant concentrations in between two not successfully cooled solutions or had the same or a lower precipitant concentration as not successfully cooled solutions were extrapolated as not cooled successfully. Solutions in between two probed solutions or solutions with the same precipitant concentrations where two out of three samples formed amorphous ice were extrapolated as well positions in the transition zone.
+
+Samples for conventional cooling were directly cooled in 150 µm MicroMounts (MiTeGen, Ithaca, New York, USA) in the 100 K Cobra cryostream (Oxford Cryosystems, Oxford, England). The gas stream was blocked until the sample was mounted and suddenly released. The time required to transport a drop of solution in a MicroMount from a well to the goniometer and to release the gas stream was less than 3 s. The liquid volume within a 150 µm sample aperture of a MicroMount is small (about 130 pl) compared with a standard loop as excess liquid is drained into a cavity. For the cooling tests with the gas stream the following references were used to guide the cooling test: Garman & Mitchell (1996), McFerrin & Snell (2002) and Rubinson et al. (2000). In general, the tests were started with the higher precipitant concentrations in the solutions for gas-stream cooling. A total of 249 samples were examined. Evaluation and extrapolation of the results was performed as described for HPC. The results are visualized in Figs. 4 ▸(d), 4 ▸(e) and 4 ▸(f) (orange for not cooled successfully, light blue for the transition zone and blue for successfully cooled solutions; the count in the well positions depicts the sample number for amorphous ice formation).
+
+
+[HEWL] Diffraction images of high-pressure cooled lysozyme and concanavalin A crystals were collected on the PXII beamline of the Swiss Light Source at the Paul Scherrer Institut, Villigen, Switzerland.
+
+Diffraction tests of the crystallization-screen ingredients were carried out with an in-house Rigaku FR-E+ SuperBright generator combined with a Saturn 944+ CCD detector (Rigaku Europe, Sevenoaks, England). All diffraction tests were analyzed with respect to the formation of an amorphous state. Examples for diffraction tests with amorphous ice and with crystalline ice rings can be found in Supplementary Fig. S2.
+
+
+The diffraction patterns were indexed, integrated and scaled using XDS (Kabsch, 2010). Molecular replacement was performed using Phaser-MR within the PHENIX package. Manual rebuilding in Coot and refinement in PHENIX were used alternatingly (Adams et al., 2010; Emsley & Cowtan, 2004).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

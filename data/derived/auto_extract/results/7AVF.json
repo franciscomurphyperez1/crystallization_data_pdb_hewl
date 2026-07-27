@@ -1,0 +1,38 @@
+{
+  "entry_id": "7AVF",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "5 µl drops were prepared consisting of 2.5 µl H-HEWL at 20 mg ml−1 dissolved in deionized water and 2.5 µl 0.4 M NaNO3, 50 mM sodium acetate pH 4.5."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "5 µl drops were prepared consisting of 2.5 µl H-HEWL at 20 mg ml−1 dissolved in deionized water and 2.5 µl 0.4 M NaNO3, 50 mM sodium acetate pH 4.5."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "entry_id": "7BDZ",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "[Rh2(μ-O2CCH3)4]",
+      "reported_as": "protein_stock",
+      "evidence": "Crystals of the Rh/HEWL adduct that was formed upon reaction of [Rh2(μ-O2CCH3)4] with HEWL in 10:1 metallodrug to protein molar ratio (incubation time is 24 h) were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "...mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "...mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    },
+    {
+      "role": "scavenger",
+      "name_raw": "sodium nitrate",
+      "reported_as": "drop",
+      "evidence": "...mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate."
+    }
+  ],
+  "note": "The paper describes six crystals (1-6) with PDB codes 7bdz, 7be0, 7be1, 7beb, 7bec, 7be2 but never explicitly maps crystal number to PDB code. This entry's title contains '(1)', taken as evidence this is Crystal 1: a cocrystallization crystal (hanging drop vapor diffusion, condition above), flash-frozen WITHOUT cryoprotectant (Crystals 1-2 per text), so no separate cryo_soak component is reported. If the '(1)'-to-Crystal-1 mapping is wrong, the condition assigned here would belong to a different crystal instead."
+}

@@ -1,0 +1,109 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5MYY
+PDB title: Hen Egg-White Lysozyme (HEWL) cocrystallized in the presence of Cadmium sulphate
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5myy for the HEWL–cadmium complex structure and 5mvv for the PfActI-G1–CdATP complex structure.
+[paragraph] PDB reference: hen egg-white lysozyme cocrystallized in the presence of cadmium sulfate, 5myy
+
+=== PAPER TEXT (paragraph_text, section: 'Sample preparation and crystallization / Data collection and processing' [cryst_sec]) ===
+[HEWL] To understand the binding of cadmium ions to proteins, three different samples were chosen. Hen egg-white lysozyme (HEWL; 129 residues) was used for its ability to bind multiple ions (Bénas et al., 2014). ETR1 is a plant ethylene receptor which contains a histidine kinase domain (183 residues) and for which cadmium ions from the precipitant solution are essential for crystallization (Panneerselvam et al., 2013). The P. falciparum actin I–gelsolin segment 1 complex (PfActI-G1; 505 residues) requires divalent-cation-coordinated adenosine triphosphate (ATP) or ADP in the actin active site, and was therefore chosen for the cadmium-substitution experiment. Crystallization details are presented in the Supporting Information. In brief, prior to crystallization, 50 mg ml−1 HEWL solution was incubated with 25 mM cadmium sulfate for 30 min at 293 K. ETR1 was crystallized in 50 mM cadmium sulfate, 0.1 M HEPES pH 7.5, 1.0 M sodium acetate. Prior to crystallization, the PfActI-G1 complex was treated with an excess of EGTA to remove calcium ions from the active-site ATP and was subsequently incubated with 1.5 mM CdCl2 for substitution.
+
+
+[HEWL] A single crystal was selected for each sample and X-ray diffraction data sets were collected on beamline P11 at PETRA III, DESY for HEWL and the PfActI-G1 complex and on beamline X06DA at the Swiss Light Source (SLS) for ETR1. Data-collection details are summarized in Table 1 ▸. The diffraction data sets were processed using XDS and scaled with XSCALE (Kabsch, 2010). The (hkl) and (−h −k −l) reflections were treated separately in all steps, including scaling and merging. In the integration and scaling steps, the parameters FRIDEL’S_LAW=FALSE and STRICT_ABSORPTION_CORRECTION=TRUE were used. To determine the minimum amount of data required for successful phasing and model building, a data set from a single data-collection run was divided into smaller parts and labelled according to the total rotation range. Initial SAD phasing protocols were carried out using SHELXC/D/E (Sheldrick, 2010) through HKL2MAP (Pape & Schneider, 2004). Further analysis was performed with a shell script using various combinations of parameters as discussed below. Heavy-atom sites were compared with their respective reference sets from the final refined model with SITCOM (Dall’Antonia & Schneider, 2006). For the low-resolution cutoff analysis, data sets were truncated at the scaling step with XSCALE. Successful SHELXE models were fed into phenix.autobuild to complete the automatic building (Adams et al., 2010). Some of the low-resolution SHELXE-built models were further optimized with Auto-Rickshaw (Panjikar et al., 2005) using the MRSAD protocol, in which several programs such as Phaser (McCoy et al., 2007), ARP/wARP (Langer et al., 2008), RESOLVE (Terwilliger, 2000) and Buccaneer (Cowtan, 2006) are used. Models were manually analyzed and built using Coot (Emsley & Cowtan, 2004) and final refinements were performed using phenix.refine (Afonine et al., 2012) and the PDB_REDO server (Joosten et al., 2012). Final refinement statistics are provided in Table 2 ▸. The coordinates and diffraction data have been deposited in the Protein Data Bank (PDB) as entries 5myy for the HEWL–cadmium complex structure and 5mvv for the PfActI-G1–CdATP complex structure. The ETR1 crystal structure was initially determined by molecular replacement and has been described elsewhere (PDB entry 4pl9; Mayerhofer et al., 2015). The figures were generated using PyMOL v1.7.6.0 (http://www.pymol.org).
+
+Data-collection details are summarized in Table 1 ▸.
+
+Final refinement statistics are provided in Table 2 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

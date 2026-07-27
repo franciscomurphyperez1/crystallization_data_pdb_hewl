@@ -1,0 +1,39 @@
+{
+  "entry_id": "7BMQ",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Table 1 (Crystallization and cryo-protectant conditions), entry 3, Crystallization column: '50 mM NaAc pH 4.51.71 M NaCl'"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Table 1 (Crystallization and cryo-protectant conditions), entry 3, Crystallization column: '50 mM NaAc pH 4.51.71 M NaCl'"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1 (Crystallization and cryo-protectant conditions), entry 3, Cryo-protectant column: '50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG'"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "CsCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1 (Crystallization and cryo-protectant conditions), entry 3, Cryo-protectant column: '50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG'; consistent with PDB title 'HEWL in cesium chloride (1.71 M CsCl in cryo protectant)'"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "EG",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1 (Crystallization and cryo-protectant conditions), entry 3, Cryo-protectant column: '50 mM NaAc pH 4.51.71 M CsCl15% (v/v) EG'"
+    }
+  ],
+  "note": "Entry 7BMQ identified as row/entry #3 of the HEWL crystallization table (Table 1) via the PDB title '1.71 M CsCl in cryo protectant', which matches only that row's Cryo-protectant cell (1.71 M CsCl) among the five HEWL entries. Row 3's Protein buffer column is 'H2O' (i.e. HEWL was dissolved in water only, without a CsCl protein stock), so no protein_stock-stage component is reported. CsCl is tagged role='ligand' because in this paper it functions as the heavy-atom compound soaked in for SAD phasing (anomalous difference maps used to place Cs sites), not as a conventional cryoprotectant -- EG (ethylene glycol) fills that role in the same solution. pH 4.5 (from NaAc) is stated identically at both growth and cryo stages, so the 'last stage' rule does not change the value."
+}

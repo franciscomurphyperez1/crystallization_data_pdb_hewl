@@ -1,0 +1,31 @@
+{
+  "entry_id": "7BR5",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in H2O from 6 µl of a solution consisting of 40 mg ml−1 lysozyme, 2.1 mg ml−1 (GlcNAc)4 and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 buffer using the micro-batch method at 293 K."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in H2O from 6 µl of a solution consisting of 40 mg ml−1 lysozyme, 2.1 mg ml−1 (GlcNAc)4 and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 buffer using the micro-batch method at 293 K."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "(GlcNAc)4",
+      "reported_as": "drop",
+      "evidence": "A lysozyme–carbohydrate complex crystal was obtained in H2O from 6 µl of a solution consisting of 40 mg ml−1 lysozyme, 2.1 mg ml−1 (GlcNAc)4 and 0.7 M NaCl in 50 mM sodium acetate pH 4.5 buffer using the micro-batch method at 293 K."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Prior to conducting the X-ray diffraction experiments, the crystals were flash-cooled in liquid nitrogen after soaking in 30%(v/v) glycerol buffer."
+    }
+  ]
+}

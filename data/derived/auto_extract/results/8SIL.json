@@ -1,0 +1,26 @@
+{
+  "entry_id": "8SIL",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Stock solutions of 2 M NaCl with 0.1 M sodium acetate buffer pH 4.6 and 1 M l-sodium potassium tartrate with 0.1 M ADA buffer pH 6-6.5 were used as the precipitant solutions for lysozyme and thaumatin, respectively."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Stock solutions of 2 M NaCl with 0.1 M sodium acetate buffer pH 4.6 and 1 M l-sodium potassium tartrate with 0.1 M ADA buffer pH 6-6.5 were used as the precipitant solutions for lysozyme and thaumatin, respectively."
+    },
+    {
+      "role": "additive",
+      "name_raw": "agarose",
+      "reported_as": "drop",
+      "evidence": "In this case, 2 wt% low-melting-point agarose (purchased from Hampton Research) was heated to 85°C, cooled to 40°C and then added to the precipitant solution and mixed with the protein solution. The final mixture with 0.3 wt% agarose was pipetted above 30°C into an inlet of the chip until the channel was filled."
+    }
+  ],
+  "note": "The paper describes lysozyme crystallized on-chip under two different protocols: a general precipitant-solution setup (2 M NaCl, 0.1 M sodium acetate pH 4.6, imaged at SSRL) and a separate XFEL-specific protocol using a 1:1 protein-solution-to-mother-liquor ratio (1 M NaCl, 0.1 M sodium acetate pH 4.6, measured at LCLS/MFX) to produce smaller crystals. The anchor text only gives 'PDB reference: 8sil' with no further detail, so it is not clear which protocol corresponds to this specific entry. Both protocols use the same buffer/precipitant chemistry and stated pH, so the component identities extracted above are unaffected either way; the hydrogel/agarose variant is a distinct exploratory condition also described for lysozyme."
+}

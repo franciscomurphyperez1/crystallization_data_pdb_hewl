@@ -1,0 +1,147 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4GLA
+PDB title: OBody NL8 bound to hen egg-white lysozyme
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and Methods' [methods_filtered]) ===
+These libraries were constructed by PCR dissection of the ancestor gene into overlapping fragments followed by overlap-extension assembly incorporating degenerate oligonucleotides. The naïve OBody library based on the OB-fold from Pyrobaculum aerophilum aspartyl tRNA synthetase (GenBank ID NP_558783.1; residues 1–109) was constructed in the pRpsp2 phagemid using PCR and overlapping oligonucleotides containing NNK (N = G, A, T or C; K = G or T) codons, randomising the amino acids at 17 positions across the domain and introducing a 6 bp insertion immediately following wild-type residue 46 which encoded the residues GA, to facilitate library construction (Figure 1b and Figure S5). For the naïve library, mutagenic oligos 051, 052 and 053 were used (see Table S1 for oligo sequences and Figure S4 for detailed construction plan). The first affinity maturation library was made using PCR and overlapping oligonucleotides containing NNK codons and a single NRK (R = G or A) codon in pRpsp2. For this library, mutagenic oligos 183, 184 and 163 were used (see Table S1 for oligo sequences and Figure S5 for detailed construction plan). The intact gene libraries were digested with Nco I and Not I and ligated into phagemid pRpsp2 using a T4 ligase reaction with an insert:vector ratio of 3∶1 (9 pmol vector, 3 pmol library insert). DNA was purified from the ligation by ethanol precipitation to reduce the volume, then on a column using a Roche HiPure PCR Purification kit. The ligated DNA was transformed into freshly-prepared electrocompetent TG1 E. coli in 50 µL aliquots. Library size was estimated by serial dilution and colony count.
+
+
+Error-prone (EP)-PCR was used to generate a randomly-mutated library. EP-PCR was performed using Taq DNA polymerase and primer pair 005 and 006 (Table S1). Polymerase errors were induced by the introduction of 0.5 mM MnCl2 to reduce polymerase specificity. Also, deoxynucleotide-triphosphates thymidine and cytidine were disproportionately increased, from 0.2 mM to 1 mM, to increase the likelihood of misincorporation. MgCl2 was increased to 7 mM to reduce primer specificity. To reduce the chances of non-specific products, the template gene was introduced as a freshly-prepared PCR product, at 10 fmol per 100 µL reaction. Taq polymerase concentration was also increased, to 5 U per reaction. The mixture was split into 10 µL aliquots for cycling to prevent dominance of an early mutation in the library as a whole. The EP-PCR product was gel-purified and the whole library amplified in a normal PCR reaction with phagemid cloning primers 192 and 040 (Table S1) to produce sufficient quantities for cloning. The final PCR product library was gel-purified and digested with Nco I and Not I for cloning into the pRpsp2 phagemid.
+
+
+The third affinity maturation library was made using Kunkel mutagenesis with NNS randomisation in the pAS1 phagemid, essentially as described elsewhere . Single-stranded template DNA containing uracil (dU-ssDNA) was generated from phagemid pAS1-AM2EP06, following growth in and isolation from, E. coli CJ236. A single colony was used to inoculate 200 mL LB, supplemented with 0.25 µg/mL uridine and 100 µg/mL carbenicillin, and grown at 250 rpm, 37°C until OD600 = 0.1–0.2. Helper phage KM13 was added to the culture at a multiplicity of infection of 20 and the culture incubated at 250 rpm, 37°C for 1 h. Kanamycin was added to 50 ug/mL and the culture incubated overnight at 250 rpm, 37°C. The cells were removed by centrifugation and discarded. Phage were precipitated from the supernatant by the addition of PEG 8,000 to 4% (w/v) and NaCl to 3% (w/v) and incubation on ice for 1 h. The precipitate was harvested by centrifugation at 15,000×g for 15 min, the supernatant discarded and the pellet dissolved in 4 mL PBS pH 7.4. The final solution was centrifuged at 15,000×g for 15 min, then filtered through a 0.45 µm membrane. dU-ssDNA was isolated from phage using a Qiagen M13 preparation kit.
+
+Generation of heteroduplex DNA was performed using degenerate oligonucleotide 247 (Table S1). The oligonucleotide was phosphorylated by treatment with T4 Polynucleotide kinase, annealed to the template dU-ssDNA, then extended and ligated using Klenow fragment and T4 Ligase. The heteroduplex DNA was purified using a Roche High Pure PCR Purification kit and transformed into freshly prepared electrocompetent TG1 E. coli in 400 µL aliquots. Library size was estimated by serial dilution and colony counting.
+
+
+Purified phage were generated using VCSM13 helper phage (Agilent Technologies, USA), packaging the pRpsp2 phagemid . Nunc immunotubes (ThermoFisher Scientific, Waltham MA, U.S.A.) were used as the initial, solid-phase method of ligand immobilisation for panning experiments. Ligand in 2 mL PBS was incubated with constant shaking overnight at room temperature in parafilm-sealed immunotubes. Each tube containing ligand was matched to a control tube with an equal concentration of BSA. After the overnight incubation, each tube was blocked for 3 h in 4 mL PBS with 1% BSA (w/v) and rinsed five times with 5 mL PBS. Input phage samples were pre-adsorbed with PBS with 0.1% BSA for at least 1 h, then panned in 2 mL aliquots per immunotube for 1 h with gentle stirring. The supernatant was discarded and each tube washed 10 times with 5 mL PBS with 0.1% Tween-20 (PBS-T), then five times with 5 mL PBS. Bound phage were eluted with 1 mg/mL trypsin in PBS with 1 mM CaCl2 and orbital mixing.
+
+Eluted phage from a single selection were added to 10 mL log-phase TG1 E. coli (grown in 2TY) and incubated for 1 h at 37°C, 150 rpm. Phage titre was determined by plating 100-fold serial dilutions of the infected culture on 2TY agar with 100 µg/mL carbenicillin and counting the resultant colonies. The remainder of each phage output was reduced in volume to ∼1–2 ml by centrifugation at 4000 g for 10 min before plating on a bioassay dish (Nunc) containing the same medium and incubation at 30°C overnight. For the second and subsequent rounds of selection, 100 µL of filtered (0.45 µm) culture supernatant was used as the input phage sample. To determine the input titre, 10 µL of the supernatant was diluted 10,000-fold in PBS and used to infect 990 µL log-phase TG1 for 1 h at 37°C, 150 rpm, then plated and incubated as above.
+
+
+Purified phage were generated using KM13 helper phage , packaging the pRpsp2 phagemid . For a single selection experiment, 100 µL of Dynal M280 streptavidin magnetic beads (Life Technologies) were washed three times with 1 mL PBS and blocked for 1 h with 1 mL PBS-T with 3% (w/v) skim milk powder (PBS-TM) on a rotator at room temperature. The input phage were deselected in PBS-TM with 50 µL blocked streptavidin beads by incubation for 1 h on a rotator at room temperature. Streptavidin beads were removed from the input phage and biotinylated ligand was added to a final concentration of 1 µM for the first-round selections, 10 nM for the second-round selections and 1 nM for the third-round of selections. Solution-phase binding was allowed to proceed for 2 h on a rotator at room temperature. To recover ligand-bound phage complexes, a 50 µL aliquot of blocked streptavidin beads at 10 mg/ml was added to the selection for 10 min on a rotator at room temperature. The beads were then collected and washed eight times with 1 mL PBS-T. Bound phage were eluted by the addition of 1 mL PBS with 1 mM CaCl2 and 1 mg/mL Trypsin and incubation for 1 h at 37°C with orbital mixing. Eluted phage were infected and titrated as indicated above for solid-phase selections.
+
+
+[HEWL] To generate monoclonal phage samples and perform phage ELISAs for screening selections from the third round of affinity maturation, individual clones were grown in 100 µL 2YT with 100 µg/mL carbenicillin in a 96-well tissue culture plate overnight at 37°C, 150 rpm. The resulting saturated cultures were seeded into 500 µL 2YT with 100 µg/mL carbenicillin in 96-deepwell (2 mL) blocks and incubated for approximately 5 h at 37°C, 250 rpm, or until turbidity was evident. The cultures were infected with KM13 helper phage at ∼109 pfu and incubated at 37°C, 150 rpm, for 1 h. Media was exchanged by centrifugation for 10 min at 3,000 g, carefully discarding the supernatant and resuspension in fresh 2YT with 100 µg/mL carbenicillin and 50 µg/mL kanamycin. Plates were grown overnight at 25°C, 250 rpm. As a negative control, phage displaying the wild-type AspRS OB-fold domain were produced in a separate plate by the same method. To prepare the phage in each well for ELISA, 500 µL of PBS with 6% w/v skim milk powder was added to each well, incubated for 1 h, then the cells pelleted. Nunc Maxisorp 96-well plates were coated with HEL or BSA by incubation with 50 µL at 50 µg/mL overnight at 4°C. Each plate was rinsed 3 times with 300 µL PBS, blocked with 300 µL PBS containing 3% (w/v) skim milk powder (PBS-3M) for 1 h and washed again as above.
+
+[HEWL] From the deepwell plate, 50 µL of the prepared phage solution was transferred in duplicate to the ligand and control plates then incubated at room temperature for 1 h. Anti-HEL human antibody (HuCAL Clone 11397, AbD Serotec, Oxford, UK) 50 µL in PBS-3M at 1 µg/mL was used as a positive control. A blank negative control well with 50 µL PBS-3M only was also used. The wells were washed three times with 300 µL PBS-T, then probed for 1 h with 50 µL monoclonal HRP-conjugated anti-M13 antibody (dilution 1∶5000, GE Healthcare), or HRP-conjugated polyclonal goat anti-human Fc (dilution 1∶1000, AbD Serotec) in the case of the positive control. The plates were washed 3 times as above. For visualisation, 50 µL 3,3′,5,5′-tetramethylbenzidine (TMB) peroxidase substrate (Sigma) per well was added and incubated for 30 min at room temperature, then the reaction stopped with 50 µL 2 M H2SO4 per well and read in in a spectrophotometer at 450 nM.
+
+[HEWL] To generate monoclonal phage samples and perform phage ELISAs for screening all other selections, 96-well ELISA plates were coated with 5 µg/ml hen egg white lysozyme or 1% BSA, in PBS at 4°C overnight. After two washes with PBS, plates were blocked with PBS containing 5% (w/v) skim milk powder (PBS-5M) for 1 h at RT before helper phage (109 per well; ΔgIII helper phage VCSM13d3 ) were added in PBS-T containing 2.5% (w/v) skim milk powder. Plates were incubated for 2 hours at RT with agitation. After 10 washes with PBS, monoclonal HRP-conjugated anti-M13 antibody (GE Healthcare) diluted in PBS-5M was added and incubated for 1 h at RT. Plates were washed 4 times with water and HRP-conjugated rabbit-anti-mouse antibody (Pierce) in PBS-5M was added to the wells and incubated for 1 h at RT. Plates were washed 4 times with water and 50 µl substrate solution (1 mg/ml o-phenylene-diamine in PBS and 0.03% H2O2) added per well. The reaction was stopped after ∼15 min by addition of 25 µl 2.5 M H2SO4 and the absorbance was recorded at 492 nm.
+
+
+Measurement of changes in protein stability was performed using the general method for fluorescent detection with SYPRO Orange and an RT-PCR instrument, outlined elsewhere . Briefly, protein samples were melted using a Corbett Rotogene 6000 RT-PCR machine, in duplicate at both 150 and 300 µg/mL, with SYPRO Orange at 100x concentration in a total volume of 25 µL per sample. The temperature was ramped at 1°C per minute, from 25°C to 99°C, with excitation at 470 nM and emission at 555 nM. Curve fitting to obtain the Tm was performed with GraphPad Prism, using the following equation, where yMin and yMax are the minimum and maximum fluorescence values, h is Hill’s slope and Tm is the point of inflection:
+
+
+[HEWL] Dissociation constants of the various Obodies for HEL were measured using a Biacore 3000 surface plasmon resonance instrument (GE Healthcare). HEL was immobilised on to a CM5 sensor chip in small steps to give approximately 100 response units (RU). Obodies were measured in 2-fold dilution series, beginning with at least 10-times the KD, where known. Analysis runs were performed at a standard 50 µL/min using HBS-EP running buffer (GE Healthcare). Chip surfaces were regenerated after each analyte injection with two 10 µL injections of 1 M NaCl. Where possible, kinetic data was modelled to obtain the kon/koff using global fitting to a 1∶1 Langmuir binding model in BIAevaluation software version 3.2, otherwise steady-state dissociation constants were modelled by plotting the maximum response at each concentration vs. OBody concentration in mol/L and fitting a Langmuir saturation binding curve to the data, using GraphPad Prism with the following equation, where Rmax is the maximum response, KD is the dissociation constant and for the linear component, m is the gradient and c is the y-intercept of the linear portion:
+
+[HEWL] ## Inhibition of HEL Enzymatic Activity
+
+[HEWL] Assays were carried out in triplicate, using flat-bottomed 96-well untreated ELISA plates (Greiner). OBodies suspended in PBS pH 7.4 were first diluted 1∶2 serially over 11 steps, starting with a final assay concentration of 50 µM. A 25 µL aliquot of each OBody dilution was either added to 25 µL hen egg-white lysozyme (Sigma) at 648 nM (162 nM final concentration in assay) or 25 µL PBS pH 7.4 and allowed to equilibrate at room temperature for 15 min. To each OBody dilution, a 50 µL aliquot of substrate solution containing inactivated Micrococcus lysodeikticus cells (Sigma, M3770) suspended in PBS pH 7.4 was added to a final concentration of 0.4 mg/mL and plates were incubated at room temperature for 45 min before reading the absorbance at 450 nm in a BMG Fluostar Optima plate reader. The data were normalised and processed using Prism v5.04 (Graphpad) software and non-linear regression performed using the following model [Y = Bottom+(Top-Bottom)/(1+10<$>\vskip -3 \raster(60%)="rg1"<$>((LogIC50−X)*HillSlope))] to obtain IC50 values.
+
+
+[HEWL] All crystal were grown using the sitting-drop vapour-diffusion method. Conditions were as follows: NL8, 0.2 M HEPES pH 7.3, 7% MPEG 5,000; AM1L10, 0.2 M HEPES pH 7.4, 9% MPEG 5,000; AM2EP06, 0.2 M HEPES pH 7.0, 13% MPEG 5,000; AM3L15, 0.2 M HEPES pH 7.4, 5% MPEG 5,000; AM3L09, 0.2 M HEPES pH 7.8, 9% MPEG 5,000. Purified, concentrated OBody in PBS pH 7.4 was combined with equimolar HEL in 10 mM sodium acetate pH 5.0 to yield concentrations of 40 mg/mL (OBody) and 45 mg/mL (HEL). Diffraction data was collected using the home source at the Maurice Wilkins Centre, University of Auckland, the Stanford Synchrotron Radiation Lightsource, or the Australian Synchrotron MX2 beamline. Data were integrated using MOSFLM , reduced using SCALA /TRUNCATE , phased by molecular replacement with PHASER , refined using CCP4 , PHENIX and COOT and visualised with PyMOL . TLS parameters for refinement were determined using the TLSMD server , .
+
+[HEWL] ## Biotinylation of Hen Egg-white Lysozyme
+
+[HEWL] Biotinylated HEL was produced using an amine-reactive biotinylation reagent from Qanta Biodesign, which attaches a biotin with a polyethylene linker via an N-hydroxysuccinimide group. The reagent was dissolved in dry dimethyl sulfoxide (DMSO) to make a 100 mM stock solution and stored at −20°C. The HEL was obtained from Roche and purified on a Superose 75 10/300 size exclusion column and incubated with a 5-fold molar excess of the biotinylation reagent for 1 h. The reaction was halted with the addition of ethanolamine to 1 mM. The sample was dialysed into ultrapure water and analysed for biotinylation levels by MALDI-TOF mass spectrometry.
+
+
+Selected OBodies were subcloned by restriction/ligation into expression vector pRoEx Htb (Life Technologies) using generic OBody primers 005 and 006 (Table S1). Cultures for expression were inoculated from seeder cultures into baffled flasks of Luria Broth (LB) with 100 µg/mL carbenicllin and grown at 37°C. Induction of expression in host E. coli strain DH5α was at an OD600 of 0.5–0.8 with the addition of IPTG to 1 mM, overnight at 37°C. OBodies were purified as follows: cell lysis by sonication in PBS, solution fraction separated by centrifugation at 15,000 g for 20 min, followed by nickel IMAC with a 5 mL HisTrap FF column (GE Healthcare), removal of the 6xHis tag by digestion with recombinant tobacco etch virus protease and size exclusion purification with a Superose 75 10/300 analytical-grade column (GE Healthcare).
+
+
+[HEWL] Coordinates and structure factors for the reported crystal structures have been deposited at the Protein Data Bank under accession codes 4GLA (NL8-HEL), 4GN3 (AM1L10-HEL), 4GN4 (AM2EP06-HEL), 4GLV (AM3L09-HEL) and 4GN5 (AM3L15-HEL).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

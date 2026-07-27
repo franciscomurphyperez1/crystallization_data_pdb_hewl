@@ -1,0 +1,27 @@
+{
+  "entry_id": "5O6Q",
+  "ph": 4.6,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme was dissolved in 0.02 M sodium acetate pH 4.6 to yield a concentration of 20 mg ml-1"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "For lysozyme the reservoir solution consisted of 0.8 M sodium chloride, 0.1 M sodium acetate pH 4.6."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "For lysozyme the reservoir solution consisted of 0.8 M sodium chloride, 0.1 M sodium acetate pH 4.6."
+    }
+  ],
+  "note": "Crystals were harvested directly with their mother liquor into the capillary and high-pressure cooled with no separate cryoprotectant soak step described for lysozyme. A saturated PEG 100000 solution was deposited onto the capillary's angled tip/cavity to seal both ends before cooling ('to protect the solution and crystal in the capillary'), but the text describes this as sealing/cleaning the capillary opening, not immersing or soaking the crystal itself, so it was not recorded as a component."
+}

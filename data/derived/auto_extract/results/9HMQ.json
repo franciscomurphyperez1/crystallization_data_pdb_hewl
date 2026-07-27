@@ -1,0 +1,31 @@
+{
+  "entry_id": "9HMQ",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using a protein concentration of 15 mg mL–1 and 1.1 M NaCl and 0.1 M sodium acetate at pH 4.5 for structure A, 0.8 M succinic acid at pH 7.0 for structure B, 2.0 M sodium formate, and 0.1 Hepes buffer pH 7.5 for structure C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Hepes buffer",
+      "system": "Hepes",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown using a protein concentration of 15 mg mL–1 and 1.1 M NaCl and 0.1 M sodium acetate at pH 4.5 for structure A, 0.8 M succinic acid at pH 7.0 for structure B, 2.0 M sodium formate, and 0.1 Hepes buffer pH 7.5 for structure C."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "I-picoplatin",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystals of the adduct of the metal complex with the two proteins have been obtained by a soaking procedure, by treating crystals of the two proteins with a saturated solution of the Pt-compound... Crystals were exposed to I-picoplatin solution for 3 and 7 days in the case of HEWL and RNase A, respectively."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "X-ray diffraction data collection on HEWL, RNase A, and HSA crystals treated with I-picoplatin has been carried out on frozen crystals, which have been cryoprotected using a solution of the reservoir containing 30% (v/v) glycerol."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "entry_id": "5KXO",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    }
+  ],
+  "note": "5KXO is explicitly a 278 K dataset. The paper's cryo-cooling/ethylene-glycol dip ('The crystals used for data collection at 100 K were cryo-cooled ... after dipping them in mother liquor containing 25-30% ethylene glycol') is stated to apply only to the 100 K crystals, not the 278 K ones, so no ethylene-glycol cryo_soak component is recorded for this entry. The 278 K crystals were instead mounted in MicroRT capillaries 'containing well solution in the tip', which is not a new chemical component, just a mounting method."
+}

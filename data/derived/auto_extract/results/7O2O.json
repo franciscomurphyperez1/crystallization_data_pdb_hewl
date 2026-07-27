@@ -1,0 +1,32 @@
+{
+  "entry_id": "7O2O",
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "HEWL Lysozyme ... crystals were grown inside the chip by diffusion after injecting the protein solution (~10 mg/mL) in the chip previously loaded with the crystallization solution (1 M NaCl, 35% w/v Ethylene Glycol, 12.5% w/v PolyEthylene Glycol-3350, 50 mM NaOAc/HOAc)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "Ethylene Glycol",
+      "reported_as": "drop",
+      "evidence": "HEWL Lysozyme ... crystals were grown inside the chip by diffusion after injecting the protein solution (~10 mg/mL) in the chip previously loaded with the crystallization solution (1 M NaCl, 35% w/v Ethylene Glycol, 12.5% w/v PolyEthylene Glycol-3350, 50 mM NaOAc/HOAc)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PolyEthylene Glycol-3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "HEWL Lysozyme ... crystals were grown inside the chip by diffusion after injecting the protein solution (~10 mg/mL) in the chip previously loaded with the crystallization solution (1 M NaCl, 35% w/v Ethylene Glycol, 12.5% w/v PolyEthylene Glycol-3350, 50 mM NaOAc/HOAc)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc/HOAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL Lysozyme ... crystals were grown inside the chip by diffusion after injecting the protein solution (~10 mg/mL) in the chip previously loaded with the crystallization solution (1 M NaCl, 35% w/v Ethylene Glycol, 12.5% w/v PolyEthylene Glycol-3350, 50 mM NaOAc/HOAc)."
+    }
+  ],
+  "note": "No pH value is stated anywhere in the text for the crystallization condition, so 'ph' is omitted. No separate soak/harvesting/cryo stage is described -- data were collected in situ at room temperature directly from the microfluidic chip -- so all components are reported at the single 'drop' (growth) stage."
+}

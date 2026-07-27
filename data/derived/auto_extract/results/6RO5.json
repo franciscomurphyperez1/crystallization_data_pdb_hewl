@@ -1,0 +1,38 @@
+{
+  "entry_id": "6RO5",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "fac-[Et4N]2[Re(CO)3(Br)3]",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "dimethyl sulfoxide (DMSO)",
+      "reported_as": "drop",
+      "evidence": "Standard HEWL (20 mg) crystallization conditions were used consisting of 10% NaCl, 0.04 M sodium acetate (pH 4.7) and fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water, in sitting-drop conditions, initially included with dimethyl sulfoxide (DMSO) [at 7.5%(v/v)]."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Pure silicone oil was used as a cryoprotectant and yielded consistent and good diffraction since use of Paratone oil tended to cause decomposition of the crystals upon contact. The crystal was transferred into the oil on a microscope slide and moved to allow complete coating for ∼3 s."
+    }
+  ],
+  "note": "Crystal (1Yr-Y, 6RO5) was left undisturbed in the original sitting drop for one year before harvesting, so the growth-stage composition (NaCl, sodium acetate, Re complex, DMSO) is treated as the sole drop-stage condition; only pH 4.7 is stated, for the growth/drop condition."
+}

@@ -1,0 +1,27 @@
+{
+  "entry_id": "5D5C",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaBr",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "mother_liquor",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    }
+  ],
+  "note": "Entry 5D5C is the native lysozyme IMISXcryo structure (anchor text: 'lyso-N, IMISXcryo'). Only one lysozyme precipitant recipe is given in the paper (shared for growth of both native and brominated lysozyme crystals), so it is used here. IMISXcryo samples are snap-cooled directly in the growth well (Step 4) with no separate harvesting/cryo-soak step described, so no additional stage-specific components were added beyond the growth (mother_liquor) condition."
+}

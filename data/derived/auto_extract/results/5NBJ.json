@@ -1,0 +1,38 @@
+{
+  "entry_id": "5NBJ",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Standard crystallization conditions for hen egg-white lysozyme (20 mg) consisting of pH 4.7, 10% NaCl, 0.04 M sodium acetate with fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water in sitting-drop conditions, initially without DMSO but with silicone oil as cryoprotectant, led to crystals with no diffraction."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Standard crystallization conditions for hen egg-white lysozyme (20 mg) consisting of pH 4.7, 10% NaCl, 0.04 M sodium acetate with fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water in sitting-drop conditions, initially without DMSO but with silicone oil as cryoprotectant, led to crystals with no diffraction."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "fac-[Et4N]2[Re(CO)3(Br)3]",
+      "reported_as": "drop",
+      "evidence": "Standard crystallization conditions for hen egg-white lysozyme (20 mg) consisting of pH 4.7, 10% NaCl, 0.04 M sodium acetate with fac-[Et4N]2[Re(CO)3(Br)3] at 0.03 M in 1.4 ml water in sitting-drop conditions, initially without DMSO but with silicone oil as cryoprotectant, led to crystals with no diffraction."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "drop",
+      "evidence": "With the inclusion of DMSO at 7.5%(v/v), cryoprotection of the crystals with silicone oil yielded consistent and good diffraction."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "With the inclusion of DMSO at 7.5%(v/v), cryoprotection of the crystals with silicone oil yielded consistent and good diffraction. ... The crystal was transferred into the oil on a microscope slide and moved for ∼3 s to allow complete coating."
+    }
+  ],
+  "note": "Paratone oil was also tested as a cryoprotectant but caused crystal decomposition on contact and was not used for the deposited structure, so it is excluded here. DMSO is described in the text as increasing solubility/accessibility of the drug-like Re ligand, so it is recorded as ligand_solvent rather than a generic additive."
+}

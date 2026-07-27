@@ -1,0 +1,34 @@
+{
+  "entry_id": "8S2U",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (chicken egg white, Melford) was batch-crystallized using a ratio of one part 20 mg ml−1 lysozyme in 20 mM sodium acetate, pH 4.6 to four parts of mother liquor"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "four parts of mother liquor; 6%(w/v) PEG 6000 in 3.4 M NaCl and 1 M sodium acetate, pH 3.0"
+    }
+  ],
+  "note": "Batch crystallization: protein stock (20 mM sodium acetate pH 4.6) mixed 1:4 with mother liquor (PEG 6000, NaCl, 1 M sodium acetate pH 3.0). No separate soak/cryo stage described for lysozyme; crystals were retrieved directly from droplets/emulsion for SSX imaging, not soaked in a distinct cryoprotectant solution."
+}

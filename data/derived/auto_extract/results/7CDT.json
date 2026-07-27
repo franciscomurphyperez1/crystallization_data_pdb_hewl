@@ -1,0 +1,52 @@
+{
+  "entry_id": "7CDT",
+  "ph": 3.1,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme powder (catalogue No. L6876-5G, Lot No. SLBT5180, Sigma–Aldrich) was dissolved in 10 mM sodium acetate pH 4.6 to a concentration of 40 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "reported_as": "drop",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "100 µl lysozyme solution was mixed with the same volume of 4 M sodium malonate pH 3.1, 6%(w/v) PEG 6000 and stirred for 20 min at 20°C using a ThermoMixer C (Eppendorf)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium malonate",
+      "reported_as": "harvesting",
+      "evidence": "Crystal growth was stopped by adding 800 µl 2.4 M sodium malonate pH 3.1, 3.6%(w/v) PEG 6000 to decrease the lysozyme concentration. ... After the removal of the supernatant, 2.4 M sodium malonate pH 3.1 was added to resuspend the microcrystals at a concentration of 4 × 107 ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "harvesting",
+      "evidence": "Crystal growth was stopped by adding 800 µl 2.4 M sodium malonate pH 3.1, 3.6%(w/v) PEG 6000 to decrease the lysozyme concentration."
+    },
+    {
+      "role": "additive",
+      "name_raw": "PVA (average polymerization degree of 4500)",
+      "reported_as": "harvesting",
+      "evidence": "After spreading 0.25 µl of crystal suspension over the mesh-loop using a pipette, 10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick. ... We observed that the microcrystals were coated by the PVA glue using an optical microscope."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "harvesting",
+      "evidence": "10%(w/v) PVA with an average polymerization degree of 4500 containing 5%(v/v) glycerol was spread from the opposite side of the mesh-loop using a toothpick."
+    }
+  ],
+  "note": "Data collection was at room temperature (no cryocooling), so the final PVA/glycerol coating applied at mesh-loop mounting is the crystal's last-contact medium; tagged 'harvesting' rather than 'cryo_soak' since there is no cryo step in this experiment."
+}

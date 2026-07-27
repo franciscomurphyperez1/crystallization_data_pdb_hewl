@@ -1,0 +1,5 @@
+{
+  "entry_id": "4WL6",
+  "components": [],
+  "note": "Paper's Methods text describes the ID13 beamline instrumentation, sample mounting (Si3N4 wafer sandwich), data collection, and processing/refinement in detail, but does not state the chemical composition of the crystallization condition. The only crystallization-related sentence is 'Tetragonal (P43212) micro-crystals ... of hen egg-white lysozyme (HEWL) were grown using the vapour-diffusion method (Lomb et al., 2011) and directly pipetted from their drops into an Eppendorf tube.' This names the method type (vapor diffusion) and cites Lomb et al. 2011 for it, but per rule 1 a citation to another paper's method does not count as this paper stating the actual buffer/precipitant/cryoprotectant components, and none are otherwise named in the text."
+}

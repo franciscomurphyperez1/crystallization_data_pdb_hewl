@@ -1,0 +1,114 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5C6J
+PDB title: Crystal Structure of Gadolinium derivative of HEWL solved using Free-Electron Laser radiation
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and methods' [methods_filtered]) ===
+[HEWL] Rod-shaped microcrystals (≤1 × ≤ 1 × ≤ 2 µm3) of chicken egg-white lysozyme (Sigma, Schnelldorf, Germany) were grown as described previously (Boutet et al., 2012) and stored in a stabilization solution consisting of 8% NaCl in 0.1 M sodium acetate buffer pH 4.0. At least 30 min prior to data collection, 100 mM gadoteridol [Gd3+:10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triacetic acid] was added to the crystal suspension. This compound contains a Gd atom, and two gadoteridol complexes can be incorporated per asymmetric unit (Girard et al., 2002). Before injection, the crystals were left to settle at the bottom of a 15 ml Greiner tube after which the supernatant was removed until the volume of packed crystals was around a third of the total volume. Then, the crystals were resuspended by gentle agitation and injected into the ∼200 nm focus of the Coherent X-ray Imaging (CXI) instrument (Boutet & Williams, 2010) at the Linac Coherent Light Source (LCLS) using a liquid jet of 4 µm diameter running at 25 µl min−1. A rotational anti-settling device (Lomb et al., 2012) equipped with a thermostat kept the crystal suspension homogeneous at 293 K.
+
+
+[HEWL] SFX diffraction snapshots were collected in November 2013 (LCLS Run 8, proposal No. LA06) in the nanofocus chamber of CXI at 120 Hz using a Cornell–SLAC Pixel Array Detector (Hart et al., 2012), which was placed 11.5 cm from the interaction region. Lysozyme microcrystals were hit stochastically by 8.48 keV X-ray pulses of 40 fs duration. Two different data sets were collected over two 12 h shifts: a first ‘low fluence’ (LF) data set was recorded with the X-ray beam attenuated to 1.73% of its full intensity; a second ‘high fluence’ (HF) data set was then collected with the unattenuated SASE beam. To protect the detector from damage due to the high intensities of some of the diffracted beams, a 240 µm-thick flat Si attenuator was placed behind the interaction region. The average XFEL pulse energy during the experiment was 1.6 mJ. Assuming a beamline transmission (intended here as efficiency of the focusing optics) of 30% and a perfect Gaussian spot of 0.2 µm FWHM, the estimated peak X-ray fluence in the interaction region is 7.8 × 1012 photons µm−2 for the unattenuated beam and 1.3 × 1011 photons µm−2 for the low-fluence data set, resulting in average doses of 1.27 GGy and 22 MGy, respectively. We note that the photoabsorption cross section for neutral Gd at 8.48 keV is 1.04 × 105 barn, and as such the saturation X-ray fluence for Gd (at which every Gd is photoionized once) is 1/(1.04 × 105 barn) = 9.5 × 1010 photons µm−2. That is, every Gd atom could be photoionized once on average during the duration of a low-fluence pulse, but high-fluence pulses were up to 82 times higher than the Gd saturation fluence.
+
+The detector geometry was first calibrated using the virtual powder pattern method, followed by a detector geometry refinement (Yefanov et al., 2014), described in the supporting information. A total of 983 180 crystal diffraction patterns were identified using the Cheetah hit finding software (Barty et al., 2014), with an average hit rate of about 43%. 592 362 of these hits were successfully indexed using the CrystFEL software (White et al., 2012, 2013). The final Monte Carlo integration resulted in two data sets (see the first two columns of Table 1 ▸ for the statistics of the single sets) that were both truncated to a resolution of 2.1 Å.
+
+
+The X-ray ionization dynamics involving various charge states of heavy atoms induced with a high-fluence X-ray beam can be calculated using the XATOM toolkit (Son, Young & Santra, 2011). Since the HF peak fluence is much higher than the Gd saturation fluence, one may expect that highly charged ions are formed during the X-ray pulse via photoionization. Furthermore, every single photoionization event would knock out ∼2–12 electrons from the same atom via an Auger cascade. In order to compare with experimental results, we calculated the effective scattering strength of the heavy atom, weighted by the spatial and temporal pulse profile, aswhere is the X-ray fluence at a given position and is the temporal pulse shape. is the photon momentum transfer for a particular scattering direction and is the photon energy. The dynamical form factor is given bywhere is the time-dependent population of the charge state q and ( and ) are normal (anomalous) atomic form factors for the ground configuration of the charge state q.
+
+Our analysis must take into account the spatial profile of the beam at the interaction region. This profile is assumed to be Gaussian with an FWHM of 0.2 µm on a broad pedestal of much lower fluence but which extends much further (Murphy et al., 2014). The focused part of the beam is considerably smaller than the average width along the crystals’ shortest side of 1 µm. Even in the case where only half of the incoming photons intersect the crystal, the fluence in that interaction volume may be more than 40 times the saturation fluence for Gd, so that highly charged ions can be created from direct photoionization alone. However, even the low-fluence part of the beam may interact with a large portion of the crystal, contributing to the diffraction signal under lower ionizing conditions. The relative contributions to the total scattered signal from the high and low regions of the beam are given by the ratio of integrated photon counts in those regions (assuming a constant crystal thickness). Although this beam characterization has not been carried out, it was previously found that the ratio of low- and high-fluence regions of the focus at another beamline of the LCLS with similar focusing optics did contain comparable numbers of photons (Murphy et al., 2014). We also note that high-quality X-ray optics usually exhibit much less than a 50% encircled energy ratio in the core part of the focus. In the absence of a low-fluence pedestal, and considering a flat-top temporal shape (40 fs), the effective scattering strength of Gd in the forward direction is calculated as 57e− for the LF case and 32e− for the HF case. This sets the highest contrast (i.e. difference in ionization between the two data sets) achievable to 25e− per Gd. The simulated effective scattering strength does not show strong dependence on the temporal fluctuations of the X-ray pulse, but it is sensitive to its spatial fluence distribution. For example, if the spatial distribution is modelled by a double Gaussian shape (50% hot spot and 50% background with only 0.6 µm FWHM), the effective scattering strength increases to about 59e− for the LF case and 46e− for the HF case, providing a contrast of around 15 electrons.
+
+The cascade of collisional ionizations leads to a much greater ionization of not only Gd atoms, but all atomic species in the sample, and can potentially reduce the contrast of the heavy-atom ionization. The highest-energy photoelectrons are from the light atoms (which have low binding energies). For example, the photoelectron energy from carbon atoms is about 8.2 keV, which can generate almost 400 collisional ionizations within a time of 100 fs (Caleman et al., 2009, 2011). The L-shell photoelectron energy of Gd is no greater than 1.2 keV (L III) which may produce 50 collisional ionizations, but the Gd Auger electrons are of high energy. Although the absorption cross section of C is about 144 times lower than that of Gd, and so the production of photoelectrons per atom is less than for Gd, there are many more C atoms than Gd in the sample. Indeed, this is the case for all the light elements of the sample, and in general the overall generation of the electron cascades scales with the X-ray energy deposited on average per atom, which is proportional to the dose. For the HF dose of 1.27 GGy we expect around 0.5 ionizations per atom on average including electron impact ionization, and around 0.1 ionizations per atom at the LF dose (Chapman et al., 2014).
+
+The total number of free electrons created increases with time, and is therefore lower with shorter pulses. The effect of Bragg termination, where the diffraction signal is gated as a result of the onset of disorder in the crystal due to random atomic displacement or random ionization, gives rise to a shorter effective pulse duration for the measurement (the later part of the pulse is filtered out of the measurement by selecting just Bragg peaks). We expect that this limits the average ‘ionization background’ experienced at LF and HF, which acts to reduce the contrast of the specific Gd photoionization. We estimate that at HF the Bragg signal is terminated at 20 fs, limiting the average ionization to 0.3, while at LF the Bragg signal will not be terminated during the exposure (Chapman et al., 2014). If the Gd atoms tend to move slower than the lighter atoms, in a similar fashion to Fe atoms simulated in X-ray-induced explosions of ferredoxin crystals (Hau-Riege & Bennion, 2015), then these atoms might contribute longer to the Bragg peaks than the disordered structure, with a possible consequence of increasing the effective electron density of Gd at HF. This will further reduce the contrast of Gd density between LF and HF.
+
+The final Monte Carlo integration resulted in two data sets (see the first two columns of Table 1 ▸ for the statistics of the single sets) that were both truncated to a resolution of 2.1 Å.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

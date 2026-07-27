@@ -1,0 +1,34 @@
+{
+  "entry_id": "8P1C",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme (Sigma–Aldrich) was dissolved in 100 mM sodium acetate, pH 3.0, to a final concentration of 25 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight."
+    }
+  ],
+  "note": "Crystals were harvested by centrifugation then embedded in a 2-hydroxyethyl-cellulose matrix for serial-crystallography sample delivery ('the crystals were embedded 1:4 in the cellulose matrix'); this is a room-temperature injection carrier, not a buffer/precipitant/cryoprotectant/ligand/additive/scavenger/solvent, so it was left out of components rather than forced into a role that doesn't fit. No cryoprotectant or cryo-soak step is described (room-temperature serial data collection via HVE injector)."
+}

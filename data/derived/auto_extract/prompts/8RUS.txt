@@ -1,0 +1,125 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8RUS
+PDB title: Hen egg-white lysozyme (HEWL) structure from EuXFEL FXE, multi-hit Droplet-on-Demand (DoD) injection, 9.3 keV photon energy, space group P432121
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] Data merged in P43212 (PDB 8RUS) for most of data processing except for the anomalous difference maps shown in Fig.
+[paragraph] 4(aii), the 2Fo-Fc map of the data, cutoff to 1.38 Å, displays clear density for the aromatic groups (PDB: 8RUS).
+[paragraph] (aii) 2Fo-Fc map at 3σ (purple) to 3.5σ (blue) highlighting resolution of data with clear holes in density around aromatic groups (PDB: 8RUS).
+
+=== PAPER TEXT (paragraph_text, section: 'METHODS' [methods_filtered]) ===
+Droplet-on-demand (DoD) injection techniques utilize a piezo actuator to create an acoustic wave in the sample medium. This negative pressure wave travels down the nozzle, pushing the sample's meniscus out of the orifice. The deformation of the meniscus then breaks off, forming a droplet due to surface tension forces. The actuation of the piezoelectric material, controlled by the supplied electrical waveform, allows for tuning of the acoustic wave and the resultant droplet characteristics. Additionally, the properties of the sample medium, such as crystal density and viscosity, are crucial factors influencing droplet formation. Solutions with viscosities between 0.5 and 40 cP can be jetted at these higher rates. We have jetted solutions of PEG 6000 (25%) and sodium malonate (3.2M), common carriers for biological crystals. The DoD injector was an adapted inkjet printing system manufactured by MicroFab Technologies, consisting of the JetDrive controller (CT-M3-02), pressure controller (CT-PT-21-1), printhead assembly (PH-47-AB), and 80 μm microdispensing device (MJ-AB-15-80 DLC). A schematic diagram of the setup can be found in supplementary information Fig. A.
+
+The major practical concern of EuXFEL is the macro-pulse (train) structure of the X-rays. The precise timing control of the DoD method significantly reduces sample usage by allowing the injection to be paused during the >99% of total time that the X-ray is idle. However, for a usable data rate in SFX experiments (exceeding 10 Hz), it is crucial to achieve diffraction from multiple pulses within a single train. To meet this requirement, droplets must be generated at frequencies ranging from kHz to MHz and contain sufficient crystal density.
+
+The primary challenge in this process arises from fluid dynamics. Specifically, the fundamental limitation to the injection rate stems from the damping effect of the acoustic wave in the sample medium and the speed of droplet ejection. Ensuring the dampening of the previous acoustic wave is critical for stable jetting, as it guarantees that each subsequent droplet is unaffected by its predecessor. To maximize the intra-pulse injection rate, our method uses a combination of two distinct approaches. First, high voltage long electrical waveforms allow for an ejection of an elongated droplet, here named “Knackwurst” (a Hamburg sausage). The Knackwurst can then be hit multiple times over the train by matching the pulse rate to the droplet velocity. The longer, elongated shape of these droplets affords a larger cross section than a smaller spherical droplet. Variations in the crystal density, precipitation, and debris resulting from droplet explosion over the data collection period can induce positional changes in a droplet within the pulse sequence. The increased volume of the Knackwurst droplets provides a larger margin of error, contributing to a sustained high hit rate. Second, four of these Knackwurst droplets are ejected over a train, each triggered by a distinct electrical waveform (Fig. 1). The XFEL had an intra pulse repetition rate of 47 kHz, meaning that data were collected at an effective repetition rate of 160 Hz. We note that future work could extend this repetition rate, as the MicroFab injector specifications allow for producing droplets at 45 kHz, which could be subjected to multiple hits.
+
+Knackwurst schematic depicting the process of triggering and generating waveforms for droplet formation. (a) The sequence begins with a trigger from the Free-Electron Laser (FEL). (b) This trigger is followed by two additional triggers generated by a delay generator. The first of these delayed triggers occurs before the original FEL trigger. (c) These two delayed triggers are then fed into an electrical waveform generator, which is electronically controlled by MicroFab software. The electrical waveform generator produces a specific voltage pattern: initially, a large positive voltage of +80 V is applied, followed by a short negative voltage of −40 V. This voltage pattern is key in forming a droplet with a Knackwurst shape. Each Transistor-Transistor Logic (TTL) signal from the delay generator is responsible for creating two electrical waveforms, resulting in a total of four waveforms. These four electrical waveforms are all independently controlled and are crucial in the operation of the piezo-actuator. (d) The piezo-actuator, in response to these waveforms, ejects four droplets. Each of these droplets is then hit four times by the XFEL pulses. (e) The resulting hit rate for each hit within the Knackwursts. A decline in the total indexing rate is evident as the hit rate decreases, attributed to increased instability with each additional hit. A slight reduction from Knackwurst-to-Knackwurst is observed due to incomplete dampening of the previous acoustic wave affecting subsequent Knackwurst ejection. The average hit rate over the collection period was 29%. All FEL pulses hit a Knackwurst none missed between the injection.
+
+The four Knackwursts were generated as follows. A Transistor-Transistor Logic (TTL) trigger from the XFEL was routed through a delay generator, which produced two independent TTL triggers. The first trigger was timed to precede the XFEL TTL, initiating the first Knackwurst injection before the first XFEL pulse—effectively syncing it with the preceding FEL pulse. The minor shot-to-shot drift is negligible for these injection timescales. These two independent triggers from the delay generator were used to trigger the JetDrive III signal generator. For each trigger, two separate voltage signals were sent to the piezo-actuator printer assembly (Fig. 1). Consequently, the printer assembly received four electrical waveforms, resulting in the output of four consecutive Knackwursts. A rapid-rise-and-fall waveform, which quickly ascends (5 μs) to a high positive voltage (70–90 V), briefly (5 μs) maintains this level and then swiftly descends (5–10 μs) to a negative value (−40 V) for a short period (10–20 μs), before rapidly returning (5 μs) to 0 V. This waveform generates the elongated droplets (knackwursts) at a high repetition rate.
+
+A crystallization buffer was used to partially fill the sample reservoir and all tubing. Subsequently, the crystalline sample (crystal density 18%) was reverse-loaded through the nozzle by applying a −0.5 psi backing pressure, serving as a final filtration step. Typical 100 μl of sample was loaded, under stable conditions enough for ∼2 h. Care was taken to avoid introducing any air bubbles into the system. Anecdotally, it was found that maintaining a small air bubble just inside the 80 μm exit hole of the jet did aid in jetting less viscous buffers. This is assumed to be due to a dampening effect that disrupts the acoustic wave traveling in reverse direction after droplet ejection. A slight backing pressure was applied throughout jetting at −0.2 psi, to maintain the meniscus flush without the orifice of the nozzle. Jetting was maintained during the hutch closing procedure to prevent clogging. However, to minimize sample wastage, a separate waveform scheme operating at 10 Hz was employed. The sample concentration was adjusted to approximately 3–6 × 107 Crystals/ml, varying with the sample, to ensure consistent hits without clogging the nozzle. Live feedback on the hit rate was provided by EXtra-Foam, with a consistent average hit rate of 30%–50% being achievable after some optimization (supplementary information D). The sample was replenished when the hit rate dropped below 15% and continued operation without disruption was typically possible for 1-2 h. Fine tuning of trigger delays and spatial position of the jet was done via the live feedback, and this was adjusted over the run accounting for any debris buildup on the jet. Live imaging of the jetting process, as shown in Fig. 2, was conducted using a FLIR Blackfly S (BFS-U3-04S2M-CS) camera focused on the jet. Additionally, a small LED on a variable delay was employed as a strobe to record the droplet injection at various time delays (Fig. 2). Initially, the alignment of the DoD was achieved by increasing the X-ray flux to visually observe the explosion. Subsequently, data collection was conducted at a lower flux to minimize any shockwave-induced crystal deformities, which have been reported at high repetition rates.
+
+Droplet-on-demand injection scheme. Top: Images from the first Knackwurst (elongated droplet) ejection sequence, wherein the Knackwurst undergoes four successive hits (labelled hit 1 to 4), each marked by a notable explosion. Each frame is shown at intervals of 10.5 μs. Bottom: A similar sequence for the second Knackwurst, in total four Knackwursts were ejected, each experiencing four hits. Consequently, 16 X-ray pulses were delivered over the macro-pulse at a frequency of 47 kHz. Note images at higher flux for droplet alignment and only display first two out of four Knackwursts.
+
+[HEWL] The four distinct Knackwursts allow examination of potential shock-wave-induced alterations in crystal dimension and quality of diffraction. GDVN sample delivery at 1.1 MHz repetition rates have shown no such differences. However, at the higher repetition rate of 4.5 MHz, there has been significant shock induced damage reported. The GDVN and DoD injection conditions differ in the thickness of the jet as well as the velocity. A distance of ∼100 μm separates subsequent hits within a Knackwurst (total length ∼600 μm), which corresponds to a volume of 0.09 nl. We note that this is difficult to estimate with varying dynamics of the droplet formation and injection due to surface tension and perturbation by the X-rays. With the DoD delivery method operating at 47 kHz, we observed no shot-to-shot changes within a single droplet, as discussed from the crystallographic results below. Figure 2 displays the images of the injection scheme with successive hits on the same droplet demonstrating a decreasing hit rate for shots within each Knackwurst, attributed to the random instability caused by the explosion from the previous hit(s). However, when averaged over the entire injection scheme, each pulse demonstrated an average indexing rate of 29% (of all frames), which is significantly higher compared to other sample delivery methods [GDVN ∼ 5% (Ref. )]. This substantial increase in the hit rate, in comparison with GDVN, enables a higher effective data rate, or number of indexed patterns per second, surpassing all but one of the previous lysozyme MHz SFX experiments conducted at the EuXFEL, shown in Table II.
+
+
+Data were collected at Femtosecond X-ray Experiments (FXE) endstation at the European XFEL. Sample delivery was as described as above and in the main text. The sample environment enclosure was purged with helium before data collection, beyond this there was approximately ∼15 cm of air before the detector. The photon energy of the XFEL was ∼9.3 keV, and up to 2.6 mJ pulse energy, 16 pulses were provided within the train at a repetition rate of 47 kHz at 20% transmission. The x-ray beam spot size was 10 × 11 μm at interaction region (supplementary Fig. P). The data collection was performed using the Large Pixel Detector (LPD), which features a pixel size of 500 × 500 μm and three gain stages, at a detector distance of 0.235 m. A number of additional data processing steps were required nonstandard to other detectors, which are discussed below.
+
+
+EXtra-Xwiz was used to process data with CrystFEL 10.2. Peak finding was performed by “peakfinder8” and integration carried out by XGANDALF (extended gradient descent algorithm for lattice finding), with multi crystal indexing turned on. Additionally, the nonstandard “integration = rings-cen” was used to recenter the indexing area, with ring integration radii of 1,2,3 due to the large pixels and detector size of the LPD. Several iterations of “geoptimiser” and “detector-shift” were employed to refine the detector geometry. Due to the LPD's large size and the large sample to detector distance, errors in detector geometry have a more pronounced effect on indexing when compared to other crystallographic detectors at different endstations.
+
+[HEWL] To identify “hot pixels” on the LPD, as previously reported by Aleksich et al., a series of masking procedures was performed. Briefly, before data collection, a crude mask was created based on peakfinder results from water and lysozyme crystals to eliminate peaks significantly above the average occurrence. Additionally, indexing results using the MOSFLM algorithm in CrystFEL on lysozyme were utilized. Pixels causing significant deviations in indexing at the extremes of standard lysozyme unit cell distributions were removed. This initial masking facilitated a reasonably accurate live hit rate determination through EXtra-Foam. Post-beamtime, for larger datasets, peakfinder and indexing results were revisited to remove pixels that showed peaks significantly above average. The mask is generated by an isolation forest algorithm. Specifically, we used the implementation from scikitlearn. The features that were fed to the algorithm are the differences between the mean, standard deviation, skewness, and kurtosis to its respective median value. Further detector masking was then informed by the peakogram output from CrystFEL. The peakogram distributions, represented as histograms of intensity and resolution over a run, were used to identify areas with non-continuous peak accumulation. The locations of these “hot areas” were then plotted on the detector to pinpoint additional masking zones, as detailed in the supplementary information Figs. E and F. Furthermore, the average intensity recorded for each pixel across all indexed Bragg peaks helped identify areas that were not correctly intensity-calibrated. We note that only 15 panels (out of 16) on the LPD detector were operational during our experiment. Ultimately, approximately 17% of the usable part of the LPD detector were masked.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

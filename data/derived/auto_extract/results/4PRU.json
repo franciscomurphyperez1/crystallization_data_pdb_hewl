@@ -1,0 +1,12 @@
+{
+  "entry_id": "4PRU",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "sclx4",
+      "reported_as": "drop",
+      "evidence": "The drops were prepared by combining 1 μL volumes of protein, sclx4 and the reservoir solution (Table S1†)."
+    }
+  ],
+  "note": "Paper states hanging-drop vapour diffusion at 20 C and that co-crystals were grown from conditions 'similar to those reported for lysozyme' (a citation to prior work, not this paper stating the composition, so not extracted per rule 1). The actual reservoir/precipitant/buffer composition is deferred to Table S1, which is not included in the provided text, so no buffer/precipitant/cryoprotectant components or pH could be extracted. Cl- counter-ions mentioned later in the text are part of the molecular-dynamics simulation setup, not the crystallization experiment, so excluded."
+}

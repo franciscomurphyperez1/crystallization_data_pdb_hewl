@@ -1,0 +1,37 @@
+{
+  "entry_id": "4LT0",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "MPD",
+      "reported_as": "drop",
+      "evidence": "the crystals that yielded detailed structural results, as described below, grew in the conditions (i) 65% MPD with 0.1 M citric acid buffer at pH 4.0"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citric acid buffer",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "the crystals that yielded detailed structural results, as described below, grew in the conditions (i) 65% MPD with 0.1 M citric acid buffer at pH 4.0"
+    },
+    {
+      "role": "ligand",
+      "name_raw": "carboplatin",
+      "reported_as": "drop",
+      "evidence": "1.4 mg carboplatin (1.8 mM) was added in a threefold molar excess over the protein along with 75 µl DMSO and was mixed until all of the carboplatin had dissolved."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "drop",
+      "evidence": "1.4 mg carboplatin (1.8 mM) was added in a threefold molar excess over the protein along with 75 µl DMSO and was mixed until all of the carboplatin had dissolved."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were each scooped into a loop using silicone oil as a cryoprotectant."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6L",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    }
+  ],
+  "note": "9I6L is the 75% relative humidity structure (of 9I6J/K/L/M at 95/85/75/65% RH, per anchor text), all deposited 'in its mother liquor' -- the storage solution the pellet was washed into. The provided text does not describe the specific humidity-equilibration protocol/apparatus used to set the crystal to 75% RH, so no additional component is reported for that step; only the storage-solution ('mother liquor') composition is captured as the last stage with stated chemistry. Monoolein (LCP embedding medium for serial-crystallography sample delivery) was not extracted as a component -- it is a delivery matrix, not a crystallization/soak chemical, and does not fit the given role enum."
+}

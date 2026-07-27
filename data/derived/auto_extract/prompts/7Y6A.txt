@@ -1,0 +1,123 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7Y6A
+PDB title: Crystal structure of Chicken Egg Lysozyme
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] (Lys: Chicken Egg Lysozyme, PDB: 7Y6A).
+[paragraph] Superposition of the lysozyme structure determined by the data collected at Turkish Light Source (light blue, PDB: 7Y6A) and the model lysozyme structure (gray, PDB: 3IJV).
+[paragraph] Coordinates of the lysozyme structure has been deposited in the Protein Data Bank under accession codes 7Y6A.
+
+=== PAPER TEXT (paragraph_text, section: '2.1. Protein sample preparation and crystallization / 2.2. Crystal sample harvesting and delivery / 2.3. Data collection / 2.4. Data processing / 2.5. Structure determination' [cryst_sec]) ===
+[HEWL] Chicken Egg Lysozyme (Calzyme Laboratories, Inc, USA) was prepared from lyophilized powder form by dissolving in distilled water at a final concentration of 30 mg/mL. The protein solution was filtered through 0.22-μm hydrophilic polyethersulfone (PES) membrane filter (Cat#SLGP033NS, Merck Millipore, USA) and stored as 1.0 mL aliquots at −80 °C until crystallization experiments. Sitting drop, microbatch under oil method was used for lysozyme crystallization (). 0.83 μL of 30 mg/mL lysozyme solution was mixed with the equal volume of approximately 3000 commercially available sparse matrix and grid screen crystallization cocktail solutions in 72-well Terasaki crystallization plates (Cat#654180, Greiner Bio-One, Austria). Each well was sealed with 16.6 μL of paraffin oil (Cat#ZS.100510.5000, ZAG Kimya, Türkiye) and stored at +4 °C until crystal harvesting. Terasaki plates were checked under a compound light microscope for crystal formation and crystals were obtained within 24 h in most of the crystallization conditions. Overall approximately 3000 different crystallization conditions were tested for lysozyme crystallization (Table S1). The best diffracting crystals were grown in 0.09 M HEPES-NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122) #38, Hampton Research, USA).
+
+
+[HEWL] The obtained lysozyme crystals were harvested from the Terasaki crystallization plates by using MiTeGen and microLoops sample pins mounted to a magnetic wand () based on the crystal size (Figure 3) under compound light microscope (Figures 4a and 4b). The harvested crystals held by the magnetic wand (Figure 4c) at the tip of the mounting pin were immediately flash-frozen by quickly plunging them in liquid nitrogen. Frozen sample pins were carefully placed on the previously cryocooled sample puck (Cat#M-CP-111-021, Mitegen, USA) without removing the crystal from liquid nitrogen (Figure 4d). This step was repeated until the 16-pin puck was completely full. The loaded puck was carefully held using the puck wand (Figure 4e) and transferred to the dewar of the XRD for initial crystal screening and data collection (Figure 4f; please also see Crystal Picking SOP). After initial data collection, the remaining crystals in the puck were replaced back to a puck shipping cane (Cat#M-CP-111-065, MiTeGen, USA) and transferred to a CX100 dry liquid nitrogen dewar for long term storage (Cat#TW-CX100, Taylor Wharton, USA).
+
+Mounting pins with various mount loops used for crystal delivery. (a–h) Different sizes of pins are used based on the crystal size during harvesting.
+
+Workflow for sample delivery. (a) The loop and cryotongs are attached to each other correctly. (b) The Terasaki crystallization plate is placed under the compound light microscope and the crystal is located by shifting the plate under the lens. (c) The crystal to be collected is picked up with the magnetic tip of the cryopin. (d) The picked crystal at the tip of the mounting pin is instantly frozen by immersing it in liquid nitrogen, and the pin is inserted into the precooled sample puck in liquid nitrogen. (e) Once the crystal freezing is finished, the puck is held by the puck wand. (f) The puck is placed in the dewar of XRD for data collection.
+
+
+[HEWL] Data collection was performed using Rigaku’s XtaLAB Synergy Flow XRD that is equipped with CrysAlisPro 1.171.42.35a software (). The sample puck dewar integrated into the device was prefilled and precooled to 100 °K with liquid nitrogen and then the prepared pucks were manually placed in the sample dewar with the puck wand. During the data collection process, to keep the crystals at low temperatures, Oxford Cryosystems’s Cryostream 800 Plus was adjusted to 100 °K and dry air was blown into the sample insertion part of the Intelligent Goniometer Head (IGH). Using the robotic auto sample changer (UR3 as known as Crystal Cracker), the MiTeGen sample pin with a lysozyme crystal was placed on top of the IGH by the help of a robotic arm (Figure 5a). Using the automatic centering feature of the CrysAlisPro, the lysozyme crystal at the tip of the pin was centered at the X-ray beam position. The PhotonJet-R X-ray generator with Cu X-ray source was operated at 40 kV and 30 mA, and the beam intensity was set to 10% to minimize the cross-fire and overlap of the Bragg reflections. Two screening shots were collected with a 2 Å resolution limit set at a 60 mm detector distance, 0.2-degree scan width and 1 s exposure time; a total of 4 frames were taken (Figure 5b). After initial processing, a strategy was created as 1 Å resolution limit, 47 mm detector distance, 0.2-degree scan width, and 1 s exposure time to achieve full data completeness and at least redundancy of 3, with the information obtained from the initial preprocessing of screening images (Figure 5c). A total of 18,200 frames were collected within 54 min of total data collection time and further used to generate experimental electron density maps extending beyond 1.7 Å.
+
+XRD software CrysAlisPro workflow. (a) Sample mounting. In the control menu of the sample mounting robot, the pin to be placed on the intelligent goniometer head (IGH) is selected. (b) Screening shot. Two screening shots with 90° angles provide general information about the crystal by setting the required parameters. (c) Experiment strategy and data reduction. The necessary parameters are entered, and the data collection strategy is prepared and executed. After the data is collected, an *.hkl file is generated with automated data reduction. (d) Molecular replacement. The *.mtz file is created over the *.hkl file. With the *.mtz file and the template structure PDB: 3IJV, molecular replacement and refinement are performed using PHENIX, and the model is built with COOT.
+
+
+When the strategy parameters were optimized considering the best diffraction frame (Resolution: 1 Å; Detector distance: 47 mm), and after performing the data collection considering this new strategy, automatic data reduction was started by using the default parameters of the CrysAlisPro suite. Moreover, apart from a complete data reduction process in the offline mode, automatic data reduction can be started after batches of 25 frames and updated every 25 frames in the online mode (Figure 5c). The output file is mainly characterized by the *.rrpprof that includes both unmerged and unscaled files. Once data reduction is completed, *.rrpprof file is converted to the *.mtz file using the *.hkl file. In this step, “CCP4 *.mtz format” can be retrieved through the protein crystallography (PX) window once the CCP4 package () is installed. After the data processing is completed, the “Data Reduction” tab in the CrysAlisPro main window provides information on data processing and scaling statistics (Table 2). The data is refinalized through the “Refinalize/Finalize” button by allowing for the removal of outliers, the rescaling of frames, and modification of the space group. After determining the export options, the processed data are exported to two *.mtz formats (Figure 5d) that can be used by all PX suites, especially CCP4 () and Phenix ().
+
+
+[HEWL] We determined the crystal structure of lysozyme at cryogenic temperature (100 °K) in space group P43212 by using the automated molecular replacement program PHASER () implemented in PHENIX () with the previously published X-ray structure at cryogenic temperature as a search model (; PDB ID: 3IJV). Coordinates of the 3IJV were used for the initial rigid-body refinement with the PHENIX software package. After simulated-annealing refinement, individual coordinates and Translation/Libration/Screw (TLS) parameters were refined. Additionally, we performed composite omit map refinement implemented in PHENIX to identify potential positions of altered side chains, and water molecules were checked in COOT (), and positions with strong difference density were retained. Water molecules located outside of significant electron density were manually removed. All X-ray crystal structure figures were generated with PyMOL and COOT (Schrödinger, LLC).
+
+After the data processing is completed, the “Data Reduction” tab in the CrysAlisPro main window provides information on data processing and scaling statistics (Table 2).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

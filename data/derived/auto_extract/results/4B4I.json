@@ -1,0 +1,20 @@
+{
+  "entry_id": "4B4I",
+  "ph": 8.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme was dissolved in 200 mM Tris (titrated to pH 8.0 with HCl; σ = 9.90 mS cm−1), washed three times in the same buffer in an Amicon Ultra-4 centrifugal filter device with a 3 kDa molecular-weight cutoff (Millipore, Billerica, Massachusetts, USA) and then concentrated to approximately 35 mg ml−1."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "(S)-MPD",
+      "reported_as": "drop",
+      "evidence": "The reservoir solutions (300 µl) were 60%(v/v) (R)-, (S)- or (RS)-MPD in water. [Anchor text: 'PDB reference: crystallized with (S)-2-methyl-2,4-pentanediol, 4b4i' identifies this entry's enantiomer as (S)-MPD.]"
+    }
+  ],
+  "note": "No cryoprotectant component recorded: paper states 'No cryoprotectant was used, except for the crystals grown in the control, which were dipped into Paratone N ... immediately before the diffraction measurements' -- 4B4I is an MPD-grown crystal, not the water-only control, so this exception does not apply to it. Sodium azide is listed as a purchased material with a catalog number but is never stated as added to any specific crystallization solution, so it was left out per the paper-only rule."
+}

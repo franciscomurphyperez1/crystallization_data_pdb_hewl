@@ -1,0 +1,34 @@
+{
+  "entry_id": "5NJM",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Na Acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Chicken egg white Lysozyme from Alfa Aeser (J60701) was dissolved at a concentration of 50 mg ml−1 in 100 mM Na Acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Of this lysozyme solution, 500 μl were mixed with 500 μl of precipitant, 19.04% NaCl, 5.44% PEG 8,000, 68 mM Na Acetate pH 3.0 in an Eppendorf tube and incubated overnight at 20 °C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 8,000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "Of this lysozyme solution, 500 μl were mixed with 500 μl of precipitant, 19.04% NaCl, 5.44% PEG 8,000, 68 mM Na Acetate pH 3.0 in an Eppendorf tube and incubated overnight at 20 °C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na Acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Of this lysozyme solution, 500 μl were mixed with 500 μl of precipitant, 19.04% NaCl, 5.44% PEG 8,000, 68 mM Na Acetate pH 3.0 in an Eppendorf tube and incubated overnight at 20 °C."
+    }
+  ],
+  "note": "Paper describes multiple structures (lysozyme, TD1, A2AR, MOSTO); only the 'Lysozyme sample preparation' paragraph is relevant to 5NJM (batch method, incubated overnight in Eppendorf tube). After growth, crystals were spun down, resuspended, and mixed with monoolein for LCP delivery -- no new crystallization-condition chemical (buffer/precipitant/cryoprotectant/ligand) is named at that stage; monoolein itself is the LCP host lipid, not a listed role category, so it was omitted rather than force-fit."
+}

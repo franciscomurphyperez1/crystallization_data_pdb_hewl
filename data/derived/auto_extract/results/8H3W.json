@@ -1,0 +1,27 @@
+{
+  "entry_id": "8H3W",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES-NaOH",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in buffer containing 0.09 M HEPES–NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122))."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium citrate tribasic dihydrate",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in buffer containing 0.09 M HEPES–NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122))."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in buffer containing 0.09 M HEPES–NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122))."
+    }
+  ],
+  "note": "Crystallization used sitting-drop vapor-diffusion microbatch under oil with ~3000 commercial screen conditions; the specific well composition for the best-diffracting crystals (used for 8H3W, the ambient-temperature structure) is given as a single mixed condition with no separate soak/harvesting/cryo step described, so all components are tagged reported_as=drop."
+}

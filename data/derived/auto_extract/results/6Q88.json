@@ -1,0 +1,33 @@
+{
+  "entry_id": "6Q88",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "ammonium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "crystallization was achieved using the batch method by mixing 10 µL of HEWL solution (20 mg/mL) in 150 mM ammonium acetate, pH 4.5, and 10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "ammonium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "10 µL of precipitant solution consisting of 3.5 M NaCl, 6% PEG 6000, and 150 mM ammonium acetate, pH 4.0."
+    }
+  ],
+  "note": "Batch method mixes a protein-stock solution (ammonium acetate, pH 4.5) with a precipitant solution (NaCl, PEG 6000, ammonium acetate, pH 4.0); the paper states two different pH values for the two pre-mix components rather than a single final crystallization pH, so no top-level 'ph' is reported."
+}

@@ -1,0 +1,26 @@
+{
+  "entry_id": "4H91",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Crystals were grown using the hanging-drop vapor-diffusion method with a protein concentration ranging from 50 to 75 mg ml-1 in 0.1 M sodium acetate buffer pH 4.8."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5-15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "drop",
+      "evidence": "The precipitant, also in the same buffer, contained 7.5-15% sodium chloride and 25% ethylene glycol as a cryoprotectant agent."
+    }
+  ],
+  "note": "Entry 4H91 is one of the X-ray crystallography radiation-damage series (4h8x-4h9i); those crystals were grown with ethylene glycol as cryoprotectant and flash-cooled directly, so the alternate glycerol-soak variant described for the separate UV-vis microspectrophotometry crystals was not applied here."
+}

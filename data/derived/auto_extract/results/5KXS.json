@@ -1,0 +1,25 @@
+{
+  "entry_id": "5KXS",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycol",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals used for data collection at 100 K were cryo-cooled in liquid nitrogen after dipping them in mother liquor containing 25–30% ethylene glycol."
+    }
+  ]
+}

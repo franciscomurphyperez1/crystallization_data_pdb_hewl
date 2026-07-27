@@ -1,0 +1,27 @@
+{
+  "entry_id": "4XJF",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaBr",
+      "reported_as": "drop",
+      "evidence": "Additional trials were performed with lysozyme to generate bromide-derivatized crystals. In this case, the NaCl in the precipitant was replaced by 1 M NaBr (Dauter & Dauter, 1999)."
+    }
+  ],
+  "note": "Anchor text identifies 4XJF as the Lyso-Br (bromide-derivatized) crystal collected at 293 K, so NaCl is excluded per the paper's own statement that it was replaced by NaBr for these crystals; the loop-mounted 100 K 'conventional cryo' harvesting (snap-cooled without added cryoprotectant) applies to a separate reference data set, not to this room-temperature IMISX entry, so no cryo_soak/harvesting row is included."
+}

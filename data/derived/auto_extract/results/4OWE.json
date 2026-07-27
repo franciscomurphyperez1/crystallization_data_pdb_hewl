@@ -1,0 +1,39 @@
+{
+  "entry_id": "4OWE",
+  "ph": 4.7,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "60 mg HEWL was dissolved in 1 ml 0.04 M acetate buffer pH 4.7 and 1 ml 10% NaCl was added to the solution."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "K2PtCl6",
+      "reported_as": "ligand_soak",
+      "evidence": "HEWL crystals were then soaked for 24 h in a 10 mM solution of either K2PtCl6, K2PtBr6 or K2PtI6."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "ligand_soak",
+      "evidence": "Each heavy-atom compound solution was obtained from a pre-made stock solution at 50 mM in acetate buffer."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "Paratone",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal from each soaking condition was scooped into a loop using Paratone as a cryoprotectant."
+    }
+  ],
+  "note": "Paper describes three parallel heavy-atom soaks (K2PtCl6, K2PtBr6, K2PtI6) without naming in the given text which PDB code corresponds to which; entry_id 4OWE was matched to the K2PtCl6 soak using the given PDB title ('PtCl6 binding to HEWL'). pH 4.7 is only stated for the growth/protein-stock stage; no pH is restated for the later soak or cryo stages."
+}

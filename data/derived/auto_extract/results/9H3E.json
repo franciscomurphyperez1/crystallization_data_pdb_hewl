@@ -1,0 +1,27 @@
+{
+  "entry_id": "9H3E",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na-acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 3350",
+      "polymer_mw": "3350",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals grown with a protein solution at 80 mg·mL−1 and a crystallization solution containing either 2 m NaCl, 50 mm Na‐acetate pH 4.5 or 1 m NaCl, 10% (w/v) PEG 3350, 50 mm Na‐acetate pH 4.5."
+    }
+  ],
+  "note": "The paper describes two alternative HEWL crystallization solutions in the CrystalChip figure caption (NaCl+Na-acetate, or NaCl+PEG 3350+Na-acetate) without stating which one specifically corresponds to entry 9H3E; no anchor text was provided to disambiguate, so components from both alternatives are included. No separate soak/harvesting/cryo stage is described for HEWL, so all components are tagged reported_as=drop (the chip reservoir crystallization solution)."
+}

@@ -1,0 +1,119 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9TBL
+PDB title: SSX Lysozyme at 100K
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: lysozyme, 9tbl
+
+=== PAPER TEXT (paragraph_text, section: 'Design of a chip-based framework for hanging-drop crystallization, crystal transportation and data collection / Preparation of protein crystal samples / X-ray diffraction data collection, processing and structure determination' [cryst_sec]) ===
+The chip-based platform described here consists of three parts: (1) a framework composed of ‘chips’ for hanging-drop crystallization and/or encapsulation of crystals, (2) a compact device for crystal transportation, and (3) a goniometer-compatible holder for X-ray diffraction data collection. The models for different parts of the platform were prepared using computer-aided design technology with AutoCAD (https://www.autodesk.com) and printed in our in-house 3D printers (Asiga MAX/MAX UV) using plastic resin (PlasGRAYV2) and/or FELIX Pro 3 printer (with polylactic acid, PLA filaments). Firstly, 3D models of a solid frame containing a circular disk (or hole) that could fit onto a reservoir of a standard 24-well (Hampton Research) or a 96-well (Greiner and TPP) hanging-drop crystallization plate were printed. Each disk was then layered with an X-ray-transparent membrane composed of Mylar (3.6 or 6.0 µm thickness) or Kapton (7.6 or 12.7 µm thickness) using an adhesive. Double-sided adhesive films accurately fitting the size of the disks were carved on a Silhouette cameo-4 cutting machine. The 3D-printed frame with disks, double-sided adhesive films and an X-ray-transparent membrane was assembled as shown in Fig. 1 ▸A into an entity called a ‘chip’. For ease of assembly, the 96-well design makes up an array of chips that could fit over a standard crystallization plate. Post-assembly, the frames were wiped with ethanol and dried before being used for crystallization or data collection. Crystalline samples are mounted by closing two chips to form a sandwich (Figs. 1 ▸B and 2C) with a total thickness of ∼75 µm that is intercepted by the X-rays, or 150 µm if two spacers are used. For storage and transportation, different versions of a 3D-printed stacking device called a ‘cassette’ were developed that are compatible with the 24-well and 96-well formats of the chips (Fig. 3). The cassettes can be readily carried in 15 ml (96-well format chip) or 50 ml (24-well format chip) plastic tubes, allowing a portable way to hold ten sandwiched chips for storage and transportation of crystals to the synchrotron at room temperature. Lastly, to facilitate mounting of the chips onto a beamline goniometer for diffraction data collection, a holder based on a previously reported goniometer-compatible flow-cell device was fabricated (Ghosh et al., 2023). Briefly, the 3D-printed nozzle of the flow-cell was altered and equipped with grooves to hold the chips tailored for various chip sizes and arrays of chips (Fig. 2D). During data collection, a magnet is inserted at the base of the holder. The holder is mounted on the goniometer in the experimental hutch of the beamline and operated using standard software (Fig. 2E and F).
+
+
+[HEWL] Lysozyme. For the room-temperature structure, lysozyme was crystallized as reported previously (Diamond, 1974). Briefly, lysozyme from hen egg white was purchased from WAKO Chemical Corporation (Lot PDN2655) and dissolved in 0.05 M sodium acetate buffer (pH 4.5) to a final concentration of 80 mg mL−1. The solution was filtered through a 0.22 µm filter to remove particulates. Using a 96-well plate, 100 µL of the crystallization solution was pipetted into the reservoir wells to obtain a concentration of 0.1 M Na acetate (pH 4.5) and 1–2.5 M NaCl. A 1.5 µL drop of 1:1 mixture of lysozyme and reservoir solution was placed on each of the chips containing a 12.7 µm Kapton membrane, after which the chip was flipped and pressed over the well of the plate. Crystals of lysozyme grew to 150–300 µm (Fig. 5A) in size after overnight incubation at 20 °C.
+
+[HEWL] For the cryogenic structure, chicken egg white lysozyme (Sigma, CAS-12650–88-3) was dissolved at a concentration of 50 mg mL−1 in 0.1 M Na acetate (pH 3.0). A 500 µL portion of this solution of was mixed with 500 µL of precipitant consisting of 17% NaCl, 5% PEG 8000 and 0.06 M Na acetate (pH 3.0) in an Eppendorf tube and incubated overnight at 20 °C. The resulting crystal pellet (10 µL) was diluted with 20 µL of the precipitant buffer, with subsequent addition of 3 µL of 50% glycerol.
+
+Photosynthetic reaction center from Blastochloris viridis (RCvir). The growth, purification and crystallization of RCvir were described previously (Dods et al., 2017). B. viridis cells were grown in an anaerobic environment for 36 h in the dark and 48 h in the light. Cells were harvested, disrupted by sonication and centrifuged to isolate membranes containing RCvir. Membranes were solubilized overnight in Tris buffer containing lauryldimethyl­amine-N-oxide detergent and centrifuged. The protein was purified using anion exchange chromatography and gel filtration. For crystallization, a protein concentration of 7.5 mg mL−1 was used together with a crystallization solution (400 µL of heptanetriol, 20 µL of 1 M KPi pH 6.8 and 475 mg of ammonium sulfate) and crystal seeds. Two methods of crystallization were utilized (Fig. 5B). Firstly, RCvir crystals were grown in sitting drops at 4 °C and 3–5 µL of crystal slurry was pipetted onto the chip with a 12.7 µm Kapton membrane. Alternatively, microcrystals were generated at 4 °C directly onto a chip with a 3.6 µm Mylar membrane using the hanging-drop method with additional 2 M ammonium sulfate in the reservoir.
+
+ba3-type cytochrome c oxidase from Thermus thermophilus (Tt CcO). Microcrystallization of Tt CcO in LCP was performed by modifying the previously reported method (Andersson et al., 2017). Briefly, Tt CcO was extracted and purified from bacterial membranes using affinity purification with Ni–nitrilo­tri­acetic acid followed by overnight dialysis at 4 °C and ion-exchange chromatography using a HiPrep DEAE FF 16/10 column. Purified protein was concentrated to 12–15 mg mL−1 and crystallized in LCP using a well-based technique in glass plates at room temperature as described previously (Andersson et al., 2019). The crystallization buffer contained 0.1 M MES (pH 5.3), 1.4 M NaCl and 39–41%(v/v) PEG 400. The slightly higher PEG 400 concentration in our sample compared with that used in previous work led to partial melting of the LCP during crystallization and resulted in crystals of slightly larger size, measuring 35–40 µm in their longest dimension. The crystal sample was harvested after 2–3 days, packed into a PCR tube and carried to the synchrotron.
+
+
+[HEWL] On-chip-grown lysozyme crystals were sandwiched and mounted, after which data collection on single crystals was performed at room temperature at the Photon Factory (PF) (Hiraki et al., 2008) Advanced Ring (AR) AR-NW12A beamline (Chavas et al., 2012) of Japan’s High Energy Research Organization (KEK) radiation facilities. The beamline control software UGUI was used for sample viewing, alignment and diffraction measurements. We utilized an X-ray beam of 200 µm (V) × 130 µm (H) at 0.75 Å wavelength, an exposure time of 0.1 s per frame, a flux of 5 × 1011 photons s−1 and 100% transmission. Diffraction data were collected on a PILATUS3 S2M detector while rotating the chips from 50° to 130° in reference to the chip surface with 0.1° of oscillation. The data were auto-processed using scripts adapted within the in-line PREMO (PF Remote Monitoring) system to generate MTZ files. The MTZ files were truncated and molecular replacement with PDB model 3wun (M. Sugahara, E. Nango & M. Suzuki, to be published) using Phaser (McCoy et al., 2007) in CCP4i (version 8.0.010) (Winn, 2003) was employed. The structure was refined in CCP4i as well as using the PHENIX suite (version 1.17.1-3660) (Adams et al., 2010).
+
+[HEWL] Serial synchrotron crystallography on lysozyme, Tt CcO and RCvir was performed at the BioMAX beamline of MAX IV Laboratory (Sweden) (Ursby et al., 2020) and the ID29 beamline of ESRF (France) (de Sanctis et al., 2012; Orlans et al., 2025). Lysozyme crystal slurry (1.5 µL) was added to a 6.0 µm Mylar chip and frozen directly in the cryo-stream before data collection. In the case of CcO and RCvir, 2 µL of microcrystals were sandwiched on chips with a 12.7 µm Kapton membrane (Fig. 5C), which were mounted on a holder and aligned with the X-ray beam for data collection at room temperature. Crystals were viewed on MxCuBE3 (Mueller et al., 2017) and appropriately sized grids were selected for data collection. The data were collected using the standard grid scan of the beamlines where the separation between grid points is defined by the size of the X-ray beam. The lysozyme data at cryogenic temperature were collected at BioMAX with an X-ray beam size of 20 µm (V) × 5 µm (H), a wavelength of 0.7293 Å (or photon energy of 17 keV) and a flux of 1.5 × 1012 photons s−1, 100% transmission, and recorded on an EIGER 16M CdTe detector at a frame rate of 10 ms per frame. At BioMAX, data collection on both CcO and RCvir was performed with an X-ray beam size of 20 µm (V) × 5 µm (H), wavelength 0.98 Å (or photon energy of 12.7 keV) and a flux of 3.81–3.88 × 1012 photons s−1, 100% transmission, using an EIGER 16M hybrid pixel detector at a frame rate of 10 ms per frame. Finally, at ESRF, an X-ray beam size of 4 µm (V) × 2 µm (H), a photon energy of 11.56 keV, a flux of 2 × 1015 photons s−1, a frequency of 231.25 Hz with a pulsed beam of 90 ms and a Jungfrau 4M detector was used to collect the second RCvir dataset. CrystFEL (version 0.9.0 and above) (White et al., 2012; White et al., 2016) integrated within the pipelines of the beamlines was used for indexing, integration, merging and conversion to MTZ format. The MTZ files were truncated, and the structures were solved by molecular replacement using Phaser and refined with the CCP4i (Agirre et al., 2023) and CCP4 cloud (Krissinel et al., 2022) suite. Previously known crystal structures with PDB IDs 5nj4 (Dods et al., 2017) and 5ndc (Andersson et al., 2017) were used as models of RCvir and Tt CcO, respectively.
+
+For all datasets, model building was performed in COOT (Emsley & Cowtan, 2004) and structural illustrations were drawn in PyMOL (DeLano, 2002). Final statistics of all the datasets are presented in Table 2 ▸.
+
+Final statistics of all the datasets are presented in Table 2 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

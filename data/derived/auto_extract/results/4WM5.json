@@ -1,0 +1,26 @@
+{
+  "entry_id": "4WM5",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Tetragonal crystals of HEWL (Wako Pure Chemical Industries, Osaka, Japan) were obtained by the batch crystallization method from a solution consisting of 40 mg ml−1 lysozyme, 50 mM sodium acetate buffer pH 4.5, 0.8 M sodium chloride at 293 K."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "Tetragonal crystals of HEWL (Wako Pure Chemical Industries, Osaka, Japan) were obtained by the batch crystallization method from a solution consisting of 40 mg ml−1 lysozyme, 50 mM sodium acetate buffer pH 4.5, 0.8 M sodium chloride at 293 K."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "harvesting",
+      "evidence": "Because the solubility of tetragonal crystals of lysozyme increases with pressure (Suzuki et al., 2002), the salt concentration of the solution was increased to 1.5 M before pressurization."
+    }
+  ],
+  "note": "This entry (4WM5, 890 MPa) is the free-enzyme HEWL structure solved with PDB 2lyz as search model, not the (GlcNAc)4 substrate complex (which used 1lzc and was crystallized separately) -- the substrate/ligand was therefore excluded as not applicable to this entry."
+}

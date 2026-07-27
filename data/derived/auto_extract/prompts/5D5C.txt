@@ -1,0 +1,156 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5D5C
+PDB title: In meso in situ serial X-ray crystallography structure of lysozyme at 100 K
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] All diffraction data and refined models have been deposited in the Protein Data Bank as entries 5d52, 5d53, 5d54, 5d56, 5d57, 5d58, 5d59, 5d5a, 5d5b, 5d5c, 5d5d, 5d5e and 5d5f.
+[paragraph] PDB reference: lyso-N, IMISXcryo, 5d5c
+
+=== PAPER TEXT (paragraph_text, section: 'Protein-laden mesophase, manual and robot-based crystallization / Setting up IMISX plates, snap-cooling and storing wells / Data collection: IMISXcryo and IMISX at RT / Data collection: harvested at 100 K / Radiation damage / Data processing and merging / Structure determination and refinement' [cryst_sec]) ===
+[HEWL] Six proteins were used in this study as follows: chicken egg-white lysozyme, porcine pancreas insulin, the alginate transporter AlgE from Pseudomonas aeruginosa PA01, a peptide transporter (PepTSt) from Streptococcus thermophilus, a T4 lysozyme-β2-adrenergic receptor fusion (β2AR) and diacylglycerol kinase (DgkA) from Escherichia coli K-12. Complexes with dimannuronate, Ala-Phe (AF) and carazolol were used for AlgE, PepTSt and β2AR, respectively. Lysozyme and insulin were obtained from a commercial source and were used as received. AlgE, PepTSt, β2AR and DgkA (Δ7 construct) were produced recombinantly and purified from biomass following published protocols (Tan et al., 2014; Lyons et al., 2014; Cherezov et al., 2007; Li et al., 2013). For use in in meso crystallization trials, lysozyme-laden and insulin-laden mesophase was produced by homogenizing two volumes of protein solution at 50 and 35 mg ml−1, respectively, in Milli-Q water and insulin buffer (10 mM EDTA, 50 mM Na2HPO4 pH 10.8), respectively, with three volumes of the monoacylglycerol (MAG) lipid monoolein (9.9 MAG) in a coupled-syringe mixing device (Cheng et al., 1998) at 20°C as described by Caffrey & Cherezov (2009). A similar protocol was used for AlgE, PepTSt, β2AR and DgkA, with the exception that for PepTSt, AlgE and DgkA the hosting lipid used was 7.8 MAG, the lipid:protein solution ratio was 1 and the concentration of the protein solution was 10–12 mg ml−1. The protein-laden mesophase was dispensed into wells on crystallization plates manually or robotically at 293 K using 30–200 nl mesophase and 800–1000 nl precipitant solution, as described by Caffrey & Cherezov (2009). The robots used included instruments provided by Sias (XANTUS; Cherezov et al., 2004), TTP Labtech (Mosquito LCP) and Art Robbins (Gryphon LCP; Li et al., 2012). The precipitant solutions used with lysozyme consisted of 0.5–1 M NaBr, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400. In meso-grown lysozyme crystals dissolved over the course of 2–4 d (Aherne et al., 2012). They were longer-lived, providing more handling flexibility, when grown at the lower precipitant ingredient concentrations. Brominated lysozyme crystals were used for native and bromine SAD data collection. The precipitant used with insulin consisted of 0.1–0.2 M sodium phosphate pH 5.5–6.1, 33–38%(w/v) PEG 400. The precipitant solutions used with the membrane proteins were as follows: AlgE, 100 mM MES pH 6, 400 mM KSCN, 20%(v/v) PEG 400, 20–50 mM dimannuronate; PepTSt, 250–325 mM NH4H2PO4, 100 mM HEPES pH 7.0, 21–22%(v/v) PEG 400, 10 mM Ala-Phe; β2AR, 30–35%(v/v) PEG 400, 0.1–0.2 M Na2SO4, 0.1 M bis-tris propane pH 6.5–7.0, 5–7%(v/v) 1,4-butanediol; DgkA, 3–6%(v/v) MPD, 0.1 M NaCl, 60 mM magnesium acetate, 50 mM trisodium citrate pH 5.6. With the exception of DgkA, where the crystals were grown at 277 K, all other proteins were crystallized at 293 K.
+
+
+The plates used for IMISXcryo are identical to those used for IMISX data collection (Huang et al., 2015). These double-sandwich plates and how they are assembled and filled with protein-laden mesophase and precipitant solution have been described in detail separately (Supplementary Movie S1). Their use in IMISXcryo measurements requires a number of additional steps as outlined below.
+
+Step 1. Place the filled, double-sandwich IMISX plate in a temperature-regulated chamber at 277 K or an incubator/imager (Rock Imager RI1500, Formulatrix, Waltham, Massachusetts, USA) at 293 K. Monitor for crystal growth by periodic inspection using bright-field and cross-polarized light microscopy. Record digital images of the mesophase bolus and the crystals therein to facilitate crystal identification for IMISXcryo at the beamline.
+
+Step 2. Prepare a goniometer base modified to support the IMISX well for storage and data collection at cryogenic temperatures by assembling the following items: a goniometer base (SPINE standard) with an 18 mm SPINE standard pin, a 5 × 20 mm section of 50 µm thick COC film, two 5 × 2 mm sections of double-stick tape, a pointed object such as a glass-cutting tool or a sharp needle or pin, forceps and scissors (Supplementary Fig. S1 and Supplementary Movie S2). Remove the protective cover from one side of a piece of double-stick tape. Affix it, sticky side down, to the bottom of the COC film with the 5 mm edges aligned. With the glass cutter, needle or pin, make a small hole in the middle of the COC film just above the upper edge of the double-stick tape. Insert the pin of the goniometer base into the hole to the extent of 20 mm from the side without double-stick tape. Remove the second protective cover from the double-stick tape, fold the COC film up and around the pin and press firmly to tightly bond the two pieces of COC film together and to secure the pin between them. With thumb and forefinger, bend the COC film slightly (10–20°; Fig. 1 ▸ b) around the long axis of the goniometer pin with the concave surface towards the short COC flap. Remove the protective cover from the second piece of double-stick tape and affix it to the bottom of the COC film on its long flap. With sharp scissors, cut away the long, untapped COC film and trim the remaining support symmetrically on either side of the pin to an overall width of 2 mm. Gently repeat the bending process to reinforce the slight curvature in the composite COC-tape support. This gives a 2 × 2 mm square and slightly curved support to which the excised well can be attached (Fig. 1 ▸ b). Step 2 takes about 3 min to complete.
+
+Step 3. With a glass-cutting tool and a straight edge, score lines in the No. 1.5 cover glass of the double-sandwich plate around the well of interest and remove the cover glass. Use a sharp blade or scalpel to free a square-shaped section of the COC sandwich plate about the exposed well and retrieve it with forceps. Reseal the opened plate with the cover glass and tape and store it in a sealed, humid chamber until required. Step 3 takes about 1 min to complete (Supplementary Movie S3).
+
+Step 4. Remove the protective cover from the double-stick tape on the square composite support on the goniometer base prepared in Step 2. Affix the excised well to the support with the diagonal axis of the well aligned with the long axis of the pin for maximum contact between the two. Use forceps to press the well and the support firmly together to ensure a strong bond (Figs. 1 ▸ b and 1 ▸ c; Supplementary Movie S3). The well should have acquired a slight curvature imposed by the curvature in the support (Fig. 1 ▸ f). Set the pin/goniometer base aside on a moist tissue for subsequent manipulations. The orientation of the ‘flat’ face of the well should be recorded on the bottom of the goniometer base (a marker works well) to facilitate proper robotic and manual positioning of the sample in the X-ray beam and in the cryostream. With the base on a magnetic wand for easy handling, trim the corners of the well with sharp scissors, leaving a continuous strip of double-stick tape around the edge of the well for structural stability (Fig. 1 ▸ d). The trimmed well must be small enough to fit comfortably into a cryo-vial. Trim a minimum off one side of the well to expose the precipitant solution (Fig. 1 ▸ d). By touching the precipitant with tissue paper or a cotton bud, gently wick away most of the precipitant from around the mesophase bolus (Fig. 1 ▸ e). A small amount of precipitant left in the well, as shown in Fig. 1 ▸(e), helps to prevent collapse of the well windows and a thinning of the mesophase which can damage crystals. Immediately, and with maximum speed, plunge the well into a loading Dewar filled to the brim with liquid nitrogen (Warkentin et al., 2006). When the sample has equilibrated thermally, transfer it into a precooled storage puck (containing empty cryo-vials) in the same loading Dewar. Using the mark on the bottom of the goniometer base, orient the base in the puck to ensure that the well will be aligned correctly in the beam and in the cryostream upon robotic mounting. Place the puck in a shipping Dewar and ship to the synchrotron. Step 4 takes about 3 min to reach the point where the sample has been secured in a cryo-vial in a puck.
+
+Step 5. At the beamline, samples can be mounted on the goniometer manually or using a robot (Supplementary Movie S4). In either case, care should be taken to ensure that the sample is mounted with the face of the well normal to the beam. Check the orientation of the well with respect to the cryostream and make adjustments as needed to ensure that the well edge faces into the stream, where both sides of the well are cooled equally and the mesophase bolus is in the centre of the stream. Position the bolus in the cross-hairs of the high-resolution in-line sample-viewing microscope which corresponds to the position of the beam (Fig. 1 ▸ a). (For reference, we define the x, y and z positioning of the crystal as follows. x corresponds to the crystal position along the rotation axis of the goniometer which is aligned to intersect orthogonally with the X-ray beam axis. z corresponds to the position along the beam axis and y to the position along the axis perpendicular to both x and z.) The in-line microscope has a continuously variable magnification from 2.5-fold to 30-fold. The COC sandwich plate is optically transparent and crystals are usually visible when viewed in situ with the microscope (Fig. 2 ▸). Adjust the x, y and z coordinates of a chosen crystal in the well by means of the motorized gonio­meter to position the crystal in the focal plane of the microscope that includes the rotation axis of the goniometer and the cross-hairs of the camera/microscope. This ensures that the crystal is in position for data collection when only a few degrees of rotation are needed. In those cases where a large rotation range is possible, data can be collected in wedges and adjustment in the x, y and z positions for each wedge may be needed to keep the crystal in the beam and on the rotation axis. The SLS data-acquisition software (DA+) was used for semi-automated, high-throughput crystal picking. Crystal positions are recorded for use in subsequent automated, sequential SX data collection. For large crystals, multiple positions on the same crystal can be selected, taking care to provide a sufficient distance between them to avoid spillover of radiation damage. Data are collected iteratively with due regard to beam and crystal characteristics. Repeat the ‘select/pick and shoot’ protocol within a well and extend to additional wells, as needed, until data of sufficient quality and completeness have been collected. The software recognizes which crystals have been X-rayed and avoids re-using them. These are flagged on the computer-screen image from the on-axis microscope and are colour-coded by number of reflections detected at that data-collection site in the well. Occasionally, the snap-cooling process causes the mesophase to turn opaque such that the crystals are no longer visible in the IMISX well. In this case, diffraction raster scanning is used to locate and to centre crystals. Step 5 takes at most 1 min to reach the crystal-picking stage.
+
+Experimental setup for IMISXcryo data collection at 100 K and the steps involved in sample preparation. (a) A view of an IMISX well on a goniometer with the crystal-laden mesophase bolus positioned in the X-­ray beam and in the cryostream at 100 K for SX data collection on beamline PXI (X06SA) at the SLS. The yellow arrow indicates the direction of the X-ray beam. (b) Goniometer base with composite support on the pin (left) ready for attachment of the IMISX well (bottom right). The insert (dashed square) is a view from above of the goniometer base (left) to show the slight curvature in the attached composite support. (c) IMISX well mounted on a goniometer base and seated on a moist paper towel. M, mesophase bolus with crystals; P, precipitant solution; S, composite support. (d) As in (c) where the well has been trimmed to fit into a cryo-vial and to provide access to the precipitant solution. (e) A cotton bud is used to wick away most of the precipitant solution from around the mesophase bolus. A small amount of precipitant is left in place to prevent callapse of the well. The mounted sample is snap-cooled in liquid nitrogen and placed in a cryo-vial for transfer to a Dewar. (f) A view of the well (W) and support (S) in (e) from above to show the slight curvature in the well that confers structural stability to the sample in the cryostream.
+
+[HEWL] Images of crystals in IMISXcryo wells in a cryostream at 100 K as viewed by a high-resolution in-line microscope. (a) Insulin. (b) Lysozyme. (c) AlgE. (d) PepTSt. (e) β2AR. (f) DgkA. Arrows point to crystals in the mesophase. DgkA crystals were grown at 277 K. All others were grown at 293 K.
+
+
+[HEWL] X-ray diffraction experiments were carried out on protein crystallography beamlines PX I (X06SA) and PX II (X10SA) at the Swiss Light Source, Villigen, Switzerland. With the exception of a reference data set for insulin recorded at RT, all data were collected at 100 K with IMISX wells in a cryostream. Measurements were made in steps of 0.1–0.4° at speeds of 0.33–4 deg s−1 with a PILATUS 6M-F detector operated in a continuous/shutterless data-collection mode at a frame rate of 3.3–20 Hz and a sample-to-detector distance of between 20 and 60 cm. Native data from insulin, PepTSt, β2AR and DgkA crystals were measured with a 10 × 18 µm X-ray microbeam at wavelengths and flux values of 0.97857 Å and 5.9 × 1010 photons s−1, 0.97852 Å and 7.4 × 1010 photons s−1, 1.0332 Å and 3.2 × 1011 photons s−1 and 1 Å and 1.8 × 1011 photons s−1, respectively, on beamline PX II. For native lysozyme data collection, a 10 × 30 µm X-ray microbeam with a flux of 8.0 × 1010 photons s−1 at 1 Å was used on beamline PX II. A 15 × 20 µm beam with a flux of 5.0 × 1011 photons s−1 at 0.97856 Å was used for native AlgE data collection on beamline PX I. A 15 × 20 µm X-ray microbeam with a wavelength of 2.0664 Å delivering 4.3 × 1010 photons s−1 on beamline PX I was used for insulin sulfur SAD phasing. For bromine SAD phasing, diffraction data were collected at the absorption edge of 0.91881 Å on beamline PX II. The X-ray beam size and flux values were 10 × 30 µm and 3.4 × 1010 photons s−1, respectively. Room-temperature insulin data were measured with a 10 × 30 µm X-ray beam delivering 2.0 × 1011 photons s−1 at 1.0 Å on beamline PX II.
+
+
+For reference, data were collected from crystals that had been grown in meso and that were harvested and snap-cooled in liquid nitrogen by conventional methods. For this purpose, the COC plates were opened with a scalpel to expose the mesophase. A 20–50 µm cryoloop was used to retrieve the crystal or crystals from the bolus, with as little adhering mesophase as possible, and they were immediately snap-cooled in liquid nitrogen without added cryoprotectant. The loops were stored in Dewars and shipped to the SLS for data collection. Insulin, PepTSt and β2AR crystals were measured with a 10 × 18 µm X-ray beam with a wavelength of 1.0332 Å and flux values of 6.0 × 1010, 6.0 × 1010, 9.0 × 1010 photons s−1 on beamline PX II, respectively. DgkA reference data were collected with a smaller X-ray beam measuring 5 × 10 µm2 and delivering 3.2 × 1010 photons s−1 on beamline PX I.
+
+
+Radiation damage in macromolecule diffraction experiments at 100 K has been studied extensively (Ravelli & Garman, 2006). For native data collection, the accumulated dose limit is about 20–30 MGy (Henderson, 1990; Owen et al., 2006; Holton, 2009; Liebschner et al., 2015). In the case of experimental phasing using native or incorporated heavy atoms, the dose limit is much reduced owing to specific radiation damage and the need for data of high quality. Accordingly, the exact dose limit depends on the number and identities of the heavy atom(s) and their chemical environment. Generally, crystals should not be exposed to more than a few megagrays. The accumulated dose per crystal registered in the current study was calculated (Holton, 2009) and the values are included in Table 1 ▸. These estimated values are accurate to within a factor of two at best and are overestimates when the crystal is larger than the X-ray beam footprint and a relatively wide rotation range is used for data collection. With these considerations in mind, all IMISXcryo data were collected within the aforementioned limits.
+
+Estimate based on equation (5) in Holton (2009). For lyso-Br crystals at the Br K edge, the ‘dose-doubling’ effect of bromide has been accounted for.
+
+
+All ‘conventional cryo-data’ collected from harvested crystals in loops at 100 K were processed with XDS and scaled with XSCALE.
+
+The IMISXcryo diffraction data were processed and scaled using XDS and XSCALE as described previously by Huang et al. (2015). Briefly, each data set was indexed and integrated with XDS. The selection of data sets was carried out in two steps. Firstly, all data sets were scaled together using XSCALE with the ‘MINIMUM_I/SIGMA=0.0’ option. Data sets with ISa values below a certain threshold were rejected (Diederichs, 2010). Secondly, the correlation coefficient of each scaled individual data set and of the merged data set minus that data set (CCset) was calculated. Data sets with CCset below a certain threshold were excluded. Threshold values for ISa and CCset are given in Table 2 ▸. All steps were carried out in an iterative manner. The second step was executed using a custom script. The final data sets were scaled and merged with XSCALE. Data-collection and processing statistics are provided in Tables 2 ▸ and 3 ▸.
+
+All data-processing statistics are reported with Friedel pairs merged except for insulin-S and lyso-Br. Values in parentheses are for the highest resolution shell.
+
+R p.i.m. was calculated as R meas/(multiplicity)1/2.
+
+Anomalous correlation coefficient evaluated with data truncated to 2.4 Å resolution for insulin-S and to 2.0 Å resolution for lyso-Br.
+
+For IMISX data, mosaicity is reported as the median over all crystals.
+
+All data-processing statistics are reported with Friedel pairs merged. Values in parentheses are for the highest resolution shell.
+
+R p.i.m. was calculated as R meas/(multiplicity)1/2.
+
+
+[HEWL] Molecular replacement (MR) was used to search for a solution in the native insulin, lysozyme, AlgE, PepTSt, β2AR and DgkA data sets with Phaser (McCoy et al., 2007) using PDB entries 9ins (Gursky et al., 1992), 3tmu (Kmetko et al., 2011), 4afk (Tan et al., 2014), 4d2c (Lyons et al., 2014), 2rh1 (Cherezov et al., 2007) and 3ze3 (Li et al., 2013), respectively, as model templates. The SAD method was employed for experimental phasing using anomalous diffraction data sets from native insulin (insulin-S) and bromine-derivatized lysozyme (lyso-Br) crystals. Heavy-atom location, structure phasing and density modification were performed with the HKL2MAP interface to SHELXC, SHELXD and SHELXE (Sheldrick, 2010) for insulin-S and lyso-Br. Heavy-atom substructures of insulin-S and lyso-Br were identified with 1000 and 100 SHELXD trials, respectively, and initial phasing employed 20 cycles of SHELXE density modification with autobuilding of the protein backbone trace. All models were completed with manual inspection using Coot (Emsley et al., 2010). PHENIX (Adams et al., 2010) and BUSTER (Bricogne, 1993; Roversi et al., 2000) were used during the refinement of all structures, with the ‘strategy’ options of ‘individual sites’, ‘real space’, ‘individual atomic displacement parameter’, ‘ordered solvent’ and ‘target weight optimization’ turned on. Refinement statistics are reported in Tables 2 ▸ and 3 ▸. Figures were generated with PyMOL (http://www.pymol.org).
+
+All diffraction data and refined models have been deposited in the Protein Data Bank as entries 5d52, 5d53, 5d54, 5d56, 5d57, 5d58, 5d59, 5d5a, 5d5b, 5d5c, 5d5d, 5d5e and 5d5f.
+
+The accumulated dose per crystal registered in the current study was calculated (Holton, 2009) and the values are included in Table 1 ▸.
+
+Threshold values for ISa and CCset are given in Table 2 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

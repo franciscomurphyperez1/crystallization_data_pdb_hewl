@@ -1,0 +1,40 @@
+{
+  "entry_id": "5FEK",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The lysozyme protein solution (Alfa Aeser, Wardhill, MA, USA) had a concentration of 100 mg/ml in 50 mM Na acetate buffer at pH 4.5."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPEG 5 K",
+      "polymer_mw": "5000",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer consisted of 5% MPEG 5 K, 2 M NaCl, 50 mM Na acetate buffer at pH 4.5 and 25% ethylene glycerol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer consisted of 5% MPEG 5 K, 2 M NaCl, 50 mM Na acetate buffer at pH 4.5 and 25% ethylene glycerol."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Na acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer consisted of 5% MPEG 5 K, 2 M NaCl, 50 mM Na acetate buffer at pH 4.5 and 25% ethylene glycerol."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "ethylene glycerol",
+      "reported_as": "drop",
+      "evidence": "The crystallization buffer consisted of 5% MPEG 5 K, 2 M NaCl, 50 mM Na acetate buffer at pH 4.5 and 25% ethylene glycerol."
+    }
+  ],
+  "note": "5FEK is the acoustic-levitation 'small dataset' per the anchor text; the crystallization buffer (MPEG 5K/NaCl/Na acetate/ethylene glycerol) was carried forward unchanged from growth through harvesting into the levitated droplet, so all four components are tagged 'drop' rather than a separate harvesting row. The paper's separate capillary-mounting sentence with 'a drop of crystallization buffer' belongs to the conventional-method reference crystal (5FEL), not 5FEK, so it was not used as a source here. The paper writes 'ethylene glycerol' (kept verbatim as name_raw), which is likely intended as ethylene glycol."
+}

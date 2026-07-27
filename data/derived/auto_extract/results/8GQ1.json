@@ -1,0 +1,40 @@
+{
+  "entry_id": "8GQ1",
+  "ph": 8.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris–HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "The Fabs were dialyzed against 10 mM Tris–HCl (pH 8.0), 150 mM NaCl together with lysozyme and further purified by size exclusion chromatography using a HiLoad 26/600 Superdex 75‐pg column (Cytiva) equilibrated with 10 mM Tris–HCl (pH 8.0), 150 mM NaCl."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "The Fabs were dialyzed against 10 mM Tris–HCl (pH 8.0), 150 mM NaCl together with lysozyme and further purified by size exclusion chromatography using a HiLoad 26/600 Superdex 75‐pg column (Cytiva) equilibrated with 10 mM Tris–HCl (pH 8.0), 150 mM NaCl."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium citrate tribasic dihydrate",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "Small‐sized crystals were obtained in 0.2 M sodium citrate tribasic dihydrate, 0.1 M Tris hydrochloride (pH 8.5), 30% polyethylene glycol 400."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Tris hydrochloride",
+      "system": "Tris",
+      "reported_as": "drop",
+      "evidence": "Small‐sized crystals were obtained in 0.2 M sodium citrate tribasic dihydrate, 0.1 M Tris hydrochloride (pH 8.5), 30% polyethylene glycol 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 400",
+      "polymer_mw": "400",
+      "reported_as": "drop",
+      "evidence": "Small‐sized crystals were obtained in 0.2 M sodium citrate tribasic dihydrate, 0.1 M Tris hydrochloride (pH 8.5), 30% polyethylene glycol 400."
+    }
+  ]
+}

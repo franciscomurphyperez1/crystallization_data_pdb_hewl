@@ -1,0 +1,58 @@
+{
+  "entry_id": "8AJ3",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Hepes",
+      "system": "hepes",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: (i) 2.0 M sodium formate and 0.1 M Hepes at pH 7.5 (structures A and A′) and (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B′)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "drop",
+      "evidence": "HEWL crystals were grown by using the hanging drop vapor diffusion method under two different experimental conditions: (i) 2.0 M sodium formate and 0.1 M Hepes at pH 7.5 (structures A and A′) and (ii) 20% ethylene glycol, 0.1 M sodium acetate at pH 4.0, and 0.6 M sodium nitrate (structures B and B′)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[VIVO(malt)2]",
+      "reported_as": "ligand_soak",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Hepes",
+      "system": "hepes",
+      "reported_as": "mother_liquor",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "mother_liquor",
+      "evidence": "These crystals were then exposed to stabilizing solutions containing the mother liquors and a saturated solution of [VIVO(malt)2] for a soaking time in the range of 3–22 days."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "Hepes",
+      "system": "hepes",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium formate",
+      "reported_as": "cryo_soak",
+      "evidence": "Before exposure to X-ray, crystals were cryoprotected using a solution of the reservoir with 25% glycerol."
+    }
+  ],
+  "note": "PDB title identifies 8AJ3 as 'Structure A', which the Methods text ties to condition (i) (2.0 M sodium formate, 0.1 M Hepes, pH 7.5) rather than condition (ii) (used for structures B/B'). The cryoprotection sentence refers to 'the reservoir' generically for all four soaked crystals across both conditions; for entry 8AJ3 this is read as condition (i)'s reservoir (sodium formate/Hepes) plus 25% glycerol."
+}

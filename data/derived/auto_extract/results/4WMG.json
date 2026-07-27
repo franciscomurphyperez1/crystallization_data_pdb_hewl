@@ -1,0 +1,34 @@
+{
+  "entry_id": "4WMG",
+  "ph": 3.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized lysozyme was resuspended at 20 mg ml−1 in sodium acetate pH 3.5, split into 50 ml aliquots and stored at −20°C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "drop",
+      "evidence": "crystallization solution (20% sodium chloride, 8% polyethylene glycol 8000, 0.5 M sodium acetate pH 3.5) was added at a ratio of 1:3 protein:buffer"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "crystallization solution (20% sodium chloride, 8% polyethylene glycol 8000, 0.5 M sodium acetate pH 3.5) was added at a ratio of 1:3 protein:buffer"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "crystallization solution (20% sodium chloride, 8% polyethylene glycol 8000, 0.5 M sodium acetate pH 3.5) was added at a ratio of 1:3 protein:buffer"
+    }
+  ],
+  "note": "Batch method (not vapor diffusion): protein solution mixed 1:3 with crystallization solution, then loaded into a microfluidic chip primed/transported with the same 'crystallization buffer' (no distinct harvesting or cryo solution described); diffraction data were collected at room temperature with no cryoprotection step mentioned."
+}

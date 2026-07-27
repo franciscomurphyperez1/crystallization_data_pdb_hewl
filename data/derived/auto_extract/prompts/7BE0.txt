@@ -1,0 +1,155 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7BE0
+PDB title: X-ray structure of Hen Egg White Lysozyme with dirhodium tetraacetate (2)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.
+
+=== PAPER TEXT (paragraph_text, section: '3.1. Preparation, Characterization in Solution and Crystallization of the Adduct Formed Upon Reaction of [Rh2(μ-O2CCH3)4] with HEWL / 3.2. Data Collection and Refinement' [cryst_sec]) ===
+[HEWL] [Rh2(μ-O2CCH3)4] and HEWL were purchased from Sigma Chemical Co (Merck Life Science S.r.l., Milan, Italy) at highest grade of purity and used without further purification. Crystals of the Rh/HEWL adduct that was formed upon reaction of [Rh2(μ-O2CCH3)4] with HEWL in 10:1 metallodrug to protein molar ratio (incubation time is 24 h) were grown by the hanging drop vapor diffusion method mixing 1 μL of adduct solution (protein concentration 14 mg mL−1) with an equal volume of a solution containing 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate.
+
+[HEWL] Crystals of Rh/HEWL adducts were also obtained using the soaking strategy on native crystals of HEWL grown in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate or in 0.010 M HEPES pH 7.5 and 2.00 M sodium formate. Crystals of metal-free HEWL were soaked in a solution of the reservoir containing a large excess of [Rh2(μ-O2CCH3)4] for 1 year and 7 days, respectively.
+
+[HEWL] Before the crystallization trials it was verified that HEWL retained its secondary structure content in the presence of the metal compound by collecting circular dichroism (CD) spectra of the protein incubated for 24 h in the presence of [Rh2(μ-O2CCH3)4] at different protein to metal ratios (Figure S4). It was also verified that the compound was stable under the conditions used to crystallize the protein by collecting UV–Vis absorption spectra of [Rh2(μ-O2CCH3)4] over time (Figure S5).
+
+Circular dichroism (CD) experiments were collected using a Jasco J-810 spectropolarimeter (JASCO Corp., Milan, Italy) at 25 °C. Quartz cells with path length of 0.1 cm were used in the far-UV region from 200 to 250 nm. Three scans were registered for each spectrum; contributions from the corresponding references were subtracted, and the signal converted to mean residue ellipticity in units of deg/cm2/dmol. Spectra were acquired in 0.004 M HEPES at pH 7.5 and in 0.004 M sodium acetate buffer at pH 4.5. Other experimental settings were: 50 nm/min scan speed, 2.0 nm band width, 0.2 nm resolution, 50 mdeg sensitivity, and 4 s response.
+
+A Jasco UV–Vis spectrophotometer was used to collect absorption spectra of [Rh2(μ-O2CCH3)4]. In particular, spectra of the dirhodium compound were registered in 0.010 M sodium acetate pH 4.5 or 0.010 M HEPES at pH 7.5 using 0.008 M [Rh2(μ-O2CCH3)4]. UV–Vis spectra were acquired over time at room temperature in the 340–700 nm range every 1 nm at a scan rate of 400 nm/min.
+
+
+X-ray diffraction data collection was carried out on six different crystals at 100K. Four crystals of the adduct (Crystals 1–4) were obtained by cocrystallization in 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.600 M sodium nitrate. Crystals 5–6 were obtained by the soaking procedure, as described above. Crystals 1 and 2 were flash frozen without cryoprotectant. Crystals 3–6 were flash-frozen with 30% (v/v) glycerol as a cryo-protectant. The first two data collections were carried out at the CNR Institute of Biostructure and Bioimages in Naples, Italy, using a Saturn944 CCD detector equipped with CuKα X-ray radiation from a Rigaku Micromax 007 HF generator. Data collection for Crystals 3 and 6 was carried out at the XRD2 beamline of Elettra synchrotron in Trieste, Italy. Diffraction data for Crystals 4 and 5 were collected at Diamond Light Source synchrotron in Oxfordshire, UK. Data were scaled using HKL2000 [], Mosflm/Scala [] or Autoproc []. Data collection and refinement statistics are reported in Table 1.
+
+[HEWL] Phaser [] was used to solve the structures with the molecular replacement method; PDB code 193L [] was used as a starting model. Restrained refinement was performed using Refmac5 []. Model building was carried out using Coot []. Besides Rh atoms and water molecules, nitrate and acetate ions were added to the structures. Nitrate ions were located in positions corresponding to those of other nitrate ions in structures of HEWL reported in the PDB. Acetate ions were placed in the remaining trigonal planar electron density maps when proper interactions with protein residues were formed. The presence of Rh centers was verified by inspection of anomalous difference maps. Rh occupancy was evaluated minimizing the peaks in correspondence of the Rh center in the 2Fo-Fc electron density maps.
+
+Structures were validated using the PDB validation server (www.rcsb.org) and Coot routines []. Figures were generated using Pymol (www.pymol.org). The PDB codes for the six structures are 7bdz, 7be0, 7be1, 7beb, 7bec, and 7be2.
+
+|  | Crystal 1 | Crystal 2 | Crystal 3 | Crystal 4 | Crystal 5 | Crystal 6 |
+|---|---|---|---|---|---|---|
+| Procedure | Cocrystallization | Cocrystallization | Cocrystallization | Cocrystallization | Soaking | Soaking |
+| Crystallization conditions | 20% ethylene glycol, 0.100 M sodium acetate at pH 4.5, and 0.6 M sodium nitrate |  |  |  |  |  |
+| Data collection |  |  |  |  |  |  |
+| Space group | P43212 | P43212 | P43212 | P43212 | P43212 | P43212 |
+| a = b (Å) | 77.964 | 77.948 | 78.360 | 78.604 | 78.007 | 78.930 |
+| c (Å) | 37.291 | 37.380 | 37.610 | 37.307 | 37.245 | 37.120 |
+| Resolution range (Å) | 25.48–1.94 | 26.99–1.62 | 78.36–1.40 | 55.58–1.32 | 35.19–1.74 | 55.81–1.65 |
+|  | (1.97–1.94) | (1.65–1.62) | (1.47–1.40) | (1.37–1.32) | (1.83–1.74) | (1.80–1.65) |
+| Unique reflections | 8895 (426) | 15,018 (623) | 22,922 (3274) | 26,513 (1327) | 11,348 (567) | 11,800 (591) |
+| Completeness (%) | 99.0 (97.1) | 98.7 (86.6) | 100 (100) | 95.4 (51.1) | 91.1 (36.0) | 94.0 (52.6) |
+| Redundancy | 5.3 (3.7) | 9.0 (1.9) | 19.6 (16.6) | 25.8 (25.9) | 25.0 (27.6) | 24.5 (22.4) |
+| † Rmerge (%) | 0.095 (0.440) | 0.068 (0.190) | 0.099 (2.00) | 0.047 (2.55) | 0.070 (3.12) | 0.120 (3.23) |
+| Rpim | 0.045 (0.249) | 0.021 (0.152) | 0.023 (0.519) | 0.013 (0.720) | 0.020 (0.848) | 0.025 (0.680) |
+| Average I/σ(I) | 14.9 (2.2) | 56.7 (3.4) | 10.2 (1.0) | 28.8 (1.1) | 24.7 (1.1) | 22.5 (1.3) |
+| CC1/2 | 0.997 (0.808) | 0.999 (0.942) | 0.999 (0.701) | 1.00 (0.612) | 1.00 (0.474) | 1.00 (0.51) |
+| Anomalous completeness (%) | 99.1 (94.1) | 96.8 (67.3) | 100 (100) | 95.3 (52.1) | 90.8 (36.6) | 93.8 (51.4) |
+| Anom. Redundancy | 2.9 (2.0) | 5.0 (1.3) | 10.3 (8.5) | 13.8 (13.4) | 13.7 (14.5) | 13.4 (12.0) |
+| Refinement |  |  |  |  |  |  |
+| Resolution range (Å) | 25.48–1.94 | 26.99–1.62 | 55.41–1.40 | 55.58–1.32 | 35.19–1.74 | 55.81–1.65 |
+| Anom. Redundancy | 2.9 (2.0) | 5.0 (1.3) | 10.3 (8.5) | 13.8 (13.4) | 13.7 (14.5) | 13.4 (12.0) |
+| Refinement |  |  |  |  |  |  |
+| Resolution range (Å) | 25.48–1.94 | 26.99–1.62 | 55.41–1.40 | 55.58–1.32 | 35.19–1.74 | 55.81–1.65 |
+| Number of reflections (working set) | 8445 | 14,241 | 22,453 | 25,227 | 10,794 | 11,205 |
+| Number of reflections (test set) | 8445 | 14,241 | 22,453 | 25,227 | 10,794 | 11,205 |
+| R-factor/R-free (%) | 15.6/21.7 | 16.4/20.2 | 19.0/20.9 | 17.7/22.3 | 18.5/22.8 | 18.1/23.4 |
+| N. of atoms | 1221 | 1231 | 1283 | 1275 | 1129 | 1139 |
+| Average B-factors (Å2) |  |  |  |  |  |  |
+| All atoms | 21.1 | 21.4 | 16.8 | 27.3 | 42.9 | 30.6 |
+| Rh occupancy | 0.70/0.35/0.40/0.40 | 0.65/0.50/0.20/0.20 | 0.65/0.30 | 0.70/0.30 | 0.25/0.40/0.20 | 0.40/0.45/0.35/0.20/0.30/0.30/0.40 |
+| Rh atoms | 31.7/33.7/67.9/75.3 | 30.8/46.9/39.3/42.5 | 23.1/26.7 | 35.5/41.7 | 81.1/73.9/65.2 | 59.6/69.0/66.9/49.3/68.7/57.4/79.8 |
+| Root mean square deviations |  |  |  |  |  |  |
+| Bond lengths (Å) | 0.009 | 0.013 | 0.013 | 0.013 | 0.008 | 0.008 |
+| Bond angles (°) | 2.38 | 1.96 | 1.87 | 2.39 | 1.55 | 1.55 |
+| Ramachandran statistics (Coot analysis) |  |  |  |  |  |  |
+| N. of residues in |  |  |  |  |  |  |
+| Allowed/disallowed regions | 4/0 | 4/0 | 3/0 | 3/0 | 4/0 | 3/0 |
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

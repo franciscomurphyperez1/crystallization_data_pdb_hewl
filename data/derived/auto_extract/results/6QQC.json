@@ -1,0 +1,38 @@
+{
+  "entry_id": "6QQC",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "HEWL was crystallized using the sitting-drop vapour-diffusion method (1:1 ratio in 2 µl drops) in a crystallization condition consisting of 250–400 mM NaCl, 100 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "HEWL was crystallized using the sitting-drop vapour-diffusion method (1:1 ratio in 2 µl drops) in a crystallization condition consisting of 250–400 mM NaCl, 100 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were cryoprotected by transfer into a solution consisting of the reservoir solution diluted with 20%(v/v) glycerol (99.5% grade)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were cryoprotected by transfer into a solution consisting of the reservoir solution diluted with 20%(v/v) glycerol (99.5% grade), i.e. the same 250–400 mM NaCl, 100 mM sodium acetate pH 4.8 reservoir carried into the cryo step."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "The crystals were cryoprotected by transfer into a solution consisting of the reservoir solution diluted with 20%(v/v) glycerol (99.5% grade), i.e. the same 250–400 mM NaCl, 100 mM sodium acetate pH 4.8 reservoir carried into the cryo step."
+    }
+  ]
+}

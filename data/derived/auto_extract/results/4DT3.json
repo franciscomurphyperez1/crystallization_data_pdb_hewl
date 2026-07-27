@@ -1,0 +1,19 @@
+{
+  "entry_id": "4DT3",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Small drops composed of 1 µl protein solution (20–50 mg ml−1) and an equal volume of a precipitant solution consisting of 1 M NaCl, 0.1 M citric acid pH 4.0 were pipetted under a layer of a 1:1 mixture of silicon oil and paraffin oil in 72-well HLA plates (Nunc)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "citric acid",
+      "system": "citrate",
+      "reported_as": "drop",
+      "evidence": "Small drops composed of 1 µl protein solution (20–50 mg ml−1) and an equal volume of a precipitant solution consisting of 1 M NaCl, 0.1 M citric acid pH 4.0 were pipetted under a layer of a 1:1 mixture of silicon oil and paraffin oil in 72-well HLA plates (Nunc)."
+    }
+  ]
+}

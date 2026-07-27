@@ -1,0 +1,45 @@
+{
+  "entry_id": "8ZST",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Subsequently, 1 ml solution of paramagnetic protein solution containing HEWL, 250 mM Gadovist ..., 0.5% agarose in 0.1Μ acetate buffer was placed in the lower section (biofabrication chamber) of the cuvette; Finally, an upper chamber of the cuvette was filled with 1 ml of 0.1 М acetate buffer containing 13% w/v NaCl (Helicon) as the precipitation solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Finally, an upper chamber of the cuvette (Fig. 1A) was filled with 1 ml of 0.1 М acetate buffer containing 13% w/v NaCl (Helicon) as the precipitation solution."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Gadovist (Gd3+-2,2’,2”-[10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triyl]triacetate, Gd3+-HPDO3A)",
+      "reported_as": "mother_liquor",
+      "evidence": "Subsequently, 1 ml solution of paramagnetic protein solution containing HEWL, 250 mM Gadovist (Gd3+-2,2’,2”-[10-(2-hydroxypropyl)-1,4,7,10-tetraazacyclododecane-1,4,7-triyl]triacetate, Gd3+-HPDO3A, Bayer AG), 0.5% agarose in 0.1Μ acetate buffer was placed in the lower section (biofabrication chamber) of the cuvette."
+    },
+    {
+      "role": "additive",
+      "name_raw": "agarose",
+      "reported_as": "mother_liquor",
+      "evidence": "0.5% agarose in 0.1Μ acetate buffer was placed in the lower section (biofabrication chamber) of the cuvette. The presence of agarose in the biofabrication chamber is to protect the crystals during landing."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "To prevent the agarose gel from drying out and to ensure crystal protection, the precipitant used for the crystallization was added."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "To prevent the agarose gel from drying out and to ensure crystal protection, the precipitant used for the crystallization was added."
+    }
+  ],
+  "note": "Crystals were flash-frozen in liquid nitrogen 'without additional use of cryoprotectants' -- paper explicitly states no cryoprotectant was used at the cryo stage, so no cryoprotectant row is recorded. A separate plug-preparation paragraph describes an agarose gel (0.5-2% tested, 2% used for the barrier) also in 0.1M acetate buffer, used as a diffusion-delay barrier between the precipitant and protein solution rather than as a growth-solution component; not itemized as a separate row since it is the same acetate/agarose chemicals already recorded at the growth (mother_liquor) stage."
+}

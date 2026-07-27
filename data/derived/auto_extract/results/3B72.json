@@ -1,0 +1,31 @@
+{
+  "entry_id": "3B72",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris pH8",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "additive",
+      "name_raw": "SDS",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPD (racemic form)",
+      "reported_as": "protein_stock",
+      "evidence": "Lyophilized hen egg-white lysozyme, obtained from Sigma, was solubilized in 4 mM SDS, 50 mM Tris pH8, 150 mM NaCl and 2 M MPD (racemic form) (around 10 mg/ml protein)."
+    }
+  ],
+  "note": "The paper grew two crystal forms from this same protein stock, using two different reservoir/drop conditions (condition I: MPD-free reservoir of 100 mM sodium acetate pH4.6 + 2 M sodium formate; condition II: reservoir of 50 mM Tris pH8, 70% (~4.6 M) MPD, 6 mM SDS), later called 'form I' and 'form II' crystals for data collection. The text and anchor mentions do not state which condition/form corresponds to 3B72 versus 3B6L, so the condition-specific drop/reservoir components and pH are omitted rather than guessed; only the protein-stock components common to both crystals are reported. The paper also states crystals were harvested directly from mother liquor and flash-frozen 'with no added cryoprotectant' (applies to both forms), so no cryoprotectant component is recorded."
+}

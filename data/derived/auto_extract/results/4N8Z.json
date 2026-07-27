@@ -1,0 +1,12 @@
+{
+  "entry_id": "4N8Z",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "benzamidine",
+      "reported_as": "drop",
+      "evidence": "Benzamidine was also observed to bind to lysozyme, a previously unreported result (PDB entry 4n8z). ... In a typical experiment, 2.5 nl of each fragment was added to 10 nl of protein and precipitant."
+    }
+  ],
+  "note": "Paper states lysozyme crystallization conditions (precipitant/buffer composition) are given in Table 1, which is not included in the provided text, so no precipitant/buffer components could be extracted. Paper also states 'Cryoprotectant was integrated with the precipitant solution for lysozyme...' but never names which cryoprotectant chemical was used for lysozyme, so no cryoprotectant component could be extracted either. No pH value for the lysozyme condition is stated in the provided text."
+}

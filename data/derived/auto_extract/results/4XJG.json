@@ -1,0 +1,27 @@
+{
+  "entry_id": "4XJG",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaBr",
+      "reported_as": "drop",
+      "evidence": "Additional trials were performed with lysozyme to generate bromide-derivatized crystals. In this case, the NaCl in the precipitant was replaced by 1 M NaBr (Dauter & Dauter, 1999)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 400",
+      "polymer_mw": "400",
+      "reported_as": "drop",
+      "evidence": "The precipitant solutions used with lysozyme consisted of 0.5–1 M NaCl, 50–100 mM sodium acetate pH 4.5, 15–30%(v/v) PEG 400."
+    }
+  ],
+  "note": "Anchor text identifies 4XJG as 'Lyso-Br, 100 K' -- the bromide-derivatized lysozyme crystal harvested for conventional cryo data collection. The paper states this crystal was snap-cooled in liquid nitrogen directly from the mesophase bolus 'without added cryoprotectant', so no cryo-stage component is recorded."
+}

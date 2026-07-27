@@ -1,0 +1,27 @@
+{
+  "entry_id": "9ORW",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Sodium Acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "HEWL lyophilized powder was purchased from Sigma and resuspended at 100 mg/mL in 80 mM Sodium Acetate pH 4.8."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The HEWL solution was mixed 1:1 with 80 mM sodium acetate pH 4.8 for a final concentration of 30 μL in each well. The sitting drop was incubated with a reservoir containing 800 mM NaCl and 80 mM sodium acetate pH 4.8."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The sitting drop was incubated with a reservoir containing 800 mM NaCl and 80 mM sodium acetate pH 4.8."
+    }
+  ],
+  "note": "9ORW is the apo-form lysozyme structure (per anchor text, distinct from lysozyme-ligand complexes 9ORV/9ORY/9ORX among the same set). The paper's cocrystallization sentence ('For cocrystallization with N,N′,N″-triacetylchitotriose, 10 mM ... was included in the crystallization buffer') and the later MicroED ligand-soaking paragraph both describe ligand-bound conditions, not the apo form, so triacetylchitotriose was excluded here. No cryoprotectant is named for the macroscopic flash-freezing step (crystals were 'mounted on Mitegen loops and flash-frozen under a nitrogen stream at 100 K' with no chemical stated)."
+}

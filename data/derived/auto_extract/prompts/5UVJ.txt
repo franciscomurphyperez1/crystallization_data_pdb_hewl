@@ -1,0 +1,132 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5UVJ
+PDB title: Serial Millisecond Crystallography of Membrane and Soluble Protein Micro-crystals using Synchrotron Radiation
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] PDB reference: lysozyme, 5uvj
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and methods' [methods_filtered]) ===
+[HEWL] A total of six proteins were screened in this study: the human A2A adenosine receptor containing the BRIL fusion protein in the third intracellular loop (A2AAR); PC from Thermosynechococcus elongatus; Flpp3 from F. tularensis; chicken egg-white lysozyme; thaumatin from Thaumatococcus daniellii; and proteinase K from Tritirachium album.
+
+[HEWL] Protein production and crystal sample preparations of all proteins screened were as follows. Expression, purification and crystallization of human A2AAR were performed as described previously (Batyuk et al., 2016; Liu et al., 2012). Briefly, concentrated protein (25 mg ml−1) was reconstituted in LCP by mixing with molten monoolein/cholesterol [9:1(w/w)] using a syringe mixer (Cheng et al., 1998). Crystals of approximately 5 µm were obtained in Hamilton syringes by injecting 6 µl of protein–LCP mixture into a 100 µl syringe filled with 60 µl of a precipitant solution consisting of 0.1 M sodium citrate pH 5.0, 32% PEG 400, 0.075 M sodium thiocyanate. Flpp3 was purified as described previously (Zook et al., 2015). 10–15 µm crystals of Flpp3 were grown by incubating the protein at 20 mg ml−1 in a low ionic strength buffer (0.05 M NaCl, 0.02 M Tris pH 6.4) containing 1 U ml−1 factor Xa protease to cleave the His tag. Chicken egg-white lysozyme (catalog no. 62970, Sigma) crystals of sizes between 5 and 10 µm were grown using the batch and vapor-diffusion methods. For the batch method, 40 µl of lysozyme at 50 mg ml−1 in 0.02 M sodium acetate pH 4.6 was mixed with 200 µl of a precipitant solution consisting of 18%(w/v) NaCl, 6%(w/v) PEG 6000, 0.1 M sodium acetate pH 3.0. Lysozyme microcrystals formed immediately at room temperature and were centrifuged at 500g for 5 min. For the vapor-diffusion method, lysozyme was crystallized from a kit purchased from Hampton Research (catalog no. HR7-108). A protein stock solution was made at a concentration of 100 mg ml−1 in deionized water. Hanging drops consisted of equal volumes of either 80 or 100 mg ml−1 protein solution and reservoir solution consisting of 30%(w/v) PEG 5000 monomethyl ether, 1.0 M sodium chloride, 0.05 M sodium acetate trihydrate pH 4.6. Thaumatin was purchased from Sigma (catalog No. T7638) to grow microcrystals of ∼20 µm in size using the vapor-diffusion method at room temperature by mixing equal volumes of a protein solution at 40 mg ml−1 and a precipitant solution consisting of 0.1 M sodium citrate pH 5.6, 0.75 M potassium/sodium tartrate. Proteinase K (catalog No. P2308, Sigma) was crystallized using the batch method by mixing equal volumes of a protein solution at 40 mg ml−1 in 0.02 M MES pH 6.5 and a precipitant solution composed of 0.1 M MES pH 6.5, 0.5 M sodium nitrate, 0.1 M calcium chloride. Crystals between 10 and 15 µm in size appeared after 20 min incubation at 20°C. PC was isolated from T. elongatus cells and purified as described previously (Fromme et al., 2015). PC crystals (∼20 µm) were produced at 4°C using the batch method at a starting protein concentration of 20 mg ml−1 and using 0.075 M HEPES pH 7.0, 0.02 M MgCl2, 9%(w/v) PEG 3350 as precipitant. Crystals were grown at 4°C, appeared within 12 h and were pooled together before mixing with the viscous media. Except for A2AAR, all crystallization setups were carried out onsite at the experimental laboratory of GM/CA beamline 23-ID-D.
+
+
+[HEWL] A2AAR crystals were grown in LCP and injected directly into the X-ray beam (LCP-embedded microcrystals of A2AAR are shown in Supplementary Fig. S1). For the other proteins, two viscous media were used as carriers to deliver the crystals into the X-ray beam path. LCP was used to embed previously grown crystals of lysozyme (Supplementary Fig. S1), thaumatin and Flpp3. Crystal suspensions of approximately 20 µl were pooled together and centrifuged at 500g for 5 min. The supernatant was removed and the remaining microcrystal suspension was mixed with molten monoolein lipid in a lipid:protein ratio of 3:2(v:v) using a dual-syringe lipid mixer until a homogeneous and transparent LCP was formed (Caffrey & Cherezov, 2009; Cheng et al., 1998). PEO was used for the first time as a carrier to suspend previously formed crystals of Flpp3, PC and proteinase K. Fig. 1 ▸ shows the setup with which the crystals were embedded into the PEO medium. Prior to mixing with PEO, all crystal suspensions were centrifuged at 500g for 5 min at 20°C. A 13%(w/v) PEO gel was prepared by inserting 6.5 mg PEO powder (Sigma–Aldrich) into the back end of a 250 µl syringe with a ferrule in place and with Parafilm covering the removable needle end. Subsequently, 50 µl of the corresponding precipitant solution was pipetted into the back end of the syringe, the plunger was inserted and the syringe was flipped upside down and moved up and down to remove air and to dissolve the PEO. To achieve a homogeneous PEO suspension, a 100 µl syringe was connected to the 250 µl syringe using a syringe coupler (Cheng et al., 1998) and the plungers of both syringes were then pushed back and forth until a fully clear suspension was achieved. In another 100 µl syringe, the desired volume of crystals was drawn from the crystal pellet. Finally, a 4:1 volumetric ratio of PEO gel and concentrated crystals were mixed by pushing the crystals and gel through a syringe coupler (Cheng et al., 1998) back and forth until homogeneity was achieved. Supplementary Fig. S2 shows PC and proteinase K crystals after being mixed with the PEO gel.
+
+Diagram depicting the procedure used to prepare the poly(ethylene oxide) (PEO) gel and embed the crystals within it. (a) 0.6 mg of PEO is weighed into the back end of a 250 µl syringe and the PEO powder is then evenly distributed throughout the syringe by tapping the syringe while the syringe is horizontal (not shown). (b) The crystal precipitant (50 µl) is then added via a pipette to the back end of the syringe and the plunger is inserted. (c) The 250 µl syringe containing the precipitant solution and PEO is then connected to a 100 µl syringe via a syringe coupler (Cheng et al., 1998) and the PEO is mixed until the suspension becomes clear by pushing the plungers of each syringe back and forth. The desired amount of PEO gel is then pushed into the 100 µl syringe and the syringe coupler is disconnected. (d) A second 100 µl syringe containing a concentrated slurry of crystals is connected to the 100 µl syringe containing the PEO gel and the crystals are then embedded into the gel by pushing the plungers back and forth until the mixture is homogenous.
+
+In all cases the crystal concentration was adjusted so that mainly single-crystal hits were observed. The crystal mixtures were loaded directly from the Hamilton syringe into the LCP injector sample reservoir.
+
+
+Serial data collection was performed on the GM/CA 23-ID-D beamline at the APS. The GM/CA beamline is equipped with a quad-minibeam collimator that provides high-intensity beams between 5 and 20 µm in diameter with a scatter-guard aperture (Fischetti et al., 2009; Sanishvili et al., 2008); the JBluIce–EPICS GUI software allows users to fully exploit the rapid beam-size change and various models of data collection (Hilgart et al., 2011; Pothineni et al., 2014; Stepanov et al., 2011). A new optical layout has been designed and will be installed shortly to produce intense microfocused beams as small as 1 µm (Fischetti et al., 2013).
+
+Microcrystal/carrier suspensions were injected to the intersection with the X-ray beam using the viscous LCP injector (Weierstall et al., 2014) with a 50 µm inner diameter fused silica capillary (‘nozzle’). This type of nozzle was chosen according to the crystal size to avoid shearing and breakage of the crystals during injection and to avoid nozzle clogging, as well as to minimize the background scattering from crystal carrier streams. For all our experiments a 20 µl reservoir was used. The injector was mounted on translation stages to align the jet perpendicular to the X-ray beam path (Fig. 2 ▸). The crystal carrier stream was extruded out of the nozzle by a pressure that varied between 0.2 and 1 MPa depending on the flow rate of the sample, which was also varied depending on the sample composition and the observed diffraction. A nitrogen-gas sheath was introduced at the point of extrusion to prevent curling of the viscous medium stream. An in-line high-resolution microscope was used to align the nozzle to the beam and to observe the stream. A sample catcher consisting of a small diameter hyperdermic tube was placed opposite to the jet to catch the extruded waste sample. The catcher was connected to a vacuum pump via Tygon tubing with an inline particulate trap to protect the pump. The small tube tended to clog and was replaced by a ¼′′ tube. A schematic of the experimental setup used at the GM/CA 23-ID-D beamline is shown in Fig. 2 ▸.
+
+Experimental setup at the GM/CA 23-ID-D beamline. (a) Schematic diagram of the setup. (b) LCP injector (Weierstall et al., 2014) mounted on translation stages (not shown). The catcher is also shown. (c) View of the LCP stream extruding out of a 50 µm glass capillary nozzle. The intersection point of the two white dashed lines indicates the position of the X-ray beam.
+
+During our two experiments, the beam generated by the undulator was monochromated to 0.02% bandwidth using a Si(111) monochromator and focused using Kirkpatrick–Baez (K-B) mirrors. The beamline operated at an energy of 12 keV (wavelength 1.03 Å) and the flux at the focus using a 10 µm (FWHM) beam size was 3.0–4.1 × 1011 photons s−1. Tens to hundreds of thousands of single-shot diffraction patterns of randomly oriented microcrystals were recorded on a PILATUS3 6M detector running in a continuous shutterless mode at a readout rate of 10 Hz (100 ms exposure time) while crystals were passing through the beam. The sample-to-detector distance varied between 300 and 550 mm depending on the sample diffraction quality. Although the crystal flow rate was varied based on the observed diffraction, most measurements were performed at an average flow rate which varied from 17 to 182 nl min−1 depending on the crystal density, corresponding to an average jet velocity of between 120 and 1250 µm s−1 in the 50 µm diameter nozzle. Thus, we estimated that the exposure time of a single microcrystal across the 10 µm X-ray beam was between 8 ms (for a flow rate of 182 nl min−1) and 85 ms (for a flow rate of 17 nl min−1).
+
+
+Data analysis is one of the major challenges of the serial crystallography approach owing to the serial nature of data collection from randomly oriented crystals of varying size and quality, the snapshot diffraction patterns of which consist of reflections measured with unknown partiality. In addition, the data collected during an experiment consist of actual crystal diffraction patterns and empty patterns (no crystals in the beam), resulting in the generation of terabytes of data. In order to monitor the hit rate and quality of large amounts of data in real time, we developed a real-time Python-based hit finder at APS. This program uses multiple processors to perform background subtraction and basic spot finding on each image as soon as it is transferred from the detector. Data reduction was also performed offsite using a modified version of Cheetah (Barty et al., 2014), called Cheetah-cbf, designed to read raw cbf images from the PILATUS detector and identify crystal diffraction patterns (hits) in HDF5 format, the suitable format for data processing with CrystFEL. Cheetah-cbf was installed on the GM/CA 23-ID-D beamline; it is accessible to all APS users and can also be used offsite. For each sample the peak-finding thresholds were carefully tailored to maximize the number of crystal hits and the number of Bragg peaks in each diffraction pattern.
+
+Sorted diffraction patterns identified during the hit-finding process were subjected to indexing and structure-factor integration using CrystFEL v.0.6.2 (White et al., 2012, 2013, 2016). CrystFEL contains widely used algorithms such as MOSFLM (Powell et al., 2013), DirAx (Duisenberg, 1992) and XDS (Kabsch, 2010), and a new algorithm known as asdf, which was recently implemented in CrystFEL. The new indexing option called ‘retry’, which was recently implemented in CrystFEL (White et al., 2016), allowed a significant increase in the number of successfully indexed patterns. This new option rejects a small fraction of the weakest spots and retries indexing. After each pattern was indexed, the intensities were merged and integrated using a Monte Carlo algorithm (Kirian et al., 2010, Kirian et al., 2011). Data-collection statistics for all of the proteins tested in this study are summarized in Table 1 ▸. The resolution-cutoff criteria were based on signal-to-noise ratios, completeness and correlation coefficients. The maximum radiation dose per crystal was estimated using the RADDOSE-3D server (Zeldin, Brockhauser et al., 2013; Zeldin, Gerstel et al., 2013), assuming cuboid crystals for all four crystal dimensions tested in this study (5 × 5 × 5, 10 × 10 × 10, 15 × 15 × 15 and 20 × 20 × 20 µm), a 10 µm beamsize, a photon flux of 3.0–4.1 × 1011 photons s−1, an energy of 12 keV and exposure times of 6.5 and 85 ms, as described above. The results of this analysis are summarized in Table 1 ▸.
+
+Values in parentheses are for the highest resolution shell.
+
+[HEWL] After integration with CrystFEL, the initial phases were obtained by molecular replacement with MOLREP (Vagin & Teplyakov, 2010) using known structures of the proteins from the PDB [the PDB entries used were 5k2c for A2AAR (Batyuk et al., 2016), 4ziz for PC (Fromme et al., 2015), 4zix for lysozyme (Fromme et al., 2015), 5avj for proteinase K (Yazawa et al., 2016) and 2mu4 for Flpp3 (Zook et al., 2015)]. Additional remodeling performed by the MR_protocol algorithm in Rosetta (Terwilliger et al., 2012) was required to obtain a sufficient phasing solution for Flpp3: loops from the published NMR structure (PDB entry 2mu4) were removed and then remodeled, with a total of 1000 new models, using fragments generated from the Rosetta webserver and initial phases provided by Phaser (McCoy et al., 2007). The ten lowest energy models were then resubmitted to Phaser, with several sufficient solutions obtained. The best model had an LLG score of 56.8 and a TFZ of 7.2. A model was built using the AutoBuilder protocol in PHENIX (Terwilliger et al., 2008), and the model was rephased for a final solution with an LLG of 300.7 and a TFZ of 14.7. Water molecules and ligands were removed from the reference structures for the phasing step. Structure refinement was carried out through multiple iterations of REFMAC5 (Murshudov et al., 2011) to refine atomic coordinates and isotropic B factors. Manual inspection of the structures was carried out using Coot (Emsley & Cowtan, 2004) after each refinement step. The figures were prepared with PyMOL (Schrödinger). Data-refinement statistics for all structures solved in this study are summarized in Table 2 ▸. Electron-density maps were calculated with the MAPS tool in the PHENIX software suite (Adams et al., 2010). Validation of all structures was carried out with the validation tools in the PHENIX software suite (Adams et al., 2010).
+
+Data-collection statistics for all of the proteins tested in this study are summarized in Table 1 ▸.
+
+Data-refinement statistics for all structures solved in this study are summarized in Table 2 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

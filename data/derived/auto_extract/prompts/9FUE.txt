@@ -1,0 +1,132 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 9FUE
+PDB title: Serial microseconds crystallography at ID29 using fixed-target (Si Chip): Lysozyme - with ligand GlcNAc
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] All crystallographic data have been deposited in the Protein Data Bank (PDB) under accession codes: 9FTU (Thaumatin using ASU HVE), 9FTS (Thaumatin using SACLA HVE), 9FTV (Thaumatin using MPI HVE), 9FTX (Proteinase K using small foils - 10 µm spacing), 9FTY (Proteinase K using small foils - 20 µm spacing), 9FU1 (Proteinase K using large foils - 50 µm spacing), 9FUD (Lysozyme apo using Si chip), 9FUE (Lysozyme-GlCNAc using Si-chip) and 9FUP (A2AR-Istradefylline using small foils).
+
+=== PAPER TEXT (paragraph_text, section: 'Methods' [methods_filtered]) ===
+[HEWL] ## Lysozyme
+
+[HEWL] Hen egg white lysozyme (HEWL) microcrystals were produced using the batch crystallisation method. Briefly, 50 mg/mL HEWL (Sigma #L6876) in 20 mM sodium acetate pH 4.6 was mixed in a 1:1 ratio with 1 M sodium acetate pH 3.0, 20% (w/v) NaCl, 5% (w/v) PEG 6000 and quickly vortexed. Crystals in space group P43212 with the dimension of 5 × 5 × 5 µm3 appeared almost instantly and rested overnight at room temperature (Supplementary Fig. 4). A volume of 100–200 μL of a ~ 3 × 106 crystal/mL HEWL microcrystals suspension was dispensed on glow-discharged (PELCO easiGlow™) silicon nitride fixed-target chips, in a humidity-controlled tent (Solo Containment soloLAB™) to avoid sample dehydration. A gentle vacuum suction was applied to remove the excess of liquid before sealing the chip between two Mylar foils of 13 μm thickness (Goodfellow ES30-FM-000230). For ligand soaking, N-acetyl-D-glucosamine (Sigma #A8625) was added to the HEWL microcrystals suspension at a final concentration of 50 mM and incubated for several minutes before loading on the chip.
+
+
+Proteinase K microcrystals were produced in the batch crystallisation method. Briefly, 46 mg/mL proteinase K (Sigma #P2308) in 0.02 M MES pH 6.5 was mixed in a 1:1 ratio with 0.1 M MES pH 6.5, 0.5 M sodium nitrate, 0.1 M calcium chloride and quickly vortexed. Crystals in space group P43212 with the dimension of 4 × 4 × 4 µm3 appeared after 24 h of incubation at room temperature (Supplementary Fig. 4). A ~ 2 × 106 crystal/mL Proteinase K microcrystals solution was sealed between two foils of 13 μm thick Mylar (Goodfellow ES30-FM-000230). The small foil frame (with a scanning area of 4 × 8 mm2) was used to collect 10 and 20 µm spacing between each X-ray pulses, and a big foil (with a scanning area of 30 × 30 mm2) was used to collect 50 µm spacing.
+
+
+Thaumatin microcrystals were produced using the batch crystallisation method. Briefly, 40 mg/mL thaumatin (Sigma #T7638) in 0.1 M HEPES pH 7.0 was mixed in a 1:1 ratio with 0.1 M HEPES pH 7.5, 1.8 M sodium potassium tartrate and quickly vortexed. Crystals in space group P41212 with dimensions from 12 × 12 × 25 to 45 × 45 × 80 µm3, appeared almost instantly and rested overnight at room temperature (Supplementary Fig. 4). Hydroxyethyl-cellulose (Sigma #09368) was used as a viscous media to carry the Thaumatin microcrystals for the three high viscosity extruders. To prepare a homogeneous sample, 75 μL of 20% (w/v) Hydroxyethyl-cellulose aqueous solution was mixed with 25 μL of dense thaumatin microcrystal suspension with a syringe coupler. For the data collection, ASU (Arizona State University), MPI (Max-Planck-Institut für Medizinische Forschung) and SACLA (TOYAMA Co., Ltd.) injectors were used and loaded with 50 μL of the prepared sample. A sample capillary with an inner diameter of 100 μm was used and the HPLC flow-rate was set in order to allow the jet to move 10 μm between each pulse. To prevent curling of the viscous jet, a He-gas flow of 100 mln/min was maintained using a mass flow controller (Bronkhorst EL-FLOW Select #F-201CV-500).
+
+
+The previously reported thermostabilized A2A-StaR2-bRIL construct was synthesised (GeneCust) to include a lysine residue at the end of the Flag tag (DYKDDDDK) and cloned into the pFastBac1 plasmid. A2A-StaR2-bRIL was expressed in Spodoptera frugiperda (Sf9) insect cells (Life technologies) grown in EX-CELL® 420 Serum-Free medium (Sigma #14420 C) using the Bac-to-Bac® baculovirus system (Thermo Fisher Scientific). Insect cell membranes expressing A2A-StaR2-bRIL were disrupted by washing and ultracentrifugation in a hypotonic lysis buffer (25 mM HEPES pH 7.4, 10 mM MgCl2, 20 mM KCl, 5 mM EDTA) containing 10 µg/mL DNAse I, 100 µg/mL PMSF, 0.5 µg/mL Leupeptin, 0.7 µg/mL Pepstatin A and a cOmplete™ protease inhibitor cocktail tablet (Sigma #5056489001). Pellets were washed once more with the same hypotonic buffer and an additional wash with a hypertonic buffer (25 mM HEPES pH 7.4, 10 mM MgCl2, 20 mM KCl and 1 M NaCl) with ultracentrifugation steps carried out in between (4 °C for 1 hr at ~200,000 g). Membranes were then resuspended in the hypotonic lysis buffer supplemented with 40% (v/v) glycerol and stored at −80 °C until later use.
+
+Frozen membrane preparations were resuspended into a buffer containing 25 mM HEPES pH 7.4, 400 mM NaCl, 10% (v/v) glycerol, 2 mg/mL iodoacetamide (Sigma #I6125), 10 μM Istradefylline, and a cOmplete™ protease inhibitor cocktail tablet and stirred at 4 °C for 1 hr. Membranes were solubilized by adding a final concentration of 1% (w/v) n-dodecyl-β-D-maltopyranoside (DDM, Anatrace #D310LA), and 0.2% (w/v) cholesteryl hemisuccinate (CHS, Anatrace #CH210) with additional stirring for 1.5 h at 4 °C. The supernatant was collected by ultracentrifugation at ~200,000 g for 1 hr at 4 °C and filtered with low binding 0.22 μm syringe filters. The filtered supernatant was supplemented with 10 mM imidazole before loading onto a pre-equilibrated nickel (Ni2+) resin HisTrap™ HP column (GE Healthcare) at 0.5 mL/min overnight at 4 °C on an ÄKTA Purifier system. Once the protein was loaded, the HisTrap™ column was washed using a 4-step gradient of 10 mM, 20 mM, 40 mM and 50 mM imidazole and purified receptor was eluted in a final buffer containing 25 mM HEPES pH 7.4, 200 mM NaCl, 10% (v/v) glycerol, 0.05% (w/v) DDM, 0.01% (w/v) CHS, 250 mM imidazole and 10 µM Istradefylline. The eluted fractions were pooled and concentrated to ~500 µL using an Amicon Ultra‑15 centrifugal concentrator MWCO 100 kDa (Millipore), followed by 10 min centrifugation at ~230,000 g to remove aggregates prior to loading on a Superdex 200 Increase 10/300 (GE Healthcare) size exclusion chromatography (SEC) column. The final SEC buffer contained 25 mM HEPES pH 7.4, 150 mM NaCl, 0.03% (w/v) DDM, 0.006% (w/v) CHS, and 10 µM Istradefylline. Fractions containing the Istradefylline-bound receptor were concentrated to 35 mg/mL and flash frozen in liquid nitrogen and stored at −80 °C until crystallization. Purified A2A-StaR2-bRIL receptor was mixed with monoolein, 9.9 MAG (Molecular Dimensions #MD2-67), supplemented with 10% (w/w) cholesterol (Anatrace #CH200) using an LCP syringe coupling system for a final protein:lipid ratio of 2:3 (v/v). For scaling-up the required LCP volumes, A2AR crystals were grown in 100 μL Hamilton gas-tight syringes as previously described and incubated for up to one month at 20 °C before beamline experiments. Preparations for loading each crystal-laden LCP sample on foils were carried out under red light immediately before data collection. Briefly, a needle was fastened on the Hamilton gas-tight syringes, and the precipitation solution slowly expelled from the syringe without removing the LCP. After all the precipitation buffer was removed, the LCP was evenly distributed on small foils and carefully spread once the device was sealed. The diffraction data were collected from those small foils with a 15 µm spacing between two consecutive pulses. From the collection of several preparations, the highest number of diffraction quality crystals grew in syringes in space group C2221 and consisted of precipitant solutions of 0.1 M tri‑sodium citrate pH 5.0, 50 mM sodium thiocyanate, 29–30% (v/v) PEG 400, and 1% (v/v) 1,6‑hexanediol (Sigma #88571).
+
+
+Measurements were performed at an X-ray energy of 11.56 keV (1.072 Å) with a 1% bandwidth and a beam size of 4 × 2 µm2 (H × V) and a maximum flux of 2 × 1015 ph/s. 90 μs pulses were generated at a repetition rate of 231.25 Hz. Acquisition was performed with a Jungfrau 4 M detector with integration time of 95 μs to ensure full recording of the X-ray pulse. The sample-to-detector distance was kept constant at 150 mm. Data collection statistics are shown in Supplementary Tables 2, 3.
+
+
+[HEWL] Diffraction patterns acquired at ID29 beamline are processed using CrystFEL-v0.10.1 suite. Within the CrystFEL suite, spot-finding was performed using peakfinder8 algorithm. Various indexing algorithms – xgandalf , mosflm, XDS and asdf were applied to find spots and index diffraction frames with the following parameters: --threshold=1500; --min-snr=5; --min-pix-count=2; --peak-radius=4.0,6.0,10.0; --min-peaks=10; --multi; --local-bg-radius=5; --int-radius=4.0,6.0,10.0. Merging was done using partialator with the following parameters: --model=unity; --no-pr; --iterations=3. Structures were determined by molecular replacement using Phaser. Initial phases for lysozyme, proteinase K, thaumatin, and A2AR were obtained from PDB-IDs – 7BHK, 5KXU, 5WR8 and 5NM2, respectively. All structures were refined with phenix.refine and models built with COOT using the PHENIX suite. Figures were made using PyMOL (Schrödinger, LLC). The ligand GlcNAc was placed in the HEWL model by examination of the Fo-Fc and Fo(GlcNAc)-Fo(apo) maps. The ligand Istradefylline was placed in the A2AR model using phenix.ligandfit in the Fo-Fc map. Final refinement statistics for all structures are shown in Supplementary Tables 2, 3.
+
+
+The absorbed dose (Gy (J/kg)) on a crystal upon interaction with a 90 µs X-ray pulse was calculated using RADDOSE-3D. RADDOSE-XFEL was not used as microsecond time scales are incomparable to the femtosecond time scales assumed for these simulations. Likewise, the Monte Carlo program within RADDOSE was excluded despite offering several benefits for micro- beam and sample sizes. It was omitted as fewer dose metrics are output for analysis and importantly to allow for scenarios for serial collection down the line using multiple wedges and/or offsets, for example, which are not possible within this program. As such, due to the nature of this type of data collection, several caveats had to be taken into account in the RADDOSE-3D simulation to ensure a dose value per crystal that is as accurate as possible. Firstly, due to microsized crystals and the microfocused nature of the beam, any photoelectron escape from the crystal volume following interaction with the X-ray pulse was taken into account for the simulations. Similarly, photoelectron entry into the crystal volume from material surrounding the crystals was also used in calculations. For fixed-target, an additional parameter was used in simulations to take into account the container and material encasing the irradiated sample also i.e. Mylar was also used in the calculations. This is due to the X-ray pulses passing through this material before depositing the dose. For each simulation, an exposure time of 90 µs and a wedge of 0° rotation was used, together with a calculated flux in ph/s. The average dose for the exposed region of the crystal (ADER) and the whole crystal (ADWC) was calculated and used as the output values for the dose per crystal (Supplementary Table 5). Scripts are provided in Supplementary Data 1.
+
+
+Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.
+
+Data collection statistics are shown in Supplementary Tables 2, 3.
+
+Data collection statistics are shown in Supplementary Tables 2, 3.
+
+The average dose for the exposed region of the crystal (ADER) and the whole crystal (ADWC) was calculated and used as the output values for the dose per crystal (Supplementary Table 5).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

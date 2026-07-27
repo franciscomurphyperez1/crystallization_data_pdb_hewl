@@ -1,0 +1,26 @@
+{
+  "entry_id": "8RNY",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution was composed of an NaCl (0.8 M) acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution was composed of an NaCl (0.8 M) acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[H2Ind][trans-RuCl4(dmso)(HInd)] (2)",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystal soaking was conducted by adding 0.5 μL of 1, 2 (4 mM) or c, t (4 mM) to the drop."
+    }
+  ],
+  "note": "8RNY = 2-so-HEWL (soaked with complex 2) per anchor text. Growth-stage mother liquor (NaCl 0.8 M / acetate buffer 0.05 M pH 4.5) is taken from the paragraph pairing complexes 1 and 2 with the 0.8 M NaCl condition, since the soaking sentence itself doesn't restate the base crystal's composition. Cryoprotection (30% glycerol) is stated only for the SuperNova-collected co-crystallized/HL dataset, not for the BESSY-collected soaked dataset (8RNV-8RNY), so it is omitted here."
+}

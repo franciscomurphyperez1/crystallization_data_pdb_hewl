@@ -1,0 +1,40 @@
+{
+  "entry_id": "6MUZ",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "A mixture of 1 ml of lysozyme sample and 3 ml of precipitant [20%(w/v) NaCl, 6% PEG 6 K, 0.5 M NaOAc pH 4.0] was prepared and stored at 4°C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6 K",
+      "polymer_mw": "6000",
+      "reported_as": "drop",
+      "evidence": "A mixture of 1 ml of lysozyme sample and 3 ml of precipitant [20%(w/v) NaCl, 6% PEG 6 K, 0.5 M NaOAc pH 4.0] was prepared and stored at 4°C."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "A mixture of 1 ml of lysozyme sample and 3 ml of precipitant [20%(w/v) NaCl, 6% PEG 6 K, 0.5 M NaOAc pH 4.0] was prepared and stored at 4°C."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "The solution in the tube was replaced by a storage solution [8%(w/v) NaCl, 0.1 M NaOAc pH 4.0]."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "The solution in the tube was replaced by a storage solution [8%(w/v) NaCl, 0.1 M NaOAc pH 4.0]."
+    }
+  ],
+  "note": "The crystal spent 24 h in the initial batch mixture ('drop') and a further 24 h in the storage solution after replacement, which had time to influence bulk composition (rule 5), so it is recorded as a separate 'harvesting' stage rather than folded into growth. Both stages state pH 4.0; the later (harvesting) stage's pH is used per rule 7, and here it coincides with the growth-stage pH."
+}

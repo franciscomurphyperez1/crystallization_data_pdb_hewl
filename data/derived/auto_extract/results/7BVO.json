@@ -1,0 +1,12 @@
+{
+  "entry_id": "7BVO",
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "alginate",
+      "reported_as": "harvesting",
+      "evidence": "Unmodified wheat starch (WS, S5127) and alginate (A2033) were purchased from Sigma-Aldrich (St. Louis, MO, USA). WS (14 mg) or alginate powder (14 mg) was added to a 250 μL syringe... connected via coupler with another 100 μL syringe... containing crystallization solution (70 μL)... the 100 μL syringe containing the protein crystal suspension (30 μL) was connected via a coupler to a 100 μL syringe containing the delivery medium... and the crystals were embedded in delivery medium."
+    }
+  ],
+  "note": "The paper states lysozyme was 'crystallized as previously reported []' -- a citation, not this paper's own stated growth conditions -- so no buffer/precipitant/cryoprotectant components from the growth stage are extracted per rule 1. The only HEWL-relevant component this paper itself names is the alginate injection/delivery matrix the crystals were embedded in immediately before the SMX X-ray experiment (7BVO = lysozyme delivered in alginate, per anchor text); the 'crystallization solution' mixed into that matrix is never itself compositionally specified, so it is not reported as a component."
+}

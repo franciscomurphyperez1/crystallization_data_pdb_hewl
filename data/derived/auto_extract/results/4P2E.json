@@ -1,0 +1,25 @@
+{
+  "entry_id": "4P2E",
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The agarose solution was then cooled to 70°C and mixed in a 1:1 ratio with the following mother-liquor solutions: 0.2 M sodium acetate, 8% NaCl for lysozyme..."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "The agarose solution was then cooled to 70°C and mixed in a 1:1 ratio with the following mother-liquor solutions: 0.2 M sodium acetate, 8% NaCl for lysozyme..."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "copper salt (cupric sulfate or copper nitrate -- paper does not specify which of the two copper-containing heavy-atom salts screened produced this derivative)",
+      "reported_as": "ligand_soak",
+      "evidence": "Additionally, eight water-soluble heavy-atom salt solutions (cupric sulfate, iron chloride, nickel sulfate, hexammine cobalt chloride, potassium iodide, sodium iodide, sodium bromide and copper nitrate) and three insoluble suspensions (platinum chloride, nickel chloride and molybdenum chloride) were added to discrete locations on the same polypropylene source plate. / [anchor] The structure of this derivative was readily solved (PDB entry 4p2e) using the anomalous diffraction from three bound Cu atoms (one at a twofold position near Leu129, another coordinated by His15 and Glu7, and a third discreetly disordered copper near Asp52; similar to Teichberg et al., 1974)."
+    }
+  ],
+  "note": "The paper describes lysozyme crystals being screened against a panel of eight water-soluble heavy-atom salts, two of which are copper-containing (cupric sulfate, copper nitrate), but never states which specific salt was used to produce the 4P2E derivative -- only the anchor text confirms bound Cu atoms in the resulting structure. Reported the copper soak as a single ambiguous component rather than guessing between the two candidate compounds. No pH is stated for the lysozyme condition (the only pH value in the text, 7.0, belongs to the stachydrine demethylase mother liquor)."
+}

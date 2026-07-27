@@ -1,0 +1,45 @@
+{
+  "entry_id": "7BMR",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "additive",
+      "name_raw": "CsCl",
+      "reported_as": "protein_stock",
+      "evidence": "HEWL was purchased as dry powder (Carl Roth) and dissolved to reach a concentration of 50 mg/ml in deionized water with 0.1 M sodium acetate pH 4.5, or 0.25 M CsCl. -- Table 1, entry 4 (7BMR), Protein buffer column: 0.25 M CsCl"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Table 1, entry 4 (7BMR), Crystallization column: 50 mM NaAc pH 4.5, 1.71 M NaCl"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Table 1, entry 4 (7BMR), Crystallization column: 50 mM NaAc pH 4.5, 1.71 M NaCl"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, entry 4 (7BMR), Cryo-protectant column: 50 mM NaAc pH 4.5, 1.71 M CsCl, 15% (v/v) EG"
+    },
+    {
+      "role": "additive",
+      "name_raw": "CsCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, entry 4 (7BMR), Cryo-protectant column: 50 mM NaAc pH 4.5, 1.71 M CsCl, 15% (v/v) EG"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "EG",
+      "reported_as": "cryo_soak",
+      "evidence": "Table 1, entry 4 (7BMR), Cryo-protectant column: 50 mM NaAc pH 4.5, 1.71 M CsCl, 15% (v/v) EG"
+    }
+  ],
+  "note": "Entry 4 of HEWL Table 1 matches column header '4(7BMR)' and the PDB title (0.25 M CsCl in protein buffer, 1.71 M CsCl in cryo-protectant), so that row was used. CsCl is tagged role=additive at both protein_stock and cryo_soak stages because none of the allowed roles cleanly captures 'heavy-atom ion introduced for anomalous phasing' -- the paper's own anomalous-difference-map analysis indicates Cs+ occupies specific sites, so 'ligand' could also be argued. No CsCl is stated in the drop/crystallization-stage solution itself for this entry (only NaAc + NaCl); CsCl appears only in the protein_stock and the later cryo-protectant/soak solution."
+}

@@ -1,0 +1,57 @@
+{
+  "entry_id": "4PHI",
+  "ph": 4.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "lyophilised HEWL was reconstituted in NaOAc (0.1 m, pH 4.8) and NaCl (5–9 %, w/v)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "protein_stock",
+      "evidence": "lyophilised HEWL was reconstituted in NaOAc (0.1 m, pH 4.8) and NaCl (5–9 %, w/v)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v))."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v)). Crystals appeared between 5 and 30 days. The best crystals grew at 7 % NaCl and in the presence of TEW."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "Na6[TeW6O24]⋅22 H2O",
+      "reported_as": "drop",
+      "evidence": "HEWL protein solution (1 μL, 130–135 mg mL−1) was mixed with reservoir solution (1 μL) and Na6[TeW6O24]⋅22 H2O (1 μL, 20 mm), equilibrated against reservoir solution (500 μL; NaOAc (0.1 m, pH 4.8) NaCl (5–9 %, w/v))."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "cryo-protectant solution contained NaOAc (0.1 m, pH 4.8), NaCl (11.3 %, w/v) and glycerol (15 %)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "cryo-protectant solution contained NaOAc (0.1 m, pH 4.8), NaCl (11.3 %, w/v) and glycerol (15 %)"
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "cryo-protectant solution contained NaOAc (0.1 m, pH 4.8), NaCl (11.3 %, w/v) and glycerol (15 %)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "entry_id": "6IRJ",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "Tris-HCl",
+      "system": "Tris",
+      "reported_as": "protein_stock",
+      "evidence": "Lysozyme powder from chicken egg white was purchased from Hampton Research (Cat No. HR7-110; Aliso Viejo, CA, USA) and dissolved in 10 mM Tris-HCl, pH 8.0, to a final lysozyme concentration of 50 mg/ml."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized using a solution containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 200 M NaCl."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "polyethylene glycol 8000",
+      "polymer_mw": "8000",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized using a solution containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 200 M NaCl."
+    },
+    {
+      "role": "additive",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "Lysozyme was crystallized using a solution containing 0.1 M sodium acetate, pH 4.0, 6% (w/v) polyethylene glycol 8000 and 200 M NaCl."
+    }
+  ],
+  "note": "No separate soak/harvesting/cryo stage is described for lysozyme; crystals were loaded directly from the crystallization solution into the fixed-target mesh at room temperature, so all growth components are tagged reported_as=drop. The 'reported_as' pH used is 4.0 (the crystallization solution), the last/only stage described for the crystal itself, distinct from the pH 8.0 of the initial protein stock."
+}

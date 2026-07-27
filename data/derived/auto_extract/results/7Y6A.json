@@ -1,0 +1,25 @@
+{
+  "entry_id": "7Y6A",
+  "ph": 7.5,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES-NaOH",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in 0.09 M HEPES-NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122) #38, Hampton Research, USA)."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium citrate tribasic dihydrate",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in 0.09 M HEPES-NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122) #38, Hampton Research, USA)."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "drop",
+      "evidence": "The best diffracting crystals were grown in 0.09 M HEPES-NaOH pH 7.5, 1.26 M sodium citrate tribasic dihydrate, 10% v/v glycerol (Crystal Screen Cryo (Cat#HR2-122) #38, Hampton Research, USA)."
+    }
+  ]
+}

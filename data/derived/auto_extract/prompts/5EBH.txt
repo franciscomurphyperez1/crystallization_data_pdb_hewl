@@ -1,0 +1,121 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5EBH
+PDB title: Crystal Structure HEW Lysozyme processed with the CrystalDirect automated mounting and cryo-cooling technology
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[table] Crystallization condition: 0.1 M sodium acetate, 1.25 M NaCl pH 4.6
+[paragraph] Structure factors and atomic models for all of the structures discussed in this work have been deposited in the Protein Data Bank (PDB entries 5amz, 5amx, 5ebh, 5ano, 5anl, 5amw, 5an4, 5dwp, 5ank, 5anj, 5ani, 5ang, 5ane and 5and).
+[paragraph] PDB reference: lysozyme, 5ebh
+
+=== PAPER TEXT (paragraph_text, section: 'Protein production and crystallization / The CrystalDirect crystal-harvesting and processing station / Data collection and structure determination' [cryst_sec]) ===
+Crystallization experiments were carried out at the High Throughput Crystallization Laboratory of the EMBL Grenoble Outstation (https://embl.fr/htxlab) using the sitting-drop vapour-diffusion method and CrystalDirect plates (MiTeGen, Ithaca, USA) based on crystallization conditions provided by the users or identified at the facility. Unless otherwise indicated, crystallization experiments were set up with 100 nl sample and 100 nl crystallization solution on the inner surface of the films within a CrystalDirect plate using a Cartesian PixSys robot (Cartesian Technologies). The reservoirs contained 45 µl crystallization solution prepared manually with a Formulator-16 robot (Fomulatrix Inc.) or with an Evoware (Tecan) liquid-handling robot. The plates were sealed on their upper side with CrystalClear film (Hampton Research) and the experiments were incubated at either 20 or 5°C in a RockImager system (Formulatrix Inc.) and regularly imaged under either under visible or UV light.
+
+The human 8-oxoguanine DNA glycosylase (OGG1) protein sample was provided by Dr Bjørn Dalhus and Mari Ytre-Arne (University of Olso, Norway). The wild-type truncated OGG1 (12–323) was produced and purified as described previously (Bjørås et al., 2002). Briefly, OGG1 containing an N-terminal hexahistidine tag was transformed in Escherichia coli BL21(DE3) RIL Codon Plus cells from Stratagene and overexpressed upon the addition of 1 mM IPTG for 18 h at 18°C. Purification steps included nickel-affinity chromatography and ion-exchange chromatography. Purified OGG1 was concentrated to 10 mg ml−1 using a 10 kDa cutoff centrifugal filter. The final protein buffer consisted of 20 mM MES–HCl pH 6.0, 50 mM sodium chloride, 0.5 mM EDTA, 10 mM β-mercaptoethanol. Sitting-drop crystallization experiments using a reservoir consisting of 0.1 M sodium citrate pH 5.5, 0.2 M ammonium sulfate, 24% PEG 3350 were set up at 4°C.
+
+The transthyretin (TTR) sample was provided by Dr Trevor Forsyth and Alycia Yee (Institut Laue Langevin, Grenoble, France). It was produced and purified as described previously (Haupt et al., 2014). Briefly, TTR with an N-terminal hexahistidine tag and TEV cleavage site was overexpressed in E. coli BL21(DE3) cells (Invitrogen). Purification was carried out using a nickel-affinity chromatography column, TEV cleavage and subsequent gel filtration. Crystals were grown using 0.1 M sodium citrate pH 5.0, 1.6 M ammonium sulfate as the crystallization buffer.
+
+The strawberry Fra a 2-F141 protein was provided by Professor Victoriano Valpuesta, Dr Ana Casañal and Delphine Pott (University of Malaga, Spain). The protein was cloned in the pETM11 vector and was expressed as an N-terminally 6×His-tagged, TEV-cleavable fusion protein in E. coli BL21(DE3) cells. 2 l of E. coli cells were harvested after overnight induction at 20°C, lysed and loaded onto a nickel-affinity chromatography column. Following digestion with TEV protease, the N-terminal tag was removed using a second nickel-affinity chromatography step. The sample was subjected to gel filtration using a buffer consisting of 0.03 M Tris–HCl pH 7.5, 0.15 M sodium chloride, 1 mM β-mercapto­ethanol. Crystals appeared at a protein concentration of 38.6 mg ml−1 using 0.1 M bis-tris–HCl pH 5.5, 0.2 M ammonium sulfate, 25% PEG 3350 as the crystallization solution.
+
+The Vps34 (human class III phosphoinositide 3-kinase) protein was prepared and crystallized as described by Pasquier et al. (2015). Briefly, Vps34 was purchased from Sprint Bioscience (Stockholm, Sweden) and concentrated to 10 mg ml−1 in a buffer consisting of 20 mM HEPES–NaOH pH 7.5, 100 mM sodium chloride, 1 mM TCEP. The ligand (2S)-8-[(3R)-3-methylmorpholin-4-yl]-1-(3-methyl-2-oxobutyl)-2-(trifluoromethyl)-3,4-dihydro-2H-pyrimido(1,2-a)pyrimidin-6-one (compound 3) was supplemented to a final concentration of 1 mM. After overnight incubation, crystallization drops were set up manually in CrystalDirect plates by mixing 1 µl sample and 1 µl crystallization solution consisting of 0.1 M Tris–HCl pH 7.5, 1.8 M ammonium sulfate.
+
+Human recombinant CDK2 (cyclin-dependent kinase 2) was produced by the Protein Production Department at Sanofi. Briefly, CDK2 was overexpressed in Sf21 insect cells by infection with recombinant baculovirus. After mechanical lysis, the protein was purified by successive negative-ion, hydroxy­apatite and ATP–agarose chromatography. The CDK2 protein was conditioned in a buffer consisting of 20 mM HEPES–NaOH pH 7.5, 50 mM NaCl, 1 mM DTT by three successive cycles of dilution and concentration with an Amicon Ultrafree filtration device (10 000 Da cutoff). In the final cycle, the protein was concentrated to 10 mg ml−1 and passed through a 0.2 µm Spin-X filter. Initial CDK2 crystals were obtained with a crystallization buffer consisting of 0.02 M HEPES–NaOH pH 7.0, 5% glycerol, 12% PEG 3350. Crystalline material from these experiments was recovered, ground and used in microseeding experiments. The crystals used for the soaking experiments were produced either manually or with the help of a crystallization robot using the protocol described above but with the addition of 1/10 (relative to the final drop volume) of seed solution (different seed dilutions were empirically tested). For control manual soaking and mounting experiments, CDK2 crystals were manually transferred to a 4 µl drop consisting of 0.02 M HEPES–NaOH pH 7.0, 5% glycerol, 12% PEG 3350 and 0.2 µl ligand solution (500 mM in 100% DMSO). After incubation, the crystals were manually transferred to a cryosolution consisting of 0.02 M HEPES–NaOH pH 7.0, 20% glycerol, 12% PEG 3350 and 10 mM ligand solution, mounted on a data-collection pin and cryocooled in a LN2 jet.
+
+[HEWL] Lysozyme from hen egg white (catalogue No. L6876), thaumatin from Thaumatococcus daniellii (catalogue No. T7638) and proteinase K from Tritirachium album (catalogue No. P6556) were purchased from Sigma–Aldrich and dissolved in water to final concentrations of 80, 40 and 20 mg ml−1, respectively. The crystallization solution for lysozyme was 0.1 M sodium acetate pH 4.6, 1.25 M sodium chloride. The crystallization reservoir for thaumatin consisted of 0.1 M HEPES–NaOH pH 7.5, 1.2 M sodium/potassium tartrate and that for proteinase K consisted of 0.1 M HEPES–NaOH pH 7.5, 1.3 M ammonium sulfate, 0.1 M sodium chloride. For control experiments, the crystals of lysozyme, thaumatin and proteinase K were manually transferred to a 2 µl drop containing the respective reservoir solution and 20% glycerol for cryoprotection. After a short incubation, they were manually mounted on a nylon loop and flash-cooled in liquid nitrogen.
+
+
+The CrystalDirect robotic station (Arinax, Grenoble, France) uses a Satsuma femtosecond laser (Amplitude Systems) controlled by a laser scanner (Sunny Technology), a motorized plate stand and a robotic arm to manipulate the plates and pins. Chemical delivery experiments were performed with either a 0.5 µl precision syringe (Hamilton) mounted on a micromanipulator or one of three PipeJet (BioFluidix) nanovolume droplet dispensers integrated into the system. The system was operated as described in §3. For the CDK2 ligand-delivery experiments, the Hamilton syringe was loaded with of 0.5 µl ligand solution (500 mM in 100% DMSO) and aligned with the working area of the laser with the help of the micromanipulator. Drops of 50 nl ligand solution were deposited on top of the laser-generated apertures. After incubation for 3 h to overnight, the crystals were harvested and cryocooled using the automated CrystalDirect approach. Each ligand was delivered to at least two independent crystallization drops, and two or more crystals, harvested on a single or multiple pins, were analyzed by X-ray diffraction for each of the ligands.
+
+
+[HEWL] Diffraction data were collected on the BM14, ID14-EH4, ID29, ID23-EH1 or ID23-EH2 beamlines at the European Synchrotron Radiation Facility (ESRF; Grenoble, France). Crystallo­graphic data reduction and scaling was performed with the XDS software (Kabsch, 2010). Initial phases were obtained by the molecular-replacement method using MOLREP (Vagin & Teplyakov, 2010) and the following search models from the Protein Data Bank: PDB entries 1hcl (Schulze-Gahmen et al., 1996) for CDK2, 1ko9 (Bjørås et al., 2002) for OGG1, 4pvl (Haupt et al., 2014) for TTR, 4c9c (Casañal et al., 2013) for Fra a 2, 4uwg (Pasquier et al., 2015) for Vps34, 4b0d (Cipriani et al., 2012) for lysozyme, 2prk (Betzel et al., 1988) for proteinase K and 4axr (Cipriani et al., 2012) for thaumatin. Successive rounds of automatic refinement and manual building were carried out with REFMAC5 (Murshudov et al., 2011) and Coot (Emsley et al., 2010). Initial solvent models were established with ARP/wARP (Langer et al., 2008) and refined manually. MolProbity (Chen et al., 2010) was used to evaluate the general quality of the final models. Structure factors and atomic models for all of the structures discussed in this work have been deposited in the Protein Data Bank (PDB entries 5amz, 5amx, 5ebh, 5ano, 5anl, 5amw, 5an4, 5dwp, 5ank, 5anj, 5ani, 5ang, 5ane and 5and).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

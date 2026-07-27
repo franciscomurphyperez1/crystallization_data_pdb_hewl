@@ -1,0 +1,124 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 8P1A
+PDB title: Lysozyme structure solved from serial crystallography data collected at 2 kHz for 5 seconds with JUNGFRAU detector at MAXIV
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] This subset was processed using the same parameters as the full dataset and a 2.05 Å resolution structure could be obtained (PDB ID 8p1a).
+[paragraph] The presented lysozyme structures for 100 Hz, 1 kHz, 2 kHz and 2 kHz subset are available in the Protein Data Bank (PDB) under the PDB accession codes 8p1d, 8p1c, 8p1b and 8p1a, respectively.
+[paragraph] PDB reference: lysozyme subset collected at 2 kHz in 5 s, 8p1a
+
+=== PAPER TEXT (paragraph_text, section: 'Materials and methods' [methods_filtered]) ===
+[HEWL] Lysozyme (Sigma–Aldrich) was dissolved in 100 mM sodium acetate, pH 3.0, to a final concentration of 25 mg ml−1. To obtain microcrystals, the lysozyme solution was mixed 1:1 with precipitant solution (22% NaCl, 6.4% PEG 6000 in 80 mM sodium acetate, pH 3.0) and incubated overnight. The resulting crystals had an average size distribution of 20 × 15 × 15 µm and were harvested by centrifugation. Cellulose matrix was prepared by dissolving 22%(w/v) 2-hydroxyethyl-cellulose in H2O, and left to swell overnight. For data collection, the crystals were embedded 1:4 in the cellulose matrix.
+
+Krokinobacter eikastus rhodopsin 2 (KR2) samples and crystals were obtained as described before (Kato et al., 2015; Skopintsev et al., 2020). Briefly, the crystals were prepared by mixing buffered protein and monoolein in a 4:7(v/v) ratio. The formed lipidic cubic phase (LCP) was ejected into precipitant solution (200 mM sodium acetate, pH 4.4, 150 mM MgCl2, 34% PEG 200) and left to crystallize overnight in the dark at 20°C. The resulting crystals were plate-like, with dimensions of (20–35) × (20–35) × (1–3) µm. Before data collection, the crystal phase was washed in 150 mM NaCl, 34% PEG 200 solution, and mixed with fresh LCP prepared from monoolein and 1 M Tris, pH 9.0, 150 mM NaCl, 34% PEG 200 through a three-way syringe coupler (James et al., 2019).
+
+
+The beamline setup at the BioMAX beamline was modified by replacing the standard EIGER 16M detector with the JUNGFRAU 4M detector, using the existing detector stage. The detector was integrated through the Jungfraujoch server (IBM IC922) to the MAX IV infrastructure (Fig. 1 ▸).
+
+[HEWL] The HVE injector (Max Planck Institute for Medical Research, Heidelberg, Germany) used in this experiment was mounted vertically to the BioMAX micro-diffractometer (MD3, ARINAX, France). Protein crystals loaded into the HVE reservoir were extruded through tipped silica capillaries with an inner diameter of 75 µm by a high-performance liquid chromatography pump (Shimadzu, Japan, LC-20AD), and the sample jet was stabilized with helium as sheath gas (Shilova et al., 2020). The X-ray beam was focused to a 20 × 5 µm FWHM spot at the sample position, and the beam energy was set to 11 and 15 keV at fluxes of 1.2 × 1013 and 6 × 1012 photons s−1, respectively, for optimal photon yield. At these values, a crystal receives a dose of less than 63 and 21 kGy, respectively, per millisecond exposure, well below the assumed room-temperature radiation limit of 300 kGy (Holton, 2009). For a comparison of different data-collection speeds, lysozyme microcrystals were extruded at speeds of 2.5 and 0.22 mm s−1 for data collection at 1 kHz and 100 Hz (0.1 kHz), respectively. The X-ray beam was attenuated for the 100 Hz acquisition by a factor of ten in order to have a similar dose per frame as at 1 kHz. For the time-resolved measurement of KR2 photo-dynamics, the sample was extruded at 1.5 mm s−1. As a pump trigger, a 530 nm laser diode (Roithner Lasertechnik GmbH, Austria) was mounted close to the sample area and focused onto the extruded sample to a 100 × 80 µm FWHM spot, offset with respect to the X-ray beam by ∼30°. Since the laser spot was larger than the X-ray spot, its position was slightly offset vertically so that the X-rays were co-aligned with the lower part of the laser. The fluence of the laser at the sample position was measured to be 12.7 W cm−2. The detector and laser were synchronized using two digital delay generators (DDGs) (DG645, Stanford Research Systems, USA). One DDG was used for generating pulses with a repetition rate of 7.5 Hz, defining the total probe length of 133.3 ms. This master clock was then connected to the second DDG, whose first output triggered the detector using a rising-edge transistor-to-transistor logic (TTL) pulse and, after a delay of 10 ms, whose second output triggered the pump laser for 10 ms using a rectangular pulse. This delay was added to compensate for any possible lag during triggering of the detector. The remaining 3.3 ms was a safety margin to ensure the system was ready for the next cycle. Correct timings were confirmed by measuring the TTL signals and the actual pump-laser output using a fast photo diode on an oscilloscope.
+
+Sample centering and data acquisition were carried out with the beamline-control software MXCuBE3 (Mueller et al., 2017). Using the representational state transfer interface compatible with DECTRIS EIGER systems, the JUNGFRAU detector was integrated smoothly into the beamline-control system by adapting the existing EIGER control infrastructure. For the time-resolved experiments, pulse duration for the pump laser as well as the exposure time per image and number of images per trigger for the JUNGFRAU detector were easily configured via the MXCuBE3 user interface.
+
+
+The diffraction data were collected with the PSI-developed adaptive-gain charge-integrating JUNGFRAU detector (Leonarski et al., 2018; Mozzanica et al., 2018). This detector is composed of eight modules, comprising roughly 4 million pixels in total, with a single pixel size of 75 × 75 µm. The detector was operated at two different frame rates: (a) at 2 kHz, with 500 µs frame time and 480 µs integration time; and (b) at 1 kHz, with 1 ms frame time and 980 µs integration time. At these settings, the detector was streaming raw data at rates of 17 and 8 GB s−1, respectively (Leonarski et al., 2020). Acquisition at 100 Hz was achieved by summing every ten frames with the detector operating at 1 kHz, similar to the intrinsic frame summation inside JUNGFRAU in standard operating mode.
+
+Detector-gain calibration and pedestal-factor collection were performed using a procedure outlined previously (Redford et al., 2018; Leonarski et al., 2020), including pedestal-tracking correction to account for drift of the dark current. Dark images were collected before each measurement: a pedestal for high gain (G0) was calculated using 3000 dark frames collected at the same integration time and frame time as the actual measurement, while pedestals for medium gain (G1) and low gain (G2) were calculated based on 200 frames collected at the same integration time as the measurement, but with a reduced fixed frame rate of 100 Hz. To reduce the dark current, the detector was cooled to −10°C.
+
+Detector control and data readout were performed with the Jungfraujoch server (Leonarski et al., 2023). Here, network packets arriving from the detector are received by an FPGA board, which plays the role of a smart network-interface card. The FPGA board implements network-protocol decoding as well as conversion of JUNGFRAU raw frames to photon counts with pedestal and gain corrections. Converted images are written to CPU memory, and the CPU handles the assembly of full images, optional frame summation to reduce frame rate, and compression with the Bitshuffle/LZ4 algorithm (Masui et al., 2015). Additionally, assembled images are also sent, at a highly reduced rate, to the beamline consoles via a messaging queue, allowing the display of a live preview. Spot finding was implemented on the GPGPU, but the functionality was not mature enough during the beam time and was not used for live data processing.
+
+
+The CrystFEL 0.10 application suite (White et al., 2012) was used for offline data analysis. Spot finding was performed using the Peakfinder8 algorithm (Barty et al., 2014) with spots of one or more pixels allowed, while signal-to-noise (SNR) and photon-counting thresholds were optimized separately for each crystal (Table 1 ▸). Indexing of the data was performed with the XGANDALF algorithm (Gevorkov et al., 2019). Diffraction-geometry parameters, including beam center and detector distance, were iteratively optimized with detector-distance and geoptimiser tools included in the CrystFEL package. Scaling and post-processing were executed in partialator with the xsphere algorithm. Time-resolved data were saved with an additional hierarchical data format, version 5 (HDF5) virtual dataset, that pointed to images belonging to a particular time point. KR2 data were additionally treated with STARANISO (Tickle et al., 2016) to account for anisotropic diffraction. Difference maps were calculated using Phenix (Liebschner et al., 2019) and figures were generated with PyMOL (Schrödinger, LLC, 2015).
+
+Spot finding was performed using the Peakfinder8 algorithm (Barty et al., 2014) with spots of one or more pixels allowed, while signal-to-noise (SNR) and photon-counting thresholds were optimized separately for each crystal (Table 1 ▸).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

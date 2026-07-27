@@ -1,0 +1,38 @@
+{
+  "entry_id": "4R0F",
+  "ph": 3.8,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc buffer",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "Solutions containing 50 mM NaOAc buffer (pH 3.8) with NaCl gradient from 0.9 to 1.4 M were prepared as mother liquids during crystal setup."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "Solutions containing 50 mM NaOAc buffer (pH 3.8) with NaCl gradient from 0.9 to 1.4 M were prepared as mother liquids during crystal setup."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were soaked in cryo-protectant solution containing 10–20% glycerol added to the corresponding mother liquid before diffraction."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "NaOAc buffer",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were soaked in cryo-protectant solution containing 10–20% glycerol added to the corresponding mother liquid before diffraction."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "cryo_soak",
+      "evidence": "Crystals were soaked in cryo-protectant solution containing 10–20% glycerol added to the corresponding mother liquid before diffraction."
+    }
+  ]
+}

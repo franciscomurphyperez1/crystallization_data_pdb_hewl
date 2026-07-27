@@ -1,0 +1,26 @@
+{
+  "entry_id": "8RNX",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution was composed of an NaCl (0.8 M) acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "acetate buffer",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization solution was composed of an NaCl (0.8 M) acetate buffer (0.05 M, pH 4.5)."
+    },
+    {
+      "role": "ligand",
+      "name_raw": "[HIsq][trans-RuCl4(dmso)(Isq)] (1)",
+      "reported_as": "ligand_soak",
+      "evidence": "Crystal soaking was conducted by adding 0.5 μL of 1, 2 (4 mM) or c, t (4 mM) to the drop. Structures resulting from the soaking experiments were submitted with the following codes: 8RNV (c-so-HEWL), 8RNW (t-so-HEWL), 8RNX (1-so-HEWL), and 8RNY (2-so-HEWL)."
+    }
+  ],
+  "note": "8RNX (1-so-HEWL) is from the soaking experiments, not co-crystallization; the paper states two crystallization solutions (NaCl 0.8 M vs 1 M, both 0.05 M acetate pH 4.5) for the co-crystallization branches but does not specify which one grew the crystal later soaked with complex 1 -- both agree on buffer identity and pH, so those are reported; concentration is out of scope per instructions. Glycerol cryoprotection is mentioned only in the sentence tied to SuperNova data collection of the co-crystallized structures, not the BESSY-collected soaked structures, so it was not attributed to 8RNX."
+}

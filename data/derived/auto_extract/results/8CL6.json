@@ -1,0 +1,40 @@
+{
+  "entry_id": "8CL6",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "The lyophilized lysozyme was first resolved in 100 mM sodium acetate pH 3.0 to a final concentration of 25 mg/mL."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "In a 1:1 ratio, the prepared solution was then added to a precipitation solution containing 28% (w/v) sodium chloride, 8% (w/v) PEG 6000, and 100 mM sodium acetate pH 3.0."
+    },
+    {
+      "role": "additive",
+      "name_raw": "hydroxyethylcellulose (HEC)",
+      "reported_as": "harvesting",
+      "evidence": "Incorporation into HEC was carried out using a 3-way syringe coupler. The crystal slurry was mixed in a 1:6 volumetric ratio with 22% (w/v) HEC prepared in water."
+    }
+  ],
+  "note": "HEC is the post-growth serial-crystallography delivery matrix (crystal slurry mixed 1:6 with 22% w/v HEC), not a traditional buffer/precipitant/cryoprotectant -- classified as 'additive' as the closest fit under the allowed role list, staged as 'harvesting'. Batch method: precipitation solution composition given as pre-mix stock (28% NaCl, 8% PEG 6000, 100 mM sodium acetate pH 3.0) mixed 1:1 with protein solution; per instructions, concentration math is out of scope so only presence/role/stage is reported. No pH stated for the HEC incorporation step, so the last-stated pH (3.0, from the growth-stage precipitation solution) is used per rule 7."
+}

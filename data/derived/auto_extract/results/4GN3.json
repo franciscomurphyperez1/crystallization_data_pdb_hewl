@@ -1,0 +1,35 @@
+{
+  "entry_id": "4GN3",
+  "ph": 7.4,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "HEPES",
+      "system": "HEPES",
+      "reported_as": "drop",
+      "evidence": "Conditions were as follows: NL8, 0.2 M HEPES pH 7.3, 7% MPEG 5,000; AM1L10, 0.2 M HEPES pH 7.4, 9% MPEG 5,000; AM2EP06, 0.2 M HEPES pH 7.0, 13% MPEG 5,000; AM3L15, 0.2 M HEPES pH 7.4, 5% MPEG 5,000; AM3L09, 0.2 M HEPES pH 7.8, 9% MPEG 5,000."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "MPEG 5,000",
+      "polymer_mw": "5000",
+      "reported_as": "drop",
+      "evidence": "Conditions were as follows: NL8, 0.2 M HEPES pH 7.3, 7% MPEG 5,000; AM1L10, 0.2 M HEPES pH 7.4, 9% MPEG 5,000; AM2EP06, 0.2 M HEPES pH 7.0, 13% MPEG 5,000; AM3L15, 0.2 M HEPES pH 7.4, 5% MPEG 5,000; AM3L09, 0.2 M HEPES pH 7.8, 9% MPEG 5,000."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "PBS",
+      "system": "phosphate",
+      "reported_as": "protein_stock",
+      "evidence": "Purified, concentrated OBody in PBS pH 7.4 was combined with equimolar HEL in 10 mM sodium acetate pH 5.0 to yield concentrations of 40 mg/mL (OBody) and 45 mg/mL (HEL)."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Purified, concentrated OBody in PBS pH 7.4 was combined with equimolar HEL in 10 mM sodium acetate pH 5.0 to yield concentrations of 40 mg/mL (OBody) and 45 mg/mL (HEL)."
+    }
+  ],
+  "note": "4GN3 = AM1L10-HEL per the anchor text's deposition list. Crystallization used sitting-drop vapour diffusion; the drop/reservoir condition given for AM1L10 is used (pH 7.4). The OBody and HEL protein stocks (PBS pH 7.4 and 10 mM sodium acetate pH 5.0, respectively) were mixed prior to setting up the drop and are recorded as protein_stock-stage buffers, distinct from the HEPES growth buffer in the drop itself."
+}

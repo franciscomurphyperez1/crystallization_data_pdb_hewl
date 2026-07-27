@@ -1,0 +1,38 @@
+{
+  "entry_id": "7P6M",
+  "ph": 4.5,
+  "components": [
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "drop",
+      "evidence": "The crystallization drop consisted of 2.5 µl 20 mg ml−1 refolded H-HEWLEC, 2.5 µl 0.3 M NaNO3 and 50 mM sodium acetate pH 4.5 in H2O and 0.5 µl H-HEWL seeds."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "The crystallization drop consisted of 2.5 µl 20 mg ml−1 refolded H-HEWLEC, 2.5 µl 0.3 M NaNO3 and 50 mM sodium acetate pH 4.5 in H2O and 0.5 µl H-HEWL seeds."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "glycerol",
+      "reported_as": "cryo_soak",
+      "evidence": "A triclinic crystal of H-HEWLEC was flash-cooled in liquid nitrogen after soaking in a solution consisting of 30%(v/v) glycerol, 0.4 M NaNO3, 50 mM sodium acetate pH 4.5 in H2O."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaNO3",
+      "reported_as": "cryo_soak",
+      "evidence": "A triclinic crystal of H-HEWLEC was flash-cooled in liquid nitrogen after soaking in a solution consisting of 30%(v/v) glycerol, 0.4 M NaNO3, 50 mM sodium acetate pH 4.5 in H2O."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "cryo_soak",
+      "evidence": "A triclinic crystal of H-HEWLEC was flash-cooled in liquid nitrogen after soaking in a solution consisting of 30%(v/v) glycerol, 0.4 M NaNO3, 50 mM sodium acetate pH 4.5 in H2O."
+    }
+  ]
+}

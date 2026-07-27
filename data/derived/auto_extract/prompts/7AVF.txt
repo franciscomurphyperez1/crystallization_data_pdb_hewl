@@ -1,0 +1,112 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 7AVF
+PDB title: Triclinic hydrogenated hen egg-white lysozyme at 100 K (control)
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[paragraph] The X-ray diffraction data and models have been deposited in the PDB with accession codes 7ave (D-HEWLEC), 7avf (H-HEWL) and 7avg (D-HEWLPP).
+[paragraph] PDB reference: hen egg-white lysozyme, hydrogenated, 7avf
+
+=== PAPER TEXT (paragraph_text, section: 'Protein crystallization / X-ray data collection, processing and model refinement / X-ray structure analysis and comparison' [cryst_sec]) ===
+[HEWL] H-HEWL (catalogue No. L6876; Sigma–Aldrich) was crystallized in the triclinic form in batch-like conditions using a precipitation step as described by Vidal et al. (1999). 5 µl drops were prepared consisting of 2.5 µl H-HEWL at 20 mg ml−1 dissolved in deionized water and 2.5 µl 0.4 M NaNO3, 50 mM sodium acetate pH 4.5. Under these conditions, monoclinic crystals readily formed at room temperature. To obtain the triclinic crystal form, the crystallization plate was stored at 4°C overnight and then subsequently kept at 18°C. During the cold storage, crystals of both the triclinic and monoclinic forms nucleate. When the temperature is raised, the less stable monoclinic form dissolves, leaving almost exclusively nuclei of the triclinic form (Legrand et al., 2002). Triclinic crystals appeared after three days.
+
+[HEWL] Triclinic crystals of D-HEWL were obtained by initial microseeding using triclinic H-HEWL seeds from a crystal in 100% D2O buffer. The seed solution was made by crushing the crystal in 0.3 M NaNO3, 50 mM sodium acetate pD 4.5. Subsequently, the solution was transferred to an Eppendorf tube containing a zirconium silicate ceramic seed bead (Hampton Research) and vortexed to produce microseeds. Seed stocks of 1:100 and 1:1000 dilutions were used in the crystallization experiments. Sitting drops of 5.5 µl were prepared by microbatch under oil and stored at 18°C. The drops consisted of 2.5 µl D-HEWLEC at 20 mg ml−1 or D-HEWLPP at 30 mg ml−1, 2.5 µl 0.3 M NaNO3, 50 mM sodium acetate pD 4.5 and 0.5 µl of the H-HEWL seed solution. Triclinic crystals of D-HEWL of up to 0.1 mm3 were obtained within one week.
+
+
+[HEWL] Synchrotron X-ray diffraction data were collected at 100 K from crystals of H-HEWL, D-HEWLEC and D-HEWLPP. The data collections were performed on beamline I03 at Diamond Light Source (DLS), UK and on BioMAX at MAX IV, Sweden (Table 1 ▸). Crystals of approximately 0.1 mm3 were cooled in cryoprotectant solutions of 25–35%(v/v) glycerol or d8-glycerol with 0.3 M NaNO3 and 50 mM sodium acetate pH/pD 4.5 in H2O for H-HEWL or D2O for both D-HEWL forms. Due to the low triclinic crystal symmetry, the data sets were measured in two different κ orientations to improve the completeness of the data. The data were reduced, merged and scaled using XDS (Kabsch, 2010). Initial phases were estimated by molecular replacement in Phenix (Liebschner et al., 2019), using the structure deposited in the Protein Data Bank (PDB; Berman et al., 2000) as entry 4yeo (Shabalin et al., 2015), stripped of ligands and water molecules, as a starting model. Model refinement was performed using Phenix (Liebschner et al., 2019), with the same set of reflections flagged for the R free calculation. Model building was achieved using Coot (Emsley et al., 2010). The D-HEWLEC model from a late stage of refinement was used for the initial refinement of D-HEWLPP and H-HEWL to maintain the labelling of residue disorder as well as of water molecules and ions. H/D atoms were added to the models as riding atoms in ideal positions. The occupancy of water molecules and ions was refined for atoms with B factors above 20 Å2 and was otherwise fixed to 1. Water molecules which displayed a density lower than 1.5 σ in the 2F o − F c electron-density map were removed from the models.
+
+
+Structural alignment of the entire protein chains was achieved with the CEALIGN plugin (Shindyalov & Bourne, 1998) using the Cα atoms from 128 residues, while alignment of the Lys97–Gly104 region (using all atoms) was performed with the SUPER function of PyMOL (version 2.0; Schrödinger). EDSTATS (Tickle, 2012) from the CCP4 suite (Winn et al., 2011) was employed to evaluate the quality of the models according to the data, allowing the identification of residues that may not have been reliably modelled for further analysis. The combination of cutoffs considered was 90% for the RSCC, 1σ for the sample RSZO and −3σ and +3σ for RSZO− and RSZO+, respectively. Hydrogen-bond analysis was performed using HBPLUS (McDonald & Thornton, 1994). Results that included intra-residue interactions and residues that were not reliably modelled according to the metrics from EDSTATS (Tickle, 2012) were not considered for the comparison between models, with the exception of Thr89 from D-HEWLPP, which participates in an extensive hydrogen-bond network involving His15, Asp87 and Asn93. The graphical representations presented here were made in PyMOL.
+
+The data collections were performed on beamline I03 at Diamond Light Source (DLS), UK and on BioMAX at MAX IV, Sweden (Table 1 ▸).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

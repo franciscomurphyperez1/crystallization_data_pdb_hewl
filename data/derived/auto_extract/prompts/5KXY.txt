@@ -1,0 +1,125 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 5KXY
+PDB title: Hen Egg White Lysozyme at 278K, Data set 8
+
+=== PAPER TEXT (paragraph_text, section: 'Crystal preparation / Data collection / Data processing / Characterization of conformational redistribution / Characterization of conformational dynamics / Site-specific characterization of radiation damage' [cryst_sec]) ===
+[HEWL] HEWL lysozyme tetragonal (P43212) crystals were grown by vapour diffusion from drops containing 40–60 mg ml−1 solution of protein and well solution (1.0 M sodium chloride in a 50 mM sodium acetate buffer pH = 4.5). The crystals used for data collection at 100 K were cryo-cooled in liquid nitro­gen after dipping them in mother liquor containing 25–30% ethyl­ene glycol.
+
+T. daniellii thaumatin crystals belonging to space group P41212 were grown by vapour diffusion, as described by Nanao et al. (2005), in 0.9 M Na/K tartrate, 100 mM HEPES pH = 7.4 and 15% glycerol, and cryo-protected for data collection at 100 K in mother liquor containing 30% glycerol.
+
+Wild-type CypA was produced and crystallized in the space group P212121 as reported by Fraser et al. (2009). For data collection at 100 K, the crystals were cryo-protected in paratone oil.
+
+All the crystals used for data collection at 278 K were mounted in cryo-mounts covered with low background MicroRT capillaries from MiTeGen containing well solution in the tip.
+
+
+[HEWL] Data were collected following the same overall protocol for the three proteins (see details in Table S1 of the supporting information) with the beamline control and data collection software Blu-Ice (Soltis et al., 2008; McPhillips et al., 2002). Before data collection, estimates of the maximum dose for each crystal were obtained with RADDOSE v2 (Murray et al., 2004; Paithankar & Garman, 2010) via WebIce (González et al., 2008). The diffraction-weighted dose (DWD), a metric proposed by Zeldin et al. (2013a ) that takes into account the different volumes of the crystal being exposed during data collection and thus better representing the average damage received by the crystal, was afterwards recalculated using RADDOSE-3D (Zeldin et al., 2013b ). The dose rate was around 30 kGy s−1. HEWL and thaumatin data were collected on beamline BL14-1, with a marMosaic325 detector at an energy of 10.2 keV. CypA data were collected on beamline BL7-1, equipped with an ADSC 315 detector using an energy of 11.27 keV. An Oxford CryoJet was used to maintain the temperature constant at 100 K or 278 K during data collection.
+
+[HEWL] For data collection at 100 K, several consecutive datasets were collected from the same crystal until a total maximum accumulated dose around 30 MGy was reached. At this total dose, both a noticeable decrease in diffracted intensities and specific damage are expected (Owen et al., 2006). The increase per data set of the DWD was 1.11 MGy for CypA, 1.86 MGy for thaumatin and 1.75 MGy for HEWL. At 278 K, the total maximum dose was limited to less than 0.3 MGy, almost two orders of magnitude less than for the data collection at 100 K. This dose did not permit the collection of full datasets at different stages of damage from a single-crystal to a sufficiently high resolution to model multiple conformations. We therefore used several crystals, collecting consecutive partial datasets from a small rotation wedge (typically a few degrees) that resulted in a DWD of 16 kGy per wedge for CypA, 23 kGy for thaumatin and 28 kGy for HEWL. These partial datasets were then combined to obtain fairly complete datasets. Decay of the diffraction was evidenced by a decrease in the resolution of the most damaged data.
+
+
+[HEWL] All the data were autoindexed and processed with XDS (Kabsch, 2010). The CCP4 programs POINTLESS and AIMLESS (Winn et al., 2011; Evans, 2006, 2011) were used to verify the symmetry and sort, scale and merge the reflections, both for single-crystal and multiple-crystal datasets. Amplitudes were calculated with TRUNCATE (Winn et al., 2011). The data processing statistics are shown in Table 1 ▸. For each protein, the same initial models were refined independently against each dataset. Initial refinement was carried out with REFMAC (Murshudov et al., 1997). The qFit 1.0 algorithm was used to examine and model alternative interpretations of the X-ray electron density map (van den Bedem et al., 2009; Keedy et al., 2015b ). Atomic position and occupancies of the qFit multiconformer models were further refined with PHENIX (Afonine et al., 2012). For HEWL and thaumatin we used all the reflections available, relying on the refinement software to downweight the contribution of weak reflections; for CypA, however, the refinement results were not satisfactory when including the high-resolution reflections, perhaps because of the lower completeness in the highest resolution shells, and we applied a resolution cutoff at 1.7 Å, still sufficient to model double conformations. In all cases, the resulting models were inspected with the program Coot (Emsley et al., 2010) and manual corrections were made where necessary. The refinement statistics are shown in Table S2.
+
+
+The number of individual residues with alternative conformations present in the models were counted to evaluate the conformational ensembles as a function of temperature and radiation damage. To determine which conformations represented well differentiated positions of the side chain, as opposed to oscillations around the same rotamer or energy well, the average root-mean-square difference (RMSD) between the non-hydrogen atoms of alternate conformations was calculated with LSQKAB (Kabsch, 1976). An average difference of 1.0 Å was used as the lower cutoff value.
+
+
+We examined the effects of radiation damage on conformational dynamics using the B-factor-dependent, multi-conformer crystallographic order parameters S 2 proposed by Fenwick et al. (2014). These order parameters include both harmonic contributions, encoded by the temperature factors, and non-harmonic contributions, encoded by occupancies and displacements in coordinates around a given bond vector. The crystallographic order parameters correlate well with NMR-determined order parameters and provide a meaningful quantification of the degree of order in the structure. The analysis was applied to the bond most closely associated with the χ1 side-chain dihedral angle, using Cβ—Xβ (where X = C or O) for most amino acids, Cα—Cβ for Ala, and Cα—Hα for Gly (Keedy et al., 2015a ). Because S 2 is a measure of order, 1 − S 2 was used as a measure of disorder.
+
+The average disorder for all residues in each structure was calculated. In particular, this analysis includes the CypA active-site residues known to be involved in correlated, functional motions in the room-temperature models.
+
+
+To detect the sites most affected by radiation damage, the F o n − F o 1 difference maps were examined using the σ-weighted coefficients from the lowest and highest dose datasets. Peaks in the map were searched and sorted with PEAKMAX (Winn et al., 2011). The maps were visually inspected with Coot.
+
+The data processing statistics are shown in Table 1 ▸.
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

@@ -1,0 +1,33 @@
+{
+  "entry_id": "9RVO",
+  "ph": 3.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "Hen egg-white lysozyme (HEWL) (Sigma–Aldrich) was dissolved to a final concentration of 50 mg ml−1 in 0.1 M sodium acetate, pH 3.0."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "sodium chloride",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "The crystallization buffer was 0.1 M sodium acetate, pH 3.0, 28%(w/v) sodium chloride, 8%(w/v) PEG 6000."
+    }
+  ]
+}

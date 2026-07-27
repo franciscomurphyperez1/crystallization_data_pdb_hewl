@@ -1,0 +1,121 @@
+You are extracting crystallization-condition data from a paper's Methods
+text, for hen egg-white lysozyme (HEWL). Concentration values are
+DELIBERATELY OUT OF SCOPE -- do not report conc_low/conc_high/units for
+anything. Batch-mixing pre-/post-mix dilution math turned out to be
+genuinely unresolvable from text alone in a meaningful fraction of cases
+(the paper's own wording is often ambiguous about whether a stated
+composition is a pre-mix stock or the final reported value), so this
+extractor reports only WHICH chemicals were present, in what ROLE, and at
+WHAT STAGE -- not how much. Follow these rules exactly:
+
+1. CURATED MEANS PAPER-ONLY. Only extract what THIS paper's text states a
+   component was present. If the paper doesn't mention a component at all,
+   leave it out entirely -- do not fill gaps from general knowledge, from
+   what the PDB entry might typically look like, or from what similar
+   papers usually say. A citation like "as described previously (ref)" or
+   "following the method of X" does NOT count as this paper stating it --
+   if the component isn't named in THIS paper's own text, leave it out.
+
+2. EVERY COMPONENT NEEDS THE SENTENCE IT CAME FROM. Include an "evidence"
+   field with the verbatim sentence (or close paraphrase) that names this
+   component.
+
+3. IDENTITY: use the name as the paper writes it for name_raw. If you
+   recognize a buffer family (acetate, citrate, phosphate, HEPES, Tris,
+   MES, etc.), also set "system" to that family name; leave it blank if
+   unsure. Polydisperse polymers (PEG, Jeffamine, etc.) get a "polymer_mw"
+   field with the nominal molecular weight number if stated (e.g. "PEG
+   6000" -> polymer_mw="6000") -- polymers never get a resolved identity
+   beyond this, that's fine, don't flag it as a problem.
+
+4. STAGE MATTERS FOR PRESENCE, NOT JUST GROWTH. A crystal's chemistry
+   reflects every solution it spent meaningful time in -- growth AND any
+   later soak/harvesting/cryo step, each is its own component row via
+   reported_as, even for the same chemical at more than one stage (e.g. a
+   buffer present at growth and again in a later soak). A brief cryo-dip
+   (seconds to a couple minutes) still counts as presence -- record it,
+   just tag it reported_as="cryo_soak" rather than folding it into the
+   growth-stage row.
+
+5. reported_as must be one of: drop, mother_liquor, protein_stock,
+   harvesting, cryo_soak, ligand_soak, unspecified. Never "reservoir" --
+   a crystal is never physically in the reservoir, only the drop/mother
+   liquor that equilibrates toward it. For a straightforward vapor-
+   diffusion setup with no separate stage described, use "drop".
+
+6. role must be one of: buffer, precipitant, cryoprotectant, ligand,
+   additive, scavenger, ligand_solvent.
+
+7. If the paper states a pH value for the crystallization/growth
+   condition, include it as top-level "ph". If not stated, omit it
+   (do not guess or default it). If more than one pH is stated for
+   different stages (e.g. protein-stock pH vs. a later soak pH), prefer
+   the pH of the LAST stage the crystal had meaningful time in, same
+   reasoning as rule 4.
+
+8. If the paper genuinely does not describe HEWL crystallization
+   conditions AT ALL (e.g. it's actually about a different protein, or
+   the methods text is entirely about something else), return an empty
+   "components" list and explain why in a top-level "note" field. Do NOT
+   invent components to avoid an empty answer.
+
+9. If an "ANCHOR TEXT" section is given below, it contains sentences or
+   table cells specifically about THIS entry_id, pulled from anywhere in
+   the paper (not just the Methods section) -- use it to figure out which
+   of several structures/conditions in the paper belongs to this specific
+   entry when the paper describes more than one.
+
+Output ONLY a JSON object with this exact shape, no other text:
+{
+  "entry_id": "<the entry ID given below>",
+  "ph": <number or omit the key>,
+  "components": [
+    {
+      "role": "...", "name_raw": "...", "system": "..." (optional),
+      "polymer_mw": "..." (optional), "reported_as": "...",
+      "evidence": "..."
+    }
+  ],
+  "note": "..." (optional, only if something is worth flagging)
+}
+
+=== ENTRY ===
+entry_id: 4NSJ
+PDB title: Carboplatin binding to HEWL in 2M NH4formate, 0.1M HEPES at pH 7.5
+
+=== ANCHOR TEXT (mentions of this specific entry elsewhere in the paper) ===
+[table] Crystallization conditions: 2M ammonium formate, 0.1M HEPES pH 7.5
+[paragraph] PDB reference: carboplatin binding to HEWL in 2 M ammonium formate, 0.1 M HEPES at pH 7.5, 4nsj
+
+=== PAPER TEXT (paragraph_text, section: 'Crystallization conditions / X-ray diffraction data collection, protein structure solution and model refinement' [cryst_sec]) ===
+[HEWL] Co-crystallization of HEWL with carboplatin in NaBr solution was carried out under similar conditions as published by Dauter & Dauter (1999) and Lim et al. (1998) but co-crystallizing 20 mg ml−1 HEWL with 1.4 mg carboplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaBr solution.
+
+
+[HEWL] 20 mg HEWL (0.6 mM) was dissolved in 1 ml distilled water. 1.4 mg carboplatin (1.8 mM) was added in a threefold molar excess over the protein along with 75 µl DMSO and was mixed until all of the carboplatin had dissolved. 48 crystal screens from Hampton Research (listed in Supplementary Table S1) were set up; these comprised 2 µl protein/carboplatin/DMSO solution aliquots each mixed with 2 µl reservoir solution and were set up as hanging-drop crystallizations with 1 ml reservoir solution. The crystallization trays were left at room temperature and the crystals that yielded detailed structural results, as described below, grew in the conditions (i) 65% MPD with 0.1 M citric acid buffer at pH 4.0, (ii) 0.2 M ammonium sulfate, 0.1 M sodium acetate in 25% PEG 4000 at pH 4.6, (iii) 0.1 M sodium citrate, 20% propanol, 20% PEG 4000 at pH 5.6 and (iv) 2 M ammonium formate, 0.1 M HEPES at pH 7.5.
+
+
+In addition to those described in §2.1.2, crystals also grew in the following conditions: (i) 0.1 M imidazole, 1 M sodium acetate pH 4.6, (ii) 20% Jeffamine 500, 0.1 M HEPES pH 7.5 and (iii) 0.1 M Na HEPES, 0.8 M sodium potassium tartrate. These showed that carboplatin had not bound.
+
+[HEWL] ## Elemental analysis of the HEWL lyophilized powder from Sigma
+
+[HEWL] Elemental analysis scrutinizing the chloride content of the lyophilized HEWL powder purchased from Sigma showed that there was 2.6% chlorine present. For crystallization, 20 mg HEWL was dissolved in 1 ml water and 2 µl aliquots of this solution were used to set up the hanging-drop crystallizations. Thus, from the starting 2.6% chlorine, the percentage of chlorine in each of our crystallization droplet conditions was around 0.005%. This is therefore much lower than the 10% (1.4 M) NaCl solution used in our previous crystallization conditions (Tanley, Schreurs, Kroon-Batenburg & Helliwell, 2012; Tanley, Schreurs, Kroon-Batenburg, Meredith et al., 2012; Helliwell & Tanley, 2013), indicating that there would be no significant conversion to cisplatin.
+
+
+Crystals were each scooped into a loop using silicone oil as a cryoprotectant. All X-ray diffraction (XRD) data were measured on a Bruker APEX II home-source diffractometer at an X-ray wavelength of 1.5418 Å, except for one of the NaBr-grown crystals, from which XRD data were collected on beamline I04 at Diamond Light Source (DLS) with an X-ray wavelength of 0.9163 Å; namely, the short-wavelength side of the Br K edge. The XRD data collections were carried out at fixed temperatures between 100 and 127 K (Table 1 ▶). For the home laboratory runs the XRD data from each crystal were processed using the Bruker software package SAINT (Bruker AXS, Madison, WI, USA), with the exception of the crystal from the 65% MPD with 0.1 M citric acid buffer at pH 4.0 crystallization mixture, for which one data set was processed with EVAL (Schreurs et al., 2010) and the other with XDS (Kabsch, 2010). The data for the NaBr-grown crystal XRD data set collected on beamline I04 at DLS were processed with MOSFLM (Leslie, 1999).
+
+[HEWL] The crystal structures were solved using molecular replacement with Phaser (McCoy et al., 2007), using the reported lysozyme structure with PDB code 2w1y as a molecular search model (Cianci et al., 2008) and restrained refinement with REFMAC5 (Murshudov et al., 2011) from CCP4 (Winn et al., 2011). For the NaBr-grown crystal for which data were collected on beamline I04 at DLS, anisotropic atomic B factors were refined, as the high resolution afforded this possibility, whereas all other data sets were refined with isotropic atomic B factors. Model building, adjustment and refinement were carried out using Coot (Emsley et al., 2010) and REFMAC5 in CCP4. Ligand-binding occupancies were refined using SHELXTL (Sheldrick, 2008). The crystallographic and molecular model-refinement parameters are summarized in Table 1 ▶. The e.s.d. values for the Pt occupancies (Table 2 ▶) were refined using the full-matrix inversion technique in SHELXL (Sheldrick, 2008). For resolutions worse than 2.5 Å refined occupancy estimates become questionable. Figs. 2, 3, 4, S1 and S2 were prepared with CCP4mg (McNicholas et al., 2011).
+
+The XRD data collections were carried out at fixed temperatures between 100 and 127 K (Table 1 ▶).
+
+The e.s.d. values for the Pt occupancies (Table 2 ▶) were refined using the full-matrix inversion technique in SHELXL (Sheldrick, 2008).
+
+=== TASK ===
+Read the paper text above and extract HEWL's crystallization components
+per the rules above. Output ONLY the JSON object, nothing else -- no
+markdown code fences, no explanation before or after.
+
+IMPORTANT: Do not use any tools -- no file reading, no Bash, no search, no
+web access. Answer using ONLY the paper text provided in this prompt. Do
+not look for or reference any external database, gold-standard answer key,
+or curated dataset -- there is no such file relevant to this task, and
+this is testing extraction from the text alone.

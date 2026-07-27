@@ -1,0 +1,47 @@
+{
+  "entry_id": "9I6N",
+  "ph": 4.0,
+  "components": [
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "protein_stock",
+      "evidence": "2.5 mL of protein solution (32 mg/mL hen egg white lysozyme (Sigma) in 0.1 M sodium acetate buffer pH 3.0)"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C) on a slowly rotating wheel shaker"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "PEG 6000",
+      "polymer_mw": "6000",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C) on a slowly rotating wheel shaker"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "mother_liquor",
+      "evidence": "7.5 mL precipitate solution (20% (v/v) NaCl, 6% (v/v) PEG 6000, 0.1 M sodium acetate pH 3.0) were mixed rapidly and left overnight at room temperature (24 °C) on a slowly rotating wheel shaker"
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaCl",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate buffer",
+      "system": "acetate",
+      "reported_as": "harvesting",
+      "evidence": "the crystalline pellet was washed several times in a crystal storage solution (0.14 M NaCl, 0.1 M sodium acetate buffer, pH 4.0)"
+    }
+  ],
+  "note": "Crystallization recipe is introduced with 'as described previously' but the paper's own 'In brief, ...' sentence restates the actual composition, so it counts as this paper stating it (rule 1). Monoolein (LCP host lipid used to embed washed crystals for HVE injection, 70:30 v/v ratio) is mentioned but not included as a component -- it doesn't fit any of the allowed roles (buffer/precipitant/cryoprotectant/ligand/additive/scavenger/ligand_solvent); it is a delivery matrix, not a solution chemical. No separate cryo_soak stage is described -- data were collected at room temperature (24 °C) via LCP injection, not cryo-cooled, so the last stage with stated chemistry is the pH 4.0 harvesting/storage wash."
+}
