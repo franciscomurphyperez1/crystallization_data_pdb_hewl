@@ -1,0 +1,36 @@
+{
+  "entry_id": "4OWA",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "carboplatin",
+      "reported_as": "drop",
+      "evidence": "The conditions were identical for carboplatin but used 1.4 mg carboplatin."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaI",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal of HEWL with cisplatin or carboplatin was scooped into a loop with silicone oil used as the cryoprotectant."
+    }
+  ]
+}

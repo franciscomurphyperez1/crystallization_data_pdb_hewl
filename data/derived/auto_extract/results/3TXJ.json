@@ -1,0 +1,5 @@
+{
+  "entry_id": "3TXJ",
+  "components": [],
+  "note": "The paper text provided is entirely about data collection (detectors, wavelength, temperature, scan strategy) and states crystals were 'prepared as described in the previous paper (Tanley et al., 2012)' -- a citation to prior work, which per the rules does not count as this paper stating the crystallization conditions. No chemical components, roles, or stages are named in this paper's own text, so components is empty."
+}

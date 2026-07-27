@@ -74,10 +74,18 @@ def load_manifest(path: Path) -> list[dict]:
 
 
 def usable_papers(manifest: list[dict]) -> list[dict]:
+    """A paper is usable if crystallization/methods text was found at all.
+
+    has_conc is NOT required: it was a proxy for "has real crystallization
+    detail" back when the extractor reported concentrations. The production
+    extractor (extract_auto.py) deliberately drops conc_low/conc_high --
+    role/name/reported_as don't need a stated concentration to exist in the
+    text -- so a paper that names a component without a number (e.g. "NaCl
+    was used as precipitant") is still usable and was wrongly excluded.
+    """
     return [
         row for row in manifest
         if row["status"] in ("cryst_sec", "methods_filtered")
-        and row["has_conc"] == "True"
     ]
 
 

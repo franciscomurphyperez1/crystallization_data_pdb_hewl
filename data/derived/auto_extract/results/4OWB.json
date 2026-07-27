@@ -1,0 +1,37 @@
+{
+  "entry_id": "4OWB",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "cisplatin",
+      "reported_as": "drop",
+      "evidence": "Co-crystallization of HEWL with cisplatin in NaI solution was carried out under similar conditions as published in Alderton & Fevold (1946) and Steinrauf (1959, 1998) but with 20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "DMSO",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "buffer",
+      "name_raw": "sodium acetate",
+      "system": "acetate",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "precipitant",
+      "name_raw": "NaI",
+      "reported_as": "drop",
+      "evidence": "20 mg HEWL co-crystallized with 1.2 mg cisplatin in 75 µl DMSO, 462.5 µl 0.1 M sodium acetate, 462.5 µl 1 M NaI solution."
+    },
+    {
+      "role": "cryoprotectant",
+      "name_raw": "silicone oil",
+      "reported_as": "cryo_soak",
+      "evidence": "A crystal of HEWL with cisplatin or carboplatin was scooped into a loop with silicone oil used as the cryoprotectant."
+    }
+  ],
+  "note": "PDB title and anchor text identify 4OWB as the cisplatin/sodium BROMIDE (NaBr) structure, but the only crystallization-recipe sentence in the supplied paper text names sodium IODIDE (NaI), not NaBr, as the halide salt -- no separate NaBr-specific recipe sentence is present in the given text. Extracted the recipe as literally stated (NaI), but this halide identity conflicts with the entry's own title/anchor and should be treated as unresolved/flagged rather than trusted at face value. The carboplatin variant mentioned in the same paragraph belongs to a different PDB entry and was excluded."
+}

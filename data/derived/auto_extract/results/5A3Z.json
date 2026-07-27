@@ -1,0 +1,5 @@
+{
+  "entry_id": "5A3Z",
+  "components": [],
+  "note": "The paper's Methods text (and anchor text) describes only the MeshAndCollect data-collection protocol (sample mounting, mesh scanning, DOZOR scoring, XSCALE merging, etc.) -- it does not mention any crystallization conditions (buffer, precipitant, cryoprotectant, ligand, etc.) for HEWL at any stage, so no components can be extracted."
+}

@@ -1,0 +1,18 @@
+{
+  "entry_id": "3TXI",
+  "components": [
+    {
+      "role": "ligand",
+      "name_raw": "carboplatin",
+      "reported_as": "drop",
+      "evidence": "The 11 lysozyme crystals (hen egg white lysozyme, HEWL) co-crystallized with cisplatin or carboplatin, with dimethyl sulfoxide or under aqueous conditions including N-acetylglucosamine, along with different cryosolvents, were prepared as described in the previous paper (Tanley et al., 2012)."
+    },
+    {
+      "role": "ligand_solvent",
+      "name_raw": "dimethyl sulfoxide",
+      "reported_as": "drop",
+      "evidence": "The 11 lysozyme crystals (hen egg white lysozyme, HEWL) co-crystallized with cisplatin or carboplatin, with dimethyl sulfoxide or under aqueous conditions including N-acetylglucosamine, along with different cryosolvents, were prepared as described in the previous paper (Tanley et al., 2012)."
+    }
+  ],
+  "note": "This paper describes 11 HEWL crystals collectively as co-crystallized with 'cisplatin or carboplatin, with dimethyl sulfoxide or under aqueous conditions ... along with different cryosolvents', with the actual preparation protocol deferred by citation to Tanley et al. (2012) -- per rule 1 that citation does not count as this paper stating the recipe. The given PDB title ('HEWL co-crystallization with carboplatin in DMSO media with paratone as the cryoprotectant') was used only to identify which branch of the paper's own 'cisplatin or carboplatin' / 'DMSO or aqueous' alternatives applies to entry 3TXI specifically -- carboplatin and DMSO. The specific cryosolvent (paratone, per the title) is never named in the paper's own text, which only says 'different cryosolvents' collectively for the set of 11, so no cryoprotectant component was extracted. No pH is stated anywhere in the provided text."
+}
