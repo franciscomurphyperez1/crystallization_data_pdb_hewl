@@ -1,6 +1,14 @@
 Read `README.md` first — project purpose, Bnet objective, environment, data
 model. This file is rules and mistakes only.
 
+> **Paused 2026-07-27.** The paper-curation pipeline below (curate.py,
+> extract_auto.py, gold.db) is on hold — don't pick up new curation or
+> extraction work here without being explicitly told to resume it. The
+> active work for the Bnet-vs-category objective is now in the sibling
+> project `~/doc/bnet` (PDB-only, no paper text, no LLM — see its own
+> README/CLAUDE.md). Everything in this repo stays as-is and usable for a
+> resume later; this note is a stop sign, not a deletion.
+
 ## Rules — not negotiable
 
 1. **Curating means: does the paper say what PDB already told us?** We

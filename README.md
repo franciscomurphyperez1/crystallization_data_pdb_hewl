@@ -1,5 +1,14 @@
 # HEWL crystallization conditions
 
+> **Status: paused 2026-07-27.** The paper-curation pipeline (stages 2-5
+> below: paper reachability, crystallization text, gold set, PDB-side
+> extractor, automatic LLM extractor) is on hold, not abandoned — nothing
+> here is deleted or broken, everything stays usable for a resume later.
+> A simpler, PDB-only sibling project picks up the same Bnet-vs-category
+> objective at `~/doc/bnet` (no paper text, no LLM, no per-entry curation —
+> see that repo's own README for why and its known lower-confidence
+> tradeoff). See `CLAUDE.md` for the same note.
+
 Build a database of what was actually in the crystallization drop for hen
 egg-white lysozyme structures: precipitant, buffer, pH, cryoprotectant, and any
 additional small molecule. Two sources — the **paper** and the PDB
@@ -173,15 +182,19 @@ category. Don't add boolean flag columns for them.
 
 ## Pipeline state
 
+**Paused 2026-07-27** after stage 5 reached full-corpus coverage (see
+status note at the top of this file). Numbers below are as of the pause,
+not stale placeholders — resume from here if this pipeline picks back up.
+
 | stage | status |
 |---|---|
 | 0 — PDB metadata | done. 1320 entries, 93.6% with crystallization details |
 | 1 — paper reachability | done. 705 entries / 280 papers (53%) |
-| 2 — crystallization text | done. 144 XML papers, 118 usable, 309 entries |
+| 2 — crystallization text | done. 144 XML papers, 128 usable, 333 entries (has_conc filter dropped 2026-07-27, was 318) |
 | 2b — entry anchoring | done. 545 anchors, 275/326 multi-structure entries |
 | 3 — gold set | **done.** 23 randomly-sampled entries + 77 sister entries (one HEWL-only sister family per original entry), 100/100 entries user-reviewed (`status='done'`) |
-| 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema |
-| 5 — automatic extractor | not started. Score against the gold set |
+| 4 — PDB-side extractor | not started. Parse `pdbx_details` into the same schema (picked up PDB-only, more broadly, in `~/doc/bnet`) |
+| 5 — automatic extractor | **done, paused here.** 333/333 entries extracted (`extract_auto.py`), 86.4% recall (304/352 components) against the 100-entry gold set, 0 entries at 0% recall, pH 97.9% — see `score_auto_extract_full.md` |
 | 6 — PDF route | not started. 315 entries reachable via Unpaywall |
 
 Stage 4 is the actual result: join paper rows against PDB rows and count where
