@@ -1,10 +1,12 @@
-"""Score the full 100-entry blind LLM-extraction run against gold.db.
+"""Score the full blind LLM-extraction run against gold.db.
 
-Same matching logic as score_auto_extract_pilot.py (role + name-synonym +
-concentration-within-tolerance, reported_as-agnostic), scaled to all 100
-gold-set entries. Reads results written by fresh, tool-restricted Agent
-subagents (no gold-set access) to
-/tmp/.../auto_extract_full/results_all/{entry_id}.json.
+Matching is role + name-synonym, reported_as-agnostic. Concentration is
+NOT part of the match: the production extractor (data/derived/auto_extract/
+prompts, built by extract_auto.py) deliberately omits conc_low/conc_high --
+see its RULES docstring -- so auto rows never carry a concentration to
+compare. Scores every gold.db entry with status='done' (currently 100)
+against the matching {entry_id}.json in data/derived/auto_extract/results/,
+the persistent, git-tracked output of the full-corpus run.
 """
 
 import json
@@ -12,10 +14,7 @@ import sqlite3
 from pathlib import Path
 
 DB = Path("data/derived/gold.db")
-RESULTS_DIR = Path(
-    "/tmp/claude-1000/-home-murphy-doc-data-extraction-project"
-    "/4690314e-49cc-4931-903a-8c46297e22f0/scratchpad/auto_extract_full/results_all"
-)
+RESULTS_DIR = Path("data/derived/auto_extract/results")
 
 NAME_SYNONYMS = {
     "sodium acetate": "acetate", "naac": "acetate", "acetate buffer": "acetate",
@@ -130,8 +129,11 @@ def score_entry(conn, entry_id):
                 continue
             a_role = a.get("role")
             a_name = norm_name(a.get("name_raw", ""))
-            a_conc = to_mM(a.get("conc_low"), a.get("conc_high"), a.get("conc_unit"))
-            if a_role == g_role and a_name == g_norm and concs_match(g_conc, a_conc):
+            # NOTE: the production extractor (data/derived/auto_extract/prompts)
+            # deliberately excludes concentrations -- see extract_auto.py's
+            # RULES docstring. Matching here is role+name only; concentration
+            # comparison would always fail since auto rows never carry one.
+            if a_role == g_role and a_name == g_norm:
                 gold_matched[gi] = True
                 auto_matched[ai] = True
                 break
