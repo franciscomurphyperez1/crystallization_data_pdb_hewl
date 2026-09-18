@@ -25,3 +25,14 @@ notebooks/*.html
 notebooks/*.knit.md
 notebooks/data_exploration_files/
 notebooks/.Rhistory
+
+# Articulos y suplementarios descargados: no se redistribuyen. Solo 87 de
+# los OA del corpus son CC-BY (ver etapa 1 del cuaderno), asi que el
+# manifiesto y los fragmentos extraidos son lo que viaja, no los archivos.
+# Excepcion ya en la historia: pdfs/41467_2021_24757_MOESM1_ESM.pdf,
+# commiteado en 7288964 para fijar concentraciones de su Tabla Supp. 4.
+pdfs/
+docx/
+
+# Especifico de la maquina
+.Renviron
